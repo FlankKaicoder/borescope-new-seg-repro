@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-FORMAL-H200 — 用户批准启动三臂正式训练
+
+批准部署 a05b160，冻结 H200 依次执行 J1、A1-True、A1-Shuffled，每五轮四个 VAL pass 各保留一份汇总。普通工程修复后用 d9db5c7 运行，正式配置文件逐字节一致。保留两次失败现场。当前 J1 已完成 E5，TEST 保持封存。[运行与重启记录](exp18/EXP18_FORMAL_H200_RUN.md)。
+
 ## EXP18-FORMAL-V2-SUMMARY — 评价汇总留存和容量通过
 
 用户批准只保留 480 个既定 VAL pass 的汇总指标。固定阈值和分尺度统计在原 pass 内完成。现有项目配额足够，正式入口接通 V2 两轮缓存和导出。保留正式执行的独立授权边界。[容量与运行入口](exp18/EXP18_VAL_SUMMARY_STORAGE.md)。

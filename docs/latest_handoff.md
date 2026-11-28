@@ -1,4 +1,8 @@
-# 当前交接：EXP18 正式训练等待用户授权
+# 当前交接：EXP18 H200 正式训练运行中
+
+23:45:04 以 d9db5c7 在服务器启动，当前 J1 完成 E5 与四份正式 VAL 汇总，TEST 为 0。J1 → A1-True → A1-Shuffled 由后台监督器串行运行。两次早期工程退出现场和排查记录均保留。[运行身份、日志路径与 E5 回执](exp18/EXP18_FORMAL_H200_RUN.md)。
+
+# 历史交接：EXP18 正式训练等待用户授权
 
 **`EXP18_FORMAL_TRAINING_READY_PENDING_USER_APPROVAL`**。J1 → A1-True → A1-Shuffled 原生 V2 入口通过定向 CPU 验收。两条 A1 共用已冻结 λ=10.198122024536133。每 5 Epoch 的四个 VAL pass 各保留一份统计，三臂共 480 份。项目盘 41.83 GiB 可用，预算 22.10 GiB 含预留。正式 Claim、训练、VAL、TEST 为 0，历史 `FP32_NUMERICAL_HOLD` 仍保留。[容量与正式入口](exp18/EXP18_VAL_SUMMARY_STORAGE.md)。
 

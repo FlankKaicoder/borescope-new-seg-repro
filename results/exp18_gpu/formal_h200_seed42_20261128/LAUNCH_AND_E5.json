@@ -1,0 +1,70 @@
+{
+  "run_root": "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_h200_seed42",
+  "code_commit": "d9db5c7615b894000776d27e0f6690e7033ac3a7",
+  "execution_id": "fb8e98a4df34480b911d5c3eedb1fdb7",
+  "started_utc": "2026-11-28T15:45:04.366023+00:00",
+  "approval_sha256": "1177e57cb7952ed8b29deed02e1663a0f1fc8be151366d00635d1a91571f857e",
+  "pid": 48312,
+  "active": true,
+  "J1_executed": 105,
+  "J1_committed": 105,
+  "E5_best_committed": true,
+  "E5_VAL": {
+    "MASTER_STANDARD": {
+      "box_map": 0,
+      "mask_map": 0,
+      "images": 154,
+      "instances": 296,
+      "bytes": 9292,
+      "sha256": "8842db69e1219cdf2a17e351ed9f3204a749f8f91cc8a15b4107b9efa1df027b",
+      "filename": "validation_005_MASTER_STANDARD.json",
+      "utc": "2026-11-28T15:51:16.651594+00:00"
+    },
+    "MASTER_FIXED": {
+      "box_map": 0,
+      "mask_map": 0,
+      "images": 154,
+      "instances": 296,
+      "bytes": 9288,
+      "sha256": "6ae7b1d0407dce82d02b3a72a2cde162239b1abea0c47ff272a55ff53d1b0157",
+      "filename": "validation_005_MASTER_FIXED.json",
+      "utc": "2026-11-28T15:51:21.310238+00:00"
+    },
+    "EMA_STANDARD": {
+      "box_map": 0,
+      "mask_map": 0,
+      "images": 154,
+      "instances": 296,
+      "bytes": 9289,
+      "sha256": "75b995184a423663f6a0640551df15cb22e9f745880aa8eeda4e54cc212c71dc",
+      "filename": "validation_005_EMA_STANDARD.json",
+      "utc": "2026-11-28T15:51:25.948590+00:00"
+    },
+    "EMA_FIXED": {
+      "box_map": 0,
+      "mask_map": 0,
+      "images": 154,
+      "instances": 296,
+      "bytes": 9285,
+      "sha256": "6780f428935d3548533c69b488cd1d83cb4d75731c8a68d1c772798593c8441c",
+      "filename": "validation_005_EMA_FIXED.json",
+      "utc": "2026-11-28T15:51:30.588100+00:00"
+    }
+  },
+  "HOLD": null,
+  "as_of_utc": "2026-11-28T15:52:07.325060+00:00",
+  "TEST": 0,
+  "abandoned_attempts": [
+    {
+      "base_commit": "a05b160",
+      "updates": 0,
+      "VAL": 0
+    },
+    {
+      "base_commit": "f50b1ff",
+      "updates": 105,
+      "VAL": 0
+    }
+  ],
+  "shared_J1_update_hash_matches": 105
+}

@@ -1,5 +1,9 @@
 # Project state
 
+## EXP18 H200 正式训练运行中（2026-11-28）
+
+J1 已完成 E5 和四个 VAL pass。三臂以 d9db5c7 按冻结 H200 顺序执行，正在运行的 J1 后续由服务器监督器接续，之后启动 A1-True 和 A1-Shuffled。E5 四份汇总与 Journal SHA 一致，TEST 为 0。[运行交接](exp18/EXP18_FORMAL_H200_RUN.md)。
+
 ## EXP18 H200 原生 V2 和 VAL 汇总（2026-11-28）
 
 **`EXP18_FORMAL_TRAINING_READY_PENDING_USER_APPROVAL`**。原生两轮缓存、汇总评价和 Last 导出通过定向 CPU 验收。按原频率保留 480 份评价汇总。项目 XFS 实测可用 41.83 GiB，三臂需 22.10 GiB（含预留）。正式 Claim、训练、VAL、TEST 为 0；保留历史 `FP32_NUMERICAL_HOLD`。[容量与运行入口](exp18/EXP18_VAL_SUMMARY_STORAGE.md)。
