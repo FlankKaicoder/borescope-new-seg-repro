@@ -1,0 +1,49 @@
+{
+  "amp_audit_sha256": "2eb202754326c155d9f2a9eb55b68b204ed8abee518759ed0905abef50f2b3f0",
+  "amp_smoke_sha256": "bfb4a3725e643cc16951b1ad0c2985ad4a4256d7787cd5f01d8cbb90d7c5a4f7",
+  "branch": "codex/exp18-3080ti-gate",
+  "bundle_sha256": "9032955f43f6f3272666316d7679475fdc963a322724fbc0fcd46894696150ba",
+  "checkout": "/root/autodl-tmp/borescope-exp18-3080ti-fixedtal-r2",
+  "code_commit": "c46b98a050e0f176da197bb4f3a88dddc7fa8bc9",
+  "control_path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fixed_tal_01_control",
+  "cpu_regression_log": "Creating new Ultralytics Settings v0.0.7 file \u2705 \nView Ultralytics Settings with 'yolo settings' or at '/root/autodl-tmp/exp18_gpu_engineering_v2/fixed_tal_01_control/cpu_regression/Ultralytics/settings.json'\nUpdate Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.\ntest_keeps_native_scoring_and_freezes_only_discrete_edges (tools.exp18.tests.test_fp32_fixed_tal.FixedAssignmentTests.test_keeps_native_scoring_and_freezes_only_discrete_edges) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n",
+  "device": "8:16",
+  "driver": "595.71.05",
+  "free_bytes": 47508611072,
+  "free_inodes": 361133668,
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "gpu_free_MiB": 11912,
+  "gpu_total_MiB": 12288,
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "historical_bindings": {
+    "historical_amp": "36f436b12d17521ac3c0e84b56726d63a67be8c8b1b820f99f4bd29446794739",
+    "historical_fp32": "6af56842f9742f3e1c77a0615131feb199984941e9b3cb32ae7139fd4fc39a08",
+    "historical_pair": "936196d602ceb00d9c4b3a9ce7d8d960a3c6d520503be78d6837aa6180eeda3a",
+    "numerical_hold": "983ffc8ad0dc1a824beb2c2e8c64d5be0a05b383be7628e10f9c4f74aedb5de0"
+  },
+  "host": "autodl-container-eq0ajecj6c-3b00788b",
+  "j1_bindings": {
+    "j1_audit": "a718e1b33436df12b5e84015c09b90e4e99b9e81e2ca364dc40dced568a45a65",
+    "j1_result": "6f35571c4ad2e49945529f4b96f826cc484f757aced97588cd0b9180f6c2e925"
+  },
+  "kernel": "5.15.0-78-generic",
+  "numerical_profile_sha256": "eccbb4e987c1c3d6149907135ac747cf94892e081df1978bf0dc6977d75b8a4e",
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/fixed_tal_01",
+  "output_root": "/root/autodl-tmp/exp18_gpu_engineering_v2",
+  "prior_amp_checkout_clean": true,
+  "profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698",
+  "project_id": 3857,
+  "r4_analyzer_sha256": "0275f2b92b2c1f376512d2fe228a096aba9f7f74cc942e22bcaebe0ff809904f",
+  "source_checkout": "/root/autodl-tmp/borescope-exp18-3080ti-j1diag-r2",
+  "source_commit": "569559b0454a1f84854b4d8643b5315583d3c84c",
+  "source_sha256": {
+    "tools/exp18/amp_gate.py": "84b0cd0eef75ea224de9b74b19974055d36aa03c909ab7da314a4d23cfdc2292",
+    "tools/exp18/fp32_fixed_tal.py": "7d3f1f0a0e7330ff2b181639635bd7923813b15042bfc758bcea6bdb0988e53d",
+    "tools/exp18/fp32_j1_diagnostic.py": "1205c665d6c1bd3855dc80a7241c804c154f2a2413e53bafedd82b08c9ae73db",
+    "tools/exp18/native_adapter.py": "93cec08d453bf4f54c384fd00351bc413a8e447de49ad127cfa53910645e7025",
+    "tools/exp18/tests/test_fp32_fixed_tal.py": "b94afc188dca43261d108f903263908169c76870b5e5efdc47516b60ddc85761"
+  },
+  "status": "FIXED_TAL_CHECKOUT_PASS",
+  "verified_manifest_sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190",
+  "verified_prepare_receipt_sha256": "b32c4797454ede6449fcfd31123c77e1cad4511dd0bacd4b678354968c2a2fc7"
+}

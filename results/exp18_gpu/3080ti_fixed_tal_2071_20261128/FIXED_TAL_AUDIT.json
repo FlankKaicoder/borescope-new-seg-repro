@@ -1,0 +1,94 @@
+{
+  "approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9",
+  "code_commit": "c46b98a050e0f176da197bb4f3a88dddc7fa8bc9",
+  "counts": {
+    "A": 2,
+    "COCO_load": 1,
+    "N": 0,
+    "TAL": 4,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 3,
+    "cuda_init": 1,
+    "joint_backward": 0,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 1,
+    "stride_forward": 1,
+    "yolo_loss": 3
+  },
+  "diagnostic_complete": true,
+  "evidence": {
+    "PROCESS_EXIT.json": "99233daecab9a4210e971147dae2f0949abeb20c4b3a2087fa16f62e69cd1e83",
+    "RUN_CLAIM.json": "caf5129033f610d81198efa4072afa1a454938a03fd7a9bc39e761d37b5641e8",
+    "amp_fixed_tal.json": "1b4f397cf182413309d46bb01f3d0bdc1023463bd216773195b822a0711d5e12",
+    "attempts.jsonl": "e59a0b7c24c9dae9ce5fe50b9b046b2f77de636de8262bbb1a30fe0c0284a890",
+    "fixed_tal.json": "052d4e48a2c26653d8892fc6dde04f3e4fbcb7f0e5c9b4d5d89583e016be2da5",
+    "fp32_fixed_tal.json": "8d16744d6c0a3d16c56a91faeb0b41ea055e6cc8e4eaf8f323433998f5cc3e0b",
+    "fp32_fixed_tal.log": "41d9badf586faa96fab6c7e2877e2e0df7c555683edb9672831670ed161c8dcf"
+  },
+  "finish": "2026-11-28T12:07:27.543423+00:00",
+  "formal_training_authorized": false,
+  "frozen_FP32_assignment_contents_verified": true,
+  "independent_numpy_verification_without_torch": true,
+  "lambda_state": null,
+  "native_gradient_npz_byte_identical_to_previous": {
+    "amp": true,
+    "fp32": true
+  },
+  "operation_order": {
+    "amp": [
+      "A",
+      "yolo_loss",
+      "TAL",
+      "component_autograd",
+      "yolo_loss",
+      "TAL",
+      "component_autograd"
+    ],
+    "fp32": [
+      "A",
+      "yolo_loss",
+      "TAL",
+      "TAL",
+      "component_autograd"
+    ],
+    "setup": [
+      "prepared_packet_load",
+      "cuda_init",
+      "COCO_load",
+      "model",
+      "stride_forward"
+    ]
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/fixed_tal_01",
+  "packet_manifest_sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190",
+  "post_exit_gpu_compute_processes": 0,
+  "profile_sha256": "eccbb4e987c1c3d6149907135ac747cf94892e081df1978bf0dc6977d75b8a4e",
+  "raw_server_artifacts": [
+    {
+      "bytes": 2419746,
+      "file": "fp32_discrete_assignment.npz",
+      "sha256": "1ca59f9bb1037f9791172362841b6542942e37672b92c3aad512a5278e13ecb9"
+    },
+    {
+      "bytes": 11558102,
+      "file": "fp32_native.npz",
+      "sha256": "31f0bd7162a499fd0d2c93017ae5e87f58a631a224b24a6cea7bc4258d284ed9"
+    },
+    {
+      "bytes": 11558102,
+      "file": "amp_fixed.npz",
+      "sha256": "f77385bb02aee3d9fbb431d2018eb93b35b830278979a3841181b94a7f32e43d"
+    },
+    {
+      "bytes": 11558102,
+      "file": "amp_native.npz",
+      "sha256": "8c0e6f8ffcaecec8b683ba69b717fe3d4b41d0e3e571ebbf791e1f5292116d76"
+    }
+  ],
+  "start": "2026-11-28T12:07:07.587830+00:00",
+  "status": "FP32_NUMERICAL_HOLD",
+  "verified_at": "2026-11-28T12:08:31.956788+00:00",
+  "wall_seconds": 19.955596754327416
+}

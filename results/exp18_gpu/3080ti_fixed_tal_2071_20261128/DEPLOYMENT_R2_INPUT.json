@@ -1,0 +1,80 @@
+{
+  "amp_audit_sha256": "2eb202754326c155d9f2a9eb55b68b204ed8abee518759ed0905abef50f2b3f0",
+  "amp_smoke_sha256": "bfb4a3725e643cc16951b1ad0c2985ad4a4256d7787cd5f01d8cbb90d7c5a4f7",
+  "base_g0_sha256": "dcfefb4e6d0d2992d65b482ff1fb53b41444e9ef2137113f729a05c4f26193a7",
+  "branch": "codex/exp18-3080ti-gate",
+  "bundle_bytes": 40032,
+  "bundle_sha256": "9032955f43f6f3272666316d7679475fdc963a322724fbc0fcd46894696150ba",
+  "code_commit": "c46b98a050e0f176da197bb4f3a88dddc7fa8bc9",
+  "historical_bindings": {
+    "historical_amp": "36f436b12d17521ac3c0e84b56726d63a67be8c8b1b820f99f4bd29446794739",
+    "historical_fp32": "6af56842f9742f3e1c77a0615131feb199984941e9b3cb32ae7139fd4fc39a08",
+    "historical_pair": "936196d602ceb00d9c4b3a9ce7d8d960a3c6d520503be78d6837aa6180eeda3a",
+    "numerical_hold": "983ffc8ad0dc1a824beb2c2e8c64d5be0a05b383be7628e10f9c4f74aedb5de0"
+  },
+  "j1_bindings": {
+    "j1_audit": "a718e1b33436df12b5e84015c09b90e4e99b9e81e2ca364dc40dced568a45a65",
+    "j1_result": "6f35571c4ad2e49945529f4b96f826cc484f757aced97588cd0b9180f6c2e925"
+  },
+  "manifest_sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190",
+  "numerical_profile": {
+    "amp_profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698",
+    "arm": "j1",
+    "fixed_fields": [
+      "foreground_mask",
+      "target_gt_index"
+    ],
+    "formal_training_authorized": false,
+    "j1_profile_sha256": "8d8953590babbc7c8ba2ed2adcbc8a7986dca8d4fac60b3a2a9d3db42d550e47",
+    "lambda_state": null,
+    "limits": {
+      "A": 2,
+      "COCO_load": 1,
+      "N": 0,
+      "TAL": 4,
+      "TEST": 0,
+      "VAL": 0,
+      "component_autograd": 3,
+      "cuda_init": 1,
+      "joint_backward": 0,
+      "model": 1,
+      "optimizer_update": 0,
+      "prepared_packet_load": 1,
+      "stride_forward": 1,
+      "yolo_loss": 3
+    },
+    "max_output_bytes": 2147483648,
+    "memory_margin_bytes": 1073741824,
+    "precisions": [
+      "fp32",
+      "amp"
+    ],
+    "profile_sha256": "eccbb4e987c1c3d6149907135ac747cf94892e081df1978bf0dc6977d75b8a4e",
+    "schema": "EXP18_FP32_FIXED_TAL_V1",
+    "step": 2071,
+    "target_scores": "native_per_precision_on_fixed_edges",
+    "tolerance": {
+      "fp32_joint_relative_l2": 0.0001,
+      "gradient_cosine": 0.99,
+      "gradient_relative_l2": 0.05,
+      "loss_relative": 0.01
+    }
+  },
+  "r4_analyzer_sha256": "0275f2b92b2c1f376512d2fe228a096aba9f7f74cc942e22bcaebe0ff809904f",
+  "runtime_changes": [
+    "tools/exp18/amp_gate.py",
+    "tools/exp18/fp32_fixed_tal.py",
+    "tools/exp18/fp32_j1_diagnostic.py",
+    "tools/exp18/native_adapter.py",
+    "tools/exp18/tests/test_fp32_fixed_tal.py"
+  ],
+  "source_commit": "569559b0454a1f84854b4d8643b5315583d3c84c",
+  "source_sha256": {
+    "tools/exp18/amp_gate.py": "84b0cd0eef75ea224de9b74b19974055d36aa03c909ab7da314a4d23cfdc2292",
+    "tools/exp18/fp32_fixed_tal.py": "7d3f1f0a0e7330ff2b181639635bd7923813b15042bfc758bcea6bdb0988e53d",
+    "tools/exp18/fp32_j1_diagnostic.py": "1205c665d6c1bd3855dc80a7241c804c154f2a2413e53bafedd82b08c9ae73db",
+    "tools/exp18/native_adapter.py": "93cec08d453bf4f54c384fd00351bc413a8e447de49ad127cfa53910645e7025",
+    "tools/exp18/tests/test_fp32_fixed_tal.py": "b94afc188dca43261d108f903263908169c76870b5e5efdc47516b60ddc85761"
+  },
+  "verification_sha256": "b32c4797454ede6449fcfd31123c77e1cad4511dd0bacd4b678354968c2a2fc7"
+}

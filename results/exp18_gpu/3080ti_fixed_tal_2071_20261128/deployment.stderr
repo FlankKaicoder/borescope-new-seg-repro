@@ -1,0 +1,19 @@
+error: /root/autodl-tmp/borescope-exp18-3080ti-gate/.git/objects: ignoring alternate object stores, nesting too deep
+error: /root/autodl-tmp/borescope-exp18-3080ti-gate/.git/objects: ignoring alternate object stores, nesting too deep
+/root/autodl-tmp/borescope-exp18-3080ti-fixedtal/.git/amp_smoke.bundle is okay
+error: /root/autodl-tmp/borescope-exp18-3080ti-gate/.git/objects: ignoring alternate object stores, nesting too deep
+error: /root/autodl-tmp/borescope-exp18-3080ti-gate/.git/objects: ignoring alternate object stores, nesting too deep
+error: /root/autodl-tmp/borescope-exp18-3080ti-gate/.git/objects: ignoring alternate object stores, nesting too deep
+fatal: bad object .alternate
+error: /root/autodl-tmp/borescope-exp18-3080ti-fixedtal/.git/amp_smoke.bundle did not send all necessary objects
+
+Traceback (most recent call last):
+  File "<string>", line 81, in <module>
+  File "<string>", line 18, in git
+  File "<string>", line 15, in run
+  File "/root/miniconda3/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '--no-optional-locks', '-c', 'core.hooksPath=/dev/null', '-c', 'gc.auto=0', '-C', '/root/autodl-tmp/borescope-exp18-3080ti-fixedtal', 'fetch', '--no-tags', '/root/autodl-tmp/borescope-exp18-3080ti-fixedtal/.git/amp_smoke.bundle', 'refs/heads/codex/exp18-3080ti-gate:refs/heads/codex/exp18-3080ti-gate']' returned non-zero exit status 1.

@@ -1,0 +1,17 @@
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "prepared_packet_load", "ordinal": 1, "stage": "setup"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "cuda_init", "ordinal": 1, "stage": "setup"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "COCO_load", "ordinal": 1, "stage": "setup"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "model", "ordinal": 1, "stage": "setup"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "stride_forward", "ordinal": 1, "stage": "setup"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "A", "ordinal": 1, "stage": "fp32"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "yolo_loss", "ordinal": 1, "stage": "fp32"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "TAL", "ordinal": 1, "stage": "fp32"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "TAL", "ordinal": 2, "stage": "fp32"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "component_autograd", "ordinal": 1, "stage": "fp32"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "A", "ordinal": 2, "stage": "amp"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "yolo_loss", "ordinal": 2, "stage": "amp"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "TAL", "ordinal": 3, "stage": "amp"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "component_autograd", "ordinal": 2, "stage": "amp"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "yolo_loss", "ordinal": 3, "stage": "amp"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "TAL", "ordinal": 4, "stage": "amp"}
+{"approval_sha256": "768e8135c1088e469055d0b1ec6de62bd3f0cb649da43b1880c0bc3f39ad5cd9", "operation": "component_autograd", "ordinal": 3, "stage": "amp"}

@@ -1,0 +1,78 @@
+{
+  "allocator_phases": {
+    "after_A_and_native_loss": {
+      "allocated": 8889202176,
+      "reserved": 9164554240,
+      "running_peak_allocated": 8966201344,
+      "running_peak_reserved": 9164554240
+    },
+    "after_native_YOLO_VJP": {
+      "allocated": 560929280,
+      "reserved": 5888802816,
+      "running_peak_allocated": 9244770304,
+      "running_peak_reserved": 11022630912
+    },
+    "after_release": {
+      "allocated": 90749440,
+      "reserved": 5888802816,
+      "running_peak_allocated": 9244770304,
+      "running_peak_reserved": 11022630912
+    },
+    "before_A": {
+      "allocated": 23491072,
+      "reserved": 52428800,
+      "running_peak_allocated": 23491072,
+      "running_peak_reserved": 52428800
+    }
+  },
+  "bn_layers": 90,
+  "controls": {
+    "amp": false,
+    "cudnn_tf32": false,
+    "matmul_tf32": false
+  },
+  "fixed_TAL": {
+    "foreground": 416,
+    "foreground_gt_sha256": "29a911986804035ccdf65a4b150363a0e2b39e9d53516f63a8312a0ac23b8e66",
+    "foreground_sha256": "6e923f7aa0221cb1174585e44d2f2eeb27e4b9a9145af6b143882e0761274d56",
+    "scores_sha256": "91622b57eee4caaa9da4653303bdca26e6328b6c4397f6103e12ee18303c3c05"
+  },
+  "fixed_loss": 492.9314270019531,
+  "fp32_replay_bitwise": true,
+  "frozen_discrete_TAL": {
+    "bytes": 2419746,
+    "file": "fp32_discrete_assignment.npz",
+    "sha256": "1ca59f9bb1037f9791172362841b6542942e37672b92c3aad512a5278e13ecb9"
+  },
+  "gradient_files": {
+    "native": {
+      "bytes": 11558102,
+      "file": "fp32_native.npz",
+      "sha256": "31f0bd7162a499fd0d2c93017ae5e87f58a631a224b24a6cea7bc4258d284ed9"
+    }
+  },
+  "memory": {
+    "allocator_headroom": 1468006400,
+    "free_before": 12490637312,
+    "margin": 1073741824,
+    "passes": true,
+    "peak_allocated": 9244770304,
+    "peak_reserved": 11022630912,
+    "sampled_minimum_free": 2237661184,
+    "total": 12884901888
+  },
+  "native_TAL": {
+    "foreground": 416,
+    "foreground_gt_sha256": "29a911986804035ccdf65a4b150363a0e2b39e9d53516f63a8312a0ac23b8e66",
+    "foreground_sha256": "6e923f7aa0221cb1174585e44d2f2eeb27e4b9a9145af6b143882e0761274d56",
+    "scores_sha256": "91622b57eee4caaa9da4653303bdca26e6328b6c4397f6103e12ee18303c3c05"
+  },
+  "native_loss": 492.9314270019531,
+  "parameter_domain_sha256": "6a66894281c4836d0cc82bd035e814b6ba1f02db0c93c6bed6eabfa9c0dd5757",
+  "precision": "fp32",
+  "start": {
+    "input_record_sha256": "eb7a13f40dac9f08fb54c11a116d24eb1fee6490dc4281ae7c9d6704d73383ed",
+    "rng_sha256": "4003b9d267497c68a6986f584c3b073a7f96f786119521b802dd126f68548628",
+    "weights_and_bn_sha256": "8b11036f4dff9d4e1324e4b9fbd02467053ec7b7092bcc8218c4592b74b170a4"
+  }
+}

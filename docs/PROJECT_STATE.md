@@ -2,7 +2,9 @@
 
 ## EXP18 RTX 3080 Ti 工程审查（2026-11-28）
 
-J1 step 2071 定向验证采用 R4-C v3 命名梯度导出与 NumPy 聚合。直接联合梯度差 13.3927%，主要来自 YOLO，Backbone 承载全参数平方误差的 89.70%。SupCon8 全域 4.4435%，Projection 联合 1.0716%。TAL 前景集合存在 6 个位置的对称差，尚未做冻结分配的反事实验证。GPU 调用限于 2071，数值状态维持 HOLD。[分域报告](../results/exp18_gpu/3080ti_fp32_2071_diagnostic_20261128/README.md)。
+J1 step 2071 固定 TAL 诊断完成。YOLO 全域相对 L2 从 13.3848% 降至 8.9770%，Backbone 从 13.8383% 降至 9.0027%，Neck16 从 10.9581% 降至 10.7506%。离散分配变化贡献部分误差，固定后的四域残差均超过 5%，维持 `FP32_NUMERICAL_HOLD`。原生梯度逐字节复现。实际 A/N/组件 VJP/联合 backward 为 2/0/3/0。参数更新、λ 标定、正式训练、VAL、TEST 均为 0。[固定 TAL 结果](../results/exp18_gpu/3080ti_fixed_tal_2071_20261128/README.md)。
+
+前序 R4-C v3 分域诊断的直接联合梯度差为 13.3927%，主要来自 YOLO，Backbone 承载全参数平方误差的 89.70%。SupCon8 全域 4.4435%，Projection 联合 1.0716%。两精度原生 TAL 前景集合有 6 个位置的对称差。[分域报告](../results/exp18_gpu/3080ti_fp32_2071_diagnostic_20261128/README.md)。
 
 `FP32_NUMERICAL_HOLD`。J1 step 2064 FP32 设备采样最低空闲 0.37 GiB，allocator 余量 0.75 GiB，未达到 1 GiB。唯一完整配对 J1 step 2071 的损失和梯度余弦通过容差，主及联合梯度相对 L2 13.39% 超出 5%。本阶段 A/N/Component/Joint 实际 3/0/3/3。λ=null，参数更新、λ 标定、正式训练、VAL、TEST 均 0。[FP32 回执](../results/exp18_gpu/3080ti_fp32_20261128/README.md)。此前 `AMP_FEASIBILITY_PASS` 为 17/17 独立用例通过。[AMP 重试回执](../results/exp18_gpu/3080ti_amp_retry_20261128/README.md) · [工程交接](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
 

@@ -1,0 +1,84 @@
+{
+  "allocator_phases": {
+    "after_A_and_native_loss": {
+      "allocated": 4826430464,
+      "reserved": 5001707520,
+      "running_peak_allocated": 4895721472,
+      "running_peak_reserved": 5001707520
+    },
+    "after_fixed_YOLO_VJP": {
+      "allocated": 406859264,
+      "reserved": 5670699008,
+      "running_peak_allocated": 5303415296,
+      "running_peak_reserved": 5670699008
+    },
+    "after_native_YOLO_VJP": {
+      "allocated": 4654651392,
+      "reserved": 5670699008,
+      "running_peak_allocated": 5303415296,
+      "running_peak_reserved": 5670699008
+    },
+    "after_release": {
+      "allocated": 90749440,
+      "reserved": 5670699008,
+      "running_peak_allocated": 5303415296,
+      "running_peak_reserved": 5670699008
+    },
+    "before_A": {
+      "allocated": 90599936,
+      "reserved": 113246208,
+      "running_peak_allocated": 90599936,
+      "running_peak_reserved": 113246208
+    }
+  },
+  "bn_layers": 90,
+  "controls": {
+    "amp": true,
+    "cudnn_tf32": true,
+    "matmul_tf32": false
+  },
+  "fixed_TAL": {
+    "foreground": 416,
+    "foreground_gt_sha256": "29a911986804035ccdf65a4b150363a0e2b39e9d53516f63a8312a0ac23b8e66",
+    "foreground_sha256": "6e923f7aa0221cb1174585e44d2f2eeb27e4b9a9145af6b143882e0761274d56",
+    "scores_sha256": "2b977598b5a35f6f06126600766220019a68eed7ce4dd9079065b659c4bf59a8"
+  },
+  "fixed_loss": 493.1347351074219,
+  "fp32_replay_bitwise": false,
+  "gradient_files": {
+    "fixed": {
+      "bytes": 11558102,
+      "file": "amp_fixed.npz",
+      "sha256": "f77385bb02aee3d9fbb431d2018eb93b35b830278979a3841181b94a7f32e43d"
+    },
+    "native": {
+      "bytes": 11558102,
+      "file": "amp_native.npz",
+      "sha256": "8c0e6f8ffcaecec8b683ba69b717fe3d4b41d0e3e571ebbf791e1f5292116d76"
+    }
+  },
+  "memory": {
+    "allocator_headroom": 6819938304,
+    "free_before": 12490637312,
+    "margin": 1073741824,
+    "passes": true,
+    "peak_allocated": 5303415296,
+    "peak_reserved": 5670699008,
+    "sampled_minimum_free": 6415187968,
+    "total": 12884901888
+  },
+  "native_TAL": {
+    "foreground": 416,
+    "foreground_gt_sha256": "29a911986804035ccdf65a4b150363a0e2b39e9d53516f63a8312a0ac23b8e66",
+    "foreground_sha256": "fc1a5907b7c02508e5d306dfdcb780cedbf4054cca3f75eed49c16e4482c091e",
+    "scores_sha256": "4ef1189d88d243da988cb38f670ac40987e80a406a9ab3ba86315c4d5c73648a"
+  },
+  "native_loss": 492.85906982421875,
+  "parameter_domain_sha256": "6a66894281c4836d0cc82bd035e814b6ba1f02db0c93c6bed6eabfa9c0dd5757",
+  "precision": "amp",
+  "start": {
+    "input_record_sha256": "eb7a13f40dac9f08fb54c11a116d24eb1fee6490dc4281ae7c9d6704d73383ed",
+    "rng_sha256": "4003b9d267497c68a6986f584c3b073a7f96f786119521b802dd126f68548628",
+    "weights_and_bn_sha256": "8b11036f4dff9d4e1324e4b9fbd02467053ec7b7092bcc8218c4592b74b170a4"
+  }
+}

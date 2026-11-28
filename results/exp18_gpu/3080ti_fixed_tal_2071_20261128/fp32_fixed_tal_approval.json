@@ -1,0 +1,50 @@
+{
+  "approval_source": "User explicitly requested one fixed TAL diagnostic on sealed J1 step 2071",
+  "code_commit": "c46b98a050e0f176da197bb4f3a88dddc7fa8bc9",
+  "decision": "APPROVED_ENGINEERING_ONLY",
+  "formal_training_authorized": false,
+  "g0_revision": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fixed_tal_01_control/G0_R_FIXED_TAL_CHECKOUT_RECEIPT.json",
+    "sha256": "2648bb7ec6bd4b4ff3ffa0ec66524580607dc2a49f5bfba1a24498293fadc9da"
+  },
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "j1_audit": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_2071_r2_control/DIAGNOSTIC_AUDIT.json",
+    "sha256": "a718e1b33436df12b5e84015c09b90e4e99b9e81e2ca364dc40dced568a45a65"
+  },
+  "j1_result": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_2071_r2/diagnostic.json",
+    "sha256": "6f35571c4ad2e49945529f4b96f826cc484f757aced97588cd0b9180f6c2e925"
+  },
+  "lambda_state": null,
+  "limits": {
+    "A": 2,
+    "COCO_load": 1,
+    "N": 0,
+    "TAL": 4,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 3,
+    "cuda_init": 1,
+    "joint_backward": 0,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 1,
+    "stride_forward": 1,
+    "yolo_loss": 3
+  },
+  "linux_filesystem": {
+    "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/LINUX_STORAGE_PROBE.json",
+    "sha256": "697aef497263f81d8da43d471e2562cf9e207b447839b6c5fc0838d3600d7a46"
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/fixed_tal_01",
+  "profile_sha256": "eccbb4e987c1c3d6149907135ac747cf94892e081df1978bf0dc6977d75b8a4e",
+  "r4c_v3_analysis_source_sha256": "0275f2b92b2c1f376512d2fe228a096aba9f7f74cc942e22bcaebe0ff809904f",
+  "recorded_at": "2026-11-28T20:07:05.678010+08:00",
+  "schema": "EXP18_ENGINEERING_APPROVAL_V1",
+  "stage": "fp32_fixed_tal",
+  "train_packets": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+    "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  }
+}
