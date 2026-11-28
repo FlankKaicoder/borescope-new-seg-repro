@@ -233,9 +233,18 @@ class PreparedCursor:
         return packet
 
 
-def native_trainer_factory(context, config, protocol, output, arm, *, lease=None):
+def native_trainer_factory(context, config, protocol, output, arm, *, lease=None, engineering=None, budget=None):
     """Construct after explicit gates; heads precede native optimizer and EMA."""
-    require_native(protocol)
+    if engineering is None:
+        require_native(protocol)
+    else:
+        from .amp_gate import Budget, LIMITS, Permit
+        from .protocol import validate_protocol
+        require(isinstance(engineering, Permit) and engineering.stage == "amp_smoke" and isinstance(budget, Budget)
+                and budget.limits == LIMITS and Path(output).resolve().parent == engineering.output,
+                "Native engineering setup is outside the approved smoke")
+        validate_protocol(protocol)
+        require(sha256(config["weight"]) == COCO_SHA256, "Engineering COCO bytes changed")
     require(isinstance(lease, RetainedRunLease) and lease.held
             and lease.path.parent.resolve() == Path(output).resolve().parent,
             "Native model setup requires this arm's already-held execution lease")
@@ -265,7 +274,13 @@ def native_trainer_factory(context, config, protocol, output, arm, *, lease=None
 
         def get_model(self, cfg=None, weights=None, verbose=True):
             require(weights is not None and len(weights.names) == 80, "Fresh frozen COCO initialization required")
-            model = super().get_model(cfg, weights, verbose)
+            if engineering is not None:
+                budget.take("model")
+                constructor_scope[0] = True
+            try:
+                model = super().get_model(cfg, weights, verbose)
+            finally:
+                constructor_scope[0] = False
             source, current = weights.state_dict(), model.state_dict()
             matched = [name for name, value in source.items() if name in current and current[name].shape == value.shape]
             require(matched and all(torch.equal(current[name], source[name]) for name in matched)
@@ -305,16 +320,85 @@ def native_trainer_factory(context, config, protocol, output, arm, *, lease=None
         def final_eval(self):
             raise RuntimeError("Final evaluation belongs to the explicit EXP18 VAL scope")
 
-    with patch("ultralytics.engine.trainer.callbacks.add_integration_callbacks"):
+    from contextlib import ExitStack
+    constructor_scope = [False]
+    with ExitStack() as stack:
+        stack.enter_context(patch("ultralytics.engine.trainer.callbacks.add_integration_callbacks"))
+        stack.enter_context(patch("ultralytics.engine.trainer.check_amp", return_value=True))
+        if engineering is not None:
+            from ultralytics.nn.tasks import SegmentationModel
+            native_load = torch.load
+            native_forward = SegmentationModel.forward
+            weight = Path(config["weight"]).resolve(strict=True)
+            prior = {k: budget.counts[k] for k in ("model", "COCO_load", "stride_forward")}
+
+            def only_coco(file, *args, **kwargs):
+                require(isinstance(file, (str, os.PathLike)) and Path(file).resolve(strict=True) == weight
+                        and sha256(weight) == COCO_SHA256 and budget.counts["COCO_load"] == prior["COCO_load"],
+                        "Unapproved extra native setup tensor load")
+                budget.take("COCO_load")
+                return native_load(file, *args, **kwargs)
+
+            def only_stride(instance, *args, **kwargs):
+                require(constructor_scope[0] and budget.counts["stride_forward"] == prior["stride_forward"],
+                        "Unplanned native setup forward")
+                budget.take("stride_forward")
+                return native_forward(instance, *args, **kwargs)
+
+            stack.enter_context(patch.object(torch, "load", only_coco))
+            stack.enter_context(patch.object(SegmentationModel, "forward", only_stride))
         trainer = Exp18Trainer(overrides=overrides)
-    with patch("ultralytics.engine.trainer.check_amp", return_value=True):
         trainer._setup_train()
+        if engineering is not None:
+            require(budget.counts["model"] == prior["model"] + 1
+                    and budget.counts["COCO_load"] == prior["COCO_load"] + 1,
+                    "Fresh engineering model initialization was not fully observed")
     require(trainer.device.type == "cuda" and trainer.world_size == 1 and not trainer.ddp
             and trainer.accumulate == 1 and len(trainer.train_loader) == 21
             and trainer.test_loader is None and trainer.amp, "Native execution topology/configuration changed")
     trainer.scaler = torch.amp.GradScaler("cuda", init_scale=1.)
     trainer.optimizer.zero_grad(set_to_none=True)
     return trainer
+
+
+def native_joint_forward(trainer, prepared, arm, coefficient, *, budget=None):
+    # Shared by the guarded engineering graph and the future formal path.
+    import torch
+    from tools.exp15 import regions as j1
+    from tools.exp17.engineering.model import prefix_p3
+    from .model import AForward, forward_joint
+
+    batch = {k: v.to(trainer.device, non_blocking=True) if isinstance(v, torch.Tensor) else v
+             for k, v in prepared.batch.items()}
+    batch["img"] = batch["img"].float() / 255.
+    active = arm != "j1" and bool(prepared.plan.a_rows)
+    n_images = prepared.normal_images.to(trainer.device) if active else None
+    n_masks = prepared.normal_masks.to(trainer.device) if active else None
+
+    def a_forward(model, native_batch, regions):
+        p3 = []
+        handle = model.model[16].register_forward_hook(lambda _m, _i, value: p3.append(value))
+        try:
+            if budget is not None:
+                budget.take("A")
+            yolo, parts = model(native_batch)
+        finally:
+            handle.remove()
+        require(len(p3) == 1 and p3[0].shape[1] == 64 and p3[0].grad_fn is not None,
+                "Native A must expose one differentiable raw64 fused P3")
+        embedding = j1.project_regions(p3[0], native_batch["masks"], regions, model.region_projection)
+        supcon = j1.supervised_contrast(embedding, regions.classes, regions)
+        return AForward(yolo.sum(), supcon, p3[0], parts)
+
+    def n_forward(model, images):
+        if budget is not None:
+            budget.take("N")
+        return prefix_p3(model, images)
+
+    with torch.autocast("cuda", enabled=trainer.amp):
+        return forward_joint(trainer.model, batch, prepared.a_regions, n_images, n_masks,
+                             prepared.normal_regions, prepared.plan, arm=arm, lambda_state=coefficient,
+                             a_forward=a_forward, n_forward=n_forward)
 
 
 class NativeAdapter:
@@ -455,39 +539,12 @@ class NativeAdapter:
             group["lr"] = lr
 
     def forward_batch(self, packet, step):
-        import torch
-        from tools.exp15 import regions as j1
-        from tools.exp17.engineering.model import prefix_p3
         from .data import compare_historical, native_evidence
-        from .model import AForward, forward_joint
-
         prepared = packet["prepared"]
         original = native_evidence(self.context, prepared.batch, epoch=self.current_epoch, batch_index=(step - 1) % 21)
         require(original == packet["native"] and original["step"] == step, "Sealed native packet no longer matches TRAIN bytes")
         compare_historical(original, prepared.batch["j2_replay"], self.references, self.r5_references)
-        batch = {k: v.to(self.trainer.device, non_blocking=True) if isinstance(v, torch.Tensor) else v
-                 for k, v in prepared.batch.items()}
-        batch["img"] = batch["img"].float() / 255.
-        n_images = prepared.normal_images.to(self.trainer.device) if prepared.normal_images is not None else None
-        n_masks = prepared.normal_masks.to(self.trainer.device) if prepared.normal_masks is not None else None
-
-        def a_forward(model, native_batch, regions):
-            p3 = []
-            handle = model.model[16].register_forward_hook(lambda _m, _i, value: p3.append(value))
-            try:
-                yolo, parts = model(native_batch)
-            finally:
-                handle.remove()
-            require(len(p3) == 1 and p3[0].shape[1] == 64 and p3[0].grad_fn is not None,
-                    "Native A must expose one differentiable raw64 fused P3")
-            embedding = j1.project_regions(p3[0], native_batch["masks"], regions, model.region_projection)
-            supcon = j1.supervised_contrast(embedding, regions.classes, regions)
-            return AForward(yolo.sum(), supcon, p3[0], parts)
-
-        with torch.autocast("cuda", enabled=self.trainer.amp):
-            result = forward_joint(self.model, batch, prepared.a_regions, n_images, n_masks,
-                prepared.normal_regions, prepared.plan, arm=self.arm, lambda_state=self.protocol["lambda_state"],
-                a_forward=a_forward, n_forward=prefix_p3)
+        result = native_joint_forward(self.trainer, prepared, self.arm, self.protocol["lambda_state"])
         self.last_matching, self.last_packet = result.matching_sha256, packet["native"]
         return result
 

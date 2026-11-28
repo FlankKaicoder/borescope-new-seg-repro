@@ -1,0 +1,46 @@
+{
+  "actual": {
+    "CUDA": 0,
+    "GPU": 0,
+    "TEST": 0,
+    "TRAIN_pixel_replay": 0,
+    "VAL": 0,
+    "backward": 0,
+    "forward": 0,
+    "model": 0,
+    "optimizer": 0,
+    "real_checkpoint_tensor_load": 0
+  },
+  "experimental_authorization": false,
+  "formal_training_authorized": false,
+  "lambda_state": null,
+  "observed_gpu_from_G0": {
+    "driver": "595.71.05",
+    "free_MiB": 11912,
+    "free_deficit_MiB": 8568,
+    "name": "NVIDIA GeForce RTX 3080 Ti",
+    "total_MiB": 12288,
+    "total_deficit_MiB": 8192,
+    "uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc"
+  },
+  "preserved_G0_sha256": "8a4637006d1ef76bbad4cbd24920578fde83fb9c174e9268400643e8098dfae4",
+  "r5": {
+    "max_N_slots": 25,
+    "peak_allocated_bytes": 8691384832,
+    "peak_reserved_bytes": 9338617856,
+    "sha256": "1f6233de5e4b1fa47c3387bb796998451a80905d5d4da3f8eac6c812989e82d6",
+    "source": "results/exp17_j2_repaired_seed42/formal_complete/summary/updates.csv",
+    "updates": 2100
+  },
+  "remaining": [
+    "ISOLATED_SERVER_V2_CHECKOUT_MISSING",
+    "PROJECT_QUOTA_UNVERIFIED",
+    "LINUX_STORAGE_PROBE_PENDING",
+    "THREE_HISTORICAL_A_PACKETS_UNAVAILABLE_AT_REGISTERED_PATHS",
+    "AMP_RESOURCE_FEASIBILITY_NOT_MEASURED"
+  ],
+  "resource_policy": "RTX_3080_TI_FIRST_REAL_AMP_MEASUREMENT",
+  "schema": "EXP18_G0_R_REVIEW_V1",
+  "static_20GiB_requirement_superseded_for_review": true,
+  "status": "G0_R_HOLD"
+}

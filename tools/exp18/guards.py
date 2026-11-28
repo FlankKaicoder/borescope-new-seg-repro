@@ -253,3 +253,15 @@ class CPUExecutionGuard:
         return {"events": dict(self.events), "read_files": sorted(self.reads), "written_files": sorted(self.writes),
                 "real_model_constructions": 0, "CUDA_initializations": 0,
                 "real_checkpoint_tensor_loads": 0, "VAL_passes": 0, "TEST_reads": 0}
+
+class TrainOnlyGuard(CPUExecutionGuard):
+    """Deny held-out paths for the independently gated TRAIN-only probes."""
+
+    VAL_PARTS = {"val", "validation", "val_restored", "val_split"}
+
+    def check_read(self, value):
+        if isinstance(value, (str, bytes, os.PathLike)):
+            path = Path(os.fsdecode(value))
+            visited = {part.casefold() for candidate in (path, path.resolve()) for part in candidate.parts}
+            require(not visited & self.VAL_PARTS, "TRAIN-only engineering rejects a VAL path")
+        super().check_read(value)

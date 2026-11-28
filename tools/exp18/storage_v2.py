@@ -1,4 +1,4 @@
-"""EXP18 V2 storage runner. Only explicitly synthetic CPU execution is enabled."""
+"""EXP18 V2 storage runner. Native transactions require a separate formal permit."""
 from collections import Counter
 import copy
 import json
@@ -47,7 +47,12 @@ def retire_payload(root, receipt):
 
 
 class CheckpointRepository:
-    def __init__(self, root, bindings, *, create, max_bytes):
+    def __init__(self, root, bindings, *, create, max_bytes, native_protocol=None):
+        if native_protocol is not None:
+            from .protocol import require_operation
+            require_operation("train", native_protocol)
+        self.native_protocol = native_protocol
+        self.artifact_kind = "native_full" if native_protocol is not None else "synthetic_cpu"
         self.root, self.bindings, self.max_bytes = root, bindings, max_bytes
         if create:
             self.root.mkdir()
@@ -60,7 +65,8 @@ class CheckpointRepository:
                 and all(c in "0123456789abcdef" for c in generation), "Invalid owned checkpoint generation")
         folder = self.root / generation
         require(folder.resolve() == folder, "Unsafe checkpoint generation")
-        return ImmutableCheckpointStore(folder, self.bindings, create=create, max_bytes=self.max_bytes)
+        return ImmutableCheckpointStore(folder, self.bindings, create=create, max_bytes=self.max_bytes,
+                                        native_protocol=self.native_protocol)
 
     def publish(self, record):
         generation = attempt_id()
@@ -77,7 +83,7 @@ class CheckpointRepository:
         commit = owned_file(root, Path(receipt["file"]).with_suffix(".commit.json").name)
         require(json.loads(commit.read_text(encoding="utf-8")) == receipt, "Checkpoint readback receipt changed")
         require(receipt["owner_id"] == store.owner["owner_id"] and receipt["global_update"] == spec["step"]
-                and receipt["artifact_kind"] == "synthetic_cpu", "Checkpoint receipt identity changed")
+                and receipt["artifact_kind"] == self.artifact_kind, "Checkpoint receipt identity changed")
         if retired:
             require(not (root / receipt["file"]).exists() and not (root / receipt["file"]).is_symlink(),
                     "Retired checkpoint payload is unexpectedly present")
@@ -132,17 +138,17 @@ def verify_validation(root, record):
             "Validation image population is invalid")
 
 
-def _training_fingerprints(adapter):
-    from .bn import cpu_rng_state
-    from .checkpoint import state_hash
+def _training_fingerprints(adapter, *, native=False):
+    from .bn import cpu_rng_state, model_rng_state
+    from .checkpoint import _tree, state_hash
     bn = {name: value for name, value in adapter.model.state_dict().items()
           if name.endswith(("running_mean", "running_var", "num_batches_tracked"))}
-    return {name: state_hash(value) for name, value in {
+    return {name: state_hash(_tree(value, native=True) if native else value) for name, value in {
         "MASTER": adapter.model.state_dict(), "EMA": adapter.ema.state_dict(), "BN": bn,
         "EMA_model": adapter.ema.ema.state_dict(),
         "AdamW": adapter.optimizer.state_dict(), "Scheduler": adapter.scheduler.state_dict(),
         "AMP": adapter.scaler.state_dict() if adapter.scaler is not None else None,
-        "RNG": cpu_rng_state(),
+        "RNG": model_rng_state() if native else cpu_rng_state(),
     }.items()}
 
 
@@ -220,11 +226,16 @@ def _summary(rows):
 class StorageExecutor:
     """Drive the existing joint-update core with the V2 checkpoint and VAL cadence."""
 
-    def __init__(self, adapter, protocol, bindings, root, journal, repository, *, failpoint=None):
+    def __init__(self, adapter, protocol, bindings, root, journal, repository, *, failpoint=None, native=False):
+        if native:
+            from .protocol import require_operation
+            require_operation("train", protocol)
+            require(repository.native_protocol == protocol, "Native V2 repository authority differs")
+        self.native = native
         from .execution import ExperimentExecutor
         self.adapter = adapter
         self.root, self.bindings, self.journal, self.repository = root, bindings, journal, repository
-        self.core = ExperimentExecutor(adapter, protocol, bindings, None, journal, synthetic=True)
+        self.core = ExperimentExecutor(adapter, protocol, bindings, None, journal, synthetic=not native)
         self.failpoint = failpoint or (lambda _event, _step: None)
 
     def _artifact(self, name, payload):
@@ -256,7 +267,12 @@ class StorageExecutor:
         step = journal.persisted
         require(journal.pending_val is None and journal.pending_retire is None and journal.pending_recovery is None,
                 "Interrupted VAL, retirement or restore; preserve evidence and HOLD")
-        require(journal.executed - step <= MAX_REPLAY_UPDATES, "Recovery would exceed its operation budget")
+        replay_bound = max(journal.executed, journal.pending_step or step) - step
+        require(replay_bound <= MAX_REPLAY_UPDATES, "Recovery would exceed its operation budget")
+        if self.native:
+            authorized = journal.policy.get("native_replay_updates_authorized")
+            require(type(authorized) is int and 0 <= authorized <= MAX_REPLAY_UPDATES and replay_bound <= authorized,
+                    "Native replay budget was not separately granted")
         if journal.executed > step or journal.pending_step is not None:
             journal.append("SEGMENT_ABANDONED", step=journal.executed, anchor=step, attempt=journal.run_attempt,
                            pending_step=journal.pending_step)
@@ -290,7 +306,7 @@ class StorageExecutor:
             if (step, job) in journal.val:
                 continue
             role, mode = job.split("_")
-            snapshot = _training_fingerprints(self.adapter)
+            snapshot = _training_fingerprints(self.adapter, native=self.native)
             role_sha = snapshot["EMA_model"] if role == "EMA" else snapshot["MASTER"]
             require(role_sha == journal.checkpoints[step]["role_state_sha256"][role],
                     "VAL source differs from its saved Checkpoint")
@@ -300,7 +316,7 @@ class StorageExecutor:
             journal.append("VALIDATION_BEGIN", step=step, job=job, checkpoint_sha256=checkpoint["sha256"])
             self.failpoint("after_validation_begin", step)
             value = self.adapter.evaluate_v2(epoch, role, mode, protected)
-            require(_training_fingerprints(self.adapter) == snapshot, "Evaluation modified protected training state")
+            require(_training_fingerprints(self.adapter, native=self.native) == snapshot, "Evaluation modified protected training state")
             artifact = self._artifact(f"validation_{epoch:03d}_{job}.json", {"binding": protected, "evaluation": value})
             fields = {"step": step, "job": job, "checkpoint_sha256": checkpoint["sha256"],
                       "evaluator_sha256": self.bindings["evaluator_sha256"], "artifact": artifact}
@@ -330,7 +346,7 @@ class StorageExecutor:
         evidence = {**row, **metadata, "epoch": epoch + 1, "batch_position": (step - 1) % BATCHES + 1,
                     "arm_id": self.bindings["arm_id"],
                     "lr": [group["lr"] for group in self.adapter.optimizer.param_groups],
-                    "state": _training_fingerprints(self.adapter), "amp_skips": 0,
+                    "state": _training_fingerprints(self.adapter, native=self.native), "amp_skips": 0,
                     "component_gradient_norms": None, "checkpoint_anchor_sha256": journal.checkpoints[journal.persisted]["receipt"]["sha256"],
                     "resource": self.adapter.resources_v2()}
         replay = {k: v for k, v in evidence.items() if k not in ("resource", "checkpoint_anchor_sha256")}
@@ -374,7 +390,9 @@ class StorageExecutor:
         journal.append("TRAIN_COMPLETE", step=journal.final_update, endpoints=endpoints)
         while journal.rolling:
             self.repository.retire(journal)
-        return {"status": "CPU_SYNTHETIC_COMPLETE", "updates": journal.persisted, "validation_jobs_mocked": len(journal.val),
+        return {"status": "NATIVE_COMPLETE" if self.native else "CPU_SYNTHETIC_COMPLETE",
+                "updates": journal.persisted,
+                ("validation_jobs" if self.native else "validation_jobs_mocked"): len(journal.val),
                 "permanent_checkpoints": sorted(set(journal.checkpoints) - journal.retired)}
 
 

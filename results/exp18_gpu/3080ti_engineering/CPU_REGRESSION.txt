@@ -1,0 +1,22 @@
+test_a0_invariant_and_a1_sensitive_with_fixed_marginals (tools.exp18.tests.test_model.ModelTests.test_a0_invariant_and_a1_sensitive_with_fixed_marginals) ... E:\github_repositories\borescope-exp18-3080ti-gate\tools\exp18\tests\test_model.py:69: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:836.)
+  self.assertAlmostEqual(float(a0_loss(head, a, n, weights)), float(a0_loss(head, a, n.flip(0), weights)), places=14)
+ok
+test_a1_zero_head_first_gradient_is_invariant (tools.exp18.tests.test_model.ModelTests.test_a1_zero_head_first_gradient_is_invariant) ... ok
+test_j1_has_no_state_head_and_no_n_traversal (tools.exp18.tests.test_model.ModelTests.test_j1_has_no_state_head_and_no_n_traversal) ... ok
+test_joint_n_gradient_buffers_empty_and_native_view (tools.exp18.tests.test_model.ModelTests.test_joint_n_gradient_buffers_empty_and_native_view) ... ok
+test_own_roi_pooling_precedes_permutation (tools.exp18.tests.test_model.ModelTests.test_own_roi_pooling_precedes_permutation) ... ok
+test_state_head_rng_bias_and_shared_initialization (tools.exp18.tests.test_model.ModelTests.test_state_head_rng_bias_and_shared_initialization) ... ok
+test_every_schedule_position (tools.exp18.tests.test_protocol.ProtocolTests.test_every_schedule_position) ... ok
+test_frozen_and_blocked (tools.exp18.tests.test_protocol.ProtocolTests.test_frozen_and_blocked) ... ok
+test_runtime_profiles_bind_their_own_horizon (tools.exp18.tests.test_protocol.ProtocolTests.test_runtime_profiles_bind_their_own_horizon) ... ok
+test_seed_prefix_and_extension (tools.exp18.tests.test_protocol.ProtocolTests.test_seed_prefix_and_extension) ... ok
+test_retirement_failure_keeps_all_valid_generations (tools.exp18.tests.test_storage_v2_rotation_faults.RotationFaults.test_retirement_failure_keeps_all_valid_generations) ... ok
+test_two_corrupt_rolling_slots_refuse_fallback_to_initial (tools.exp18.tests.test_storage_v2_rotation_faults.RotationFaults.test_two_corrupt_rolling_slots_refuse_fallback_to_initial) ... ok
+test_empty_active_empty_active_full_recovery (tools.exp18.tests.test_recovery.RecoveryTests.test_empty_active_empty_active_full_recovery) ... ok
+test_native_factory_rejected_before_construction (tools.exp18.tests.test_recovery.RecoveryTests.test_native_factory_rejected_before_construction) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 53.535s
+
+OK

@@ -1,5 +1,9 @@
 # Project state
 
+## EXP18 RTX 3080 Ti 工程审查（2026-11-28）
+
+`EXP18_3080TI_ENGINEERING_REVIEW_READY_GPU_PENDING`。R5 同型号单卡训练峰值 8.09/8.70 GiB allocated/reserved，GPU 资源路线改为 3080 Ti 实测优先。七批元数据一致，CPU 验收通过。G0-R 仍 HOLD，服务器独立 checkout、项目有效配额、Linux 探针与三份历史 A 输入待就绪。真实 CUDA、模型和训练均 0。正式 λ=null。[交接](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
+
 ## EXP18 V2 storage CPU acceptance (2026-11-28)
 
 `EXP18_STORAGE_REVISION_CPU_PASS_GPU_PENDING`。三臂 H200 永久完整状态共 9 份，训练期各臂另有最多两个滚动槽。V2 11 项 CPU 测试通过。H200 合成连续/中断恢复逐位一致，4,200 个逻辑更新、五次恢复、单次重算最多 105 步，160 模拟 VAL 无重复。封存账本补充覆盖完成。λ=null，真实 YOLO/CUDA/训练/VAL/TEST 均 0，正式容量 Gate 和真实 GPU 恢复待审。 [交接](../EXP18_STORAGE_V2_HANDOFF.md)。

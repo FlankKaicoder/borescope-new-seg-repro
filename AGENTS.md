@@ -8,5 +8,5 @@
 - Gate 未 PASS 不进入下一阶段。
 - 每次开始实验前阅读 `docs/PROJECT_STATE.md`、`docs/DECISION_LOG.md`、`docs/HISTORICAL_METHODS.md` 和对应前序实验 Markdown。
 - 每个实验结束更新 `docs/PROJECT_STATE.md`、`results/experiment_registry.csv`、`docs/experiment_index.md` 和当前 handoff。
-- 已被实测推翻的初始假设以当前仓库结果为准；当前 GPU 拓扑为单张约 22GB RTX 2080 Ti。
+- GPU 拓扑以当轮只读实测为准。EXP17 R5 与 EXP18 G0 的实测设备为单张 RTX 3080 Ti 12 GiB。早期 2080 Ti 记录属于历史环境。
 

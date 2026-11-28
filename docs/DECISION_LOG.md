@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-3080TI-ENGINEERING — 资源路线修订
+
+优先用 RTX 3080 Ti 12 GiB 实测，不沿用早期 22 GiB 设备假定或 20 GiB 静态门槛。冻结首轮 AMP 的七批和 17 A / 10 N / 17 联合反向预算，实际 GPU 执行仍为 0。原 G0 记录和正式研究定义保留。下一关为独立 checkout、存储与三份历史 A 包的可用性。[工程交接](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
+
 ## EXP18-STORAGE-V2-20261128 — Three permanent states and rolling recovery
 
 用户批准 V2 作为独立存储修订。H200 每臂永久保存 E0/E100/E200，交替保留两个每 5 轮恢复槽。先提交边界状态再发起既定 VAL。已提交评价使用回执恢复，未提交训练段记录为放弃并计量额外物理更新。冻结的数据、匹配和训练定义沿用原 CPU_READY。仓库交付通过合成 CPU 测试。真实 CUDA、VAL、TEST 和正式训练仍为零预算。详见 [V2 交接](../EXP18_STORAGE_V2_HANDOFF.md)。
