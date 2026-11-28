@@ -37,7 +37,10 @@ LIMITS = {
     "stride_forward": 3, "prepared_packet_load": 7, "cuda_init": 1, "component_autograd": 0,
     "optimizer_update": 0, "VAL": 0, "TEST": 0,
 }
-STAGES = ("prepare_train", "amp_smoke")
+FP32_LIMITS = {**LIMITS, "A": 20, "N": 10, "joint_backward": 18,
+               "component_autograd": 32, "prepared_packet_load": 3}
+FP32_STEPS = (2071, 2064, 2079)
+STAGES = ("prepare_train", "amp_smoke", "fp32_numerical")
 
 
 def case_schedule():
@@ -90,6 +93,20 @@ def require_digest(value):
     return value
 
 
+def fp32_profile(amp_profile):
+    """Bind the numerical matrix before acquiring a CUDA context."""
+    return {"schema": "EXP18_FP32_NUMERICAL_V1", "amp_profile_sha256": digest(amp_profile),
+            "steps": list(FP32_STEPS), "arms": list(ARMS), "precisions": ["fp32", "amp"],
+            "aa": {"step": 2064, "arm": "a1_true", "N": "original_A_in_frozen_N_slots"},
+            "bn_vjp_modules": ["model.0.bn", "model.16.cv2.bn"], "bn_vjp_input_slice": [2, 4, 4],
+            "diagnostic_lambda": 1., "lambda_state": None, "formal_training_authorized": False,
+            "limits": FP32_LIMITS.copy(), "allocated_cap_bytes": 18 * GIB,
+            "reserved_and_device_cap_bytes": 20 * GIB, "memory_margin_bytes": GIB,
+            "max_output_bytes": 2 * GIB,
+            "tolerance": {"fp32_joint_relative_l2": 1e-4, "loss_relative": .01,
+                          "gradient_relative_l2": .05, "gradient_cosine": .99}}
+
+
 def read_bound_json(path, expected):
     path = Path(path)
     heldout = {"val", "validation", "val_restored", "val_split", "test", "test_split", "testing_split"}
@@ -118,8 +135,10 @@ class Permit:
                 "Approval does not bind this stage/code/cases/output")
         require(Path(output).absolute() == self.output and self.output.is_relative_to(ROOT)
                 and self.output != ROOT and not ROOT.is_symlink(), "Engineering output escaped its isolated root")
-        require(d.get("limits") == (LIMITS if stage == "amp_smoke" else {"historical_A_packet_load": 3, "epoch_rebuild": 4,
-                "prepared_packet_save": 7, "CUDA": 0, "model": 0, "VAL": 0, "TEST": 0}), "Engineering limits differ")
+        expected = {"amp_smoke": LIMITS, "fp32_numerical": FP32_LIMITS,
+                    "prepare_train": {"historical_A_packet_load": 3, "epoch_rebuild": 4,
+                    "prepared_packet_save": 7, "CUDA": 0, "model": 0, "VAL": 0, "TEST": 0}}
+        require(d.get("limits") == expected[stage], "Engineering limits differ")
         g0 = self._receipt("g0_revision", "G0_R_ENGINEERING_PASS")
         fs = self._receipt("linux_filesystem", "LINUX_STORAGE_PROBE_PASS")
         require(g0.get("code_commit") == code and g0.get("gpu_uuid") == d.get("gpu_uuid")
@@ -136,9 +155,18 @@ class Permit:
         import shutil
         require(shutil.disk_usage(parent).free >= ENGINEERING_BYTES + DISK_RESERVE,
                 "Engineering filesystem has insufficient current headroom")
-        if stage == "amp_smoke":
+        if stage in ("amp_smoke", "fp32_numerical"):
             spec = d.get("train_packets", {})
             require(spec.get("path") and require_digest(spec.get("sha256")), "Unbound TRAIN packet manifest")
+        if stage == "fp32_numerical":
+            prior = self._receipt("amp_feasibility", "AMP_FEASIBILITY_PASS")
+            reference = self._receipt("amp_smoke_reference", "AMP_FEASIBILITY_PASS")
+            require(prior.get("train_manifest_sha256") == spec["sha256"]
+                    and prior.get("profile_sha256") == profile["amp_profile_sha256"]
+                    and prior.get("completed_case_files") == prior.get("fixed_case_count") == len(reference.get("cases", ())) == 17
+                    and prior.get("evidence", {}).get("smoke.json") == d["amp_smoke_reference"]["sha256"]
+                    and prior.get("approval_sha256") == reference.get("approval_sha256"),
+                    "AMP feasibility does not cover the bound TRAIN identity")
 
     def _receipt(self, name, status):
         row = self.document.get(name, {})

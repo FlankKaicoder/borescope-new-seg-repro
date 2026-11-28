@@ -238,10 +238,11 @@ def native_trainer_factory(context, config, protocol, output, arm, *, lease=None
     if engineering is None:
         require_native(protocol)
     else:
-        from .amp_gate import Budget, LIMITS, Permit
+        from .amp_gate import Budget, Permit
         from .protocol import validate_protocol
-        require(isinstance(engineering, Permit) and engineering.stage == "amp_smoke" and isinstance(budget, Budget)
-                and budget.limits == LIMITS and Path(output).resolve().parent == engineering.output,
+        require(isinstance(engineering, Permit) and engineering.stage in ("amp_smoke", "fp32_numerical")
+                and isinstance(budget, Budget) and budget.limits == engineering.document["limits"]
+                and Path(output).resolve().parent == engineering.output,
                 "Native engineering setup is outside the approved smoke")
         validate_protocol(protocol)
         require(sha256(config["weight"]) == COCO_SHA256, "Engineering COCO bytes changed")
