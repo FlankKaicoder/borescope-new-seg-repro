@@ -43,7 +43,10 @@ FP32_STEPS = (2071, 2064, 2079)
 FP32_J1_LIMITS = {**FP32_LIMITS, "A": 2, "N": 0, "component_autograd": 6, "joint_backward": 0,
                    "model": 1, "COCO_load": 1, "stride_forward": 1, "prepared_packet_load": 1}
 FIXED_TAL_LIMITS = {**FP32_J1_LIMITS, "component_autograd": 3, "yolo_loss": 3, "TAL": 4}
-STAGES = ("prepare_train", "amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal")
+FIXED_TARGETS_LIMITS = {**FIXED_TAL_LIMITS, "component_autograd": 2, "yolo_loss": 2,
+                        "TAL": 1, "frozen_assigner_replay": 1}
+STAGES = ("prepare_train", "amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal",
+          "fp32_fixed_targets")
 
 
 def case_schedule():
@@ -128,6 +131,16 @@ def fixed_tal_profile(amp_profile):
             "max_output_bytes": j1["max_output_bytes"], "lambda_state": None, "formal_training_authorized": False}
 
 
+def fixed_targets_profile(amp_profile):
+    prior = fixed_tal_profile(amp_profile)
+    profile = {k: prior[k] for k in ("step", "arm", "precisions", "amp_profile_sha256", "tolerance",
+                                     "memory_margin_bytes", "max_output_bytes", "lambda_state", "formal_training_authorized")}
+    return {**profile, "schema": "EXP18_FP32_FIXED_TARGETS_V1", "fixed_tal_profile_sha256": digest(prior),
+            "limits": FIXED_TARGETS_LIMITS.copy(),
+            "target_scores": "shared_fp32_at_bce_and_box_loss",
+            "regression": "shared_fp32_boxes_and_verified_grid_and_dfl_targets"}
+
+
 def read_bound_json(path, expected):
     path = Path(path)
     heldout = {"val", "validation", "val_restored", "val_split", "test", "test_split", "testing_split"}
@@ -157,7 +170,7 @@ class Permit:
         require(Path(output).absolute() == self.output and self.output.is_relative_to(ROOT)
                 and self.output != ROOT and not ROOT.is_symlink(), "Engineering output escaped its isolated root")
         expected = {"amp_smoke": LIMITS, "fp32_numerical": FP32_LIMITS, "fp32_j1_diagnostic": FP32_J1_LIMITS,
-                    "fp32_fixed_tal": FIXED_TAL_LIMITS,
+                    "fp32_fixed_tal": FIXED_TAL_LIMITS, "fp32_fixed_targets": FIXED_TARGETS_LIMITS,
                     "prepare_train": {"historical_A_packet_load": 3, "epoch_rebuild": 4,
                     "prepared_packet_save": 7, "CUDA": 0, "model": 0, "VAL": 0, "TEST": 0}}
         require(d.get("limits") == expected[stage], "Engineering limits differ")
@@ -177,7 +190,7 @@ class Permit:
         import shutil
         require(shutil.disk_usage(parent).free >= ENGINEERING_BYTES + DISK_RESERVE,
                 "Engineering filesystem has insufficient current headroom")
-        if stage in ("amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal"):
+        if stage != "prepare_train":
             spec = d.get("train_packets", {})
             require(spec.get("path") and require_digest(spec.get("sha256")), "Unbound TRAIN packet manifest")
         if stage == "fp32_numerical":
@@ -209,6 +222,16 @@ class Permit:
                     and prior.get("evidence", {}).get("diagnostic.json") == d["j1_result"]["sha256"]
                     and previous.get("step") == 2071 and previous.get("arm") == "j1",
                     "Fixed TAL did not bind the completed 2071 diagnostic")
+        if stage == "fp32_fixed_targets":
+            prior = self._receipt("fixed_tal_audit", "FP32_NUMERICAL_HOLD")
+            previous = self._receipt("fixed_tal_result", "FP32_NUMERICAL_HOLD")
+            require(prior.get("diagnostic_complete") is True and previous.get("diagnostic_complete") is True
+                    and prior.get("frozen_FP32_assignment_contents_verified") is True
+                    and prior.get("profile_sha256") == previous.get("profile_sha256") == profile["fixed_tal_profile_sha256"]
+                    and prior.get("packet_manifest_sha256") == spec["sha256"]
+                    and prior.get("evidence", {}).get("fixed_tal.json") == d["fixed_tal_result"]["sha256"]
+                    and previous.get("step") == 2071 and previous.get("arm") == "j1",
+                    "Fixed targets did not bind the completed fixed TAL diagnostic")
 
     def _receipt(self, name, status):
         row = self.document.get(name, {})

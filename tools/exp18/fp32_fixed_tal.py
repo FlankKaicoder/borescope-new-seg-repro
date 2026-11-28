@@ -184,23 +184,22 @@ def _observe(trainer, packet, initial, rng, profile, budget, baseline, history, 
     return row, frozen
 
 
-def compare_payloads(root, rows):
-    """Read back the three immutable arrays and reuse the frozen R4-C v3 reducer."""
+def read_named_gradient(root, receipt):
+    import numpy as np
+    path = root / receipt["file"]
+    require(path.stat().st_size == receipt["bytes"] and sha256(path) == receipt["sha256"], "Gradient file identity differs")
+    with np.load(path, allow_pickle=False) as archive:
+        return dict(archive)
+
+
+def compare_named_gradients(reference, amp_before, amp_after):
+    """Use the frozen R4-C v3 reducer for a paired intervention."""
     import numpy as np
     from diagnostics.exp17_j2_r4c_v3.analyze import compare
-
-    arrays = {}
-    for row in rows:
-        for condition, receipt in row["gradient_files"].items():
-            path = root / receipt["file"]
-            require(path.stat().st_size == receipt["bytes"] and sha256(path) == receipt["sha256"], "Gradient file identity differs")
-            with np.load(path, allow_pickle=False) as archive:
-                arrays[row["precision"],condition] = dict(archive)
-    reference = arrays["fp32","native"]
-    require(set(arrays) == {("fp32","native"),("amp","native"),("amp","fixed")}, "Fixed TAL gradient matrix differs")
+    arrays = (reference, amp_before, amp_after)
     names = list(reference)
     require(all(list(a) == names and all(v.dtype == np.float32 and v.shape == reference[n].shape and np.isfinite(v).all()
-                for n,v in a.items()) for a in arrays.values()), "Gradient parameter names, shape or dtype differs")
+                for n,v in a.items()) for a in arrays), "Gradient parameter names, shape or dtype differs")
     def layer(name):
         return int(name.split(".")[1]) if name.startswith("model.") else -1
     selection = {"all":names,"backbone":[n for n in names if 0<=layer(n)<=10],"neck":[n for n in names if 11<=layer(n)<=16],
@@ -208,11 +207,18 @@ def compare_payloads(root, rows):
     results = {}
     for domain, keys in selection.items():
         fp32, amp, fixed = (np.concatenate([values[n].ravel() for n in keys]).astype(np.float64)
-                          for values in (reference, arrays["amp","native"], arrays["amp","fixed"]))
+                            for values in arrays)
         native, controlled = compare(fp32,amp), compare(fp32,fixed)
         results[domain] = {"native":native, "fixed":controlled, "amp_intervention":compare(amp,fixed),
                            "relative_error_reduction_fraction":1.-controlled["delta_L2"]/native["delta_L2"] if native["delta_L2"] else None}
     return results
+
+
+def compare_payloads(root, rows):
+    arrays = {(row["precision"], condition): read_named_gradient(root, receipt)
+              for row in rows for condition, receipt in row["gradient_files"].items()}
+    require(set(arrays) == {("fp32","native"),("amp","native"),("amp","fixed")}, "Fixed TAL gradient matrix differs")
+    return compare_named_gradients(arrays["fp32", "native"], arrays["amp", "native"], arrays["amp", "fixed"])
 
 
 def run(permit, profile, amp, protocol):

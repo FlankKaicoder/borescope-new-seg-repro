@@ -241,7 +241,8 @@ def native_trainer_factory(context, config, protocol, output, arm, *, lease=None
         from .amp_gate import Budget, Permit
         from .protocol import validate_protocol
         require(isinstance(engineering, Permit)
-                and engineering.stage in ("amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal")
+                and engineering.stage in ("amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal",
+                                          "fp32_fixed_targets")
                 and isinstance(budget, Budget) and budget.limits == engineering.document["limits"]
                 and Path(output).resolve().parent == engineering.output,
                 "Native engineering setup is outside the approved smoke")
