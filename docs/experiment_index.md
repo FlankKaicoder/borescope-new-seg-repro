@@ -1,5 +1,7 @@
 # Experiment index
 
+- **EXP18 J1 H200 终验（2026-11-29）** — 4,200 更新和 160 个 VAL 完成。E200、Best、Last 及三永久状态验收通过。[J1 交接](../results/exp18_gpu/formal_h200_seed42_20261128/j1_HANDOFF.md)。
+
 - **EXP18 VAL worker 修复与从 E10 恢复（2026-11-29）** — 30/30 步重放一致，E15 四个正式 VAL pass 完成且 worker 全部释放，J1 继续运行。[续训交接](exp18/EXP18_FORMAL_H200_RUN.md)。
 
 - **EXP18 H200 正式三臂训练（2026-11-28）** — 运行中。J1 E5 Checkpoint 与四个 VAL 汇总已提交，后续三臂由服务器串行监督器管理。[运行交接](exp18/EXP18_FORMAL_H200_RUN.md)。

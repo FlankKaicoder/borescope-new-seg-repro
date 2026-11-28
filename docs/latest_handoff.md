@@ -1,4 +1,8 @@
-# 当前交接：EXP18 E10 恢复通过，正式训练运行中
+# 当前交接：EXP18 J1 E200 已验收
+
+J1 200 Epoch、4,200 次有效更新、160 VAL pass 已通过独立验收。E200 MASTER Standard Mask mAP50–95 为 28.94%。原串行监督器继续按顺序执行 A1-True、A1-Shuffled，TEST 为 0。[J1 交接与验收](../results/exp18_gpu/formal_h200_seed42_20261128/j1_HANDOFF.md)。
+
+# 历史交接：EXP18 E10 恢复通过，正式训练运行中
 
 修复版 41e09fe 在原执行 ID 下从 J1 E10 第 210 步恢复，第 211–240 步 30/30 SHA 一致。00:19 核验 E15 四份评价汇总完成、无残留 VAL worker，J1 已进入 E16。运行目录沿用原位置，新的控制目录为 val_worker_resume_20261129，监督器 PID 50189。原 HOLD 与 E5/E10 资料均保留，TEST 为 0。[恢复记录、路径与证据](exp18/EXP18_FORMAL_H200_RUN.md)。
 
