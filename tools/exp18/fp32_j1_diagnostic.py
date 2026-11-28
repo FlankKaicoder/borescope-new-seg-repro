@@ -29,6 +29,10 @@ class _TrainCardinality:
     def __getitem__(self, _index):
         raise RuntimeError("The 2071 diagnostic cannot iterate the TRAIN dataset")
 
+    @staticmethod
+    def collate_fn(_samples):
+        raise RuntimeError("The 2071 diagnostic cannot collate TRAIN images")
+
 
 def graph_signature(loss):
     nodes = [loss.grad_fn]

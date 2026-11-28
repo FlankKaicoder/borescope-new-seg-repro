@@ -7,7 +7,8 @@ import unittest
 import numpy as np
 import torch
 
-from tools.exp18.fp32_j1_diagnostic import compare_gradients, graph_signature, write_gradients
+from tools.exp18.data import new_epoch_loader
+from tools.exp18.fp32_j1_diagnostic import _TrainCardinality, compare_gradients, graph_signature, write_gradients
 
 
 class DiagnosticTests(unittest.TestCase):
@@ -37,3 +38,14 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertNotEqual(second["sha256"], third["sha256"])
         self.assertFalse(torch.cuda.is_initialized())
+
+    def test_native_loader_can_read_cardinality_without_accessing_samples(self):
+        dataset = _TrainCardinality()
+        loader = new_epoch_loader(dataset, 0, seed=42, horizon=200)
+        self.assertEqual(len(loader.sampler), 668)
+        self.assertEqual(len(loader), 21)
+        self.assertEqual(loader.batch_size, 32)
+        with self.assertRaisesRegex(RuntimeError, "cannot iterate"):
+            dataset[0]
+        with self.assertRaisesRegex(RuntimeError, "cannot collate"):
+            loader.collate_fn([])
