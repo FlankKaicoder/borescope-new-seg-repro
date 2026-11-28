@@ -2,6 +2,8 @@
 
 ## EXP18 RTX 3080 Ti 工程审查（2026-11-28）
 
+FP32 HOLD 离线根因复核完成。2071 的 GradScaler 缩放和参数对齐通过复核，历史全局梯度摘要无法恢复四域误差。取证修复通过两项 CPU 回归，原数值阈值继续用于验收，GPU 诊断待审。[根因报告](../results/exp18_gpu/3080ti_fp32_rca_20261128/README.md)。
+
 `FP32_NUMERICAL_HOLD`。J1 step 2064 FP32 设备采样最低空闲 0.37 GiB，allocator 余量 0.75 GiB，未达到 1 GiB。唯一完整配对 J1 step 2071 的损失和梯度余弦通过容差，主及联合梯度相对 L2 13.39% 超出 5%。本阶段 A/N/Component/Joint 实际 3/0/3/3。λ=null，参数更新、λ 标定、正式训练、VAL、TEST 均 0。[FP32 回执](../results/exp18_gpu/3080ti_fp32_20261128/README.md)。此前 `AMP_FEASIBILITY_PASS` 为 17/17 独立用例通过。[AMP 重试回执](../results/exp18_gpu/3080ti_amp_retry_20261128/README.md) · [工程交接](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
 
 ## EXP18 V2 storage CPU acceptance (2026-11-28)

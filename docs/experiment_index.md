@@ -1,5 +1,7 @@
 # Experiment index
 
+- **EXP18 FP32 HOLD 根因复核（2026-11-28）** — 离线复核、取证修复和两项定向 CPU 回归完成。13.39% 梯度偏差成因待单批定位，状态维持 `FP32_NUMERICAL_HOLD`。[报告](../results/exp18_gpu/3080ti_fp32_rca_20261128/README.md)。
+
 - **EXP18 独立 FP32 数值验证（2026-11-28）** — `FP32_NUMERICAL_HOLD`。J1 step 2064 触发显存余量门槛。J1 step 2071 的唯一完整配对显示主及联合梯度相对 L2 13.39%，超过 5% 容差。[FP32 报告](../results/exp18_gpu/3080ti_fp32_20261128/README.md)。
 
 - **EXP18 3080 Ti AMP Smoke（2026-11-28）** — `AMP_FEASIBILITY_PASS`。修复后 17/17 用例通过，显存、梯度、BN、True/Shuffled 一致性见报告。首次工程 HOLD 独立归档。[重试报告](../results/exp18_gpu/3080ti_amp_retry_20261128/README.md) · [首次 HOLD](../results/exp18_gpu/3080ti_amp_smoke_20261128/README.md) · [七份 TRAIN 包封存](../results/exp18_gpu/3080ti_prepare_train_20261128/README.md)。

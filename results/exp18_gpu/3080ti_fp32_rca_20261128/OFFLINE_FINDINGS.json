@@ -1,0 +1,295 @@
+{
+  "TEST": 0,
+  "VAL": 0,
+  "activity": "offline_readonly_root_cause_review",
+  "calibration": 0,
+  "gradient": {
+    "angle_degrees": 7.695336532754681,
+    "domain_metrics_availability": {
+      "backbone": null,
+      "neck": null,
+      "neck16": null,
+      "projection_head": null
+    },
+    "domain_metrics_unavailable_reason": "historical records retain scalar reductions and metadata SHA, no gradient vectors or domain reductions",
+    "norm_ratio_amp_over_fp32": 0.9886152489470371,
+    "orthogonal_error_over_fp32": 0.13238104494137024,
+    "signed_parallel_error_over_fp32": -0.020288119194809884,
+    "thresholds": {
+      "cosine": 0.99,
+      "relative_l2": 0.05
+    },
+    "whole_domain": {
+      "absolute_l2": 610.7853154090911,
+      "cosine": 0.9909941019508551,
+      "observed_norm": 4508.674378370118,
+      "ref_norm": 4560.595624204922,
+      "relative_l2": 0.13392665470435636
+    }
+  },
+  "historical_file_sha256": {
+    "NUMERICAL_AUDIT.json": "983ffc8ad0dc1a824beb2c2e8c64d5be0a05b383be7628e10f9c4f74aedb5de0",
+    "attempts.jsonl": "cab77b608ad44e2e0249edf3bf499c23827a8072377453ac7862cb1d7bc6f8b3",
+    "case_2064_j1_fp32.json": "ea6749817bb51737ffdc86292c30e8802a6aff2d12dba77d846327b8b232476f",
+    "case_2071_j1.json": "576258daf9d27fc97ea6eb0bff3065f053bc2a28140354a73510da3d339a15c7",
+    "case_2071_j1_amp.json": "36f436b12d17521ac3c0e84b56726d63a67be8c8b1b820f99f4bd29446794739",
+    "case_2071_j1_fp32.json": "6af56842f9742f3e1c77a0615131feb199984941e9b3cb32ae7139fd4fc39a08",
+    "hold.json": "29d687dc68cfb02aa3048c811e3da63c03afec49e8ab36ebf310691dd6a31b15",
+    "pair_2071_j1.json": "936196d602ceb00d9c4b3a9ce7d8d960a3c6d520503be78d6837aa6180eeda3a",
+    "train_packets.json": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  },
+  "historical_git_source_sha256": {
+    "tools/exp15/regions.py": "a3c9f78e855348327b8a707afc879056f2d9ae89666481b59f5b72af865b687e",
+    "tools/exp18/amp_smoke.py": "483e8d4af39e54c7b4a6114d21224199ca227aa8b6c82cec7e7708d4f6cc5a08",
+    "tools/exp18/bn.py": "83a930082560977f8baa7286579d91fe009acbb6ed505bb61dee04a3080f1cad",
+    "tools/exp18/fp32_numerical.py": "0199442f9e853850bbd20f4bf8b9fa8e3344962b69d549b1836fce4f8d6bc072",
+    "tools/exp18/model.py": "9a9701a53229e5a0dbb6a618a6f2fbe7cd8b8c29ec53fd8f971d6e258fea22d2",
+    "tools/exp18/native_adapter.py": "0bd10fb908cda659e14923bf9cac3a1f2d6d5b2dbb296982dbf24ca762e8094b"
+  },
+  "historical_runtime_commit": "3140873a046b14e7dd4e6bf9d9e59e68dd1214d1",
+  "memory": {
+    "limitations": "No phase samples or tensor-allocation trace in the original run. Peaks of allocated and reserved need not coincide.",
+    "same_case_2071_fp32_peak_allocated_over_amp": 1.9281135760956316,
+    "static_size_examples_bytes": {
+      "A_FP32_input": 157286400,
+      "P3_FP32": 52428800,
+      "estimated_model_parameters_with_projection_FP32": 11475220,
+      "first_FP32_conv_output": 209715200
+    },
+    "step_2064_fp32": {
+      "allocator_headroom": 805306368,
+      "device_peak_used": 12486443008,
+      "free_before": 12490637312,
+      "margin": 1073741824,
+      "passes": false,
+      "peak_allocated": 10558627840,
+      "peak_reserved": 11685330944,
+      "sampled_minimum_free": 398458880,
+      "total": 12884901888
+    }
+  },
+  "new_gpu_calls": 0,
+  "optimizer_updates": 0,
+  "real_model_calls_this_review": 0,
+  "remote_scoped_inspection": {
+    "fp32_pair_sha256": "936196d602ceb00d9c4b3a9ce7d8d960a3c6d520503be78d6837aa6180eeda3a",
+    "framework_sources": {
+      "/root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/utils/loss.py": "dbda30466bcef7f2513699c7a187c4210eb1961d33e3072e3b83ed7206b1d349",
+      "/root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/utils/tal.py": "41038cf3793481d90c04dc5c69f2d0dcf1c1c08c664c32298fe55dadfa7b1fb2",
+      "/root/miniconda3/lib/python3.12/site-packages/torch/amp/grad_scaler.py": "53bdb300c5030c5ead29c8a60a578dcff309777e00cd1b97420530918f6ce5bd"
+    },
+    "hold_sha256": "29d687dc68cfb02aa3048c811e3da63c03afec49e8ab36ebf310691dd6a31b15",
+    "inventory": {
+      "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02": [
+        [
+          "case_2071_j1.json",
+          940,
+          false
+        ],
+        [
+          "smoke.json",
+          19964,
+          false
+        ]
+      ],
+      "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01": [
+        [
+          "attempts.jsonl",
+          3034,
+          false
+        ],
+        [
+          "cache",
+          19,
+          true
+        ],
+        [
+          "case_2064_j1_fp32.json",
+          1411,
+          false
+        ],
+        [
+          "case_2071_j1_amp.json",
+          1401,
+          false
+        ],
+        [
+          "case_2071_j1_fp32.json",
+          1414,
+          false
+        ],
+        [
+          "dataset",
+          67,
+          true
+        ],
+        [
+          "hold.json",
+          653,
+          false
+        ],
+        [
+          "j1",
+          21,
+          true
+        ],
+        [
+          "matplotlib",
+          74,
+          true
+        ],
+        [
+          "pair_2071_j1.json",
+          1284,
+          false
+        ],
+        [
+          "run.lock",
+          143,
+          false
+        ],
+        [
+          "tmp",
+          33,
+          true
+        ],
+        [
+          "torch",
+          6,
+          true
+        ],
+        [
+          "ultralytics",
+          33,
+          true
+        ]
+      ],
+      "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01/j1/runtime": [
+        [
+          "args.yaml",
+          1813,
+          false
+        ],
+        [
+          "weights",
+          6,
+          true
+        ]
+      ],
+      "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01/j1/runtime/weights": [],
+      "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01_control": [
+        [
+          "CPU_NUMERICAL_REGRESSION.log",
+          380,
+          false
+        ],
+        [
+          "G0_R_FP32_CHECKOUT_RECEIPT.json",
+          4014,
+          false
+        ],
+        [
+          "NUMERICAL_AUDIT.json",
+          4733,
+          false
+        ],
+        [
+          "PROCESS_EXIT.json",
+          305,
+          false
+        ],
+        [
+          "RUN_CLAIM.json",
+          1286,
+          false
+        ],
+        [
+          "cpu_regression",
+          6,
+          true
+        ],
+        [
+          "fp32_numerical.log",
+          13151,
+          false
+        ],
+        [
+          "fp32_numerical_approval.json",
+          1864,
+          false
+        ]
+      ]
+    },
+    "prior_amp_case_sha256": "576258daf9d27fc97ea6eb0bff3065f053bc2a28140354a73510da3d339a15c7",
+    "source_lines": [
+      "source /root/miniconda3/lib/python3.12/site-packages/torch/amp/grad_scaler.py",
+      "178 def scale(self, outputs: torch.Tensor) -> torch.Tensor:",
+      "182 def scale(self, outputs: list[torch.Tensor]) -> list[torch.Tensor]:",
+      "186 def scale(self, outputs: tuple[torch.Tensor, ...]) -> tuple[torch.Tensor, ...]:",
+      "190 def scale(self, outputs: Iterable[torch.Tensor]) -> Iterable[torch.Tensor]:",
+      "193 def scale(",
+      "206 if not self._enabled:",
+      "238 def _unscale_grads_(",
+      "243 allow_fp16: bool,",
+      "263 if (not allow_fp16) and param.grad.dtype == torch.float16:",
+      "291 def unscale_(self, optimizer: torch.optim.Optimizer) -> None:",
+      "323 if not self._enabled:",
+      "340 self._scale.double().reciprocal().float()",
+      "342 else self._scale.reciprocal()",
+      "387 if not self._enabled:",
+      "496 if not self._enabled:",
+      "642 if not self._enabled:",
+      "source /root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/utils/loss.py",
+      "426 _, target_bboxes, target_scores, fg_mask, target_gt_idx = self.assigner(",
+      "427 pred_scores.detach().sigmoid(),",
+      "428 (pred_bboxes.detach() * stride_tensor).type(gt_bboxes.dtype),",
+      "435 target_scores_sum = max(target_scores.sum(), 1)",
+      "444 if fg_mask.sum():",
+      "489 class v8SegmentationLoss(v8DetectionLoss):",
+      "516 if fg_mask.sum():",
+      "587 def calculate_segmentation_loss(",
+      "648 return loss / fg_mask.sum()",
+      "694 if fg_mask.sum():",
+      "866 if fg_mask.sum():",
+      "1083 _, target_bboxes, target_scores, fg_mask, _ = self.assigner(",
+      "1084 pred_scores.detach().sigmoid(),",
+      "1092 target_scores_sum = max(target_scores.sum(), 1)",
+      "1102 if fg_mask.sum():",
+      "source /root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/utils/tal.py",
+      "14 class TaskAlignedAssigner(nn.Module):",
+      "229 topk_metrics, topk_idxs = torch.topk(metrics, self.topk, dim=-1, largest=True)",
+      "236 count_tensor = torch.zeros(metrics.shape, dtype=torch.int8, device=topk_idxs.device)",
+      "237 count_tensor.scatter_add_(-1, topk_idxs, torch.ones_like(topk_idxs, dtype=torch.int8))",
+      "239 count_tensor.masked_fill_(count_tensor > 1, 0)",
+      "241 return count_tensor.to(metrics.dtype)",
+      "283 def select_candidates_in_gts(self, xy_centers, gt_bboxes, mask_gt, eps=1e-9):",
+      "330 max_overlaps_idx = overlaps.argmax(1)  # (b, h*w)",
+      "340 max_overlaps_idx = torch.topk(align_metric, self.topk2, dim=-1, largest=True).indices",
+      "357 def select_candidates_in_gts(self, xy_centers, gt_bboxes, mask_gt):"
+    ]
+  },
+  "status": "FP32_NUMERICAL_HOLD",
+  "training": 0,
+  "verified": {
+    "matching_sha256": "fa177a534e85998d09dceb1712240772781a5dda59ae9df14b658856eeecb157",
+    "parameter_domain_sha256": "7586b3a4f9495fac6f98a21bc5035992255e957d838f96fa5420a823663f0ffa",
+    "post_forward_bn_max_abs": {
+      "running_mean": 9.916722774505615e-06,
+      "running_var": 1.728534698486328e-05
+    },
+    "pre_case_state_identity_source": "same one resident model plus strict saved CPU initial state and restored RNG; no per-case pre-state hashes in the old receipt",
+    "prior_amp_shared_and_loss_exact": true,
+    "same_sealed_input_manifest": true,
+    "step_2071_packet": {
+      "bytes": 44968917,
+      "file": "step_2071.pt",
+      "sha256": "841a3bfafefb1f3492439611004b156913738d7566c89d51b81159034dee7353",
+      "source_record_sha256": "eb7a13f40dac9f08fb54c11a116d24eb1fee6490dc4281ae7c9d6704d73383ed",
+      "step": 2071
+    },
+    "within_mode_main_vs_joint_l2": {
+      "amp": 0.0,
+      "fp32": 0.0
+    }
+  }
+}

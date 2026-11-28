@@ -6,7 +6,8 @@ import unittest
 import torch
 
 from tools.exp18.amp_gate import Budget, FP32_LIMITS, fp32_profile
-from tools.exp18.fp32_numerical import _bn_local_vjp, relative_loss, vector_metrics
+from tools.exp18.fp32_numerical import (_bn_local_vjp, compare_precisions, gradient_domain_metrics,
+                                       gradient_domain_slices, relative_loss, vector_metrics)
 
 
 class NumericalTests(unittest.TestCase):
@@ -37,6 +38,42 @@ class NumericalTests(unittest.TestCase):
         for result in (evidence["forward"], *evidence["gradient"].values()):
             self.assertLessEqual(result["relative_l2"], 1e-4)
         self.assertFalse(torch.cuda.is_initialized())
+
+    def test_gradient_domain_slices_preserve_offsets_and_neck16_subset(self):
+        names = [(name, torch.empty(count)) for name, count in (
+            ("model.0.conv.weight", 2), ("model.11.conv.weight", 1), ("model.16.cv2.bn.weight", 1),
+            ("model.23.proto.weight", 1), ("region_projection.0.weight", 2))]
+        layout = gradient_domain_slices(names)
+        self.assertEqual(layout, {"backbone": [[0, 2]], "neck": [[2, 3], [3, 4]], "neck16": [[3, 4]],
+                                  "projection_head": [[5, 7]]})
+        reference = torch.tensor([3., 4., 1., 2., 10., 1., 0.])
+        observed = torch.tensor([3., 4., 1., 0., 100., 0., 1.])
+        measured = gradient_domain_metrics(reference, observed, layout)
+        self.assertEqual(measured["backbone"]["relative_l2"], 0.)
+        self.assertAlmostEqual(measured["neck"]["relative_l2"], 2. / 5.**.5)
+        self.assertEqual(measured["neck16"]["relative_l2"], 1.)
+        self.assertIsNone(measured["neck16"]["cosine"])
+        self.assertEqual(measured["projection_head"]["cosine"], 0.)
+        self.assertIsNone(gradient_domain_metrics(reference, observed, {"absent": []})["absent"])
+
+    def test_pair_checks_pre_state_without_changing_global_gate(self):
+        row = {"step": 2071, "arm": "j1", "aa_control": False,
+               "shared": {"matching": "frozen"}, "head_active": False,
+               "starting_state": {"weights_sha256": "W", "bn_sha256": "B"},
+               "restored_rng_sha256": "R", "input_record_sha256": "I", "parameter_domain_sha256": "P",
+               "gradient_domain_slices": {"backbone": [[0, 2]], "neck": [], "neck16": [], "projection_head": []},
+               "loss": {"total": 1.}, "joint_decomposition": {"relative_l2": 0.}}
+        value, other = torch.tensor([1., 0.]), torch.tensor([1., .1])
+        bn = {"bn": {"running_mean": torch.zeros(2), "running_var": torch.ones(2), "num_batches_tracked": torch.tensor(1)}}
+        profile = fp32_profile({"synthetic": True})
+        fp32 = (row, {"joint": value}, bn)
+        observed = compare_precisions(fp32, (row, {"joint": other}, bn), profile)
+        self.assertEqual(observed["failures"], ["gradient:joint"])
+        self.assertGreaterEqual(observed["gradients"]["joint"]["cosine"], .99)
+        self.assertEqual(observed["gradient_domains"]["joint"]["backbone"], observed["gradients"]["joint"])
+        changed = {**row, "starting_state": {"weights_sha256": "W", "bn_sha256": "changed"}}
+        with self.assertRaisesRegex(ValueError, "identity differs"):
+            compare_precisions(fp32, (changed, {"joint": other}, bn), profile)
 
 
 if __name__ == "__main__":

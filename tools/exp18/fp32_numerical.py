@@ -47,6 +47,39 @@ def flatten(parameters, gradients):
     return torch.cat(values)
 
 
+def gradient_domain_slices(named_parameters):
+    """Locate diagnostic domains in the same order used by flatten()."""
+    domains = {name: [] for name in ("backbone", "neck", "neck16", "projection_head")}
+    offset = 0
+    for name, parameter in named_parameters:
+        end = offset + parameter.numel()
+        if name.startswith("region_projection."):
+            domains["projection_head"].append([offset, end])
+        elif name.startswith("model."):
+            layer = int(name.split(".")[1])
+            if layer <= 10:
+                domains["backbone"].append([offset, end])
+            elif layer <= 16:
+                domains["neck"].append([offset, end])
+                if layer == 16:
+                    domains["neck16"].append([offset, end])
+        offset = end
+    return domains
+
+
+def gradient_domain_metrics(reference, observed, domains):
+    import torch
+    return {name: vector_metrics(torch.cat([reference[a:b] for a, b in spans]),
+                                 torch.cat([observed[a:b] for a, b in spans])) if spans else None
+            for name, spans in domains.items()}
+
+
+def allocator_observation():
+    import torch
+    return {"allocated": torch.cuda.memory_allocated(), "reserved": torch.cuda.memory_reserved(),
+            "running_peak_allocated": torch.cuda.max_memory_allocated(), "running_peak_reserved": torch.cuda.max_memory_reserved()}
+
+
 def component(loss, parameters, budget, *, retain_graph):
     import torch
     budget.take("component_autograd")
@@ -107,6 +140,8 @@ def _observe_graph(trainer, prepared, arm, profile, budget, *, aa):
     model = trainer.model
     before = buffer_snapshot(model)
     weights_before = state_hash(_tree(dict(model.named_parameters()), native=True))
+    starting_state = {"weights_sha256": weights_before, "bn_sha256": state_hash(_tree(before, native=True))}
+    allocator = {"before_forward": allocator_observation()}
     hooks, captures = [], {}
     modules = bn_modules(model)
     if aa:
@@ -123,6 +158,7 @@ def _observe_graph(trainer, prepared, arm, profile, budget, *, aa):
     finally:
         for hook in hooks:
             hook.remove()
+    allocator["after_forward"] = allocator_observation()
     bn_after = buffer_snapshot(model)
     require(before.keys() == bn_after.keys() and all(int(bn_after[name]["num_batches_tracked"] - values["num_batches_tracked"]) == 1
             for name, values in before.items()), "A BN did not update exactly once")
@@ -131,7 +167,8 @@ def _observe_graph(trainer, prepared, arm, profile, budget, *, aa):
     active = arm != "j1" and bool(prepared.plan.a_rows)
     require(result.head_active == active and result.matching_sha256 == prepared.plan.sha256,
             "Auxiliary activity or matching identity changed")
-    row = {"loss": loss, "head_active": active, "bn_layers": len(bn_after),
+    row = {"loss": loss, "head_active": active, "bn_layers": len(bn_after), "starting_state": starting_state,
+           "allocator_phases": allocator,
            "shared": {"A_loss": state_hash(_tree((result.yolo, result.supcon), native=True)),
                       "A_pool": state_hash(_tree(result.a_raw, native=True)), "N_pool": state_hash(_tree(result.n_raw, native=True)),
                       "BN": state_hash(_tree(bn_after, native=True)), "matching": result.matching_sha256}}
@@ -147,25 +184,35 @@ def _observe_graph(trainer, prepared, arm, profile, budget, *, aa):
         for name, calls in captures.items():
             require(len(calls) == 2 and len(result.bn_statistics[name]) == 1, "Local BN A/N call identity differs")
             row["local_bn"][name] = _bn_local_vjp(modules[name], result.bn_statistics[name][0], calls[1], budget)
+        allocator["after_components"] = allocator_observation()
+        del probe
     else:
         named = [(name, p) for name, p in model.named_parameters() if p.requires_grad]
         parameters = tuple(p for _, p in named)
         gradients["main"] = flatten(parameters, component(result.yolo + 8. * result.supcon, parameters, budget, retain_graph=True))
         if active:
             gradients["state"] = flatten(parameters, component(result.state, parameters, budget, retain_graph=True))
+        allocator["after_components"] = allocator_observation()
         n_grad = []
         if active:
             require(result.n_p3 is not None and result.n_p3.requires_grad, "Connected N gradient path missing")
             result.n_p3.register_hook(lambda value: n_grad.append(float(value.detach().float().norm())))
         scaler = torch.amp.GradScaler("cuda", init_scale=1., enabled=trainer.amp)
+        row["grad_scaler"] = {"enabled": scaler.is_enabled(), "scale_before_backward": scaler.get_scale()}
         budget.take("joint_backward")
         scaler.scale(result.total).backward()
         scaler.unscale_(trainer.optimizer)
+        allocator["after_joint_unscale"] = allocator_observation()
         validate_gradients(model, head_active=active)
         require(not n_grad if not active else len(n_grad) == 1 and math.isfinite(n_grad[0]), "Nonfinite or missing joint N gradient")
         gradients["joint"] = flatten(parameters, (p.grad for p in parameters))
         row["N_output_gradient_norm"] = n_grad[0] if n_grad else None
         row["parameter_domain_sha256"] = digest([(name, list(p.shape), str(p.dtype), p.grad is not None) for name, p in named])
+        row["gradient_domain_slices"] = gradient_domain_slices(named)
+    del result
+    trainer.optimizer.zero_grad(set_to_none=True)
+    allocator["after_graph_and_grad_release"] = allocator_observation()
+    if not aa:
         row["gradient_norms"] = {name: float(value.double().norm()) for name, value in gradients.items()}
         require(all(math.isfinite(v) for v in row["gradient_norms"].values()), "Nonfinite component gradient")
         total = gradients["main"] + gradients["state"] if active else gradients["main"]
@@ -174,23 +221,27 @@ def _observe_graph(trainer, prepared, arm, profile, budget, *, aa):
     require(buffers_equal(model, bn_after), "Backward changed BN buffers")
     require(not trainer.optimizer.state and weights_before == state_hash(_tree(dict(model.named_parameters()), native=True)),
             "Numerical validation changed parameters or optimizer")
-    trainer.optimizer.zero_grad(set_to_none=True)
     return row, gradients, _tree(bn_after, native=True)
 
 
 def observed_case(trainer, packet, arm, precision, initial, rng, profile, budget, baseline, *, aa):
     import torch
-    from .amp_smoke import _restore_rng
+    from .amp_smoke import _capture_rng, _restore_rng
+    from .checkpoint import state_hash
 
     trainer.model.train()
     trainer.model.load_state_dict(initial, strict=True)
     _restore_rng(rng)
+    rng_sha = state_hash(_capture_rng())
+    require(rng_sha == state_hash(rng), "Restored numerical RNG identity differs")
     trainer.optimizer.zero_grad(set_to_none=True)
     def reject_update(*_args):
         raise RuntimeError("Optimizer update is outside numerical verification")
     torch.cuda.synchronize()
     torch.cuda.reset_peak_memory_stats()
     with precision_scope(trainer, precision), trainer.optimizer.register_step_pre_hook(reject_update):
+        precision_controls = {"amp": trainer.amp, "matmul_tf32": torch.backends.cuda.matmul.allow_tf32,
+                              "cudnn_tf32": torch.backends.cudnn.allow_tf32}
         with Samples(baseline["uuid"]) as samples:
             row, gradients, bn = _observe_graph(trainer, packet["prepared"], arm, profile, budget, aa=aa)
             torch.cuda.synchronize()
@@ -201,6 +252,8 @@ def observed_case(trainer, packet, arm, precision, initial, rng, profile, budget
     memory["passes"] &= (allocated <= profile["allocated_cap_bytes"] and
                          max(reserved, memory["device_peak_used"]) <= profile["reserved_and_device_cap_bytes"])
     return {**row, "arm": arm, "step": packet["step"], "precision": precision, "aa_control": aa,
+            "input_record_sha256": packet["source_record_sha256"], "restored_rng_sha256": rng_sha,
+            "precision_controls": precision_controls,
             "memory": memory, "memory_samples": len(samples.values)}, gradients, bn
 
 
@@ -209,7 +262,9 @@ def compare_precisions(fp32, amp, profile):
     ref, reference_grads, reference_bn = fp32
     got, observed_grads, observed_bn = amp
     require(ref["shared"]["matching"] == got["shared"]["matching"] and ref["head_active"] == got["head_active"]
+            and all(ref[k] == got[k] for k in ("starting_state", "restored_rng_sha256", "input_record_sha256"))
             and ref.get("parameter_domain_sha256") == got.get("parameter_domain_sha256")
+            and ref.get("gradient_domain_slices") == got.get("gradient_domain_slices")
             and reference_grads.keys() == observed_grads.keys() and reference_bn.keys() == observed_bn.keys(),
             "Precision parameter, ROI or BN identity differs")
     require(all(torch.equal(v["num_batches_tracked"], observed_bn[k]["num_batches_tracked"]) for k, v in reference_bn.items()),
@@ -221,6 +276,8 @@ def compare_precisions(fp32, amp, profile):
         bn[field] = {**vector_metrics(a, b), "max_abs": float((a - b).abs().max())}
     losses = {key: relative_loss(value, got["loss"][key]) for key, value in ref["loss"].items()}
     gradients = {name: vector_metrics(reference_grads[name], observed_grads[name]) for name in reference_grads}
+    domains = {name: gradient_domain_metrics(reference_grads[name], observed_grads[name], ref["gradient_domain_slices"])
+               for name in reference_grads}
     t = profile["tolerance"]
     failures = ["loss:" + k for k, v in losses.items() if v is None or v > t["loss_relative"]]
     failures.extend("gradient:" + k for k, v in gradients.items() if
@@ -237,7 +294,7 @@ def compare_precisions(fp32, amp, profile):
     elif ref["joint_decomposition"]["relative_l2"] is None or ref["joint_decomposition"]["relative_l2"] > t["fp32_joint_relative_l2"]:
         failures.append("fp32:component_sum_vs_joint")
     return {"arm": ref["arm"], "step": ref["step"], "aa_control": ref["aa_control"], "loss_relative": losses,
-            "gradients": gradients, "BN": bn, "failures": failures}
+            "gradients": gradients, "gradient_domains": domains, "BN": bn, "failures": failures}
 
 
 def run(permit, profile, amp_profile, protocol):
@@ -341,6 +398,7 @@ def run(permit, profile, amp_profile, protocol):
                             records.append(record)
                         pairs.append(compare_precisions(*records, profile))
                         write_json_exclusive(root / f"pair_{step:04d}_{arm}{suffix}.json", pairs[-1])
+                        del record, records
                     del trainer, initial, rng, projection
                     gc.collect()
                     torch.cuda.empty_cache()
