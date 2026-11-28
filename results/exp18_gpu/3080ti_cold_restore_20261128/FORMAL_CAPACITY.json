@@ -1,0 +1,73 @@
+{
+  "R5_observed_max_VAL_summary_bytes": 6400,
+  "TEST_accesses": 0,
+  "assumptions": [
+    "Checkpoint count and reserve use frozen V2. The four-slot probe observations are not formal artifacts.",
+    "Cache sizes use archived R5 A sizes, real sealed N packet overhead and all H200 metadata; this is a planning allowance, not a full serialized-epoch measurement.",
+    "VAL envelope uses the stride-4 mask path with JSON/TXT export off and max_det=300. Actual gzip bytes are unknown.",
+    "R5 VAL summary JSON does not contain EXP18 per-image masks/IoU and cannot authorize its quota.",
+    "Journal and diagnostics use bounded engineering allowances, not a long-run measurement."
+  ],
+  "available_for_val_while_retaining_reserve_bytes": 23917806592,
+  "average_available_bytes_per_val_image": 323563,
+  "average_available_bytes_per_val_pass": 49828763,
+  "checkpoint_max_real_bytes": 46662707,
+  "components": {
+    "120_diagnostics": 31457280,
+    "1_recovery_or_adjacent_epoch_builder": 1606843392,
+    "6_resident_epoch_caches": 8307044352,
+    "6_rolling_checkpoints": 279994368,
+    "9_permanent_checkpoints": 419991552,
+    "best_6_plus_new_publication": 164003840,
+    "checkpoint_publication": 46665728,
+    "journal_with_replay_allowance": 462520320,
+    "last_6": 70139904,
+    "manifest_logs_and_temporary": 1073741824
+  },
+  "formal_VAL_executions": 0,
+  "formal_storage_gate": "HOLD",
+  "inode_available": 361122173,
+  "known_base_working_budget_bytes": 12462402560,
+  "physical_device_available_bytes": 930868056064,
+  "planning_inode_count": 82456,
+  "planning_required_bytes": 142166256000,
+  "planning_total_before_reserve_bytes": 118471880000,
+  "prediction_file_count": 73920,
+  "quota_available_bytes": 44970143744,
+  "quota_total_bytes": 53687091200,
+  "reason": "Existing quota cannot cover the lossless VAL retention envelope; no measured cap for this prediction schema.",
+  "reserve_applied_to_planning_total_bytes": 23694376000,
+  "status": "FORMAL_STORAGE_HOLD",
+  "train_cache_observation": {
+    "A_per_epoch_budget_bytes": 959598592,
+    "N_float32_image_plus_uint8_mask_bytes_per_slot": 4940800,
+    "R5_A_allocated_bytes_per_epoch": [
+      948301824,
+      958136320
+    ],
+    "largest_two_epoch_N_counts": [
+      131,
+      127
+    ],
+    "observed_packet_overhead_bytes": 64888,
+    "per_batch_allowance_bytes": 69632,
+    "whole_horizon_ledger_only": true
+  },
+  "val_observed_prediction_bytes": null,
+  "val_planning": {
+    "base64_masks_per_pass_bytes": 198444928,
+    "box_class_confidence_per_pass_bytes": 8927232,
+    "image_records": 73920,
+    "iou_per_pass_bytes": 5683200,
+    "mask_grid": [
+      160,
+      160
+    ],
+    "matching_per_pass_bytes": 378880,
+    "max_detections_per_image": 300,
+    "passes": 480,
+    "planning_all_passes_bytes": 106009477440,
+    "planning_per_pass_bytes": 220853078,
+    "wrapper_per_pass_bytes": 2523136
+  }
+}

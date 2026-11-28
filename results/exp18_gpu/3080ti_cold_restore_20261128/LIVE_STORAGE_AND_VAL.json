@@ -1,0 +1,103 @@
+{
+  "TEST": 0,
+  "effective_available_bytes": 45181927424,
+  "effective_available_inodes": 361122406,
+  "existing_packets": [
+    {
+      "bytes": 44968917,
+      "file": "step_2071.pt",
+      "sha256": "841a3bfafefb1f3492439611004b156913738d7566c89d51b81159034dee7353",
+      "source_record_sha256": "eb7a13f40dac9f08fb54c11a116d24eb1fee6490dc4281ae7c9d6704d73383ed",
+      "step": 2071
+    },
+    {
+      "bytes": 69155853,
+      "file": "step_2079.pt",
+      "sha256": "97acc5a38bcfaa3fe2c336c12f55d42e7c20bfc8aaf0e227a6ab45bfed067c85",
+      "source_record_sha256": "84023c1927e76cc5e1035f9de9a8344d196d5fefeb99f71a6750c5fb5b4160f7",
+      "step": 2079
+    },
+    {
+      "bytes": 89652813,
+      "file": "step_2064.pt",
+      "sha256": "073f42f56c179d869b95668c6f23fc391fcb4babc8573d0f7040d7337cc83a3b",
+      "source_record_sha256": "b95f7338c92fff5738da00b770ee8cfcc24fe4cefcdb5c1919396ceaaa871a40",
+      "step": 2064
+    },
+    {
+      "bytes": 48301589,
+      "file": "step_0984.pt",
+      "sha256": "8e69c038a8cd0091d751b23c530679c6f8c6a9156610b8aaf5c1307b12f6fa3a",
+      "source_record_sha256": "4d8ae51d88fe0d6a58a37867003a4ddd7920bd4dd38727fd4db22185d393c9a2",
+      "step": 984
+    },
+    {
+      "bytes": 109699469,
+      "file": "step_0932.pt",
+      "sha256": "9b3ae0007b0c8b63c96091061d84510c77c74b9e1d9459ee3b8f1f489a8b9055",
+      "source_record_sha256": "3333627915616aa3f4828108dd4050b9984266a5b4d40ce714292f6df38f7689",
+      "step": 932
+    },
+    {
+      "bytes": 124010957,
+      "file": "step_0355.pt",
+      "sha256": "e57b00080da959006fb0dc6a1e94e0f6ffa9a8611983b42a590c97992d510b9a",
+      "source_record_sha256": "d850cbb9ef81b27e4dda98348a670eec39ca60581f238b5def5b1444eba2c942",
+      "step": 355
+    },
+    {
+      "bytes": 114534541,
+      "file": "step_2129.pt",
+      "sha256": "d065f359aa14a32f92694787cc1a34b624da5d392a056c39a2681615e79a743a",
+      "source_record_sha256": "d3800d7db6e3adbb959c3506c3d3792fb0ed10b69bf596e2edacc464ab1eaeb8",
+      "step": 2129
+    }
+  ],
+  "filesystem": "xfs    rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,prjquota",
+  "hard_soft_project_quota_fields": "UNAVAILABLE_HISTORICAL_QUOTACTL_EPERM",
+  "host": "autodl-container-eq0ajecj6c-3b00788b",
+  "project": {
+    "allocation_unit": 4096,
+    "available_bytes": 45181927424,
+    "available_inodes": 361122406,
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2",
+    "total_bytes": 53687091200
+  },
+  "project_attributes": [
+    " 3857 -------------------P-- /root/autodl-tmp/exp18_gpu_engineering_v2",
+    " 3857 ---------------------- /root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/gen_2.bin"
+  ],
+  "project_id": 3857,
+  "quota_basis": "XFS statvfs on PROJINHERIT directory, corroborated by same-device non-PROJINHERIT file",
+  "real_VAL": 0,
+  "status": "LIVE_XFS_PROJECT_CAPACITY_AND_VAL_METADATA",
+  "underlying_device": {
+    "allocation_unit": 4096,
+    "available_bytes": 930868056064,
+    "available_inodes": 361122406,
+    "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/gen_2.bin",
+    "total_bytes": 3838880616448
+  },
+  "val_metadata_only": {
+    "expected_instances": 296,
+    "images": 154,
+    "val_config": {
+      "names": [
+        "Burn",
+        "Crack",
+        "Dent",
+        "Material missing",
+        "Tears",
+        "Tip curl",
+        "corrosion"
+      ],
+      "path": "/root/autodl-tmp/exp15_jd_val_seed42_20261115/evaluation/frozen_val",
+      "train": null,
+      "val": "images/val"
+    },
+    "val_config_path": "/root/autodl-tmp/exp15_jd_val_seed42_20261115/evaluation/val_only.yaml",
+    "val_config_sha256": "e1220bd9b22867f6e77fc001ca304ae4097b9881b49973a232495fb6619be6c5",
+    "val_files_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467",
+    "val_metadata_path": "/root/autodl-tmp/exp15_jd_val_seed42_20261115/evaluation/val_files.json"
+  }
+}

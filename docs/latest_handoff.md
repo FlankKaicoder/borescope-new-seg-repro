@@ -1,5 +1,7 @@
 # 当前交接：EXP18 3080 Ti 工程审查
 
+**EXP18 最终预训练验证 HOLD。** CUDA 冷探针真实通过，4 A/3 N/4 更新/2 恢复，G0 与 G2/G3 保留。三臂正式 H200 配置完成 SHA 锁定，候选 λ=10.198122024536133 已冻结为两条 A1 的正式配置值。H200 的 200 个 TRAIN 账本分片已恢复原始 SHA。下一次审查依据有效 41.882 GiB 对照 480 个 VAL pass 的逐图留存预算，并检查 NativeAdapter 到 V2 缓存、评价、导出的生产接线。正式根目录未创建，正式 Claim/训练/VAL/TEST 为 0，FP32 诊断暂停。[放行报告与证据](../EXP18_FINAL_PRETRAINING_VALIDATION_REPORT.md)。
+
 **A1-Shuffled V2 跨进程冷恢复探针通过 CPU 验收，等待独立 GPU 审查。** `V2_COLD_RESTORE_CPU_PASS_GPU_PENDING`。2064/2071/2079 三批 SHA 复验。实际两次 Linux SIGKILL、两次合成状态恢复、三步逻辑轨迹逐位一致，最终保留 G0 和 G2/G3。孤儿代与挂起退役均 HOLD。CUDA、真实更新、训练、VAL、TEST 为 0，正式 λ=null。[协议](exp18/EXP18_COLD_RESTORE_V2_PROTOCOL_DRAFT.md) · [验收与账本](../results/exp18_cpu/cold_restore_v2_20261128/README.md)。
 
 **三臂 AMP 短程更新、EMA、Checkpoint 恢复 PASS，等待独立审查。** `AMP_SHORT_RESTORE_PASS_PENDING_REVIEW`。三份 TRAIN 包复核 SHA 后执行 12 次临时更新，三臂各恢复第 2 步并重做末步，完整状态和逐步指标一致。两条 A1 的空配对批保持状态头、EMA 与 AdamW slot 不变。峰值 allocated/reserved 为 6.688/7.074 GiB。15 份临时状态全部回读并封存于服务器独立目录。正式 λ=null，训练、VAL、TEST 为 0，FP32 诊断继续暂停。[结果、预算与等待审查的范围](../results/exp18_gpu/3080ti_short_restore_20261128/README.md)。

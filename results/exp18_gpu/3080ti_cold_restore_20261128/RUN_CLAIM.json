@@ -1,0 +1,37 @@
+{
+  "approval_sha256": "98d63054ae86ad7e2bea735d16c66edbdb10ad1f758e32d04adb72493468cf1a",
+  "argv": [
+    "/root/autodl-tmp/borescope-new-seg-repro/.venv/bin/python",
+    "-B",
+    "-u",
+    "-m",
+    "tools.exp18.amp_cold_restore",
+    "run",
+    "--approval",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/v2_cold_restore01_control/v2_cold_restore_approval.json",
+    "--approval-sha256",
+    "98d63054ae86ad7e2bea735d16c66edbdb10ad1f758e32d04adb72493468cf1a",
+    "--output",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/v2_cold_restore01"
+  ],
+  "checkout": "/root/autodl-tmp/borescope-exp18-3080ti-cold-restore",
+  "claimed_at": "2026-11-28T14:16:11.570203+00:00",
+  "code_commit": "00254b6e85dbc063763383f9a1d191d258d9c6b0",
+  "g0_sha256": "69aa90a28d21ec1ec06a5e53547b26bead9be370adf54fb430e8769c94e92cf1",
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/v2_cold_restore01",
+  "preflight_sha256": "b460f7535c770bca3d2d4c32a205083f59cc514ef844cf38399d72c1b7c2dba5",
+  "read_only_prelaunch": {
+    "device": {
+      "free": 12490637312,
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "total": 12884901888,
+      "uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc"
+    },
+    "packets": [
+      2071,
+      2079,
+      2064
+    ]
+  },
+  "stage": "v2_cold_restore"
+}

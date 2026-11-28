@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+NameError: name 'cold_profile' is not defined. Did you mean: 'case_profile'?
+Traceback (most recent call last):
+  File "<string>", line 47, in <module>
+  File "/root/miniconda3/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/root/autodl-tmp/borescope-new-seg-repro/.venv/bin/python', '-B', '-S', '-c', "\nimport json,sys\nfrom pathlib import Path\nfrom tools.exp18.amp_gate import Permit,case_profile\nfrom tools.exp18.amp_packets import SealedPackets\nfrom tools.exp18.amp_smoke import resource_preflight\nfrom tools.exp18.engineering3080 import checked_commit\nfrom tools.exp18.amp_cold_restore import short_profile\nrepo=Path.cwd()\nprofile=cold_profile(repo)\npermit=Permit(sys.argv[1],sys.argv[2],stage='v2_cold_restore',profile=profile,code=checked_commit(repo),output=sys.argv[3])\nspec=permit.document['train_packets']\nsources=SealedPackets(spec['path'],spec['sha256'],case_profile(repo),steps=tuple(c['step'] for c in profile['steps']))\nassert len(sources.receipts)==3 and 'torch' not in sys.modules and 'ultralytics' not in sys.modules\nprint(json.dumps({'device':resource_preflight(permit.document['gpu_uuid']),'packets':list(sources.receipts)}))\n", '/root/autodl-tmp/exp18_gpu_engineering_v2/v2_cold_restore01_control/v2_cold_restore_approval.json', '98d63054ae86ad7e2bea735d16c66edbdb10ad1f758e32d04adb72493468cf1a', '/root/autodl-tmp/exp18_gpu_engineering_v2/v2_cold_restore01']' returned non-zero exit status 1.

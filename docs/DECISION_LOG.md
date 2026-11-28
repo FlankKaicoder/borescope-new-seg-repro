@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-FINAL-PRETRAINING-VALIDATION — CUDA 冷恢复通过，正式训练 HOLD
+
+正式 H200 冻结 J1 → A1-True → A1-Shuffled。两条 A1 正式系数共用 10.198122024536133，J1 无 A1。当前配额及逐图 VAL 留存规划不满足容量证明，生产路径缺原生 V2 接线。保持执行授权 false，未创建正式 Claim 或发起训练和 VAL/TEST。[报告](../EXP18_FINAL_PRETRAINING_VALIDATION_REPORT.md)。
+
 ## EXP18-V2-COLD-RESTORE — 冷启动与双槽探针 CPU 验收
 
 固定 A1-Shuffled、步 2064/2071/2079、两处进程中断，真实 CPU Linux 持久化与合成状态通过， V2 轮换只退役 G1。未来真实 GPU 工程预算为 4 A、3 N、4 联合反向与更新、2 次恢复，正式 λ=null，等待独立审查。[验收](../results/exp18_cpu/cold_restore_v2_20261128/README.md)。

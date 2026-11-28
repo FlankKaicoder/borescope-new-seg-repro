@@ -2,6 +2,8 @@
 
 ## EXP18 RTX 3080 Ti 工程审查（2026-11-28）
 
+**`EXP18_FINAL_PRETRAINING_VALIDATION_HOLD`**。A1-Shuffled CUDA 跨进程恢复 PASS，两次 SIGKILL、4 次临时更新、2 次冷恢复逐位一致，仅退役 G1。正式 H200 三臂配置已冻结，A1-True/Shuffled λ=10.198122024536133，J1 关闭 A1。XFS 有效空闲 41.882 GiB，正式 VAL 逐图留存容量 HOLD。原生 V2 生产入口仍缺两轮原生缓存、评价与导出接线。正式 Claim、训练、VAL、TEST 均为 0。保留 FP32 数值 HOLD。[最终报告](../EXP18_FINAL_PRETRAINING_VALIDATION_REPORT.md)。
+
 `V2_COLD_RESTORE_CPU_PASS_GPU_PENDING`。A1-Shuffled 冷恢复探针完成 CPU 验收。三份 TRAIN 包原位验签，三个独立 Linux 进程验证两次 SIGKILL、G2 重放与 G3 恢复、只退役 G1。孤儿代、挂起退役与断裂 Journal 均在构造前拒绝。真实 GPU 执行待独立许可，正式 λ=null，正式训练、VAL、TEST 为 0。[验收证据](../results/exp18_cpu/cold_restore_v2_20261128/README.md)。
 
 三臂 AMP 短程 AdamW、EMA 与 Checkpoint 恢复通过，`AMP_SHORT_RESTORE_PASS_PENDING_REVIEW`。三臂均从第 2 步磁盘状态恢复并重做第 3 步，恢复点和末步完整状态哈希一致。共 12 A / 6 N / 12 联合反向 / 12 AdamW / 12 EMA / 3 恢复。最低设备空闲 4.182 GiB、allocator 余量 4.559 GiB。候选 λ=10.198122024536133 仅用于两条临时 A1 路径。正式 λ=null，正式训练、VAL、TEST 为 0，FP32 诊断暂停。跨进程和 V2 故障恢复仍待验证。[报告和封存账本](../results/exp18_gpu/3080ti_short_restore_20261128/README.md)。

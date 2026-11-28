@@ -1,0 +1,61 @@
+{
+  "amp_feasibility": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02_control/RETRY_AUDIT.json",
+    "sha256": "2eb202754326c155d9f2a9eb55b68b204ed8abee518759ed0905abef50f2b3f0"
+  },
+  "amp_smoke_reference": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02/smoke.json",
+    "sha256": "bfb4a3725e643cc16951b1ad0c2985ad4a4256d7787cd5f01d8cbb90d7c5a4f7"
+  },
+  "approval_source": "EXP18_FINAL_PRETRAINING_VALIDATION authorizes the sealed single-arm CUDA recovery probe only; no formal Claim, training, or held-out evaluation",
+  "candidate_lambda": 10.198122024536133,
+  "code_commit": "00254b6e85dbc063763383f9a1d191d258d9c6b0",
+  "decision": "APPROVED_ENGINEERING_ONLY",
+  "formal_training_authorized": false,
+  "g0_revision": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/v2_cold_restore01_control/G0_R_COLD_RESTORE_RECEIPT.json",
+    "sha256": "69aa90a28d21ec1ec06a5e53547b26bead9be370adf54fb430e8769c94e92cf1"
+  },
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "lambda_state": null,
+  "limits": {
+    "A": 4,
+    "COCO_load": 3,
+    "EMA_clone": 3,
+    "EMA_update": 4,
+    "N": 3,
+    "TEST": 0,
+    "VAL": 0,
+    "checkpoint_readback": 4,
+    "checkpoint_restore": 2,
+    "checkpoint_save": 4,
+    "component_autograd": 0,
+    "cuda_init": 3,
+    "interrupt": 2,
+    "joint_backward": 4,
+    "model": 3,
+    "optimizer_update": 4,
+    "prepared_packet_load": 4,
+    "retire": 1,
+    "stride_forward": 3,
+    "train": 0
+  },
+  "linux_filesystem": {
+    "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/LINUX_STORAGE_PROBE.json",
+    "sha256": "697aef497263f81d8da43d471e2562cf9e207b447839b6c5fc0838d3600d7a46"
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/v2_cold_restore01",
+  "preflight_sha256": "b460f7535c770bca3d2d4c32a205083f59cc514ef844cf38399d72c1b7c2dba5",
+  "profile_sha256": "8e43f4c04ae1a461e8ce2de1db8f447199f43a203b1d2e1ec0e3ed87782ec95d",
+  "recorded_at": "2026-11-28T22:15:49.021178+08:00",
+  "schema": "EXP18_ENGINEERING_APPROVAL_V1",
+  "short_verification": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/short_restore01_control/SHORT_RESTORE_VERIFICATION.json",
+    "sha256": "f8ce634a5465e2c4d6963dfc9c8eb025ce603abd7918eae5237c210388401130"
+  },
+  "stage": "v2_cold_restore",
+  "train_packets": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+    "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  }
+}

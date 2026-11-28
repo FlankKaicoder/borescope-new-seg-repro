@@ -1,0 +1,311 @@
+{
+  "TEST_accesses": 0,
+  "VAL": {
+    "batch": 32,
+    "epochs": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120,
+      125,
+      130,
+      135,
+      140,
+      145,
+      150,
+      155,
+      160,
+      165,
+      170,
+      175,
+      180,
+      185,
+      190,
+      195,
+      200
+    ],
+    "events_per_arm": 40,
+    "executed": false,
+    "fixed_conf": 0.25,
+    "framework_evidence": {
+      "file": "results/exp18_gpu/3080ti_cold_restore_20261128/VAL_FRAMEWORK_SOURCE.json",
+      "sha256": "1f6e4ddf5e972d69ff403ff9828baf80f6e2b5a8d2eccee8a81a42a87c437b87"
+    },
+    "framework_source_sha256": {
+      "cfg/default.yaml": "9ad9a3150cedb839f7c1a352d37b578aaccd2db107ad63cea2e0bafce2966b71",
+      "engine/validator.py": "b0d3c7496b38df086ecb0e829fe7946a3f9b82079045914808abf71a824bce6f",
+      "models/yolo/segment/val.py": "701f57cd593609e54930d52b29e2b20734b706f8a2464fd450ec625a3992f4d6",
+      "utils/ops.py": "79426eed013e1bb36936b52943c3c158b838e442843438d6fb811a624a039a92"
+    },
+    "imgsz": 640,
+    "interval_epochs": 5,
+    "mask_ratio": 4,
+    "max_det": 300,
+    "modes": [
+      "standard",
+      "fixed_conf_0.25"
+    ],
+    "native_passes_per_arm": 160,
+    "nms_iou": 0.7,
+    "overlap_mask": true,
+    "precision": "FP32",
+    "prediction_dump": "same_pass_lossless_mask_and_matching_stream",
+    "primary": "Last_FP32_MASTER_running_statistics_macro7_MaskAP50_95",
+    "roles": [
+      "MASTER",
+      "EMA"
+    ],
+    "same_pass_writer": "tools.exp18.validation.PredictionWriter",
+    "save_json": false,
+    "save_txt": false,
+    "split": "val",
+    "standard_conf": 0.001,
+    "total_native_passes": 480,
+    "val_metadata": {
+      "expected_instances": 296,
+      "images": 154,
+      "val_config": {
+        "names": [
+          "Burn",
+          "Crack",
+          "Dent",
+          "Material missing",
+          "Tears",
+          "Tip curl",
+          "corrosion"
+        ],
+        "path": "/root/autodl-tmp/exp15_jd_val_seed42_20261115/evaluation/frozen_val",
+        "train": null,
+        "val": "images/val"
+      },
+      "val_config_path": "/root/autodl-tmp/exp15_jd_val_seed42_20261115/evaluation/val_only.yaml",
+      "val_config_sha256": "e1220bd9b22867f6e77fc001ca304ae4097b9881b49973a232495fb6619be6c5",
+      "val_files_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467",
+      "val_metadata_path": "/root/autodl-tmp/exp15_jd_val_seed42_20261115/evaluation/val_files.json"
+    }
+  },
+  "arm_order": [
+    "j1",
+    "a1_true",
+    "a1_shuffled"
+  ],
+  "arms_serial": true,
+  "augmentation": {
+    "bgr": 0.0,
+    "close_mosaic": 0,
+    "copy_paste": 0.0,
+    "cutmix": 0.0,
+    "degrees": 0.0,
+    "fliplr": 0.5,
+    "flipud": 0.0,
+    "hsv_h": 0.015,
+    "hsv_s": 0.7,
+    "hsv_v": 0.4,
+    "mixup": 0.0,
+    "mosaic": 0.0,
+    "multi_scale": 0.0,
+    "perspective": 0.0,
+    "rect": false,
+    "scale": 0.5,
+    "shear": 0.0,
+    "translate": 0.1
+  },
+  "base": {
+    "V2_config": "configs/exp18/runtime_storage_v2_h200.json",
+    "V2_file_sha256": "fd1de0a518a57df295378d633750ba48904cf5775b0b4b26675a565c70eeeef8",
+    "scientific_config": "configs/exp18/protocol_h200.json",
+    "scientific_file_sha256": "154af0e31984fff710af578c46e7cd07ed7e8c39591d744107d35f6a8ae18e56",
+    "scientific_protocol_sha256": "fab9e2289a96fab68e90c8560548de2f2849b9c3d9f6a844215d5a8e7b86e15b"
+  },
+  "candidate": {
+    "fp32_bits": "41232b82",
+    "profile_sha256": "53f91661f2a68bc0eaf7f6a2a434b8caa1ffce74c3382b5874334d7961cd0022",
+    "result": {
+      "file": "results/exp18_gpu/3080ti_lambda_amp_20261128/lambda_result.json",
+      "sha256": "cf9c971c87db824c1293d172e44d135d9008f3c3c5bc5f1817e720474b101c39"
+    },
+    "value": 10.198122024536133,
+    "verification": {
+      "file": "results/exp18_gpu/3080ti_lambda_amp_20261128/CALIBRATION_VERIFICATION.json",
+      "sha256": "f1f51c072993bdb16d5c9c052722522e87b9b72203c8bb3489fe8295e36ba650"
+    }
+  },
+  "classification": [
+    "Burn",
+    "Crack",
+    "Dent",
+    "Material missing",
+    "Tears",
+    "Tip curl",
+    "corrosion"
+  ],
+  "configuration_status": "FROZEN",
+  "data": {
+    "TRAIN_list_sha256": "d0d28459164df14290041ba3975ac779ca46725076c0a33e1ac6a19a91f1b963",
+    "full_replay": {
+      "file": "results/exp18_cpu/full_replay_20261128/replay_summary.json",
+      "sha256": "5e19f74691e4142f1c1ba78d3b9284217f4e508dc0f688dc9a561f182602a4fa"
+    },
+    "full_replay_acceptance": {
+      "file": "results/exp18_cpu/full_replay_20261128/full_audit/summary.json",
+      "sha256": "abcd3b417b69ee1ba5d283f0ab7a7b9323f675d57b57b313e637129f78e133e8"
+    },
+    "native_identity_sha256": "289848daad87bbb8601251a88305d58dd48f41963f7d6adff0c4777603b14c4e",
+    "release_manifest_sha256": "fe6a36601c6c8d90cfddfc19ab58335552c18653b66f3535e84c97b4c222dc22",
+    "runtime_replay_epochs_root": "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs",
+    "runtime_replay_restore_evidence": {
+      "file": "results/exp18_gpu/3080ti_cold_restore_20261128/FORMAL_RUNTIME_REPLAY.json",
+      "sha256": "c713e67c5d7f7e229cff68725087dc9ec64474473ae1aee685aaeefc53507335"
+    },
+    "runtime_replay_summary": "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/summary.json",
+    "runtime_replay_summary_sha256": "205249b6f54fa34b8c20c1f6eac70faf30c01772d71c2edb639977c8fd9f266b",
+    "sealed_A_steps_sha256": "3283f8b0c61945fe76080dc899ca467d0af5dd796ee64a6516d8942df0d3438d",
+    "sealed_matching_activity_sha256": "6990019e328aa3834be68818cdfa9bbc84c6393427d4dfb586db27f8e7e6f78a"
+  },
+  "formal_claim_authorized": false,
+  "formal_training_authorized": false,
+  "initialization": {
+    "J1_projection_sha256": "83664f93724017b43a2861826141fc41074a0ae58729d170829f787395d1fc6e",
+    "checkpoint": "/root/autodl-tmp/borescope-new-seg-repro/weights/yolo11n-seg.pt",
+    "native_seed42_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+    "sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152",
+    "strategy": "fresh_COCO_per_arm"
+  },
+  "matching": {
+    "area_field": "native_polygon_area_divided_by_frame_area",
+    "area_ratio_max": 2.0,
+    "cells_ratio_max": 2.0,
+    "closed_permutation": true,
+    "different_group": true,
+    "no_fixed_points": true,
+    "objective": "maximum_non_diagonal_assignment_then_seeded_integer_cost",
+    "p3_buckets": [
+      1,
+      4
+    ],
+    "permutation_after_N_pooling": true,
+    "same_batch": true,
+    "same_class": true,
+    "same_repair_family": true,
+    "seed": 42,
+    "unique_N": true
+  },
+  "method": {
+    "A0": "synthetic_mechanism_reference_only",
+    "B": "excluded",
+    "C": "excluded",
+    "N_prefix": [
+      0,
+      16
+    ],
+    "bn_derivative": "R5_StatisticsGradient_unchanged",
+    "bn_mode": "replay_a_connected",
+    "bn_statistics": "whole_native_A_batch_and_spatial_biased_variance",
+    "checkpoint_prefix": false,
+    "empty_head_policy": "grad_None_skip_AdamW_and_EMA_head",
+    "head_ema_decay": "global_update_decay",
+    "mask_stride": 4,
+    "p3_layer": 16,
+    "p3_stride": 8,
+    "raw_pooling": "native_overlap_2x2_coverage_weighted_then_L2_eps1e-12",
+    "reduction": "mean_active_class_mean_retained_polygon",
+    "state_head": {
+      "bias": false,
+      "in_features": 64,
+      "initializer": "torch_Linear_default_uniform_nonzero_independent_CPU_generator",
+      "out_features": 1,
+      "seed_namespace": "exp18:state-head:v1:42"
+    },
+    "state_loss": "softplus(-(score_A-score_N))",
+    "state_temperature": 1.0,
+    "supcon_coefficient": 8.0,
+    "supcon_temperature": 0.1
+  },
+  "pretraining_status": "EXP18_FINAL_PRETRAINING_VALIDATION_HOLD",
+  "schedule": "tools.exp18.schedule.point",
+  "schema": "EXP18_FORMAL_H200_CONFIG_V1",
+  "seed": 42,
+  "source_manifest_sha256": "ffc953b875b31db5931c5248fbae406b251ed817a93de89dc2f865cb7b481504",
+  "storage": {
+    "cache_epochs": 2,
+    "capacity_evidence": {
+      "file": "results/exp18_gpu/3080ti_cold_restore_20261128/FORMAL_CAPACITY.json",
+      "sha256": "b793060c9b1717a8fe7e4ec88002dd05d370120ab5286685cbbdf8fb8fd94474"
+    },
+    "checkpoint_interval_epochs": 5,
+    "cold_restore_evidence": {
+      "file": "results/exp18_gpu/3080ti_cold_restore_20261128/COLD_VERIFICATION.json",
+      "sha256": "852d9345dfbfc955887681a8539b3ac7dd0c987cba23836a24f467b2ba8d22b7"
+    },
+    "formal_storage_gate": "HOLD",
+    "live_quota_evidence": {
+      "file": "results/exp18_gpu/3080ti_cold_restore_20261128/LIVE_STORAGE_AND_VAL.json",
+      "sha256": "3cd64492f57bde314e0e698c92ba5dab030c249b8e0a9e73d3a736e5840a6ad9"
+    },
+    "max_replay_updates_per_incident": 105,
+    "native_replay_updates_authorized": 0,
+    "paths_base": "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_h200_seed42",
+    "permanent_epochs": [
+      0,
+      100,
+      200
+    ],
+    "recovery_slots": 2,
+    "schema": "EXP18_STORAGE_V2"
+  },
+  "train": {
+    "accumulate": 1,
+    "amp": true,
+    "batch": 32,
+    "batches_per_epoch": 21,
+    "betas": [
+      0.937,
+      0.999
+    ],
+    "clip_global_norm": 10.0,
+    "cos_lr": false,
+    "drop_last": false,
+    "epochs": 200,
+    "eps": 1e-08,
+    "images": 668,
+    "imgsz": 640,
+    "instances": 1266,
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "nbs": 32,
+    "optimizer": "AdamW",
+    "precision": "torch.float16",
+    "tail": 28,
+    "updates": 4200,
+    "warmup_bias_lr": 0.1,
+    "warmup_iterations": 63,
+    "weight_decay": 0.0005,
+    "workers": 2
+  },
+  "training_entry": {
+    "formal_authorization": "NOT_GRANTED",
+    "formal_storage": "HOLD",
+    "native_V2_wiring": "NO_BOUND_END_TO_END_ENTRYPOINT",
+    "status": "BLOCKED"
+  }
+}

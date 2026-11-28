@@ -1,0 +1,32 @@
+{
+  "TEST": 0,
+  "VAL": 0,
+  "arm_order": [
+    "j1",
+    "a1_true",
+    "a1_shuffled"
+  ],
+  "file_sha256": {
+    "a1_shuffled": "abdf7c4e09db8f191dfda40955084fd078ec9298ec9e24e5e408a20ed4441410",
+    "a1_true": "ae5d3a46f69703ee14a5eee00c0ebeede59375e8ba61652f9b2ec9ecc053c404",
+    "j1": "584136a8937392febba0c1f6c29e62cfd06cad600b79ed1db59cd2f512e969ee",
+    "protocol": "8327fff8f91b606d3b9ec0c3255c3738a407ede6a77a4bf7cc3098f2f9e6695e",
+    "source": "e460f8252f0996be0bdc54c00aaa76119c965082538b7f2489f364c50dc8dc58"
+  },
+  "formal_claims": 0,
+  "formal_training_authorized": false,
+  "lambda_by_arm": {
+    "a1_shuffled": 10.198122024536133,
+    "a1_true": 10.198122024536133,
+    "j1": null
+  },
+  "pretraining_status": "EXP18_FINAL_PRETRAINING_VALIDATION_HOLD",
+  "source_manifest_sha256": "ffc953b875b31db5931c5248fbae406b251ed817a93de89dc2f865cb7b481504",
+  "status": "FORMAL_CONFIG_SHA_VERIFIED",
+  "training_entry": {
+    "formal_authorization": "NOT_GRANTED",
+    "formal_storage": "HOLD",
+    "native_V2_wiring": "NO_BOUND_END_TO_END_ENTRYPOINT",
+    "status": "BLOCKED"
+  }
+}

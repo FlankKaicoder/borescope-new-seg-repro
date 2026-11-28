@@ -1,0 +1,213 @@
+{
+  "TEST": 0,
+  "approval_sha256": "98d63054ae86ad7e2bea735d16c66edbdb10ad1f758e32d04adb72493468cf1a",
+  "checkpoint_kept_steps": [
+    0,
+    2,
+    3
+  ],
+  "checkpoint_largest_bytes": 46662707,
+  "checkpoint_retired_steps": [
+    1
+  ],
+  "checkpoint_total_published_bytes": 163460033,
+  "checkpoints": {
+    "0": {
+      "artifact_kind": "native_v2_cold_probe",
+      "bindings_sha256": "5c3b5fc999a4b61c94e95a65321096d96198d98a60b1f303d993b3af50974385",
+      "bytes": 23471912,
+      "file": "update_000000_r0.pt",
+      "global_update": 0,
+      "owner_id": "d8b3c13223e9406a8d36a6f51508cea2",
+      "revision": 0,
+      "schema": "EXP18_FULL_RECOVERY_V1",
+      "sha256": "3c326c346e21538365d8d1eb4e921f36be4b356e1d9231b0af0374d63ba935e4",
+      "state_sha256": "0e21d2386328b7a574b61b7d0ef3f44b83c71d82cb50edcaa6d81602252730d8"
+    },
+    "1": {
+      "artifact_kind": "native_v2_cold_probe",
+      "bindings_sha256": "5c3b5fc999a4b61c94e95a65321096d96198d98a60b1f303d993b3af50974385",
+      "bytes": 46662707,
+      "file": "update_000001_r0.pt",
+      "global_update": 1,
+      "owner_id": "954bc7e4d40748bf9a00a71868280cba",
+      "revision": 0,
+      "schema": "EXP18_FULL_RECOVERY_V1",
+      "sha256": "70271176db3761f8f0ee0f73e7323d84ac1040e1b32c627d813fe63fb985a2fa",
+      "state_sha256": "46696c2f113f9efe139046cc2acd885a7998c260bd9b98a48c8eb4ef375538e8"
+    },
+    "2": {
+      "artifact_kind": "native_v2_cold_probe",
+      "bindings_sha256": "5c3b5fc999a4b61c94e95a65321096d96198d98a60b1f303d993b3af50974385",
+      "bytes": 46662707,
+      "file": "update_000002_r0.pt",
+      "global_update": 2,
+      "owner_id": "4cafe50442f94a4bbe188c293625f901",
+      "revision": 0,
+      "schema": "EXP18_FULL_RECOVERY_V1",
+      "sha256": "ed23ee700cce67863625a2f06f71c0296140b607fdbe52249c14b0569c82f366",
+      "state_sha256": "ffe43dcc0d98286fa3cd6ad81bf560cecc22e301162b07d3a2613e183275c5e6"
+    },
+    "3": {
+      "artifact_kind": "native_v2_cold_probe",
+      "bindings_sha256": "5c3b5fc999a4b61c94e95a65321096d96198d98a60b1f303d993b3af50974385",
+      "bytes": 46662707,
+      "file": "update_000003_r0.pt",
+      "global_update": 3,
+      "owner_id": "3e489381534e47faafb7fd3a0c67c638",
+      "revision": 0,
+      "schema": "EXP18_FULL_RECOVERY_V1",
+      "sha256": "f4e73afd0ae570bff1c907c682fe14b2587486458b47279da547c04e93b072a7",
+      "state_sha256": "b78bebbbfe8ca7933deaf0825badbe51d5a90f447e9ad2e3b83029b02595f987"
+    }
+  },
+  "code_commit": "00254b6e85dbc063763383f9a1d191d258d9c6b0",
+  "counts": {
+    "A": 4,
+    "COCO_load": 3,
+    "EMA_clone": 3,
+    "EMA_update": 4,
+    "N": 3,
+    "TEST": 0,
+    "VAL": 0,
+    "checkpoint_readback": 4,
+    "checkpoint_restore": 2,
+    "checkpoint_save": 4,
+    "component_autograd": 0,
+    "cuda_init": 3,
+    "interrupt": 2,
+    "joint_backward": 4,
+    "model": 3,
+    "optimizer_update": 4,
+    "prepared_packet_load": 4,
+    "retire": 1,
+    "stride_forward": 3,
+    "train": 0
+  },
+  "elapsed_seconds": 72.15987308137119,
+  "evidence": {
+    "BINDINGS.json": "6901a045ec98eafba15a7301689621d446fbc881801375f8f14df01d0e44f96e",
+    "LIVE_STORAGE_AND_VAL.json": "3cd64492f57bde314e0e698c92ba5dab030c249b8e0a9e73d3a736e5840a6ad9",
+    "P1.log": "c4482de836b639c16bb2938c3fa7da86df01a33fd98ed3e759152a86ab35bbed",
+    "P1_EXIT.json": "b52efc70af8d34f0789c3c1666b070f6dcf220866268dc028fe1f9c386a1654e",
+    "P1_STEP_1.json": "1e42f1f54eddf98b45dd2e33b8ffd89f9a18cdb236a92d7b2833e90420aba431",
+    "P1_STEP_2.json": "33f0caf53fc28873e5c47a75f6575ffb8eaf9417e9b96895ea3285e194f6b22d",
+    "P1_STEP_3.json": "ae50cb76516db16c949514656f89f85e6b6a4ffaa86dde1cec3d68514a6a8163",
+    "P1_STOP.json": "fc738ec8fd21814a5818fd050d47e7814b3863f8d1cd1d50ccd1c1e72eb2f904",
+    "P2.log": "89a035fd42928e9154d590dac7d240d32369a9fe223ee8c402f17e15434c06e1",
+    "P2_EXIT.json": "bab45f2928300e0bb9a6784dc98bb784e4b12b61cf0f1fe25a136d243cd144b3",
+    "P2_RESTORE.json": "c7b5d5a819dc0f694af99abf4dcbfc5e8c0f61d3ddc6e2941fdbdda5eda436b1",
+    "P2_STEP_3.json": "ae50cb76516db16c949514656f89f85e6b6a4ffaa86dde1cec3d68514a6a8163",
+    "P2_STOP.json": "6eeb8b34523f9e7de2fda7dd633489fdb5ac2444ee7bc17e7ae88197ca136f32",
+    "P3.log": "3c60a2331e7bb941f3b3ce684f61e528e8d23ea91c8ee6b1a63935d2b8ac18f0",
+    "P3_EXIT.json": "bbbffe3bf1dea311bf61bb139b8a6c404d75efd50a2a91f0717d6dc390474711",
+    "P3_RESTORE.json": "1a20ca7fd16c71f581ab498f0f27706fbeb2cb79eb0216423e6d8e5b0341b35a",
+    "PROCESS_EXIT.json": "ec41d065cad553525883a4978df98962ca0d4daddf6608b180a546cc36a7255c",
+    "RESULT.json": "a92e54973b07714e4f5c9c3fbe8d34d828b538d8109114316684a1e47b9723d3",
+    "RUN_CLAIM.json": "d2767d73753ee7323fb85eb86d2d4306a6f38182e601799717fc74b9c6a1e8c8",
+    "attempts.jsonl": "ee6306a15e9be726bdf4b7d17b40e0fa415ce4568abdeb47bdfb8d27e8fe1765",
+    "checkpoints/0dab7b0f32354eb1867a22658fd405f9/owner.json": "77b1f09a113c4fc8cd714f03748dc208e137ede5b8582d680e85e120476c0efd",
+    "checkpoints/0dab7b0f32354eb1867a22658fd405f9/update_000000_r0.commit.json": "ebcba7f8a028e0b6815bc46175e019b8d1c692f52bc4e31c9fe84547fcb6bed8",
+    "checkpoints/1ee122796b504698966f0bb807e0d7c9/owner.json": "84a852948fea310f5be5c5025e60e6827072600f8dd70079cea5a29016479095",
+    "checkpoints/1ee122796b504698966f0bb807e0d7c9/update_000002_r0.commit.json": "4a28dcd7e3591418905d9afd33d83f00d290d5e3a9b79a9447fd008b33f22af0",
+    "checkpoints/2e7d6897497941f5a87aca4d1a5c1c9a/owner.json": "d32b30c077ed5c9451706c8d31847059e97bdc9acd5ed0f4f8ace264ef169efe",
+    "checkpoints/2e7d6897497941f5a87aca4d1a5c1c9a/update_000001_r0.commit.json": "d531753f6adcd9a783c6aa6b177c658a5e029686d3de66c2a80ccae3b5bc3184",
+    "checkpoints/5c2ea2f8600c43a39f8c0c62bbe1feeb/owner.json": "aafeff5cb0dce4e328f4d7ad4acb29e43c3bc2a209542c8b35d8c55e23fac8d4",
+    "checkpoints/5c2ea2f8600c43a39f8c0c62bbe1feeb/update_000003_r0.commit.json": "daafc0672a888a0042168efc4ab54fe41a60cf8ddbefc4471b4773226d73a007",
+    "journal.jsonl": "1af2ea33b312aecd110c12218de9d674cdd325c7d29a729e943c5723287a3757",
+    "memory.jsonl": "6a5deb53f3ca31f9bf992ffadd759287b567af654c9768179fdef77210ded3c3",
+    "v2_cold_restore.log": "70e59729847782839a9830b1698a5a54c9df593561192013e483d5de4530e0e0"
+  },
+  "formal_VAL": 0,
+  "historical_metrics_and_domains_exact": true,
+  "memory": {
+    "min_allocator_headroom": 4661968896,
+    "min_sampled_free": 4257218560,
+    "peak_allocated": 7145896448,
+    "peak_reserved": 7828668416
+  },
+  "memory_by_phase": {
+    "P1": {
+      "min_allocator_headroom": 4661968896,
+      "min_sampled_free": 4257218560,
+      "peak_allocated": 7145896448,
+      "peak_reserved": 7828668416
+    },
+    "P2": {
+      "min_allocator_headroom": 6113198080,
+      "min_sampled_free": 5710544896,
+      "peak_allocated": 6119523840,
+      "peak_reserved": 6377439232
+    },
+    "P3": {
+      "min_allocator_headroom": 12415139840,
+      "min_sampled_free": 12100567040,
+      "peak_allocated": 60118016,
+      "peak_reserved": 75497472
+    }
+  },
+  "phase_counts": {
+    "P1": {
+      "A": 3,
+      "COCO_load": 1,
+      "EMA_clone": 1,
+      "EMA_update": 3,
+      "N": 2,
+      "checkpoint_readback": 3,
+      "checkpoint_save": 3,
+      "cuda_init": 1,
+      "interrupt": 1,
+      "joint_backward": 3,
+      "model": 1,
+      "optimizer_update": 3,
+      "prepared_packet_load": 3,
+      "stride_forward": 1
+    },
+    "P2": {
+      "A": 1,
+      "COCO_load": 1,
+      "EMA_clone": 1,
+      "EMA_update": 1,
+      "N": 1,
+      "checkpoint_readback": 1,
+      "checkpoint_restore": 1,
+      "checkpoint_save": 1,
+      "cuda_init": 1,
+      "interrupt": 1,
+      "joint_backward": 1,
+      "model": 1,
+      "optimizer_update": 1,
+      "prepared_packet_load": 1,
+      "stride_forward": 1
+    },
+    "P3": {
+      "COCO_load": 1,
+      "EMA_clone": 1,
+      "checkpoint_restore": 1,
+      "cuda_init": 1,
+      "model": 1,
+      "retire": 1,
+      "stride_forward": 1
+    }
+  },
+  "process": [
+    {
+      "phase": "P1",
+      "pid": 44357,
+      "returncode": -9
+    },
+    {
+      "phase": "P2",
+      "pid": 44704,
+      "returncode": -9
+    },
+    {
+      "phase": "P3",
+      "pid": 44929,
+      "returncode": 0
+    }
+  ],
+  "profile_sha256": "8e43f4c04ae1a461e8ce2de1db8f447199f43a203b1d2e1ec0e3ed87782ec95d",
+  "real_formal_claims": 0,
+  "status": "V2_COLD_RESTORE_GPU_PASS_PENDING_REVIEW"
+}
