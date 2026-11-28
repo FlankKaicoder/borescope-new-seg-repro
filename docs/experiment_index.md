@@ -1,5 +1,7 @@
 # Experiment index
 
+- **EXP18 A1-Shuffled V2 冷启动和双槽恢复 CPU 验收（2026-11-28）** — `V2_COLD_RESTORE_CPU_PASS_GPU_PENDING`。三份 TRAIN 包字节核验、两次 Linux SIGKILL、两次合成恢复及 HOLD 负例已验收。[证据](../results/exp18_cpu/cold_restore_v2_20261128/README.md)。
+
 - **EXP18 三臂 AMP 短程恢复（2026-11-28）** — `AMP_SHORT_RESTORE_PASS_PENDING_REVIEW`。12 次 AdamW 与 EMA 更新、3 次磁盘恢复，末步运行状态和指标一致。正式 λ=null，正式训练仍待授权。[报告和核验回执](../results/exp18_gpu/3080ti_short_restore_20261128/README.md)。
 
 - **EXP18 TRAIN-only AMP 共同 λ 标定（2026-11-28）** — `AMP_LAMBDA_CANDIDATE_PENDING_REVIEW`。四状态六批完成，共同区间约 [6.259581923, 13.532887071]，候选 10.198122024536133，正式 λ=null。[结果和账本](../results/exp18_gpu/3080ti_lambda_amp_20261128/README.md)。

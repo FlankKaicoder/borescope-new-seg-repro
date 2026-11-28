@@ -1,5 +1,7 @@
 # 当前交接：EXP18 3080 Ti 工程审查
 
+**A1-Shuffled V2 跨进程冷恢复探针通过 CPU 验收，等待独立 GPU 审查。** `V2_COLD_RESTORE_CPU_PASS_GPU_PENDING`。2064/2071/2079 三批 SHA 复验。实际两次 Linux SIGKILL、两次合成状态恢复、三步逻辑轨迹逐位一致，最终保留 G0 和 G2/G3。孤儿代与挂起退役均 HOLD。CUDA、真实更新、训练、VAL、TEST 为 0，正式 λ=null。[协议](exp18/EXP18_COLD_RESTORE_V2_PROTOCOL_DRAFT.md) · [验收与账本](../results/exp18_cpu/cold_restore_v2_20261128/README.md)。
+
 **三臂 AMP 短程更新、EMA、Checkpoint 恢复 PASS，等待独立审查。** `AMP_SHORT_RESTORE_PASS_PENDING_REVIEW`。三份 TRAIN 包复核 SHA 后执行 12 次临时更新，三臂各恢复第 2 步并重做末步，完整状态和逐步指标一致。两条 A1 的空配对批保持状态头、EMA 与 AdamW slot 不变。峰值 allocated/reserved 为 6.688/7.074 GiB。15 份临时状态全部回读并封存于服务器独立目录。正式 λ=null，训练、VAL、TEST 为 0，FP32 诊断继续暂停。[结果、预算与等待审查的范围](../results/exp18_gpu/3080ti_short_restore_20261128/README.md)。
 
 **TRAIN-only AMP 共同候选已封存，等待审查。** 四权重 × 六批全完成，24 A / 24 N / 72 VJP。共同区间约 [6.259581923, 13.532887071]，FP32 候选 10.198122024536133，离线独立复算一致。实际最低设备空闲 3.430 GiB，allocator 最小余量 3.807 GiB。参数更新、训练、VAL、TEST 为 0。正式 λ=null，FP32 诊断继续暂停。[结果、逐图证据与账本](../results/exp18_gpu/3080ti_lambda_amp_20261128/README.md)。

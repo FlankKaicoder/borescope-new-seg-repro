@@ -1,0 +1,145 @@
+{
+  "checkpoint_receipts": {
+    "0": {
+      "artifact_kind": "synthetic_cpu",
+      "bindings_sha256": "c73377c16ee3531e0fce3823730054c9de08fdad1651ed7c36fcca17bed87b14",
+      "bytes": 32597,
+      "file": "update_000000_r0.pt",
+      "global_update": 0,
+      "owner_id": "d54c741527ca49049087b085b1e90b7a",
+      "revision": 0,
+      "schema": "EXP18_FULL_RECOVERY_V1",
+      "sha256": "1294429456d1d09eb74f0f5071d3f4ac054b35ec6a81fd18d6302b80002e0452",
+      "state_sha256": "06faa1ca55c17fb42510c713507d7564a91b7f554c7ab4683159adab22950897"
+    },
+    "1": {
+      "artifact_kind": "synthetic_cpu",
+      "bindings_sha256": "c73377c16ee3531e0fce3823730054c9de08fdad1651ed7c36fcca17bed87b14",
+      "bytes": 46404,
+      "file": "update_000001_r0.pt",
+      "global_update": 1,
+      "owner_id": "d60e2a49b85945e6953be81c6dfd042b",
+      "revision": 0,
+      "schema": "EXP18_FULL_RECOVERY_V1",
+      "sha256": "de2a77b0b816554b9c82c669d167aec48b0f95b1aeb127647e8a14d1dbdaecda",
+      "state_sha256": "145e4daeb1e683639b2d222d516b407c7c6ca952e3f8ed66dd6b2eb174eb1720"
+    },
+    "2": {
+      "artifact_kind": "synthetic_cpu",
+      "bindings_sha256": "c73377c16ee3531e0fce3823730054c9de08fdad1651ed7c36fcca17bed87b14",
+      "bytes": 46404,
+      "file": "update_000002_r0.pt",
+      "global_update": 2,
+      "owner_id": "0ed537c7b8364f28a57cb977d445aa64",
+      "revision": 0,
+      "schema": "EXP18_FULL_RECOVERY_V1",
+      "sha256": "4595b96b859aa3a4294d8fb1018f1a18141419ece555c860e0c28d5f3e906a47",
+      "state_sha256": "721e61e76fa50027fa2a885da605de4595c74b0849b5efa78cefc112314b63a5"
+    },
+    "3": {
+      "artifact_kind": "synthetic_cpu",
+      "bindings_sha256": "c73377c16ee3531e0fce3823730054c9de08fdad1651ed7c36fcca17bed87b14",
+      "bytes": 46404,
+      "file": "update_000003_r0.pt",
+      "global_update": 3,
+      "owner_id": "c744e65e6a7b481c9a06803375491d8b",
+      "revision": 0,
+      "schema": "EXP18_FULL_RECOVERY_V1",
+      "sha256": "e6857293eb3258ea6b0f25a3a218f43611464122e31570d80a8a1bb1257de89a",
+      "state_sha256": "05df99f923ee2a12bd6ec0d994980688430c53e043dc9ee928eda354760d644f"
+    }
+  },
+  "events": {
+    "ATTEMPT_BEGIN": 4,
+    "CHECKPOINT_COMMIT": 4,
+    "RECOVERY_BEGIN": 2,
+    "RECOVERY_COMPLETE": 2,
+    "RETIRE_BEGIN": 1,
+    "RETIRE_COMMIT": 1,
+    "RUN_BEGIN": 1,
+    "SEGMENT_ABANDONED": 1,
+    "UPDATE_EXECUTED": 4
+  },
+  "formal_training_authorized": false,
+  "journal": {
+    "bytes": 24249,
+    "rows": 20,
+    "sha256": "a2a4f62141fe9df32cab75321f3ee668a065fbf2add1245a4f6fc1b4907d0247"
+  },
+  "lambda_state": null,
+  "phase_reservations": {
+    "P1": {
+      "A": 3,
+      "COCO_load": 1,
+      "EMA_clone": 1,
+      "EMA_update": 3,
+      "N": 2,
+      "checkpoint_readback": 3,
+      "checkpoint_save": 3,
+      "cuda_init": 1,
+      "interrupt": 1,
+      "joint_backward": 3,
+      "model": 1,
+      "optimizer_update": 3,
+      "prepared_packet_load": 3,
+      "stride_forward": 1
+    },
+    "P2": {
+      "A": 1,
+      "COCO_load": 1,
+      "EMA_clone": 1,
+      "EMA_update": 1,
+      "N": 1,
+      "checkpoint_readback": 1,
+      "checkpoint_restore": 1,
+      "checkpoint_save": 1,
+      "cuda_init": 1,
+      "interrupt": 1,
+      "joint_backward": 1,
+      "model": 1,
+      "optimizer_update": 1,
+      "prepared_packet_load": 1,
+      "stride_forward": 1
+    },
+    "P3": {
+      "COCO_load": 1,
+      "EMA_clone": 1,
+      "checkpoint_restore": 1,
+      "cuda_init": 1,
+      "model": 1,
+      "retire": 1,
+      "stride_forward": 1
+    }
+  },
+  "process": [
+    {
+      "phase": "P1",
+      "pid": 43821,
+      "returncode": -9
+    },
+    {
+      "phase": "P2",
+      "pid": 43823,
+      "returncode": -9
+    },
+    {
+      "phase": "P3",
+      "pid": 43827,
+      "returncode": 0
+    }
+  ],
+  "replay_sha256": "bde7f27539571487e5ef67bc74e6599cb3bb601a8ddafe03d2fe7a1de497408f",
+  "restored_steps": [
+    2,
+    3
+  ],
+  "retired": [
+    1
+  ],
+  "rolling": [
+    2,
+    3
+  ],
+  "scope": "synthetic_cpu",
+  "status": "V2_COLD_RESTORE_CPU_PASS"
+}

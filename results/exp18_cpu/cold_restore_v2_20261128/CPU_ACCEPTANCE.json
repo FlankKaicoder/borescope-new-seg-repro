@@ -1,0 +1,40 @@
+{
+  "HOLD": {
+    "orphan": "Uncommitted or missing checkpoint generation; preserve evidence and HOLD",
+    "pending_retire": "Interrupted VAL, retirement or restore; preserve evidence and HOLD"
+  },
+  "TRAIN_bytes_sha256": "af3f56431e5624eba85ff2efcb58610ebe52fc1d38b45257cb56f331c94a3dc8",
+  "checkpoint_restores": [
+    2,
+    3
+  ],
+  "code_commit": "7f407cbf21a98d2f6040e9549cbaced6d94ffe1d",
+  "cpu_execution_scope": "Linux real process/fsync/flock and synthetic CPU state only",
+  "formal_training_authorized": false,
+  "gpu_probe_authorized": false,
+  "lambda_state": null,
+  "linux_tests_passed": 33,
+  "logical_updates": 3,
+  "previous_short_verification_sha256": "f8ce634a5465e2c4d6963dfc9c8eb025ce603abd7918eae5237c210388401130",
+  "profile_sha256": "8e43f4c04ae1a461e8ce2de1db8f447199f43a203b1d2e1ec0e3ed87782ec95d",
+  "real_calls": {
+    "CUDA": 0,
+    "TEST": 0,
+    "TRAIN_tensor_loads": 0,
+    "VAL": 0,
+    "formal_train": 0,
+    "models": 0,
+    "optimizer_updates": 0
+  },
+  "roll_kept": [
+    2,
+    3
+  ],
+  "roll_retired": [
+    1
+  ],
+  "status": "V2_COLD_RESTORE_CPU_PASS_GPU_PENDING",
+  "synthetic_optimizer_updates": 4,
+  "test_results_sha256": "4935542cc985c4e77dc3e7ba01c15a5fea4d42f1a3a53b689c076b41cc919f46",
+  "windows_v2_tests_passed": 5
+}

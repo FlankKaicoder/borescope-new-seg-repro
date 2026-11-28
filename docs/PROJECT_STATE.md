@@ -2,6 +2,8 @@
 
 ## EXP18 RTX 3080 Ti 工程审查（2026-11-28）
 
+`V2_COLD_RESTORE_CPU_PASS_GPU_PENDING`。A1-Shuffled 冷恢复探针完成 CPU 验收。三份 TRAIN 包原位验签，三个独立 Linux 进程验证两次 SIGKILL、G2 重放与 G3 恢复、只退役 G1。孤儿代、挂起退役与断裂 Journal 均在构造前拒绝。真实 GPU 执行待独立许可，正式 λ=null，正式训练、VAL、TEST 为 0。[验收证据](../results/exp18_cpu/cold_restore_v2_20261128/README.md)。
+
 三臂 AMP 短程 AdamW、EMA 与 Checkpoint 恢复通过，`AMP_SHORT_RESTORE_PASS_PENDING_REVIEW`。三臂均从第 2 步磁盘状态恢复并重做第 3 步，恢复点和末步完整状态哈希一致。共 12 A / 6 N / 12 联合反向 / 12 AdamW / 12 EMA / 3 恢复。最低设备空闲 4.182 GiB、allocator 余量 4.559 GiB。候选 λ=10.198122024536133 仅用于两条临时 A1 路径。正式 λ=null，正式训练、VAL、TEST 为 0，FP32 诊断暂停。跨进程和 V2 故障恢复仍待验证。[报告和封存账本](../results/exp18_gpu/3080ti_short_restore_20261128/README.md)。
 
 TRAIN-only AMP 共同 λ 标定完成，`AMP_LAMBDA_CANDIDATE_PENDING_REVIEW`。24 A / 24 N / 72 VJP 全部完成，独立复算区间约 [6.259581923, 13.532887071]，共同候选 10.198122024536133。余量门槛通过，更新、训练、VAL、TEST 均 0。正式 λ=null，FP32 诊断暂停并维持 HOLD。[结果和调用回执](../results/exp18_gpu/3080ti_lambda_amp_20261128/README.md)。

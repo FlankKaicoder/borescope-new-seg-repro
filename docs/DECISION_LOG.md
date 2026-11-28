@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-V2-COLD-RESTORE — 冷启动与双槽探针 CPU 验收
+
+固定 A1-Shuffled、步 2064/2071/2079、两处进程中断，真实 CPU Linux 持久化与合成状态通过， V2 轮换只退役 G1。未来真实 GPU 工程预算为 4 A、3 N、4 联合反向与更新、2 次恢复，正式 λ=null，等待独立审查。[验收](../results/exp18_cpu/cold_restore_v2_20261128/README.md)。
+
 ## EXP18-AMP-SHORT-RESTORE — 三臂短程恢复通过
 
 用户独立授权候选 λ=10.198122024536133 的短程临时路径。采用封存步 2064、2071、2079，连续三步后从第 2 步恢复并重做末步，按原预算限制为 12 次更新。三臂完整状态哈希一致，触发 HOLD 的条件均未出现。范围为同进程单步重放，跨进程冷恢复、真实 V2 槽位与 Journal 故障恢复、正式存储容量待审。正式 λ=null，训练、VAL、TEST 均为 0。[证据与范围](../results/exp18_gpu/3080ti_short_restore_20261128/README.md)。

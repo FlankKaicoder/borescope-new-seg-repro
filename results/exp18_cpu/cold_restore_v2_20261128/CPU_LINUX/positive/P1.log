@@ -1,0 +1,90 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/autodl-tmp/exp18_v2_cold_cpu_tgqmal6v/tools/exp18/tests/test_amp_cold_restore.py", line 197, in <module>
+    child(Path(sys.argv[2]), sys.argv[3])
+  File "/root/autodl-tmp/exp18_v2_cold_cpu_tgqmal6v/tools/exp18/tests/test_amp_cold_restore.py", line 82, in child
+    run_phase(root, phase, bindings, lambda budget: synthetic_setup(phase, bindings, budget),
+  File "/root/autodl-tmp/exp18_v2_cold_cpu_tgqmal6v/tools/exp18/amp_cold_restore.py", line 124, in run_phase
+    with setup(budget) as (adapter, load_packet, pulse, compare_historical):
+  File "/root/miniconda3/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp18_v2_cold_cpu_tgqmal6v/tools/exp18/tests/test_amp_cold_restore.py", line 61, in synthetic_setup
+    engine, _, scaler = make(seed={"P1": 42, "P2": 192, "P3": 297}[phase])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp18_v2_cold_cpu_tgqmal6v/tools/exp18/tests/test_recovery.py", line 52, in make
+    optimizer, names = build_adamw(model)
+                       ^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp18_v2_cold_cpu_tgqmal6v/tools/exp18/optimizer.py", line 39, in build_adamw
+    optimizer = torch.optim.AdamW(groups, lr=lr, betas=(.937, .999), eps=1e-8, amsgrad=False)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/optim/adamw.py", line 37, in __init__
+    super().__init__(
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/optim/adam.py", line 101, in __init__
+    super().__init__(params, defaults)
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/optim/optimizer.py", line 400, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_compile.py", line 46, in inner
+    import torch._dynamo
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_dynamo/__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 53, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 58, in <module>
+    from . import (
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_dynamo/trace_rules.py", line 56, in <module>
+    from .variables import (
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_dynamo/variables/__init__.py", line 19, in <module>
+    from .base import VariableTracker
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_dynamo/variables/base.py", line 642, in <module>
+    from . import builder
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_dynamo/variables/builder.py", line 93, in <module>
+    from ..side_effects import SideEffects
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_dynamo/side_effects.py", line 44, in <module>
+    from .codegen import PyCodegen
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_dynamo/codegen.py", line 43, in <module>
+    from .variables.functions import (
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 81, in <module>
+    from torch.distributed.fsdp._fully_shard import _fsdp_param_group
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/fsdp/__init__.py", line 1, in <module>
+    from ._flat_param import FlatParameter as FlatParameter
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/fsdp/_flat_param.py", line 33, in <module>
+    from ._fsdp_extensions import (
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/fsdp/_fsdp_extensions.py", line 6, in <module>
+    from torch.distributed._shard.sharded_tensor.api import ShardedTensor
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/_shard/__init__.py", line 1, in <module>
+    from .api import _shard_tensor, load_with_process_group, shard_module, shard_parameter
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/_shard/api.py", line 9, in <module>
+    from torch.distributed._shard.sharded_tensor import ShardedTensor
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/_shard/sharded_tensor/__init__.py", line 8, in <module>
+    from .api import (
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/_shard/sharded_tensor/api.py", line 32, in <module>
+    from .reshard import reshard_local_shard, reshuffle_local_shard
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/_shard/sharded_tensor/reshard.py", line 13, in <module>
+    from torch.distributed.nn.functional import all_to_all, all_to_all_single
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/nn/__init__.py", line 7, in <module>
+    from .api.remote_module import RemoteModule
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/nn/api/remote_module.py", line 15, in <module>
+    from torch.distributed.nn.jit import instantiator
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/nn/jit/instantiator.py", line 21, in <module>
+    _TEMP_DIR = tempfile.TemporaryDirectory()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/tempfile.py", line 882, in __init__
+    self.name = mkdtemp(suffix, prefix, dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/tempfile.py", line 373, in mkdtemp
+    prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+    dir = gettempdir()
+          ^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/tempfile.py", line 315, in gettempdir
+    return _os.fsdecode(_gettempdir())
+                        ^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/tempfile.py", line 308, in _gettempdir
+    tempdir = _get_default_tempdir()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+    raise FileNotFoundError(_errno.ENOENT,
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/root/autodl-tmp/exp18_v2_cold_cpu_tgqmal6v', '/tmp', '/var/tmp', '/usr/tmp', '/root/autodl-tmp/exp18_v2_cold_cpu_tgqmal6v']

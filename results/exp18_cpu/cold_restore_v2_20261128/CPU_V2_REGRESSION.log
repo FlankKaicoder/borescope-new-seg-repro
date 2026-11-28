@@ -1,0 +1,11 @@
+test_profile_and_single_writer (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_profile_and_single_writer) ... ok
+test_fsync_failure_keeps_old_checkpoint_and_orphan (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_fsync_failure_keeps_old_checkpoint_and_orphan) ... ok
+test_orphan_and_truncated_journal_hold (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_orphan_and_truncated_journal_hold) ... ok
+test_repeat_skip_budget_and_chain_rejected (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_repeat_skip_budget_and_chain_rejected) ... ok
+test_interrupted_val_and_nonfinite_do_not_publish_a_false_commit (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_interrupted_val_and_nonfinite_do_not_publish_a_false_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 18.250s
+
+OK
+Torch=2.8.0+cpu CUDA_initialized=False

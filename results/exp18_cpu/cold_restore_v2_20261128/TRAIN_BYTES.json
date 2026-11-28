@@ -1,0 +1,81 @@
+{
+  "CPU_only_bytes": true,
+  "CUDA_initializations": 0,
+  "TEST": 0,
+  "VAL": 0,
+  "checkout": "/root/autodl-tmp/borescope-exp18-3080ti-short-restore",
+  "code_commit": "6d7addcd2c03d29f876198d4414ffec3b7809e37",
+  "manifest": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+    "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  },
+  "packets": [
+    {
+      "A": 32,
+      "N": 9,
+      "N_replay_sha256": "f09130300a1166ed7aee98e5c7536018ef1d26f45530148bfb63816d7b37795a",
+      "S": 12,
+      "historical_R5_A": {
+        "bytes": 45120725,
+        "kind": "R5_CACHE",
+        "member": "root/autodl-tmp/exp17_j2_repaired_seed42/epoch_cache/epoch_098/batch_005.pt",
+        "sha256": "689911cd19fb15ada97ba478f7d278003bf73d8eb275e1b067ffe9a55fb43ec0"
+      },
+      "matching_sha256": "8440a4e46c0c2d14f0daf97e9a3746c1a9fc16c52e25399f0b6340eb05b8373f",
+      "native_sha256": "a060f6efc784f5895c586b4797f0fd128de0161d5ecfb8b57cc219ab66e8acd1",
+      "packet": {
+        "bytes": 89652813,
+        "file": "step_2064.pt",
+        "sha256": "073f42f56c179d869b95668c6f23fc391fcb4babc8573d0f7040d7337cc83a3b",
+        "source_record_sha256": "b95f7338c92fff5738da00b770ee8cfcc24fe4cefcdb5c1919396ceaaa871a40",
+        "step": 2064
+      }
+    },
+    {
+      "A": 32,
+      "N": 0,
+      "N_replay_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "S": 0,
+      "historical_R5_A": {
+        "bytes": 44920021,
+        "kind": "R5_CACHE",
+        "member": "root/autodl-tmp/exp17_j2_repaired_seed42/epoch_cache/epoch_098/batch_012.pt",
+        "sha256": "825d0a538edd27fe1b0f33f2be248f18784ef1952dc493097e2b05daeb8521fe"
+      },
+      "matching_sha256": "fa177a534e85998d09dceb1712240772781a5dda59ae9df14b658856eeecb157",
+      "native_sha256": "8f9802b341eb66dd870268189883bbabf962d6d64594a2216f2d3fd144dd923d",
+      "packet": {
+        "bytes": 44968917,
+        "file": "step_2071.pt",
+        "sha256": "841a3bfafefb1f3492439611004b156913738d7566c89d51b81159034dee7353",
+        "source_record_sha256": "eb7a13f40dac9f08fb54c11a116d24eb1fee6490dc4281ae7c9d6704d73383ed",
+        "step": 2071
+      }
+    },
+    {
+      "A": 28,
+      "N": 6,
+      "N_replay_sha256": "d7e011d9a703d65bfe32293b1a6847506a02f65e99d394a19de265da018827d0",
+      "S": 6,
+      "historical_R5_A": {
+        "bytes": 39460181,
+        "kind": "R5_CACHE",
+        "member": "root/autodl-tmp/exp17_j2_repaired_seed42/epoch_cache/epoch_098/batch_020.pt",
+        "sha256": "ebe34bc39805f29c1e6c4c3e276e1822f118f26ebc7e84e33e8d3bc57d32b2b2"
+      },
+      "matching_sha256": "0983711482bf1d9f917d4b398d3c0ace9c10ecd625961c76f10d634fbcd10322",
+      "native_sha256": "d0b7ca22f361fe9f1a9760ca68b31858b4c3f921d8a99759176342a7f0b5b454",
+      "packet": {
+        "bytes": 69155853,
+        "file": "step_2079.pt",
+        "sha256": "97acc5a38bcfaa3fe2c336c12f55d42e7c20bfc8aaf0e227a6ab45bfed067c85",
+        "source_record_sha256": "84023c1927e76cc5e1035f9de9a8344d196d5fefeb99f71a6750c5fb5b4160f7",
+        "step": 2079
+      }
+    }
+  ],
+  "real_tensor_loads": 0,
+  "short_profile_sha256": "0d582ab0c8c6a05da80bfd07eb25fb4642fecebce854f11392077887c1b05dfd",
+  "short_verification_sha256": "f8ce634a5465e2c4d6963dfc9c8eb025ce603abd7918eae5237c210388401130",
+  "status": "COLD_RESTORE_TRAIN_BYTES_PASS"
+}
