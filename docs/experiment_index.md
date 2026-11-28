@@ -1,5 +1,7 @@
 # Experiment index
 
+- **EXP18 AMP 数值稳定性综合审查（2026-11-28）** — 只读证据。Smoke 保留 PASS，FP32 GPU 诊断暂停且维持 HOLD，正式训练与现行 λ 标定建议 HOLD。[综合审查报告](exp18/EXP18_AMP_NUMERICAL_STABILITY_REVIEW.md)。
+
 - **EXP18 J1 step 2071 固定完整监督（2026-11-28）** — `FP32_NUMERICAL_HOLD`。FP32 loss 与梯度复现，显存余量低于 1 GiB 后停止。AMP 未执行，连续 TAL 目标贡献待判断。[取证与调用账本](../results/exp18_gpu/3080ti_fixed_targets_2071_20261128/README.md)。
 
 - **EXP18 J1 step 2071 固定 TAL（2026-11-28）** — `FP32_NUMERICAL_HOLD`。共享 FP32 离散分配使 YOLO 全域相对 L2 从 13.3848% 降到 8.9770%，Backbone 改善最大，残差超过 5%。[对照结果和调用账本](../results/exp18_gpu/3080ti_fixed_tal_2071_20261128/README.md)。

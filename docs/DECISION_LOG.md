@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-AMP-NUMERICAL-REVIEW — 暂停 FP32 GPU 排查
+
+用户要求仅审查封存证据。保留 AMP Smoke `AMP_FEASIBILITY_PASS` 及 FP32 `FP32_NUMERICAL_HOLD`。按现行草案共同 λ 与正式训练均建议 HOLD。可以单独评审按拟训练精度进行的 TRAIN-only AMP 共同 λ 候选标定。本轮零模型和 GPU 调用，判据及授权均沿用既有记录。[综合审查](exp18/EXP18_AMP_NUMERICAL_STABILITY_REVIEW.md)。
+
 ## EXP18-FP32-J1-2071-FIXED-TARGETS — 完整监督对照在显存检查停止
 
 仅在封存 J1 step 2071 的固定锚点上恢复 FP32 连续分数和回归目标。分类 BCE 入口的 dtype 行为和 DFL 目标等值通过定向 CPU 测试。GPU 上 FP32 loss 与梯度复现，但设备最低采样空闲 0.150 GiB 和 allocator 余量 0.518 GiB 均低于 1 GiB，停止 AMP。固定完整监督的梯度差和连续 TAL 贡献均未测得，5% 与 0.99 判据仍冻结。[实测与审计](../results/exp18_gpu/3080ti_fixed_targets_2071_20261128/README.md)。
