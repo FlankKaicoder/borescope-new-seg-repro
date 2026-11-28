@@ -1,5 +1,7 @@
 # Experiment index
 
+- **EXP18 TRAIN-only AMP 共同 λ 工程（2026-11-28）** — 36 项 CPU 测试通过，真实批次准备和候选标定待许可，正式 λ=null。[交接和证据](exp18/EXP18_AMP_LAMBDA_HANDOFF.md)。
+
 - **EXP18 AMP 数值稳定性综合审查（2026-11-28）** — 只读证据。Smoke 保留 PASS，FP32 GPU 诊断暂停且维持 HOLD，正式训练与现行 λ 标定建议 HOLD。[综合审查报告](exp18/EXP18_AMP_NUMERICAL_STABILITY_REVIEW.md)。
 
 - **EXP18 J1 step 2071 固定完整监督（2026-11-28）** — `FP32_NUMERICAL_HOLD`。FP32 loss 与梯度复现，显存余量低于 1 GiB 后停止。AMP 未执行，连续 TAL 目标贡献待判断。[取证与调用账本](../results/exp18_gpu/3080ti_fixed_targets_2071_20261128/README.md)。

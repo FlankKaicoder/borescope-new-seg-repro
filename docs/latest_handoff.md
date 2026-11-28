@@ -1,5 +1,7 @@
 # 当前交接：EXP18 3080 Ti 工程审查
 
+**TRAIN-only AMP 共同 λ 工程已通过 CPU 验收。** 固定六批、四权重，已实现共享图、候选求解、分阶段许可证、调用/显存账本和离线复算。36 项测试通过，真实批次准备、标定、模型、GPU、更新、训练、VAL、TEST 均 0。λ=null，FP32 GPU 诊断暂停，等待独立批次准备许可。[交接](exp18/EXP18_AMP_LAMBDA_HANDOFF.md)。
+
 **AMP 稳定性综合审查完成，FP32 GPU 诊断暂停。** 固定用例 AMP 可行性保留 PASS。FP32 一致性仍 HOLD，固定离散 TAL 后的 8.9770% 残差仍待解释。正式 H200 与现行 FP32 共同 λ 标定建议 HOLD。下一步仅等待独立审查是否接受另拟的 TRAIN-only AMP 候选标定路径。当前 λ=null，本轮实际 GPU、模型、更新、标定、训练、VAL、TEST 均 0。[审查报告](exp18/EXP18_AMP_NUMERICAL_STABILITY_REVIEW.md)。
 
 **J1 step 2071 固定完整监督诊断止于 FP32，维持 `FP32_NUMERICAL_HOLD`。** FP32 YOLO loss 492.931427、连续分数摘要、梯度字节均复现。设备最低采样空闲 0.150 GiB、allocator 余量 0.518 GiB，低于 1 GiB。AMP 未启动，8.9770% 残差中连续 TAL 目标的贡献尚未测得。实际一次 A、一次 FP32 TAL 连续目标恢复、一次组件 VJP，N、更新、λ 标定、训练、VAL、TEST 均 0。按授权停止，等待独立审查。[报告、账本和 HOLD 审计](../results/exp18_gpu/3080ti_fixed_targets_2071_20261128/README.md)。

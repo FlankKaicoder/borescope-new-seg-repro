@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-AMP-LAMBDA — TRAIN-only 共同候选工程验收
+
+按原草案六批、四权重和比例约束实现独立 AMP 入口。两臂在同一 A/N 图上取组件梯度，使用两个独立执行许可。36 项 CPU 测试通过。实际准备和标定待授权，λ=null，FP32 GPU 诊断暂停并保留历史 HOLD。[交接](exp18/EXP18_AMP_LAMBDA_HANDOFF.md)。
+
 ## EXP18-AMP-NUMERICAL-REVIEW — 暂停 FP32 GPU 排查
 
 用户要求仅审查封存证据。保留 AMP Smoke `AMP_FEASIBILITY_PASS` 及 FP32 `FP32_NUMERICAL_HOLD`。按现行草案共同 λ 与正式训练均建议 HOLD。可以单独评审按拟训练精度进行的 TRAIN-only AMP 共同 λ 候选标定。本轮零模型和 GPU 调用，判据及授权均沿用既有记录。[综合审查](exp18/EXP18_AMP_NUMERICAL_STABILITY_REVIEW.md)。

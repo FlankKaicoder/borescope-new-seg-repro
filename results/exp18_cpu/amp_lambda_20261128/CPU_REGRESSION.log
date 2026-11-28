@@ -1,0 +1,45 @@
+test_candidate_is_shared_and_fresh_caps_upper_bound (tools.exp18.tests.test_amp_lambda.LambdaTests.test_candidate_is_shared_and_fresh_caps_upper_bound) ... ok
+test_composite_packets_keep_two_original_and_four_new (tools.exp18.tests.test_amp_lambda.LambdaTests.test_composite_packets_keep_two_original_and_four_new) ... ok
+test_domains_ignore_projection_and_head_in_ratio (tools.exp18.tests.test_amp_lambda.LambdaTests.test_domains_ignore_projection_and_head_in_ratio) ... ok
+test_frozen_profiles_and_unauthorized_operations (tools.exp18.tests.test_amp_lambda.LambdaTests.test_frozen_profiles_and_unauthorized_operations) ... ok
+test_offline_audit_recomputes_all_cases_and_rejects_changed_evidence (tools.exp18.tests.test_amp_lambda.LambdaTests.test_offline_audit_recomputes_all_cases_and_rejects_changed_evidence) ... ok
+test_real_interval_can_contain_no_binary32_value (tools.exp18.tests.test_amp_lambda.LambdaTests.test_real_interval_can_contain_no_binary32_value) ... ok
+test_shared_graph_matches_single_arm_and_three_vjps (tools.exp18.tests.test_amp_lambda.LambdaTests.test_shared_graph_matches_single_arm_and_three_vjps) ... ok
+test_zeros_nonfinite_and_no_intersection (tools.exp18.tests.test_amp_lambda.LambdaTests.test_zeros_nonfinite_and_no_intersection) ... ok
+test_allocated_peak_and_nvml_both_constrain_margin (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_allocated_peak_and_nvml_both_constrain_margin) ... ok
+test_amp_tempdir_survives_the_write_and_delete_guard (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_amp_tempdir_survives_the_write_and_delete_guard) ... ok
+test_budget_stops_before_extra_use (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_budget_stops_before_extra_use) ... ok
+test_exact_cases_and_call_schedule (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_exact_cases_and_call_schedule) ... ok
+test_formal_v2_not_enabled_by_the_scientific_draft (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_formal_v2_not_enabled_by_the_scientific_draft) ... ok
+test_no_permit_fails_before_frameworks_or_output (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_no_permit_fails_before_frameworks_or_output) ... ok
+test_packet_evidence_and_identity_bound (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_packet_evidence_and_identity_bound) ... ok
+test_stage_and_quota_cannot_be_swapped (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_stage_and_quota_cannot_be_swapped) ... ok
+test_train_only_guard_blocks_heldout_before_open (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_train_only_guard_blocks_heldout_before_open) ... ok
+test_a0_invariant_and_a1_sensitive_with_fixed_marginals (tools.exp18.tests.test_model.ModelTests.test_a0_invariant_and_a1_sensitive_with_fixed_marginals) ... /root/autodl-tmp/exp18_amp_lambda_cpu_23fjsjx3/tools/exp18/tests/test_model.py:69: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  self.assertAlmostEqual(float(a0_loss(head, a, n, weights)), float(a0_loss(head, a, n.flip(0), weights)), places=14)
+ok
+test_a1_zero_head_first_gradient_is_invariant (tools.exp18.tests.test_model.ModelTests.test_a1_zero_head_first_gradient_is_invariant) ... ok
+test_j1_has_no_state_head_and_no_n_traversal (tools.exp18.tests.test_model.ModelTests.test_j1_has_no_state_head_and_no_n_traversal) ... ok
+test_joint_n_gradient_buffers_empty_and_native_view (tools.exp18.tests.test_model.ModelTests.test_joint_n_gradient_buffers_empty_and_native_view) ... ok
+test_own_roi_pooling_precedes_permutation (tools.exp18.tests.test_model.ModelTests.test_own_roi_pooling_precedes_permutation) ... ok
+test_state_head_rng_bias_and_shared_initialization (tools.exp18.tests.test_model.ModelTests.test_state_head_rng_bias_and_shared_initialization) ... ok
+test_auxiliary_cpu_stochastic_operation_is_detected_without_rng_restore (tools.exp18.tests.test_bn.BatchNormTests.test_auxiliary_cpu_stochastic_operation_is_detected_without_rng_restore) ... ok
+test_detached_statistics_refused_by_connected_route (tools.exp18.tests.test_bn.BatchNormTests.test_detached_statistics_refused_by_connected_route) ... ok
+test_exception_restores_bn_method_flags_and_buffers (tools.exp18.tests.test_bn.BatchNormTests.test_exception_restores_bn_method_flags_and_buffers) ... ok
+test_uninitialized_cuda_rng_getters_are_never_called (tools.exp18.tests.test_bn.BatchNormTests.test_uninitialized_cuda_rng_getters_are_never_called) ... ok
+test_whole_a_batch_statistics_and_connected_derivatives (tools.exp18.tests.test_bn.BatchNormTests.test_whole_a_batch_statistics_and_connected_derivatives) ... ok
+test_every_schedule_position (tools.exp18.tests.test_protocol.ProtocolTests.test_every_schedule_position) ... ok
+test_frozen_and_blocked (tools.exp18.tests.test_protocol.ProtocolTests.test_frozen_and_blocked) ... ok
+test_runtime_profiles_bind_their_own_horizon (tools.exp18.tests.test_protocol.ProtocolTests.test_runtime_profiles_bind_their_own_horizon) ... ok
+test_seed_prefix_and_extension (tools.exp18.tests.test_protocol.ProtocolTests.test_seed_prefix_and_extension) ... ok
+test_budget_matrix_and_relative_metrics (tools.exp18.tests.test_fp32_numerical.NumericalTests.test_budget_matrix_and_relative_metrics) ... ok
+test_gradient_domain_slices_preserve_offsets_and_neck16_subset (tools.exp18.tests.test_fp32_numerical.NumericalTests.test_gradient_domain_slices_preserve_offsets_and_neck16_subset) ... ok
+test_local_vjp_uses_one_component_call (tools.exp18.tests.test_fp32_numerical.NumericalTests.test_local_vjp_uses_one_component_call) ... ok
+test_pair_checks_pre_state_without_changing_global_gate (tools.exp18.tests.test_fp32_numerical.NumericalTests.test_pair_checks_pre_state_without_changing_global_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 1.822s
+
+OK
+CPU_ONLY torch=2.8.0+cu128 cuda_initialized=False tests=36
