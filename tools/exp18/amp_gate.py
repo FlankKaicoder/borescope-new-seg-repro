@@ -42,7 +42,8 @@ FP32_LIMITS = {**LIMITS, "A": 20, "N": 10, "joint_backward": 18,
 FP32_STEPS = (2071, 2064, 2079)
 FP32_J1_LIMITS = {**FP32_LIMITS, "A": 2, "N": 0, "component_autograd": 6, "joint_backward": 0,
                    "model": 1, "COCO_load": 1, "stride_forward": 1, "prepared_packet_load": 1}
-STAGES = ("prepare_train", "amp_smoke", "fp32_numerical", "fp32_j1_diagnostic")
+FIXED_TAL_LIMITS = {**FP32_J1_LIMITS, "component_autograd": 3, "yolo_loss": 3, "TAL": 4}
+STAGES = ("prepare_train", "amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal")
 
 
 def case_schedule():
@@ -118,6 +119,15 @@ def fp32_j1_profile(amp_profile):
             "tolerance": original["tolerance"], "lambda_state": None, "formal_training_authorized": False}
 
 
+def fixed_tal_profile(amp_profile):
+    j1 = fp32_j1_profile(amp_profile)
+    return {"schema": "EXP18_FP32_FIXED_TAL_V1", "step": 2071, "arm": "j1", "precisions": ["fp32", "amp"],
+            "amp_profile_sha256": digest(amp_profile), "j1_profile_sha256": digest(j1),
+            "fixed_fields": ["foreground_mask", "target_gt_index"], "target_scores": "native_per_precision_on_fixed_edges",
+            "limits": FIXED_TAL_LIMITS.copy(), "tolerance": j1["tolerance"], "memory_margin_bytes": j1["memory_margin_bytes"],
+            "max_output_bytes": j1["max_output_bytes"], "lambda_state": None, "formal_training_authorized": False}
+
+
 def read_bound_json(path, expected):
     path = Path(path)
     heldout = {"val", "validation", "val_restored", "val_split", "test", "test_split", "testing_split"}
@@ -147,6 +157,7 @@ class Permit:
         require(Path(output).absolute() == self.output and self.output.is_relative_to(ROOT)
                 and self.output != ROOT and not ROOT.is_symlink(), "Engineering output escaped its isolated root")
         expected = {"amp_smoke": LIMITS, "fp32_numerical": FP32_LIMITS, "fp32_j1_diagnostic": FP32_J1_LIMITS,
+                    "fp32_fixed_tal": FIXED_TAL_LIMITS,
                     "prepare_train": {"historical_A_packet_load": 3, "epoch_rebuild": 4,
                     "prepared_packet_save": 7, "CUDA": 0, "model": 0, "VAL": 0, "TEST": 0}}
         require(d.get("limits") == expected[stage], "Engineering limits differ")
@@ -166,7 +177,7 @@ class Permit:
         import shutil
         require(shutil.disk_usage(parent).free >= ENGINEERING_BYTES + DISK_RESERVE,
                 "Engineering filesystem has insufficient current headroom")
-        if stage in ("amp_smoke", "fp32_numerical", "fp32_j1_diagnostic"):
+        if stage in ("amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal"):
             spec = d.get("train_packets", {})
             require(spec.get("path") and require_digest(spec.get("sha256")), "Unbound TRAIN packet manifest")
         if stage == "fp32_numerical":
@@ -189,6 +200,15 @@ class Permit:
                         "Historical diagnostic identity differs: " + name)
                 previous = read_bound_json(binding["path"], binding["sha256"])
                 require(previous.get("step") == 2071 and previous.get("arm") == "j1", "Historical diagnostic selected another case")
+        if stage == "fp32_fixed_tal":
+            prior = self._receipt("j1_audit", "FP32_NUMERICAL_HOLD")
+            previous = self._receipt("j1_result", "FP32_NUMERICAL_HOLD")
+            require(prior.get("diagnostic_complete") is True and previous.get("diagnostic_complete") is True
+                    and prior.get("profile_sha256") == previous.get("profile_sha256") == profile["j1_profile_sha256"]
+                    and prior.get("packet_manifest_sha256") == spec["sha256"]
+                    and prior.get("evidence", {}).get("diagnostic.json") == d["j1_result"]["sha256"]
+                    and previous.get("step") == 2071 and previous.get("arm") == "j1",
+                    "Fixed TAL did not bind the completed 2071 diagnostic")
 
     def _receipt(self, name, status):
         row = self.document.get(name, {})

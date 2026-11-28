@@ -202,12 +202,60 @@ def read_profile(repository):
     return amp, fp32_j1_profile(amp)
 
 
+def configure_j1_workspace(root):
+    from .guards import configure_retained_tempdir
+    root.mkdir()
+    for key, name in {"YOLO_CONFIG_DIR":"ultralytics", "XDG_CACHE_HOME":"cache", "TORCH_HOME":"torch", "TMPDIR":"tmp",
+                      "TMP":"tmp", "TEMP":"tmp", "MPLCONFIGDIR":"matplotlib"}.items():
+        path = root / name
+        path.mkdir(exist_ok=True)
+        os.environ[key] = str(path)
+    configure_retained_tempdir(root / "tmp")
+    os.environ.update(YOLO_AUTOINSTALL="false", YOLO_OFFLINE="true", PYTHONDONTWRITEBYTECODE="1")
+    sys.dont_write_bytecode = True
+
+
+def j1_setup_metadata(root):
+    import torch
+    from .amp_smoke import _bind_native_config
+    from .guards import TrainOnlyGuard
+    require(torch.__version__ == "2.8.0+cu128" and torch.version.cuda == "12.8"
+            and not torch.cuda.is_initialized(), "Frozen CUDA runtime differs")
+    config = _bind_native_config()
+    require(len(Path(config["train_list"]).read_text(encoding="utf-8").splitlines()) == 668,
+            "Frozen TRAIN list cardinality differs")
+    with TrainOnlyGuard((root,)):
+        import ultralytics
+        require(ultralytics.__version__ == "8.4.117", "Frozen Ultralytics runtime differs")
+    return config, SimpleNamespace(dataset=_TrainCardinality())
+
+
+def initialize_j1(permit, profile, protocol, budget, lease, baseline, config, context):
+    import torch
+    from .amp_smoke import _capture_rng
+    from .checkpoint import _tree
+    from .model import native_state_dict
+    from .native_adapter import INITIAL_NATIVE, INITIAL_PROJECTION, _legacy_state_hash, native_trainer_factory
+    budget.take("cuda_init")
+    torch.cuda.init()
+    with Samples(baseline["uuid"]) as samples:
+        trainer = native_trainer_factory(context, config, protocol, permit.output / "j1", "j1",
+                                         lease=lease, engineering=permit, budget=budget)
+        torch.cuda.synchronize()
+    require(trainer.args.cls_pw == 0.0 and not trainer.args.plots, "Native setup unexpectedly needs TRAIN labels")
+    require(min(samples.values) >= profile["memory_margin_bytes"] and torch.cuda.device_count() == 1
+            and torch.cuda.get_device_name(0) == baseline["name"], "Model setup CUDA identity or margin differs")
+    model = trainer.model
+    require(_legacy_state_hash(native_state_dict(model)) == INITIAL_NATIVE and
+            _legacy_state_hash({n:p for n,p in model.named_parameters() if n.startswith("region_projection.")}) == INITIAL_PROJECTION,
+            "J1 initialization differs")
+    return trainer, _tree(model.state_dict(), native=True), _capture_rng()
+
+
 def run(permit, profile, amp_profile, protocol):
     require(permit.stage == "fp32_j1_diagnostic" and permit.document["profile_sha256"] == digest(profile),
             "Independent J1 diagnostic permit required")
-    from .amp_smoke import _bind_native_config, _capture_rng
-    from .guards import TrainOnlyGuard, configure_retained_tempdir
-    from .native_adapter import INITIAL_NATIVE, INITIAL_PROJECTION, RetainedRunLease, _legacy_state_hash, native_trainer_factory
+    from .native_adapter import RetainedRunLease
     from .protocol import validate_protocol
     validate_protocol(protocol)
     baseline = resource_preflight(permit.document["gpu_uuid"])
@@ -218,15 +266,7 @@ def run(permit, profile, amp_profile, protocol):
     train = permit.document["train_packets"]
     packets = SealedPackets(train["path"], train["sha256"], amp_profile, steps=(profile["step"],))
     root = permit.output
-    root.mkdir()
-    for key, name in {"YOLO_CONFIG_DIR":"ultralytics", "XDG_CACHE_HOME":"cache", "TORCH_HOME":"torch", "TMPDIR":"tmp",
-                      "TMP":"tmp", "TEMP":"tmp", "MPLCONFIGDIR":"matplotlib"}.items():
-        path = root / name
-        path.mkdir(exist_ok=True)
-        os.environ[key] = str(path)
-    configure_retained_tempdir(root / "tmp")
-    os.environ.update(YOLO_AUTOINSTALL="false", YOLO_OFFLINE="true", PYTHONDONTWRITEBYTECODE="1")
-    sys.dont_write_bytecode = True
+    configure_j1_workspace(root)
     journal = root / "attempts.jsonl"
     with journal.open("xb") as stream:
         os.fsync(stream.fileno())
@@ -240,34 +280,12 @@ def run(permit, profile, amp_profile, protocol):
     with RetainedRunLease(root / "run.lock", {"approval_sha256":permit.sha256}, create=True) as lease:
         try:
             import torch
-            from .checkpoint import _tree
-            from .model import native_state_dict
-            require(torch.__version__ == "2.8.0+cu128" and torch.version.cuda == "12.8"
-                    and not torch.cuda.is_initialized(), "Frozen CUDA runtime differs")
-            config = _bind_native_config()
-            require(len(Path(config["train_list"]).read_text(encoding="utf-8").splitlines()) == 668,
-                    "Frozen TRAIN list cardinality differs")
-            with TrainOnlyGuard((root,)):
-                import ultralytics
-                require(ultralytics.__version__ == "8.4.117", "Frozen Ultralytics runtime differs")
-            context = SimpleNamespace(dataset=_TrainCardinality())
+            config, context = j1_setup_metadata(root)
             with isolated_io(root):
                 budget.take("prepared_packet_load")
                 packet = packets.load(2071)
                 require(not torch.cuda.is_initialized() and packet["native"]["images"] == 32, "Sealed Batch32 or CPU packet identity differs")
-                budget.take("cuda_init")
-                torch.cuda.init()
-                with Samples(baseline["uuid"]) as initial_samples:
-                    trainer = native_trainer_factory(context, config, protocol, root / "j1", "j1", lease=lease, engineering=permit, budget=budget)
-                    torch.cuda.synchronize()
-                require(trainer.args.cls_pw == 0.0 and not trainer.args.plots, "Native setup unexpectedly needs TRAIN labels")
-                require(min(initial_samples.values) >= profile["memory_margin_bytes"] and torch.cuda.device_count() == 1
-                        and torch.cuda.get_device_name(0) == baseline["name"], "Model setup CUDA identity or margin differs")
-                model = trainer.model
-                require(_legacy_state_hash(native_state_dict(model)) == INITIAL_NATIVE and
-                        _legacy_state_hash({n:p for n,p in model.named_parameters() if n.startswith("region_projection.")}) == INITIAL_PROJECTION,
-                        "J1 initialization differs")
-                initial, rng = _tree(model.state_dict(), native=True), _capture_rng()
+                trainer, initial, rng = initialize_j1(permit, profile, protocol, budget, lease, baseline, config, context)
                 rows, assignments = [], []
                 for stage in profile["precisions"]:
                     row, assignment = _observe(trainer, packet, initial, rng, profile, budget, baseline, historical[stage], root, stage)
