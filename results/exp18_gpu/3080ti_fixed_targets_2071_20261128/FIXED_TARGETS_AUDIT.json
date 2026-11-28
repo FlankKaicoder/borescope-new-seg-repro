@@ -1,0 +1,80 @@
+{
+  "amp_observation_executed": false,
+  "approval_sha256": "352675429f1b2c9bedb5f133d7a0145b79ea6e4f83a3c0edeb394e8d55c1a2eb",
+  "code_commit": "3135dcb60950ddc4c1ada61ea38015dcbddec3b2",
+  "counts": {
+    "A": 1,
+    "COCO_load": 1,
+    "N": 0,
+    "TAL": 1,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 1,
+    "cuda_init": 1,
+    "frozen_assigner_replay": 0,
+    "joint_backward": 0,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 1,
+    "stride_forward": 1,
+    "yolo_loss": 1
+  },
+  "diagnostic_complete": false,
+  "evidence": {
+    "PROCESS_EXIT.json": "944c5049e2a5f95ab35646704f7fd51b42238908a5bc96d5144de74ff9508f77",
+    "RUN_CLAIM.json": "5817580eec67a0b592b5f1af97ad7aea90d57f8c5f889ded74e5748d93d7b4c8",
+    "attempts.jsonl": "bab7de8dcfa5e8df5a89ac0ad7976bb7e260561e914cda21a5f178708c92433c",
+    "fp32_fixed_targets.json": "c3bd27f3ca1fb8f3eceed96f6639f03a4c845fe3dd2d772c63fae28fff0cb41d",
+    "fp32_fixed_targets.log": "b3aeb22b88303c63568ae505a381e32fd65a7a368806b9862765887eb30206fe",
+    "hold.json": "50dc7b4b75463f1806e6b117e4224a6ce99c1f7bff6d3bf6dda18ae7081e636e"
+  },
+  "finish": "2026-11-28T12:20:34.301081+00:00",
+  "fixed_targets_metrics": null,
+  "formal_training_authorized": false,
+  "fp32_gradient_byte_identical_to_sealed_baseline": true,
+  "fp32_supervision_payload_saved": false,
+  "fp32_target_digests_verified": true,
+  "lambda_state": null,
+  "memory": {
+    "allocator_headroom": 555745280,
+    "free_before": 12490637312,
+    "margin": 1073741824,
+    "passes": false,
+    "peak_allocated": 9023869440,
+    "peak_reserved": 11934892032,
+    "sampled_minimum_free": 161480704,
+    "total": 12884901888
+  },
+  "operation_order": {
+    "fp32": [
+      "A",
+      "yolo_loss",
+      "TAL",
+      "component_autograd"
+    ],
+    "setup": [
+      "prepared_packet_load",
+      "cuda_init",
+      "COCO_load",
+      "model",
+      "stride_forward"
+    ]
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/fixed_targets_01",
+  "packet_manifest_sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190",
+  "phase": "fp32",
+  "post_exit_gpu_compute_processes": 0,
+  "prior_numpy_metrics_reverified_without_torch": true,
+  "profile_sha256": "086b589abedc3433d626a79ddfaddc8f19cd9821462b55702caf2887bbf8f53b",
+  "raw_fp32_server_gradient": {
+    "bytes": 11558102,
+    "file": "fp32_fixed_targets.npz",
+    "sha256": "31f0bd7162a499fd0d2c93017ae5e87f58a631a224b24a6cea7bc4258d284ed9"
+  },
+  "reason": "Fixed-target diagnostic crossed 1 GiB memory margin",
+  "residual_attribution": "NOT_ESTABLISHED",
+  "start": "2026-11-28T12:20:24.749168+00:00",
+  "status": "FP32_NUMERICAL_HOLD",
+  "verified_at": "2026-11-28T12:21:44.217094+00:00",
+  "wall_seconds": 9.5519178211689
+}

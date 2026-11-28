@@ -1,5 +1,7 @@
 # Experiment index
 
+- **EXP18 J1 step 2071 固定完整监督（2026-11-28）** — `FP32_NUMERICAL_HOLD`。FP32 loss 与梯度复现，显存余量低于 1 GiB 后停止。AMP 未执行，连续 TAL 目标贡献待判断。[取证与调用账本](../results/exp18_gpu/3080ti_fixed_targets_2071_20261128/README.md)。
+
 - **EXP18 J1 step 2071 固定 TAL（2026-11-28）** — `FP32_NUMERICAL_HOLD`。共享 FP32 离散分配使 YOLO 全域相对 L2 从 13.3848% 降到 8.9770%，Backbone 改善最大，残差超过 5%。[对照结果和调用账本](../results/exp18_gpu/3080ti_fixed_tal_2071_20261128/README.md)。
 
 - **EXP18 J1 step 2071 梯度定位（2026-11-28）** — `FP32_NUMERICAL_HOLD`。复用 R4-C v3，并完成三分量四域比较。全域联合误差 13.3927%，YOLO 分支主导。[结果和证据](../results/exp18_gpu/3080ti_fp32_2071_diagnostic_20261128/README.md)。

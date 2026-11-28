@@ -1,0 +1,55 @@
+{
+  "approval_source": "User explicitly requested one final fixed-supervision paired diagnostic on sealed J1 step 2071",
+  "code_commit": "3135dcb60950ddc4c1ada61ea38015dcbddec3b2",
+  "decision": "APPROVED_ENGINEERING_ONLY",
+  "fixed_tal_audit": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fixed_tal_01_control/FIXED_TAL_AUDIT.json",
+    "sha256": "38f9956b2cb1f8e36245613f4cd998a336c43f792f104e07dc16c27069c0c25f"
+  },
+  "fixed_tal_result": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fixed_tal_01/fixed_tal.json",
+    "sha256": "052d4e48a2c26653d8892fc6dde04f3e4fbcb7f0e5c9b4d5d89583e016be2da5"
+  },
+  "formal_training_authorized": false,
+  "g0_revision": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fixed_targets_01_control/G0_R_FIXED_TARGETS_CHECKOUT_RECEIPT.json",
+    "sha256": "670120f07bce6c8f95515e21e55b57d8e4af0b98e080f97a50aec33cbe32a162"
+  },
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "j1_result": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_2071_r2/diagnostic.json",
+    "sha256": "6f35571c4ad2e49945529f4b96f826cc484f757aced97588cd0b9180f6c2e925"
+  },
+  "lambda_state": null,
+  "limits": {
+    "A": 2,
+    "COCO_load": 1,
+    "N": 0,
+    "TAL": 1,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 2,
+    "cuda_init": 1,
+    "frozen_assigner_replay": 1,
+    "joint_backward": 0,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 1,
+    "stride_forward": 1,
+    "yolo_loss": 2
+  },
+  "linux_filesystem": {
+    "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/LINUX_STORAGE_PROBE.json",
+    "sha256": "697aef497263f81d8da43d471e2562cf9e207b447839b6c5fc0838d3600d7a46"
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/fixed_targets_01",
+  "profile_sha256": "086b589abedc3433d626a79ddfaddc8f19cd9821462b55702caf2887bbf8f53b",
+  "r4c_v3_analysis_source_sha256": "0275f2b92b2c1f376512d2fe228a096aba9f7f74cc942e22bcaebe0ff809904f",
+  "recorded_at": "2026-11-28T20:20:23.278259+08:00",
+  "schema": "EXP18_ENGINEERING_APPROVAL_V1",
+  "stage": "fp32_fixed_targets",
+  "train_packets": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+    "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "approval_sha256": "352675429f1b2c9bedb5f133d7a0145b79ea6e4f83a3c0edeb394e8d55c1a2eb",
+  "counts": {
+    "A": 1,
+    "COCO_load": 1,
+    "N": 0,
+    "TAL": 1,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 1,
+    "cuda_init": 1,
+    "frozen_assigner_replay": 0,
+    "joint_backward": 0,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 1,
+    "stride_forward": 1,
+    "yolo_loss": 1
+  },
+  "diagnostic_complete": false,
+  "kind": "ValueError",
+  "phase": "fp32",
+  "reason": "Fixed-target diagnostic crossed 1 GiB memory margin",
+  "status": "FP32_NUMERICAL_HOLD"
+}

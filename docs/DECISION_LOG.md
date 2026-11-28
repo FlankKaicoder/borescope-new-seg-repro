@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-FP32-J1-2071-FIXED-TARGETS — 完整监督对照在显存检查停止
+
+仅在封存 J1 step 2071 的固定锚点上恢复 FP32 连续分数和回归目标。分类 BCE 入口的 dtype 行为和 DFL 目标等值通过定向 CPU 测试。GPU 上 FP32 loss 与梯度复现，但设备最低采样空闲 0.150 GiB 和 allocator 余量 0.518 GiB 均低于 1 GiB，停止 AMP。固定完整监督的梯度差和连续 TAL 贡献均未测得，5% 与 0.99 判据仍冻结。[实测与审计](../results/exp18_gpu/3080ti_fixed_targets_2071_20261128/README.md)。
+
 ## EXP18-FP32-J1-2071-FIXED-TAL — 离散分配对照
 
 按用户授权只执行 J1 step 2071。各精度先用原生 TAL 建立基线，再共享 FP32 的离散前景和 GT 归属，保留各精度原生连续权重。固定分配回代逐项验证，原生 YOLO 梯度复现。全域相对 L2 从 13.3848% 降至 8.9770%，余弦从 0.991005 到 0.996273。双阈值保持 5% 和 0.99，数值状态维持 `FP32_NUMERICAL_HOLD`。按范围停止，等待审查。[报告](../results/exp18_gpu/3080ti_fixed_tal_2071_20261128/README.md)。

@@ -2,6 +2,8 @@
 
 ## EXP18 RTX 3080 Ti 工程审查（2026-11-28）
 
+J1 step 2071 固定完整监督诊断在 FP32 后进入显存 HOLD。恢复的连续 scores 摘要、YOLO loss 492.931427 和逐参数梯度均与前轮 FP32 参考一致。设备最低采样空闲 0.150 GiB、allocator 余量 0.518 GiB，低于 1 GiB。AMP 配对未启动，8.9770% 的残差中连续 TAL 目标的贡献待判断。实际 A/N/组件 VJP/联合 backward 为 1/0/1/0，参数更新、λ 标定、训练、VAL、TEST 均 0。维持 `FP32_NUMERICAL_HOLD`，停止诊断待审查。[固定监督 HOLD](../results/exp18_gpu/3080ti_fixed_targets_2071_20261128/README.md)。
+
 J1 step 2071 固定 TAL 诊断完成。YOLO 全域相对 L2 从 13.3848% 降至 8.9770%，Backbone 从 13.8383% 降至 9.0027%，Neck16 从 10.9581% 降至 10.7506%。离散分配变化贡献部分误差，固定后的四域残差均超过 5%，维持 `FP32_NUMERICAL_HOLD`。原生梯度逐字节复现。实际 A/N/组件 VJP/联合 backward 为 2/0/3/0。参数更新、λ 标定、正式训练、VAL、TEST 均为 0。[固定 TAL 结果](../results/exp18_gpu/3080ti_fixed_tal_2071_20261128/README.md)。
 
 前序 R4-C v3 分域诊断的直接联合梯度差为 13.3927%，主要来自 YOLO，Backbone 承载全参数平方误差的 89.70%。SupCon8 全域 4.4435%，Projection 联合 1.0716%。两精度原生 TAL 前景集合有 6 个位置的对称差。[分域报告](../results/exp18_gpu/3080ti_fp32_2071_diagnostic_20261128/README.md)。

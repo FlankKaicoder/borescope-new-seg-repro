@@ -1,5 +1,7 @@
 # 当前交接：EXP18 3080 Ti 工程审查
 
+**J1 step 2071 固定完整监督诊断止于 FP32，维持 `FP32_NUMERICAL_HOLD`。** FP32 YOLO loss 492.931427、连续分数摘要、梯度字节均复现。设备最低采样空闲 0.150 GiB、allocator 余量 0.518 GiB，低于 1 GiB。AMP 未启动，8.9770% 残差中连续 TAL 目标的贡献尚未测得。实际一次 A、一次 FP32 TAL 连续目标恢复、一次组件 VJP，N、更新、λ 标定、训练、VAL、TEST 均 0。按授权停止，等待独立审查。[报告、账本和 HOLD 审计](../results/exp18_gpu/3080ti_fixed_targets_2071_20261128/README.md)。
+
 **J1 step 2071 固定 TAL 完成，维持 `FP32_NUMERICAL_HOLD`。** FP32 原生离散分配已封存，回代验证通过，AMP 复用同一次预测和 FP32 的离散分配，连续权重按各自预测计算。YOLO 相对 L2 从 13.3848% 降至 8.9770%，Backbone 13.8383% → 9.0027%，Neck 10.5729% → 9.8761%，Neck16 10.9581% → 10.7506%。离散分配贡献部分差异，残差仍超 5%。实测两次 A、三次组件 VJP。N、联合反向、更新、λ 标定、正式训练、VAL、TEST 均为 0。λ=null，等待独立审查。[报告、账本与审计](../results/exp18_gpu/3080ti_fixed_tal_2071_20261128/README.md)。
 
 **J1 step 2071 定向根因验证完成，维持 `FP32_NUMERICAL_HOLD`。** 复用 R4-C v3 的逐名 NPZ 与 NumPy 比较，直接复现联合梯度相对 L2 13.3927%。YOLO 全域差 13.3848%，加权 SupCon 为 4.4435%。TAL 两精度各 416 个前景，413 个共同，另外各 3 个仅本精度入选。实际两张 A 图、六次组件 VJP，N、参数更新、λ 标定、训练、VAL、TEST 均 0。首次加载器失败和修复后的独立重试保留。[分域梯度报告](../results/exp18_gpu/3080ti_fp32_2071_diagnostic_20261128/README.md)。

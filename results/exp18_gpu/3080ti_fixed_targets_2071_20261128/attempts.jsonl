@@ -1,0 +1,9 @@
+{"approval_sha256": "352675429f1b2c9bedb5f133d7a0145b79ea6e4f83a3c0edeb394e8d55c1a2eb", "operation": "prepared_packet_load", "ordinal": 1, "stage": "setup"}
+{"approval_sha256": "352675429f1b2c9bedb5f133d7a0145b79ea6e4f83a3c0edeb394e8d55c1a2eb", "operation": "cuda_init", "ordinal": 1, "stage": "setup"}
+{"approval_sha256": "352675429f1b2c9bedb5f133d7a0145b79ea6e4f83a3c0edeb394e8d55c1a2eb", "operation": "COCO_load", "ordinal": 1, "stage": "setup"}
+{"approval_sha256": "352675429f1b2c9bedb5f133d7a0145b79ea6e4f83a3c0edeb394e8d55c1a2eb", "operation": "model", "ordinal": 1, "stage": "setup"}
+{"approval_sha256": "352675429f1b2c9bedb5f133d7a0145b79ea6e4f83a3c0edeb394e8d55c1a2eb", "operation": "stride_forward", "ordinal": 1, "stage": "setup"}
+{"approval_sha256": "352675429f1b2c9bedb5f133d7a0145b79ea6e4f83a3c0edeb394e8d55c1a2eb", "operation": "A", "ordinal": 1, "stage": "fp32"}
+{"approval_sha256": "352675429f1b2c9bedb5f133d7a0145b79ea6e4f83a3c0edeb394e8d55c1a2eb", "operation": "yolo_loss", "ordinal": 1, "stage": "fp32"}
+{"approval_sha256": "352675429f1b2c9bedb5f133d7a0145b79ea6e4f83a3c0edeb394e8d55c1a2eb", "operation": "TAL", "ordinal": 1, "stage": "fp32"}
+{"approval_sha256": "352675429f1b2c9bedb5f133d7a0145b79ea6e4f83a3c0edeb394e8d55c1a2eb", "operation": "component_autograd", "ordinal": 1, "stage": "fp32"}
