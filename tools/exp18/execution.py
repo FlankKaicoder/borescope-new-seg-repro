@@ -112,6 +112,72 @@ class AppendOnlyJournal:
         return row
 
 
+def joint_optimizer_update(adapter, batch, step, *, clip, head_active_updates, observe=None,
+                           require_components=False, budget=None, check_phase=None):
+    """Apply one native or synthetic joint update using the same AdamW/EMA core."""
+    adapter.before_batch(step)
+    adapter.optimizer.zero_grad(set_to_none=True)
+    result = adapter.forward_batch(batch, step)
+    if not bool(torch.isfinite(result.total)):
+        raise ValueError("Nonfinite forward loss")
+    scaler = getattr(adapter, "scaler", None)
+    if budget is not None:
+        budget.take("joint_backward")
+    if scaler is not None:
+        scaler.scale(result.total).backward()
+        scaler.unscale_(adapter.optimizer)
+    else:
+        result.total.backward()
+    if check_phase is not None:
+        check_phase("backward_unscale")
+    validate_gradients(adapter.model, head_active=result.head_active)
+    before_clip = joint_gradient_stats(adapter.model)
+    diagnostics = observe(result) if observe is not None else None
+    norm = torch.nn.utils.clip_grad_norm_(adapter.model.parameters(), clip)
+    if not bool(torch.isfinite(norm)):
+        raise ValueError("Nonfinite joint gradient norm")
+    after_clip = joint_gradient_stats(adapter.model)
+    observed = []
+    hook = adapter.optimizer.register_step_pre_hook(lambda *_: observed.append(True))
+    adapter.ema.set_head_active(result.head_active)
+    try:
+        if budget is not None:
+            budget.take("optimizer_update")
+        if scaler is not None:
+            scaler.step(adapter.optimizer); scaler.update()
+        else:
+            adapter.optimizer.step()
+    finally:
+        hook.remove()
+    if len(observed) != 1:
+        raise ValueError("AMP skipped or repeated an optimizer update")
+    adapter.optimizer.zero_grad(set_to_none=True)
+    if budget is not None:
+        budget.take("EMA_update")
+    adapter.ema.update(adapter.model)
+    if check_phase is not None:
+        check_phase("optimizer_ema")
+    head_active_updates += int(result.head_active)
+    if adapter.ema.updates != step or adapter.ema.head_active_updates != head_active_updates:
+        raise ValueError("Optimizer/EMA active clocks disagree")
+    row = {"global_update": step, "head_active_updates": head_active_updates,
+           "head_active": result.head_active, "matching_sha256": result.matching_sha256,
+           "loss": float(result.total.detach()), "state_loss": float(result.state.detach()),
+           "gradient_norm": float(norm), "gradient_before_clip": before_clip,
+           "gradient_after_clip": after_clip,
+           "clip_coefficient": min(1., clip / (float(norm) + 1e-6))}
+    if hasattr(result, "yolo") and hasattr(result, "supcon"):
+        row["yolo_loss"] = float(result.yolo.detach())
+        row["supcon_loss"] = float(result.supcon.detach())
+    elif require_components:
+        raise ValueError("Native joint forward omitted YOLO/SupCon components")
+    if diagnostics is not None:
+        row.update(diagnostics)
+    if hasattr(adapter, "after_batch"):
+        adapter.after_batch(row)
+    return row
+
+
 class ExperimentExecutor:
     """Drive an injected backend, including cache, recovery, VAL and final callbacks.
 
@@ -148,58 +214,11 @@ class ExperimentExecutor:
             extra={"epoch_events_complete": events_complete})
 
     def _update(self, batch, step, *, observe=None):
-        adapter = self.adapter
-        adapter.before_batch(step)
-        adapter.optimizer.zero_grad(set_to_none=True)
-        result = adapter.forward_batch(batch, step)
-        if not bool(torch.isfinite(result.total)):
-            raise ValueError("Nonfinite forward loss")
-        scaler = getattr(adapter, "scaler", None)
-        if scaler is not None:
-            scaler.scale(result.total).backward()
-            scaler.unscale_(adapter.optimizer)
-        else:
-            result.total.backward()
-        validate_gradients(adapter.model, head_active=result.head_active)
-        before_clip = joint_gradient_stats(adapter.model)
-        diagnostics = observe(result) if observe is not None else None
-        norm = torch.nn.utils.clip_grad_norm_(adapter.model.parameters(), self.protocol["train"]["clip_global_norm"])
-        if not bool(torch.isfinite(norm)):
-            raise ValueError("Nonfinite joint gradient norm")
-        after_clip = joint_gradient_stats(adapter.model)
-        observed = []
-        hook = adapter.optimizer.register_step_pre_hook(lambda *_: observed.append(True))
-        adapter.ema.set_head_active(result.head_active)
-        try:
-            if scaler is not None:
-                scaler.step(adapter.optimizer); scaler.update()
-            else:
-                adapter.optimizer.step()
-        finally:
-            hook.remove()
-        if len(observed) != 1:
-            raise ValueError("AMP skipped or repeated an optimizer update")
-        adapter.optimizer.zero_grad(set_to_none=True)
-        adapter.ema.update(adapter.model)
+        row = joint_optimizer_update(self.adapter, batch, step, clip=self.protocol["train"]["clip_global_norm"],
+                                     head_active_updates=self.head_active_updates, observe=observe,
+                                     require_components=not self.synthetic)
         self.global_update += 1
-        self.head_active_updates += int(result.head_active)
-        if adapter.ema.updates != step or adapter.ema.head_active_updates != self.head_active_updates:
-            raise ValueError("Optimizer/EMA active clocks disagree")
-        row = {"global_update": step, "head_active_updates": self.head_active_updates,
-               "head_active": result.head_active, "matching_sha256": result.matching_sha256,
-               "loss": float(result.total.detach()), "state_loss": float(result.state.detach()),
-               "gradient_norm": float(norm), "gradient_before_clip": before_clip,
-               "gradient_after_clip": after_clip,
-               "clip_coefficient": min(1., self.protocol["train"]["clip_global_norm"] / (float(norm) + 1e-6))}
-        if hasattr(result, "yolo") and hasattr(result, "supcon"):
-            row["yolo_loss"] = float(result.yolo.detach())
-            row["supcon_loss"] = float(result.supcon.detach())
-        elif not self.synthetic:
-            raise ValueError("Native joint forward omitted YOLO/SupCon components")
-        if diagnostics is not None:
-            row.update(diagnostics)
-        if hasattr(adapter, "after_batch"):
-            adapter.after_batch(row)
+        self.head_active_updates = row["head_active_updates"]
         return row
 
     def run(self, *, recovered=None, stop_after=None):

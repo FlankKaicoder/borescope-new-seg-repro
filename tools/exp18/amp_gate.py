@@ -50,8 +50,12 @@ LAMBDA_PREP_LIMITS = {"historical_A_packet_load": 4, "epoch_rebuild": 0, "prepar
 LAMBDA_LIMITS = {**FP32_J1_LIMITS, "A": 24, "N": 24, "component_autograd": 72,
                  "prepared_packet_load": 6, "J1_load": 3, "snapshot_restore": 24, "EMA_clone": 1,
                  "EMA_update": 0, "train": 0}
+SHORT_RESTORE_LIMITS = {**LIMITS, "A": 12, "N": 6, "joint_backward": 12, "optimizer_update": 12,
+                        "prepared_packet_load": 3, "EMA_clone": 3, "EMA_update": 12,
+                        "checkpoint_save": 15, "checkpoint_readback": 15, "checkpoint_restore": 3,
+                        "train": 0}
 STAGES = ("prepare_train", "amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal",
-          "fp32_fixed_targets", "prepare_lambda_train", "calibrate_amp")
+          "fp32_fixed_targets", "prepare_lambda_train", "calibrate_amp", "short_restore")
 
 
 def case_schedule():
@@ -182,6 +186,7 @@ class Permit:
         expected = {"amp_smoke": LIMITS, "fp32_numerical": FP32_LIMITS, "fp32_j1_diagnostic": FP32_J1_LIMITS,
                     "fp32_fixed_tal": FIXED_TAL_LIMITS, "fp32_fixed_targets": FIXED_TARGETS_LIMITS,
                     "prepare_lambda_train": LAMBDA_PREP_LIMITS, "calibrate_amp": LAMBDA_LIMITS,
+                    "short_restore": SHORT_RESTORE_LIMITS,
                     "prepare_train": {"historical_A_packet_load": 3, "epoch_rebuild": 4,
                     "prepared_packet_save": 7, "CUDA": 0, "model": 0, "VAL": 0, "TEST": 0}}
         require(d.get("limits") == expected[stage], "Engineering limits differ")
@@ -204,7 +209,7 @@ class Permit:
         if stage != "prepare_train":
             spec = d.get("train_packets", {})
             require(spec.get("path") and require_digest(spec.get("sha256")), "Unbound TRAIN packet manifest")
-        if stage in ("fp32_numerical", "calibrate_amp"):
+        if stage in ("fp32_numerical", "calibrate_amp", "short_restore"):
             prior = self._receipt("amp_feasibility", "AMP_FEASIBILITY_PASS")
             reference = self._receipt("amp_smoke_reference", "AMP_FEASIBILITY_PASS")
             require(prior.get("train_manifest_sha256") == spec["sha256"]
@@ -219,6 +224,17 @@ class Permit:
             receipt = self._receipt("lambda_packets", "PREPARED_LAMBDA_TRAIN_PASS")
             require(receipt.get("profile_sha256") == digest(profile)
                     and receipt.get("smoke_train") == spec, "Prepared lambda TRAIN seal differs")
+        if stage == "short_restore":
+            prior = self._receipt("lambda_audit", "AMP_LAMBDA_CANDIDATE_PENDING_REVIEW")
+            candidate = self._receipt("lambda_result", "AMP_LAMBDA_CANDIDATE_PENDING_REVIEW")
+            require(spec["sha256"] == profile["train_manifest_sha256"]
+                    and prior.get("profile_sha256") == candidate.get("profile_sha256") == profile["lambda_profile_sha256"]
+                    and prior.get("case_count") == 24 and prior.get("cpu_only_candidate_recheck") is True
+                    and prior.get("evidence", {}).get("lambda_result.json") == d["lambda_result"]["sha256"]
+                    and prior.get("candidate") == candidate.get("candidate")
+                    and candidate["candidate"]["candidate_lambda"] == d.get("candidate_lambda") == profile["candidate_lambda"]
+                    and candidate.get("lambda_state") is None and prior.get("lambda_state") is None,
+                    "Approved temporary coefficient differs from sealed calibration")
         if stage == "fp32_j1_diagnostic":
             hold = self._receipt("numerical_hold", "FP32_NUMERICAL_HOLD")
             require(hold.get("profile_sha256") == profile["numerical_profile_sha256"]

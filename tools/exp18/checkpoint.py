@@ -18,6 +18,7 @@ import torch
 from .bn import cpu_rng_state, restore_cpu_rng
 
 SCHEMA = "EXP18_FULL_RECOVERY_V1"
+PROBE_KIND = "native_short_probe"
 
 
 def require(value, message):
@@ -123,18 +124,29 @@ def optimizer_names(model, optimizer):
     return names
 
 
+def _require_short_probe(engineering, bindings):
+    from .amp_gate import Permit
+    require(isinstance(engineering, Permit) and engineering.stage == "short_restore"
+            and bindings.get("purpose") == "short_restore"
+            and bindings.get("engineering_approval_sha256") == engineering.sha256,
+            "Native short-probe checkpoint requires its own engineering permit")
+
+
 def capture_training_state(model, optimizer, scheduler, ema, *, bindings, position,
                            sampler_state, head_active_updates, scaler=None, counters=None, extra=None,
-                           model_origin="synthetic", native_protocol=None):
-    require(model_origin in ("synthetic", "native"), "Unknown model origin")
-    native = model_origin == "native"
-    if native:
+                           model_origin="synthetic", native_protocol=None, engineering=None):
+    require(model_origin in ("synthetic", "native", PROBE_KIND), "Unknown model origin")
+    native = model_origin != "synthetic"
+    if model_origin == PROBE_KIND:
+        _require_short_probe(engineering, bindings)
+    elif native:
         from .protocol import require_operation
         require_operation("train", native_protocol)
     else:
         require(getattr(model, "exp18_synthetic", False) is True, "Synthetic capture requires an explicitly synthetic model")
     require(all(p.grad is None for p in model.parameters()), "Checkpoint must follow gradient clearing")
-    record = {"schema": SCHEMA, "artifact_kind": "native_full" if native else "synthetic_cpu", "bindings": _tree(bindings),
+    kind = PROBE_KIND if model_origin == PROBE_KIND else "native_full" if native else "synthetic_cpu"
+    record = {"schema": SCHEMA, "artifact_kind": kind, "bindings": _tree(bindings),
               "position": _tree(position), "sampler": _tree(sampler_state),
               "head_active_updates": head_active_updates,
               "model_config": _tree(getattr(model, "yaml", None)),
@@ -146,12 +158,16 @@ def capture_training_state(model, optimizer, scheduler, ema, *, bindings, positi
               "rng": _rng_for_safe_pickle(native=native), "counters": _tree(counters or {}), "extra": _tree(extra or {}),
               "backend": backend_state(),
               "training_modes": {name: module.training for name, module in model.named_modules()}}
-    validate_payload(record, bindings, native_protocol=native_protocol)
+    validate_payload(record, bindings, native_protocol=native_protocol, engineering=engineering)
     return record
 
 
-def validate_payload(record, bindings, *, native_protocol=None):
-    require(record.get("schema") == SCHEMA and record.get("artifact_kind") in ("synthetic_cpu", "native_full"), "Recovery schema rejected")
+def validate_payload(record, bindings, *, native_protocol=None, engineering=None):
+    require(record.get("schema") == SCHEMA and record.get("artifact_kind") in ("synthetic_cpu", "native_full", PROBE_KIND),
+            "Recovery schema rejected")
+    if engineering is not None or record["artifact_kind"] == PROBE_KIND:
+        _require_short_probe(engineering, bindings)
+        require(record["artifact_kind"] == PROBE_KIND and native_protocol is None, "Probe and formal checkpoints are isolated")
     if record["artifact_kind"] == "native_full":
         from .protocol import require_operation
         require_operation("train", native_protocol)
@@ -194,10 +210,11 @@ def validate_payload(record, bindings, *, native_protocol=None):
     return True
 
 
-def restore_training_state(model, optimizer, scheduler, ema, record, *, bindings, scaler=None, native_protocol=None):
-    if record.get("artifact_kind") != "native_full":
+def restore_training_state(model, optimizer, scheduler, ema, record, *, bindings, scaler=None, native_protocol=None,
+                           engineering=None):
+    if record.get("artifact_kind") == "synthetic_cpu":
         require(getattr(model, "exp18_synthetic", False) is True, "Synthetic recovery requires an explicitly synthetic model")
-    validate_payload(record, bindings, native_protocol=native_protocol)
+    validate_payload(record, bindings, native_protocol=native_protocol, engineering=engineering)
     require(optimizer_names(model, optimizer) == record["optimizer_names"], "Optimizer names/order changed")
     require([name for name, parameter in model.named_parameters() if parameter.requires_grad] == record["trainable_parameter_names"],
             "Recovery trainability changed")
@@ -228,11 +245,18 @@ def _exclusive_json(path, value):
 
 
 class ImmutableCheckpointStore:
-    def __init__(self, directory, bindings, *, create=False, native_protocol=None, max_bytes=None):
+    def __init__(self, directory, bindings, *, create=False, native_protocol=None, max_bytes=None, engineering=None, budget=None):
         self.directory = Path(directory).absolute()
         require(not self.directory.is_symlink(), "Checkpoint root is a symlink")
         self.bindings = copy.deepcopy(bindings)
         self.native_protocol = copy.deepcopy(native_protocol)
+        self.engineering, self.budget = engineering, budget
+        if engineering is not None:
+            from .amp_gate import Budget
+            _require_short_probe(engineering, bindings)
+            require(native_protocol is None and isinstance(budget, Budget) and budget.limits == engineering.document["limits"]
+                    and self.directory.resolve() == self.directory and self.directory.is_relative_to(engineering.output),
+                    "Unowned short-probe checkpoint store")
         require(max_bytes is None or type(max_bytes) is int and max_bytes > 0, "Invalid measured checkpoint byte limit")
         self.max_bytes = max_bytes
         marker = self.directory / "owner.json"
@@ -245,13 +269,15 @@ class ImmutableCheckpointStore:
         require(self.owner["schema"] == SCHEMA and self.owner["bindings_sha256"] == state_hash(bindings), "Checkpoint owner binding mismatch")
 
     def save(self, record):
-        validate_payload(record, self.bindings, native_protocol=self.native_protocol)
+        validate_payload(record, self.bindings, native_protocol=self.native_protocol, engineering=self.engineering)
         update = record["position"]["global_update"]
         revision = record["position"].get("revision", 0)
         require(type(revision) is int and revision in (0, 1), "Only update/epoch-event immutable revisions are supported")
         path = self.directory / f"update_{update:06d}_r{revision}.pt"
         receipt_path = path.with_suffix(".commit.json")
         require(not path.exists() and not receipt_path.exists(), "Immutable commit already exists")
+        if self.budget is not None:
+            self.budget.take("checkpoint_save")
         with path.open("xb") as stream:
             torch.save(record, stream); stream.flush(); os.fsync(stream.fileno())
         require(self.max_bytes is None or path.stat().st_size <= self.max_bytes,
@@ -263,8 +289,10 @@ class ImmutableCheckpointStore:
             require(record["artifact_kind"] == "synthetic_cpu", "CPU guard rejects native checkpoint verification")
             guard.allow_cpu_load(path, digest, kind="synthetic_CPU_checkpoint")
         # Read every serialized tensor before publishing the commit receipt.
+        if self.budget is not None:
+            self.budget.take("checkpoint_readback")
         check = torch.load(path, map_location="cpu", weights_only=True)
-        validate_payload(check, self.bindings, native_protocol=self.native_protocol)
+        validate_payload(check, self.bindings, native_protocol=self.native_protocol, engineering=self.engineering)
         require(state_hash(check) == state_hash(record), "Serialized checkpoint failed complete readback; preserve orphan")
         receipt = {"schema": SCHEMA, "owner_id": self.owner["owner_id"], "file": path.name,
                    "bytes": path.stat().st_size, "sha256": digest, "state_sha256": state_hash(record),
@@ -284,7 +312,10 @@ class ImmutableCheckpointStore:
         require(commit.is_file() and not commit.is_symlink() and json.loads(commit.read_text(encoding="utf-8")) == receipt,
                 "Completed immutable commit receipt missing/changed")
         require(path.stat().st_size == receipt["bytes"] and file_sha(path) == receipt["sha256"], "Synthetic checkpoint bytes changed")
-        if receipt["artifact_kind"] == "native_full":
+        if self.engineering is not None or receipt["artifact_kind"] == PROBE_KIND:
+            _require_short_probe(self.engineering, self.bindings)
+            require(receipt["artifact_kind"] == PROBE_KIND, "Checkpoint is outside the temporary engineering stage")
+        elif receipt["artifact_kind"] == "native_full":
             from .protocol import require_operation
             require_operation("train", self.native_protocol)
         else:
@@ -295,7 +326,9 @@ class ImmutableCheckpointStore:
             require(receipt["artifact_kind"] == "synthetic_cpu", "CPU guard rejects native model checkpoint")
             guard.allow_cpu_load(path, receipt["sha256"], kind="synthetic_CPU_checkpoint")
         # No caller-controlled path reaches torch.load before ownership+SHA checks.
+        if self.budget is not None:
+            self.budget.take("checkpoint_restore")
         record = torch.load(path, map_location="cpu", weights_only=True)
-        validate_payload(record, self.bindings, native_protocol=self.native_protocol)
+        validate_payload(record, self.bindings, native_protocol=self.native_protocol, engineering=self.engineering)
         require(state_hash(record) == receipt["state_sha256"], "Synthetic checkpoint state changed")
         return record
