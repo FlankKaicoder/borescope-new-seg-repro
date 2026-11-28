@@ -1,0 +1,64 @@
+{
+  "amp_profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698",
+  "branch": "codex/exp18-3080ti-gate",
+  "bundle_bytes": 4821257,
+  "bundle_path": "/root/autodl-tmp/borescope-exp18-3080ti-gate/.git/exp18-3080ti-gate.bundle",
+  "bundle_sha256": "64e241bd9f4b251a06a415108af1fe30d021a62cda68a7efc9d6fdb9775e0a69",
+  "checkout": "/root/autodl-tmp/borescope-exp18-3080ti-gate",
+  "code_commit": "a28201be141bc2f19c1011c84f96e6908454904c",
+  "deployment_source_sha256": "d30a73202d2b57e2f84c2e1157907095b53d8a2a135b8f4aa6e3847b45e2d6a5",
+  "device": "8:16",
+  "fixed_cases": [
+    2071,
+    2079,
+    2064,
+    984,
+    932,
+    355,
+    2129
+  ],
+  "formal_training_authorized": false,
+  "git_clean": true,
+  "historical_heads": {
+    "/root/autodl-tmp/borescope-exp17-j2": "201c78ab9de870f582aa8d9d2a4ac60bb125102f",
+    "/root/autodl-tmp/borescope-new-seg-repro": "787a3be0190dfa9b11c5416a5b686a6bae4598d9",
+    "/root/borescope-exp17-j2-r5": "3d8d938a052b096fafa18c93934355feab673cc7"
+  },
+  "host": "autodl-container-eq0ajecj6c-3b00788b",
+  "kernel": "5.15.0-78-generic",
+  "lambda_state": null,
+  "linux_probe_path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/LINUX_STORAGE_PROBE.json",
+  "linux_probe_sha256": "697aef497263f81d8da43d471e2562cf9e207b447839b6c5fc0838d3600d7a46",
+  "mount_before": {
+    "free_bytes": 48421453824,
+    "free_inodes": 361234177,
+    "total_bytes": 53687091200,
+    "total_inodes": 375073792
+  },
+  "output_mount": "/root/autodl-tmp",
+  "output_root": "/root/autodl-tmp/exp18_gpu_engineering_v2",
+  "output_root_after": {
+    "free_bytes": 48387006464,
+    "free_inodes": 361233179,
+    "total_bytes": 53687091200,
+    "total_inodes": 375073792
+  },
+  "project_id": 3857,
+  "read_only_git_objects": "/root/autodl-tmp/borescope-new-seg-repro/.git/objects",
+  "shared_base": "3d8d938a052b096fafa18c93934355feab673cc7",
+  "sparse_patterns": [
+    "/*.md",
+    "/.gitattributes",
+    "/.gitignore",
+    "/configs/",
+    "/docs/",
+    "/tools/",
+    "/scripts/",
+    "/results/exp17_j2_repaired_seed42/protocol_candidate_v5.json",
+    "/results/exp18_cpu/",
+    "/results/exp18_gpu/3080ti_engineering/"
+  ],
+  "status": "CHECKOUT_PASS",
+  "storage_v2_base": "7b72c2570e2b7d04e927d69b31d40be444341d5e",
+  "tracked_paths_materialized": 874
+}

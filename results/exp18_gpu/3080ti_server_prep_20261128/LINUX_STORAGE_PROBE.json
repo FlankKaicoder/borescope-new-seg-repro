@@ -1,0 +1,102 @@
+{
+  "allocated_artifact_bytes_before_receipt": 90112,
+  "artifacts": {
+    "before_rename.partial": {
+      "allocated_bytes": 4096,
+      "bytes": 1984,
+      "sha256": "66de85cc965af5d1bffa5b9827b91fe4efce4a9155f8f6a64609de2e5a28cf93"
+    },
+    "commits.jsonl": {
+      "allocated_bytes": 4096,
+      "bytes": 366,
+      "sha256": "36d55165b5d9ec00ce039f60a27235650e02afd737733824ca78d68606c1b77e"
+    },
+    "gen_0.bin": {
+      "allocated_bytes": 24576,
+      "bytes": 23552,
+      "sha256": "a9a3a77474f101908ca246497ee7d1c4a3a502cbf32f8aa6292ff773262d7d01"
+    },
+    "gen_1.bin": {
+      "allocated_bytes": 24576,
+      "bytes": 23552,
+      "sha256": "59d5d81d3e378e4906e45fc3e04283a222feed65422d160d9e22da93abc9a4ad"
+    },
+    "gen_2.bin": {
+      "allocated_bytes": 24576,
+      "bytes": 23552,
+      "sha256": "3ccf6a07dda8364513c3b31b368d10d68d3e7692eaa7fb1504e6d5409cc5c588"
+    },
+    "lease.lock": {
+      "allocated_bytes": 4096,
+      "bytes": 31,
+      "sha256": "531df36c21b41e241a11550110e61f6a538966e0c7e5e70797683e4a856d3e11"
+    },
+    "uncommitted.bin": {
+      "allocated_bytes": 4096,
+      "bytes": 1984,
+      "sha256": "66de85cc965af5d1bffa5b9827b91fe4efce4a9155f8f6a64609de2e5a28cf93"
+    }
+  },
+  "atomic_new_file_rename": true,
+  "device": "8:16",
+  "faults": [
+    {
+      "committed_slots_unchanged": true,
+      "exit": -9,
+      "fault": "before_rename",
+      "lease_reacquired": true,
+      "second_writer_blocked": true,
+      "uncommitted_artifact": "before_rename.partial"
+    },
+    {
+      "committed_slots_unchanged": true,
+      "exit": -9,
+      "fault": "uncommitted",
+      "lease_reacquired": true,
+      "second_writer_blocked": true,
+      "uncommitted_artifact": "uncommitted.bin"
+    }
+  ],
+  "file_and_directory_fsync": true,
+  "host": "autodl-container-eq0ajecj6c-3b00788b",
+  "kernel": "5.15.0-78-generic",
+  "mount_before": {
+    "free_bytes": 48421548032,
+    "free_inodes": 361234189,
+    "total_bytes": 53687091200,
+    "total_inodes": 375073792
+  },
+  "output_mount": "/root/autodl-tmp",
+  "probe_after": {
+    "free_bytes": 48421457920,
+    "free_inodes": 361234181,
+    "total_bytes": 53687091200,
+    "total_inodes": 375073792
+  },
+  "probe_directory": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1",
+  "probe_project": {
+    "flags": "-------------------P--",
+    "project_id": 3857
+  },
+  "probe_source_sha256": "2d0e7bc50de9ad23e2beb8ff4e06e71bd06034aca7ae8ff748f82dd4420aeaea",
+  "retained": [
+    {
+      "name": "gen_2.bin",
+      "sha256": "3ccf6a07dda8364513c3b31b368d10d68d3e7692eaa7fb1504e6d5409cc5c588",
+      "slot": 0,
+      "step": 2
+    },
+    {
+      "name": "gen_1.bin",
+      "sha256": "59d5d81d3e378e4906e45fc3e04283a222feed65422d160d9e22da93abc9a4ad",
+      "slot": 1,
+      "step": 1
+    }
+  ],
+  "root_project": {
+    "flags": "-------------------P--",
+    "project_id": 3857
+  },
+  "status": "LINUX_STORAGE_PROBE_PASS",
+  "storage_cap_bytes": 8388608
+}

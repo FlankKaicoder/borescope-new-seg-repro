@@ -1,0 +1,130 @@
+{
+  "actual_output_root": {
+    "attributes": [
+      "3857",
+      "-------------------P--"
+    ],
+    "available_inodes": 361233159,
+    "device": "8:16",
+    "free_bytes": 48395202560,
+    "total_bytes": 53687091200,
+    "total_inodes": 375073792
+  },
+  "actual_output_root_empty": true,
+  "checkout_HEAD": "a28201be141bc2f19c1011c84f96e6908454904c",
+  "checkout_clean": true,
+  "device_size_sectors": "7501476528",
+  "forbidden_imports_loaded": false,
+  "framework_source": {
+    "/root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/cfg/__init__.py": {
+      "actual": "1caac06004f28277b9cc94b10c77ea7006d0534272cd2db500422ad45b690bfa",
+      "expected": "1caac06004f28277b9cc94b10c77ea7006d0534272cd2db500422ad45b690bfa"
+    },
+    "/root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/data/augment.py": {
+      "actual": "d30f823e330ea4d8f165eda6f16e81a8d41acf22918a9c1c97d022b7bfc9dc5a",
+      "expected": "d30f823e330ea4d8f165eda6f16e81a8d41acf22918a9c1c97d022b7bfc9dc5a"
+    },
+    "/root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/data/base.py": {
+      "actual": "41bb1349e4baa74b94728d2c323fbdd7fd318b1f82b951880b292fb34840dac3",
+      "expected": "41bb1349e4baa74b94728d2c323fbdd7fd318b1f82b951880b292fb34840dac3"
+    },
+    "/root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/data/build.py": {
+      "actual": "2f14a4860a3f18c07ceb14272f0c4b5b482fd4e779ebdd37fa258aefeb80452a",
+      "expected": "2f14a4860a3f18c07ceb14272f0c4b5b482fd4e779ebdd37fa258aefeb80452a"
+    },
+    "/root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/data/dataset.py": {
+      "actual": "36aa66daa0949747745b8e1986a812b152dffc7ec050d78e25e37c16285b11c5",
+      "expected": "36aa66daa0949747745b8e1986a812b152dffc7ec050d78e25e37c16285b11c5"
+    },
+    "/root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/data/utils.py": {
+      "actual": "3896dc106c2a68425ab0b7b2695e2f6609c98d5ed11c9750be6301e5c8a42173",
+      "expected": "3896dc106c2a68425ab0b7b2695e2f6609c98d5ed11c9750be6301e5c8a42173"
+    },
+    "/root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/utils/instance.py": {
+      "actual": "b2fdaecb2d62847fb9ed04d80a1e495c268ed1a46c27fa34ae6d0c3d0336a0d0",
+      "expected": "b2fdaecb2d62847fb9ed04d80a1e495c268ed1a46c27fa34ae6d0c3d0336a0d0"
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 3080 Ti, GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc, 12288, 11912, 595.71.05",
+  "gpu_compute_processes": [],
+  "historical_repos": {
+    "/root/autodl-tmp/borescope-exp17-j2": {
+      "expected_head": "201c78ab9de870f582aa8d9d2a4ac60bb125102f",
+      "observed_head": "201c78ab9de870f582aa8d9d2a4ac60bb125102f",
+      "status": {
+        "default": {
+          "raw_sha256": "bbb9460cd22045acefe1632e68b7a1b6112e644a7f0b2208db659782b0f754ce",
+          "stripped_sha256": "e61beedc3bdcdfd6fcd6aa37e6d6b0ebff80984d9fba8831b631cc910115613c"
+        },
+        "untracked_all": {
+          "raw_sha256": "4cc3857b994c5dc2eb1630b467ab1900460b0a945f01303e9bdb1bb44067ed45",
+          "stripped_sha256": "7cb21d25169a54427b5f581cbb9c5844f25b61a2ac1c63d3dd1f0bfe0df0af72"
+        }
+      }
+    },
+    "/root/autodl-tmp/borescope-new-seg-repro": {
+      "expected_head": "787a3be0190dfa9b11c5416a5b686a6bae4598d9",
+      "observed_head": "787a3be0190dfa9b11c5416a5b686a6bae4598d9",
+      "status": {
+        "default": {
+          "raw_sha256": "7a0709bb14bb5bab72376c2fed9fa9fa7d268b481eb5cfce868dc71fb284a368",
+          "stripped_sha256": "bdb943863def0bb069d0c8a68faf305844f0d6cf170d259656022888c4321d12"
+        },
+        "untracked_all": {
+          "raw_sha256": "5bf0111a5d1a9c5e6e7eda514e5a46343eac331ddac92c640caaa8462454d412",
+          "stripped_sha256": "400c554e78a3ae0a931f68625a1f76756b3334a29d1e9b7e400cff8e0c9c1e8c"
+        }
+      }
+    },
+    "/root/borescope-exp17-j2-r5": {
+      "expected_head": "3d8d938a052b096fafa18c93934355feab673cc7",
+      "observed_head": "3d8d938a052b096fafa18c93934355feab673cc7",
+      "status": {
+        "default": {
+          "raw_sha256": "5c915827b9fbd97500cec96e954f2410f6f300c6d631f3634426c50f71dd20fc",
+          "stripped_sha256": "86434865dd0f422f53b246abeacaa5ebf7b544baa705dbb93c1c7c3929016475"
+        },
+        "untracked_all": {
+          "raw_sha256": "8cf882a2122afc7a33ca84d9f0813c4e629a9d9e7786678c85c2f244183e57a6",
+          "stripped_sha256": "15c99907389e1284cb21a230747f93563a12c07e595fbe012c7ea259418e6b6f"
+        }
+      }
+    }
+  },
+  "host": "autodl-container-eq0ajecj6c-3b00788b",
+  "kernel": "5.15.0-78-generic",
+  "mountinfo": "/root/autodl-tmp /dev/sdb[/docker/volumes/autodl-container-eq0ajecj6c-3b00788b-storage/_data] xfs    rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,prjquota",
+  "no_project_inherit_file_view": {
+    "attributes": [
+      "3857",
+      "----------------------"
+    ],
+    "available_inodes": 361233159,
+    "device": "8:16",
+    "free_bytes": 953827790848,
+    "total_bytes": 3838880616448,
+    "total_inodes": 375073792
+  },
+  "package_metadata": {
+    "torch": "2.8.0+cu128",
+    "ultralytics": "8.4.117"
+  },
+  "project_root": {
+    "attributes": [
+      "3857",
+      "-------------------P--"
+    ],
+    "available_inodes": 361233159,
+    "device": "8:16",
+    "free_bytes": 48395202560,
+    "total_bytes": 53687091200,
+    "total_inodes": 375073792
+  },
+  "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "raw_file": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/gen_2.bin",
+  "storage_profile_sha": {
+    "100": "e5e33fa764a355a7f5ca2b20c519ce0843a2b58e8c2470e54e871646630a3854",
+    "200": "c2ecb6fc320af8a9c9fb56527ac1a11cad62789466bb4e2a5f445ff699a35dd8"
+  },
+  "venv_prefix": "/root/autodl-tmp/borescope-new-seg-repro/.venv"
+}
