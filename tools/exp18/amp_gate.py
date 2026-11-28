@@ -40,7 +40,9 @@ LIMITS = {
 FP32_LIMITS = {**LIMITS, "A": 20, "N": 10, "joint_backward": 18,
                "component_autograd": 32, "prepared_packet_load": 3}
 FP32_STEPS = (2071, 2064, 2079)
-STAGES = ("prepare_train", "amp_smoke", "fp32_numerical")
+FP32_J1_LIMITS = {**FP32_LIMITS, "A": 2, "N": 0, "component_autograd": 6, "joint_backward": 0,
+                   "model": 1, "COCO_load": 1, "stride_forward": 1, "prepared_packet_load": 1}
+STAGES = ("prepare_train", "amp_smoke", "fp32_numerical", "fp32_j1_diagnostic")
 
 
 def case_schedule():
@@ -107,6 +109,15 @@ def fp32_profile(amp_profile):
                           "gradient_relative_l2": .05, "gradient_cosine": .99}}
 
 
+def fp32_j1_profile(amp_profile):
+    original = fp32_profile(amp_profile)
+    return {"schema": "EXP18_FP32_J1_DIAGNOSTIC_V1", "step": 2071, "arm": "j1", "precisions": ["fp32", "amp"],
+            "components": ["yolo", "supcon8", "joint"], "amp_profile_sha256": digest(amp_profile),
+            "numerical_profile_sha256": digest(original), "limits": FP32_J1_LIMITS.copy(),
+            "max_output_bytes": original["max_output_bytes"], "memory_margin_bytes": original["memory_margin_bytes"],
+            "tolerance": original["tolerance"], "lambda_state": None, "formal_training_authorized": False}
+
+
 def read_bound_json(path, expected):
     path = Path(path)
     heldout = {"val", "validation", "val_restored", "val_split", "test", "test_split", "testing_split"}
@@ -135,7 +146,7 @@ class Permit:
                 "Approval does not bind this stage/code/cases/output")
         require(Path(output).absolute() == self.output and self.output.is_relative_to(ROOT)
                 and self.output != ROOT and not ROOT.is_symlink(), "Engineering output escaped its isolated root")
-        expected = {"amp_smoke": LIMITS, "fp32_numerical": FP32_LIMITS,
+        expected = {"amp_smoke": LIMITS, "fp32_numerical": FP32_LIMITS, "fp32_j1_diagnostic": FP32_J1_LIMITS,
                     "prepare_train": {"historical_A_packet_load": 3, "epoch_rebuild": 4,
                     "prepared_packet_save": 7, "CUDA": 0, "model": 0, "VAL": 0, "TEST": 0}}
         require(d.get("limits") == expected[stage], "Engineering limits differ")
@@ -155,7 +166,7 @@ class Permit:
         import shutil
         require(shutil.disk_usage(parent).free >= ENGINEERING_BYTES + DISK_RESERVE,
                 "Engineering filesystem has insufficient current headroom")
-        if stage in ("amp_smoke", "fp32_numerical"):
+        if stage in ("amp_smoke", "fp32_numerical", "fp32_j1_diagnostic"):
             spec = d.get("train_packets", {})
             require(spec.get("path") and require_digest(spec.get("sha256")), "Unbound TRAIN packet manifest")
         if stage == "fp32_numerical":
@@ -167,6 +178,17 @@ class Permit:
                     and prior.get("evidence", {}).get("smoke.json") == d["amp_smoke_reference"]["sha256"]
                     and prior.get("approval_sha256") == reference.get("approval_sha256"),
                     "AMP feasibility does not cover the bound TRAIN identity")
+        if stage == "fp32_j1_diagnostic":
+            hold = self._receipt("numerical_hold", "FP32_NUMERICAL_HOLD")
+            require(hold.get("profile_sha256") == profile["numerical_profile_sha256"]
+                    and hold.get("train_manifest_sha256") == spec["sha256"], "Bound numerical HOLD differs")
+            for name, filename in (("historical_pair", "pair_2071_j1.json"), ("historical_fp32", "case_2071_j1_fp32.json"),
+                                   ("historical_amp", "case_2071_j1_amp.json")):
+                binding = d.get(name, {})
+                require(binding.get("path") and hold.get("evidence", {}).get(filename) == binding.get("sha256"),
+                        "Historical diagnostic identity differs: " + name)
+                previous = read_bound_json(binding["path"], binding["sha256"])
+                require(previous.get("step") == 2071 and previous.get("arm") == "j1", "Historical diagnostic selected another case")
 
     def _receipt(self, name, status):
         row = self.document.get(name, {})

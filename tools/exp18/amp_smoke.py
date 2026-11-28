@@ -82,10 +82,9 @@ def isolated_io(root):
         guard.active = False
 
 
-def _bind_config(root):
-    from .data import RUNTIME_CONFIG, RUNTIME_CONFIG_SHA256, load_runtime_config, build_dataset
+def _bind_native_config():
+    from .data import RUNTIME_CONFIG, RUNTIME_CONFIG_SHA256, load_runtime_config
     from .native_adapter import COCO_SHA256
-    from .guards import TrainOnlyGuard
     legacy = read_bound_json(RUNTIME_CONFIG, RUNTIME_CONFIG_SHA256)
     require({k: metadata.version(k) for k in ("torch", "torchvision", "ultralytics")} ==
             {"torch": "2.8.0+cu128", "torchvision": "0.23.0+cu128", "ultralytics": "8.4.117"},
@@ -98,6 +97,13 @@ def _bind_config(root):
             "Native framework source differs from the frozen R5 environment")
     config = {**load_runtime_config(), "weight": legacy["weight"], "framework_sources_sha256": signatures}
     require(sha256(config["weight"]) == COCO_SHA256, "Approved COCO source bytes changed")
+    return config
+
+
+def _bind_config(root):
+    from .data import build_dataset
+    from .guards import TrainOnlyGuard
+    config = _bind_native_config()
     # Setup needs the same lazy TRAIN loader and label metadata as the native trainer.
     # CPU guard bars CUDA and model construction during this metadata setup.
     with TrainOnlyGuard((root,), raw_roots=(RAW,)):

@@ -172,7 +172,7 @@ def prepare_train(permit, profile, protocol, historical_dir):
 
 
 class SealedPackets:
-    def __init__(self, manifest, expected, profile):
+    def __init__(self, manifest, expected, profile, *, steps=None):
         manifest = Path(manifest)
         self.root = manifest.resolve(strict=True).parent
         require(not manifest.is_symlink() and self.root.is_relative_to(ROOT), "Unowned TRAIN manifest")
@@ -180,9 +180,12 @@ class SealedPackets:
         require(value.get("schema") == PACKET_SCHEMA and value.get("status") == "PREPARED_TRAIN_PASS"
                 and value.get("profile_sha256") == digest(profile), "TRAIN manifest identity changed")
         self.cases = {c["step"]: c for c in profile["cases"]}
-        self.receipts = {r["step"]: r for r in value["packets"]}
-        require(len(value["packets"]) == len(self.receipts) == len(self.cases)
-                and set(self.receipts) == set(self.cases), "TRAIN manifest population changed")
+        receipts = {r["step"]: r for r in value["packets"]}
+        require(len(value["packets"]) == len(receipts) == len(self.cases)
+                and set(receipts) == set(self.cases), "TRAIN manifest population changed")
+        selected = set(receipts) if steps is None else set(steps)
+        require(selected and selected <= receipts.keys(), "Unknown scoped TRAIN packet")
+        self.receipts = {step: item for step, item in receipts.items() if step in selected}
         for step, item in self.receipts.items():
             require(item["file"] == f"step_{step:04d}.pt" and item["bytes"] <= PACKET_LIMIT
                     and item["source_record_sha256"] == self.cases[step]["record_sha256"], "Packet binding changed")
