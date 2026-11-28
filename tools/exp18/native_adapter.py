@@ -242,7 +242,7 @@ def native_trainer_factory(context, config, protocol, output, arm, *, lease=None
         from .protocol import validate_protocol
         require(isinstance(engineering, Permit)
                 and engineering.stage in ("amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal",
-                                          "fp32_fixed_targets")
+                                          "fp32_fixed_targets", "calibrate_amp")
                 and isinstance(budget, Budget) and budget.limits == engineering.document["limits"]
                 and Path(output).resolve().parent == engineering.output,
                 "Native engineering setup is outside the approved smoke")
@@ -350,6 +350,14 @@ def native_trainer_factory(context, config, protocol, output, arm, *, lease=None
 
             stack.enter_context(patch.object(torch, "load", only_coco))
             stack.enter_context(patch.object(SegmentationModel, "forward", only_stride))
+            if engineering.stage == "calibrate_amp":
+                from ultralytics.engine.trainer import ModelEMA
+
+                def counted_ema(*args, **kwargs):
+                    budget.take("EMA_clone")
+                    return ModelEMA(*args, **kwargs)
+
+                stack.enter_context(patch("ultralytics.engine.trainer.ModelEMA", counted_ema))
         trainer = Exp18Trainer(overrides=overrides)
         trainer._setup_train()
         if engineering is not None:
@@ -365,16 +373,26 @@ def native_trainer_factory(context, config, protocol, output, arm, *, lease=None
 
 
 def native_joint_forward(trainer, prepared, arm, coefficient, *, budget=None):
+    return _native_joint_arms(trainer, prepared, (arm,), coefficient, budget)[arm]
+
+
+def native_lambda_forward(trainer, prepared, budget, *, after_traversal):
+    from .lambda_profile import ARMS
+    require(trainer.amp and bool(prepared.plan.a_rows), "Lambda calibration requires an active AMP case")
+    return _native_joint_arms(trainer, prepared, ARMS, 1., budget, after_traversal=after_traversal)
+
+
+def _native_joint_arms(trainer, prepared, arms, coefficient, budget, *, after_traversal=None):
     # Shared by the guarded engineering graph and the future formal path.
     import torch
     from tools.exp15 import regions as j1
     from tools.exp17.engineering.model import prefix_p3
-    from .model import AForward, forward_joint
+    from .model import AForward, forward_joint_arms
 
     batch = {k: v.to(trainer.device, non_blocking=True) if isinstance(v, torch.Tensor) else v
              for k, v in prepared.batch.items()}
     batch["img"] = batch["img"].float() / 255.
-    active = arm != "j1" and bool(prepared.plan.a_rows)
+    active = arms != ("j1",) and bool(prepared.plan.a_rows)
     n_images = prepared.normal_images.to(trainer.device) if active else None
     n_masks = prepared.normal_masks.to(trainer.device) if active else None
 
@@ -391,17 +409,22 @@ def native_joint_forward(trainer, prepared, arm, coefficient, *, budget=None):
                 "Native A must expose one differentiable raw64 fused P3")
         embedding = j1.project_regions(p3[0], native_batch["masks"], regions, model.region_projection)
         supcon = j1.supervised_contrast(embedding, regions.classes, regions)
+        if after_traversal is not None:
+            after_traversal("A")
         return AForward(yolo.sum(), supcon, p3[0], parts)
 
     def n_forward(model, images):
         if budget is not None:
             budget.take("N")
-        return prefix_p3(model, images)
+        result = prefix_p3(model, images)
+        if after_traversal is not None:
+            after_traversal("N")
+        return result
 
     with torch.autocast("cuda", enabled=trainer.amp):
-        return forward_joint(trainer.model, batch, prepared.a_regions, n_images, n_masks,
-                             prepared.normal_regions, prepared.plan, arm=arm, lambda_state=coefficient,
-                             a_forward=a_forward, n_forward=n_forward)
+        return forward_joint_arms(trainer.model, batch, prepared.a_regions, n_images, n_masks,
+                                  prepared.normal_regions, prepared.plan, arms=arms, lambda_state=coefficient,
+                                  a_forward=a_forward, n_forward=n_forward)
 
 
 class NativeAdapter:

@@ -45,8 +45,13 @@ FP32_J1_LIMITS = {**FP32_LIMITS, "A": 2, "N": 0, "component_autograd": 6, "joint
 FIXED_TAL_LIMITS = {**FP32_J1_LIMITS, "component_autograd": 3, "yolo_loss": 3, "TAL": 4}
 FIXED_TARGETS_LIMITS = {**FIXED_TAL_LIMITS, "component_autograd": 2, "yolo_loss": 2,
                         "TAL": 1, "frozen_assigner_replay": 1}
+LAMBDA_PREP_LIMITS = {"historical_A_packet_load": 4, "epoch_rebuild": 0, "prepared_packet_save": 4,
+                      "CUDA": 0, "model": 0, "VAL": 0, "TEST": 0}
+LAMBDA_LIMITS = {**FP32_J1_LIMITS, "A": 24, "N": 24, "component_autograd": 72,
+                 "prepared_packet_load": 6, "J1_load": 3, "snapshot_restore": 24, "EMA_clone": 1,
+                 "EMA_update": 0, "train": 0}
 STAGES = ("prepare_train", "amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal",
-          "fp32_fixed_targets")
+          "fp32_fixed_targets", "prepare_lambda_train", "calibrate_amp")
 
 
 def case_schedule():
@@ -54,7 +59,7 @@ def case_schedule():
     return [(step, arm) for arm in ARMS for step, _, _, _, _, arms in CASES if arm in arms]
 
 
-def case_profile(repository):
+def frozen_case_rows(repository, cases, cached):
     repository = Path(repository)
     require(sha256(repository / STEP_INDEX) == STEP_SHA and sha256(repository / ACTIVITY) == ACTIVITY_SHA,
             "Frozen step or activity index SHA changed")
@@ -68,11 +73,11 @@ def case_profile(repository):
                 and native["matching_sha256"] == match["matching_sha256"]
                 and native["record_sha256"] == match["record_sha256"], "Ledgers differ")
     output = []
-    for step, images, targets, n, selected, arms in CASES:
+    for step, images, targets, n, selected, arms in cases:
         native, match = index[step-1], activity[step-1]
         require(int(native["images"]) == images and int(native["augmented_targets"]) == targets
                 and int(match["N_replays"]) == n and int(match["S"]) == selected, "Stress-case identity differs")
-        packet = CACHED.get(step)
+        packet = cached.get(step)
         source = ({"kind": "R5_CACHE", "member": PREFIX + packet[0], "bytes": packet[1], "sha256": packet[2]}
                   if packet else {"kind": "REBUILD_EPOCH"})
         row = {**native, "step": step, "epoch": int(native["epoch"])-1, "batch_index": int(native["batch_index"]),
@@ -83,6 +88,11 @@ def case_profile(repository):
             and max(int(r["augmented_targets"]) for r in index) == 112, "Ledger extrema differ")
     require(max(int(r["augmented_targets"]) for r, a in zip(index, activity, strict=True)
                 if int(a["N_replays"]) >= 12) == 88, "Combined stress case differs")
+    return output
+
+
+def case_profile(repository):
+    output = frozen_case_rows(repository, CASES, CACHED)
     require(sum(len(c["arms"]) for c in output) == LIMITS["A"]
             and sum(sum(a != "j1" and c["S"] > 0 for a in c["arms"]) for c in output) == LIMITS["N"],
             "Smoke call matrix exceeds limits")
@@ -171,6 +181,7 @@ class Permit:
                 and self.output != ROOT and not ROOT.is_symlink(), "Engineering output escaped its isolated root")
         expected = {"amp_smoke": LIMITS, "fp32_numerical": FP32_LIMITS, "fp32_j1_diagnostic": FP32_J1_LIMITS,
                     "fp32_fixed_tal": FIXED_TAL_LIMITS, "fp32_fixed_targets": FIXED_TARGETS_LIMITS,
+                    "prepare_lambda_train": LAMBDA_PREP_LIMITS, "calibrate_amp": LAMBDA_LIMITS,
                     "prepare_train": {"historical_A_packet_load": 3, "epoch_rebuild": 4,
                     "prepared_packet_save": 7, "CUDA": 0, "model": 0, "VAL": 0, "TEST": 0}}
         require(d.get("limits") == expected[stage], "Engineering limits differ")
@@ -193,7 +204,7 @@ class Permit:
         if stage != "prepare_train":
             spec = d.get("train_packets", {})
             require(spec.get("path") and require_digest(spec.get("sha256")), "Unbound TRAIN packet manifest")
-        if stage == "fp32_numerical":
+        if stage in ("fp32_numerical", "calibrate_amp"):
             prior = self._receipt("amp_feasibility", "AMP_FEASIBILITY_PASS")
             reference = self._receipt("amp_smoke_reference", "AMP_FEASIBILITY_PASS")
             require(prior.get("train_manifest_sha256") == spec["sha256"]
@@ -202,6 +213,12 @@ class Permit:
                     and prior.get("evidence", {}).get("smoke.json") == d["amp_smoke_reference"]["sha256"]
                     and prior.get("approval_sha256") == reference.get("approval_sha256"),
                     "AMP feasibility does not cover the bound TRAIN identity")
+        if stage in ("prepare_lambda_train", "calibrate_amp"):
+            require(spec["sha256"] == profile["smoke_train_manifest_sha256"], "Original TRAIN seal differs")
+        if stage == "calibrate_amp":
+            receipt = self._receipt("lambda_packets", "PREPARED_LAMBDA_TRAIN_PASS")
+            require(receipt.get("profile_sha256") == digest(profile)
+                    and receipt.get("smoke_train") == spec, "Prepared lambda TRAIN seal differs")
         if stage == "fp32_j1_diagnostic":
             hold = self._receipt("numerical_hold", "FP32_NUMERICAL_HOLD")
             require(hold.get("profile_sha256") == profile["numerical_profile_sha256"]

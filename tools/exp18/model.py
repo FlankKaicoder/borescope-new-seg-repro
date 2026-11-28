@@ -125,18 +125,21 @@ class JointForward:
 
 def forward_joint(model, batch, a_regions, normal_images, normal_masks, normal_regions, matching,
                   *, arm, lambda_state, a_forward, n_forward, pool_regions=pool_raw_regions):
-    """Callbacks perform native/full-A and shared/prefix-N traversals after gates.
+    return forward_joint_arms(model, batch, a_regions, normal_images, normal_masks, normal_regions, matching,
+                              arms=(arm,), lambda_state=lambda_state, a_forward=a_forward, n_forward=n_forward,
+                              pool_regions=pool_regions)[arm]
 
-    a_forward(model,batch,a_regions) -> AForward, preserving original J1 losses.
-    n_forward(model,normal_images) -> raw fused P3. This function controls BN.
-    Only injected synthetic graphs are exercised by the current CPU stage.
-    """
-    require(arm in ARMS, "Unknown EXP18 arm")
+
+def forward_joint_arms(model, batch, a_regions, normal_images, normal_masks, normal_regions, matching,
+                       *, arms, lambda_state, a_forward, n_forward, pool_regions=pool_raw_regions):
+    """Share the A/N traversals and own-ROI pools before branching on N indices."""
+    require((len(arms) == 1 and arms[0] in ARMS) or arms == ARMS[1:], "Unknown EXP18 arm set")
     require(model.training and torch.is_grad_enabled(), "Joint forward requires TRAIN autograd")
     require(lambda_state > 0, "Candidate state coefficient must be positive")
     a_rows = tuple(_get(matching, "a_rows")) if matching is not None else ()
-    active = arm != "j1" and bool(a_rows)
-    if arm != "j1":
+    uses_state = arms != ("j1",)
+    active = uses_state and bool(a_rows)
+    if uses_state:
         require(isinstance(getattr(model, "state_head", None), nn.Linear)
                 and model.state_head.in_features == 64 and model.state_head.out_features == 1
                 and model.state_head.bias is None, "Expected no-bias raw64 state head")
@@ -158,20 +161,26 @@ def forward_joint(model, batch, a_regions, normal_images, normal_masks, normal_r
         n_index = torch.tensor(tuple(n_rows), dtype=torch.long, device=n_raw.device)
         require(bool((a_index >= 0).all() and (a_index < len(a_raw)).all()
                      and (n_index >= 0).all() and (n_index < len(n_raw)).all()), "ROI compact index out of bounds")
-        selected_n = n_raw[n_index]
-        if arm == "a1_shuffled":
-            selected_n = selected_n[torch.tensor(permutation, dtype=torch.long, device=n_raw.device)]
-        state, gap, pair_loss = a1_loss(model.state_head, a_raw[a_index], selected_n,
-                                            _get(matching, "weights"), observe=True)
+        selected_a, selected_n = a_raw[a_index], n_raw[n_index]
+        weights = _get(matching, "weights")
         rows = matching.get("selected_candidates", ()) if isinstance(matching, Mapping) else getattr(matching, "selected_candidates", ())
         pair_classes = tuple(row["class_id"] if isinstance(row, Mapping) else row.class_id for row in rows)
     else:
-        gap, pair_loss, pair_classes = None, None, ()
+        pair_classes = ()
         a_raw, n_raw, n_p3 = None, None, None
-        # No reference to head parameters: empty head grad MUST remain None.
-        state = a.yolo.new_zeros(())
-    total = a.yolo + 8. * a.supcon + lambda_state * state
-    require(bool(torch.isfinite(total)), "Nonfinite joint loss")
     sha = _get(matching, "sha256") if matching is not None else ""
-    return JointForward(a.yolo, a.supcon, state, total, active, a_raw, n_raw, a.p3,
-                        n_p3, sha, statistics, a.parts, gap, pair_loss, pair_classes)
+    output = {}
+    for arm in arms:
+        if active:
+            n = selected_n
+            if arm == "a1_shuffled":
+                n = n[torch.tensor(permutation, dtype=torch.long, device=n.device)]
+            state, gap, pair_loss = a1_loss(model.state_head, selected_a, n, weights, observe=True)
+        else:
+            # No reference to head parameters: empty head grad MUST remain None.
+            state, gap, pair_loss = a.yolo.new_zeros(()), None, None
+        total = a.yolo + 8. * a.supcon + lambda_state * state
+        require(bool(torch.isfinite(total)), "Nonfinite joint loss")
+        output[arm] = JointForward(a.yolo, a.supcon, state, total, active, a_raw, n_raw, a.p3,
+                                   n_p3, sha, statistics, a.parts, gap, pair_loss, pair_classes)
+    return output

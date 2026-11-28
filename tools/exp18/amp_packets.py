@@ -17,12 +17,12 @@ REPLAY_SHA = "205249b6f54fa34b8c20c1f6eac70faf30c01772d71c2edb639977c8fd9f266b"
 RAW = "/root/autodl-tmp/损伤训练数据集"
 
 
-def export_cached_members(archive, output):
-    """Copy three opaque packet files by exact archived identity, without Torch."""
+def export_cached_members(archive, output, *, cached=CACHED):
+    """Copy an allowlisted set of opaque packet files without Torch."""
     require(sha256(archive) == ARCHIVE_SHA, "R5 archive changed")
     output = Path(output).resolve()
     output.mkdir(parents=False)
-    required = {PREFIX + name: (step, size, sha) for step, (name, size, sha) in CACHED.items()}
+    required = {PREFIX + name: (step, size, sha) for step, (name, size, sha) in cached.items()}
     seen = set()
     with tarfile.open(archive, "r|gz") as stream:
         for member in stream:
@@ -94,8 +94,12 @@ def _save(root, case, frozen, batch, context, refs, assets, protocol, profile):
 
 
 def prepare_train(permit, profile, protocol, historical_dir):
-    from .amp_gate import Permit
-    require(isinstance(permit, Permit) and permit.stage == "prepare_train"
+    return _prepare_train(permit, profile, protocol, historical_dir, stage="prepare_train", packet_profile=profile)
+
+
+def _prepare_train(permit, profile, protocol, historical_dir, *, stage, packet_profile):
+    from .amp_gate import Budget, Permit
+    require(isinstance(permit, Permit) and permit.stage == stage
             and permit.document["profile_sha256"] == digest(profile), "TRAIN preparation is not authorized")
     from .protocol import validate_protocol
     validate_protocol(protocol)
@@ -113,12 +117,20 @@ def prepare_train(permit, profile, protocol, historical_dir):
     torch.set_num_interop_threads(1)
     summary = read_bound_json(REPLAY_SUMMARY, REPLAY_SHA)
     require(summary["completed_epochs"] == 200 and summary["horizon"] == 200, "Wrong sealed replay horizon")
-    seen, counts = [], {"historical_A_packet_load": 0, "epoch_rebuild": 0, "prepared_packet_save": 0}
     limits = permit.document["limits"]
+    seen = []
+    reserve = None
+    if stage == "prepare_lambda_train":
+        def reserve(name, ordinal):
+            row = {"operation": name, "ordinal": ordinal, "approval_sha256": permit.sha256}
+            with (root / "attempts.jsonl").open("ab") as stream:
+                stream.write((json.dumps(row, sort_keys=True) + "\n").encode())
+                stream.flush()
+                os.fsync(stream.fileno())
+    budget = Budget(limits, reserve=reserve)
 
-    def take(name):
-        require(counts[name] < limits[name], f"TRAIN preparation budget exhausted: {name}")
-        counts[name] += 1
+    def counts():
+        return {name: budget.counts[name] for name in ("historical_A_packet_load", "epoch_rebuild", "prepared_packet_save")}
 
     guard = TrainOnlyGuard((root,), raw_roots=(RAW,))
     try:
@@ -128,7 +140,7 @@ def prepare_train(permit, profile, protocol, historical_dir):
             refs = load_references(config)
             assets = DecodedAssets(max_bytes=32*1024**2)
             write_json_exclusive(root / "fork_memory.json", prepare_fork_memory())
-            for case in profile["cases"]:
+            for case in packet_profile["cases"]:
                 epoch, idx, step = case["epoch"], case["batch_index"], case["step"]
                 frozen = frozen_rows(epoch, summary)[idx]
                 if case["source"]["kind"] == "R5_CACHE":
@@ -137,13 +149,13 @@ def prepare_train(permit, profile, protocol, historical_dir):
                     require(not path.is_symlink() and path.stat().st_size == spec["bytes"],
                             "R5 packet path or size differs")
                     guard.allow_cpu_load(path, spec["sha256"], kind="fixed_TRAIN_CPU_batch")
-                    take("historical_A_packet_load")
+                    budget.take("historical_A_packet_load")
                     batch = torch.load(path, map_location="cpu", weights_only=False)
-                    take("prepared_packet_save")
-                    seen.append(_save(root, case, frozen, batch, context, refs, assets, protocol, profile))
+                    budget.take("prepared_packet_save")
+                    seen.append(_save(root, case, frozen, batch, context, refs, assets, protocol, packet_profile))
                     del batch
                 else:
-                    take("epoch_rebuild")
+                    budget.take("epoch_rebuild")
                     count = 0
                     # Consume the entire isolated epoch so workers shut down normally.
                     for pos, transported in enumerate(new_epoch_loader(context.dataset, epoch, seed=42, horizon=200,
@@ -152,22 +164,23 @@ def prepare_train(permit, profile, protocol, historical_dir):
                         require(count <= 21, "Rebuild has an extra batch")
                         if pos == idx:
                             batch = restore_native_batch(transported)
-                            take("prepared_packet_save")
-                            seen.append(_save(root, case, frozen, batch, context, refs, assets, protocol, profile))
+                            budget.take("prepared_packet_save")
+                            seen.append(_save(root, case, frozen, batch, context, refs, assets, protocol, packet_profile))
                             del batch
                         del transported
                         release_cpu_memory()
                     require(count == 21, "Rebuild ended before the frozen epoch boundary")
             context.postcheck()
             assets.postcheck()
-            require(counts == {name: limits[name] for name in counts} and len(seen) == 7, "TRAIN scope did not finish")
-            out = {"schema": PACKET_SCHEMA, "status": "PREPARED_TRAIN_PASS", "profile_sha256": digest(profile),
-                   "approval_sha256": permit.sha256, "packets": seen, "counts": counts, "guard": guard.receipt()}
+            require(counts() == {name: limits[name] for name in counts()}
+                    and len(seen) == len(packet_profile["cases"]), "TRAIN scope did not finish")
+            out = {"schema": PACKET_SCHEMA, "status": "PREPARED_TRAIN_PASS", "profile_sha256": digest(packet_profile),
+                   "approval_sha256": permit.sha256, "packets": seen, "counts": counts(), "guard": guard.receipt()}
             write_json_exclusive(root / "train_packets.json", out)
             fsync_directory(root)
         return out
     except BaseException as exc:
-        write_json_exclusive(root / "hold.json", {"status": "HOLD", "reason": str(exc), "counts": counts})
+        write_json_exclusive(root / "hold.json", {"status": "HOLD", "reason": str(exc), "counts": counts()})
         raise
 
 
@@ -210,3 +223,58 @@ class SealedPackets:
                 and digest([trace.sha256 for trace in prepared.batch["j2_replay"]]) == case["traces_sha256"]
                 and digest(list(prepared.replay_records)) == case["N_replay_sha256"], "Packet content differs from frozen case")
         return packet
+
+
+def prepare_lambda_train(permit, profile, smoke_profile, protocol, historical_dir):
+    from .amp_gate import Permit
+    from .lambda_profile import recovery_packet_profile
+    require(isinstance(permit, Permit) and permit.stage == "prepare_lambda_train"
+            and str(Path(historical_dir).resolve(strict=True)) == permit.document.get("historical_dir"),
+            "Independent CPU lambda packet permission and historical directory required")
+    root = permit.output
+    by_step = {case["step"]: case for case in profile["cases"]}
+    smoke = permit.document["train_packets"]
+    reused = SealedPackets(smoke["path"], profile["smoke_train_manifest_sha256"], smoke_profile,
+                           steps=tuple(profile["reused_steps"]))
+    for step in reused.receipts:
+        require(reused.cases[step]["record_sha256"] == by_step[step]["record_sha256"],
+                "Reused smoke packet differs from the lambda ledger")
+    recovered = _prepare_train(permit, profile, protocol, historical_dir, stage="prepare_lambda_train",
+                               packet_profile=recovery_packet_profile(profile))
+    recovered_path = root / "train_packets.json"
+    receipts = {r["step"]: {"origin": "r5_A_recovered_N_prepared", **r} for r in recovered["packets"]}
+    receipts.update({step: {"origin": "smoke_sealed", **r} for step, r in reused.receipts.items()})
+    result = {"status": "PREPARED_LAMBDA_TRAIN_PASS", "profile_sha256": digest(profile), "smoke_train": smoke,
+              "recovered_train": relative_receipt(root, recovered_path), "approval_sha256": permit.sha256,
+              "attempts": relative_receipt(root, root / "attempts.jsonl"),
+              "packets": [receipts[step] for step in by_step], "counts": recovered["counts"]}
+    write_json_exclusive(root / "lambda_packets.json", result)
+    fsync_directory(root)
+    return result
+
+
+def lambda_packet_sources(permit, profile, smoke_profile):
+    from .lambda_profile import recovery_packet_profile
+    binding = permit.document["lambda_packets"]
+    path = Path(binding["path"])
+    receipt = read_bound_json(path, binding["sha256"])
+    recovered_profile = recovery_packet_profile(profile)
+    require(not path.is_symlink() and path.resolve(strict=True) == path and path.is_relative_to(ROOT)
+            and receipt["status"] == "PREPARED_LAMBDA_TRAIN_PASS" and receipt["profile_sha256"] == digest(profile)
+            and receipt["smoke_train"] == permit.document["train_packets"], "Unbound lambda packet manifest")
+    recovered = receipt["recovered_train"]
+    require(recovered["file"] == "train_packets.json" and receipt["attempts"]["file"] == "attempts.jsonl"
+            and receipt["counts"] == {n: profile["prepare_limits"][n]
+                 for n in ("historical_A_packet_load", "epoch_rebuild", "prepared_packet_save")},
+            "Unexpected recovered packet manifest or counts")
+    verify_receipt(path.parent, receipt["attempts"])
+    recovered_path = verify_receipt(path.parent, recovered)
+    smoke = permit.document["train_packets"]
+    readers = (("smoke_sealed", SealedPackets(smoke["path"], smoke["sha256"], smoke_profile,
+                                             steps=tuple(profile["reused_steps"]))),
+               ("r5_A_recovered_N_prepared", SealedPackets(recovered_path, recovered["sha256"], recovered_profile)))
+    result = {step: reader for _, reader in readers for step in reader.receipts}
+    actual = {step: {"origin": origin, **r} for origin, reader in readers for step, r in reader.receipts.items()}
+    require(receipt["packets"] == [actual[c["step"]] for c in profile["cases"]]
+            and set(result) == {c["step"] for c in profile["cases"]}, "Composite lambda packet identity differs")
+    return result
