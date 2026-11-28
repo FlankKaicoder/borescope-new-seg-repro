@@ -1,8 +1,10 @@
 # 当前交接：EXP18 3080 Ti 工程审查
 
+**AMP Smoke 首次尝试进入 HOLD（2026-11-28）**。J1 的 AdamW 延迟导入触发 `tempfile` 试写和删除，文件保护拒绝删除后启动失败。本轮 CUDA 初始化 1、模型构造 1、COCO 加载 1、stride 前向 1、封存包载入 7。A 全网、N 前缀、联合反向、更新、VAL、TEST 均 0。修复提交 `14ffdaa` 已在同一服务器完成定向 CPU 回归。已封存现场，重试待另行批准。[AMP HOLD 交接](../results/exp18_gpu/3080ti_amp_smoke_20261128/README.md)。
+
 已完成原生 AMP 工程接口、CPU 验证和服务器准备。项目状态为 `EXP18_3080TI_ENGINEERING_REVIEW_READY_GPU_PENDING`，基础设施回执为 `G0_R_ENGINEERING_PASS`。服务器独立 checkout 固定为 `a28201be141bc2f19c1011c84f96e6908454904c`。有效可用空间 45.07 GiB，Linux 合成探针通过，七个固定用例及 H100/H200 配置身份一致。[服务器准备交接](../results/exp18_gpu/3080ti_server_prep_20261128/README.md) · [工程协议](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
 
-**固定 TRAIN 包已封存（2026-11-28）**：`PREPARED_TRAIN_PASS`，七份成品再次逐字节核对通过。R5 原始成员 2064、2071、2079 从本地归档按原 SHA 恢复。355、932、984、2129 按冻结 Epoch 和增强轨迹重建。封存 manifest 路径为 `/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json`，SHA-256 为 `e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190`。到此停止，等待 ChatGPT 审查。GPU Smoke、训练、VAL、TEST 为 0，正式 λ 为 null。[批次清单与封存交接](../results/exp18_gpu/3080ti_prepare_train_20261128/README.md)。
+**固定 TRAIN 包已封存（2026-11-28）**。`PREPARED_TRAIN_PASS`，七份成品逐字节核对通过。R5 原始成员 2064、2071、2079 从本地归档按原 SHA 恢复。355、932、984、2129 按冻结 Epoch 和增强轨迹重建。封存 manifest 路径为 `/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json`，SHA-256 为 `e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190`。[批次清单与封存交接](../results/exp18_gpu/3080ti_prepare_train_20261128/README.md)。
 
 # 历史交接：EXP18 V2 存储 CPU 验收，GPU 待 Gate
 

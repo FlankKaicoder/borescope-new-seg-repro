@@ -1,0 +1,77 @@
+{
+  "actual": {
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 0,
+    "formal_train": 0,
+    "optimizer_update": 0
+  },
+  "approval_sha256": "c9913b984237998cc0c3b3a53027abfa51fa1e56cc8ea701b22e43d0573dabf8",
+  "code_commit": "763e76c97632f3b1f3b4c625f954c146cac2e9d5",
+  "completed_cases": 0,
+  "counts": {
+    "A": 0,
+    "COCO_load": 1,
+    "N": 0,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 0,
+    "cuda_init": 1,
+    "joint_backward": 0,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 7,
+    "stride_forward": 1
+  },
+  "evidence": {
+    "PROCESS_EXIT.json": "97a62eeda0dd3b602115c34f464518b3ae3af370d62abd8ed28d53b747fedcef",
+    "RUN_CLAIM.json": "c552d94c158d7a4874918cfaf42ee6ba421fa928626f68e1651f6b9b9c779b11",
+    "amp_smoke.log": "730e34ebeeddf85a9513a850e5793fe012e5a99026fbd78518357aaa455f9281",
+    "attempts.jsonl": "25402bcacd6bdd91a5399a9503f2720cb9d2c24b75fcb486172839c678f943e9",
+    "hold.json": "a2dcf33cb1321b80d2424a96a63813bad2fed6d2a66997d2d26d0a182bcc07e7"
+  },
+  "failure_phase": "J1 optimizer construction before model initialization identity check",
+  "failure_reason": "[Errno 2] No usable temporary directory found in ['/root/autodl-tmp/exp18_gpu_engineering_v2/amp01/tmp', '/root/autodl-tmp/exp18_gpu_engineering_v2/amp01/tmp', '/root/autodl-tmp/exp18_gpu_engineering_v2/amp01/tmp', '/tmp', '/var/tmp', '/usr/tmp', '/root/autodl-tmp/borescope-exp18-3080ti-amp']",
+  "file_probe_footprint": [
+    {
+      "bytes": 4,
+      "name": "20h_266p",
+      "sha256": "f02285fb90ed8c81531fe78cf4e2abb68a62be73ee7d317623e2c3e3aefdfff2"
+    },
+    {
+      "bytes": 4,
+      "name": "n6g9x51v",
+      "sha256": "f02285fb90ed8c81531fe78cf4e2abb68a62be73ee7d317623e2c3e3aefdfff2"
+    },
+    {
+      "bytes": 4,
+      "name": "ogjs_vnp",
+      "sha256": "f02285fb90ed8c81531fe78cf4e2abb68a62be73ee7d317623e2c3e3aefdfff2"
+    }
+  ],
+  "formal_training_authorized": false,
+  "host": "autodl-container-eq0ajecj6c-3b00788b",
+  "lambda_state": null,
+  "limits": {
+    "A": 17,
+    "COCO_load": 3,
+    "N": 10,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 0,
+    "cuda_init": 1,
+    "joint_backward": 17,
+    "model": 3,
+    "optimizer_update": 0,
+    "prepared_packet_load": 7,
+    "stride_forward": 3
+  },
+  "observed_at": "2026-11-28T10:51:44.903111+00:00",
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp01",
+  "post_exit_gpu_compute_processes": 0,
+  "returncode": 1,
+  "server_checkout": "/root/autodl-tmp/borescope-exp18-3080ti-amp",
+  "status": "AMP_FEASIBILITY_HOLD",
+  "train_manifest_sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190",
+  "wall_seconds": 16.49592289701104
+}
