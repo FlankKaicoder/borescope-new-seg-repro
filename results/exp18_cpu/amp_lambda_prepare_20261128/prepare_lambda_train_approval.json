@@ -1,0 +1,36 @@
+{
+  "approval_source": "Explicit user approval in this conversation for CPU common-lambda TRAIN packet preparation only",
+  "code_commit": "137865268d18f00d82880fcb840826bf1421bc6e",
+  "decision": "APPROVED_ENGINEERING_ONLY",
+  "formal_training_authorized": false,
+  "g0_revision": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_prep01_control/G0_R_LAMBDA_PREP_RECEIPT.json",
+    "sha256": "f6f383f79a8ca4abc69dd77424fa7996849ef05b820a177db78578fc72179e08"
+  },
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "historical_dir": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_prep01_control/r5",
+  "lambda_state": null,
+  "limits": {
+    "CUDA": 0,
+    "TEST": 0,
+    "VAL": 0,
+    "epoch_rebuild": 0,
+    "historical_A_packet_load": 4,
+    "model": 0,
+    "prepared_packet_save": 4
+  },
+  "linux_filesystem": {
+    "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/LINUX_STORAGE_PROBE.json",
+    "sha256": "697aef497263f81d8da43d471e2562cf9e207b447839b6c5fc0838d3600d7a46"
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_prep01",
+  "profile_sha256": "53f91661f2a68bc0eaf7f6a2a434b8caa1ffce74c3382b5874334d7961cd0022",
+  "recorded_at": "2026-11-28T21:06:42.830934+08:00",
+  "schema": "EXP18_ENGINEERING_APPROVAL_V1",
+  "stage": "prepare_lambda_train",
+  "train_packets": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+    "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  },
+  "transfer_sha256": "5e4ba370c1dd5bf06498be4d93fd69fc6419fae0de3b0a8d1dcf03b21b07f6f3"
+}

@@ -1,0 +1,74 @@
+{
+  "approval_sha256": "d0d0e4db316444cce41a52c73ee232fcf0f9dfc1450ae72bd64ad2a7ea95aaf5",
+  "attempts": {
+    "bytes": 1128,
+    "file": "attempts.jsonl",
+    "sha256": "aeff3d885d08e2051f1954bd421b8c2cb66efa1d7f57a244d960e56a93f185e5"
+  },
+  "counts": {
+    "epoch_rebuild": 0,
+    "historical_A_packet_load": 4,
+    "prepared_packet_save": 4
+  },
+  "packets": [
+    {
+      "bytes": 104329293,
+      "file": "step_2060.pt",
+      "origin": "r5_A_recovered_N_prepared",
+      "sha256": "58af30a0c88ef540856a39c07271e53d27af2dc9b8ede2c5f1103186ff4cd0e3",
+      "source_record_sha256": "3ec1e9beda88c69ab845f802a4a7a48681d3dd24f071eab9a8a1fb75bc269c7e",
+      "step": 2060
+    },
+    {
+      "bytes": 55038797,
+      "file": "step_2059.pt",
+      "origin": "r5_A_recovered_N_prepared",
+      "sha256": "c5c96d4667ab22cf88b69600939ae29f572eb7f97a38201c4a32a46c59d69e29",
+      "source_record_sha256": "601a75c9848c8194088c80a46d0fbc66b1dac88e174df48b86fd3e1886dcecdf",
+      "step": 2059
+    },
+    {
+      "bytes": 89652813,
+      "file": "step_2064.pt",
+      "origin": "smoke_sealed",
+      "sha256": "073f42f56c179d869b95668c6f23fc391fcb4babc8573d0f7040d7337cc83a3b",
+      "source_record_sha256": "b95f7338c92fff5738da00b770ee8cfcc24fe4cefcdb5c1919396ceaaa871a40",
+      "step": 2064
+    },
+    {
+      "bytes": 55223693,
+      "file": "step_2068.pt",
+      "origin": "r5_A_recovered_N_prepared",
+      "sha256": "110ee6b97ed248373589cb61c75ef16777c60c85a42ca80765da7d6ac9b15560",
+      "source_record_sha256": "d7b0f574ab229ddd5d05e0f35be10d162197a145ac4c670b23e3c561519d2cb3",
+      "step": 2068
+    },
+    {
+      "bytes": 99458765,
+      "file": "step_2076.pt",
+      "origin": "r5_A_recovered_N_prepared",
+      "sha256": "82bede7a67982e2d075707cd46e552273bab2e1ee709b0d2c2435ccbced2023a",
+      "source_record_sha256": "1fc3c4c8041ec3b20c3dcda13f21a22e1bba314144c18120f5d5a800fc7a0fe8",
+      "step": 2076
+    },
+    {
+      "bytes": 69155853,
+      "file": "step_2079.pt",
+      "origin": "smoke_sealed",
+      "sha256": "97acc5a38bcfaa3fe2c336c12f55d42e7c20bfc8aaf0e227a6ab45bfed067c85",
+      "source_record_sha256": "84023c1927e76cc5e1035f9de9a8344d196d5fefeb99f71a6750c5fb5b4160f7",
+      "step": 2079
+    }
+  ],
+  "profile_sha256": "53f91661f2a68bc0eaf7f6a2a434b8caa1ffce74c3382b5874334d7961cd0022",
+  "recovered_train": {
+    "bytes": 200971,
+    "file": "train_packets.json",
+    "sha256": "0cf7e33942f32f7ed91af39151f9f3b0458bd1fdbb75e38efec579be9da0ea13"
+  },
+  "smoke_train": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+    "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  },
+  "status": "PREPARED_LAMBDA_TRAIN_PASS"
+}

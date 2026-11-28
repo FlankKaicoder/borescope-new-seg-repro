@@ -1,5 +1,7 @@
 # Experiment index
 
+- **EXP18 共同 λ TRAIN 包准备（2026-11-28）** — `PREPARED_LAMBDA_TRAIN_PASS`。四份 R5 A 恢复并补齐 N，两份原包复用，六批字节独立核验。GPU 标定未启动。[封存回执和清单](../results/exp18_cpu/amp_lambda_prepare_20261128/README.md)。
+
 - **EXP18 TRAIN-only AMP 共同 λ 工程（2026-11-28）** — 36 项 CPU 测试通过，真实批次准备和候选标定待许可，正式 λ=null。[交接和证据](exp18/EXP18_AMP_LAMBDA_HANDOFF.md)。
 
 - **EXP18 AMP 数值稳定性综合审查（2026-11-28）** — 只读证据。Smoke 保留 PASS，FP32 GPU 诊断暂停且维持 HOLD，正式训练与现行 λ 标定建议 HOLD。[综合审查报告](exp18/EXP18_AMP_NUMERICAL_STABILITY_REVIEW.md)。

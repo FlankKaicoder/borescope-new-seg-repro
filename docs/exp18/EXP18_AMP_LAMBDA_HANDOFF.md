@@ -1,6 +1,6 @@
 # EXP18 TRAIN-only AMP 共同 λ 标定交接
 
-2026-11-28，北京时间。工程实现和合成 CPU 验收完成，测试源码为 `2c4c204cc9222194c43ea84094c1175961b87151`。真实批次准备和 GPU 标定待独立授权。正式 `lambda_state=null`，`FP32_NUMERICAL_HOLD` 保留，FP32 GPU 诊断暂停。
+2026-11-28，北京时间。工程实现和合成 CPU 验收完成，测试源码为 `2c4c204cc9222194c43ea84094c1175961b87151`。随后获准的真实 CPU 批次准备已通过 `PREPARED_LAMBDA_TRAIN_PASS`。GPU 标定待独立授权。正式 `lambda_state=null`，`FP32_NUMERICAL_HOLD` 保留，FP32 GPU 诊断暂停。 [六份封存包与审计](../../results/exp18_cpu/amp_lambda_prepare_20261128/README.md)
 
 ## 固定输入和执行顺序
 
@@ -41,8 +41,8 @@ Backbone 主梯度为零、历史中位数为零、Neck 主零辅正、任一非
 
 成功的未来输出为 `AMP_LAMBDA_CANDIDATE_PENDING_REVIEW`，封存 `lambda_result.json`、24 份逐图回执、72 份梯度及其 SHA、调用账本和显存账本。检查失败写 `hold.json`，记录已完成用例和物理调用。候选须另审；本阶段不发布正式配置。
 
-## 本轮验收和停止点
+## 工程实现轮验收
 
 在服务器独立 CPU 临时目录验收 **36 项**，含 **8 项新增测试**。覆盖复用的两批与新准备四批的组合身份、共享图与单臂损失等值、三次 VJP、BN/RNG 及无更新、梯度域、无共同区间、无正 FP32 值、封存证据被改动和显存/调用账本复算。PyTorch CUDA 初始化入口被拦截，退出时 `cuda_initialized=False`。
 
-本轮未提取实际 A 成员或生成 TRAIN 成品，未加载模型及真实 checkpoint，未开启 GPU，未执行标定、更新、训练、VAL 或 TEST。等待独立 CPU 批次准备授权。 [CPU 日志](../../results/exp18_cpu/amp_lambda_20261128/CPU_REGRESSION.log) · [验收 SHA 回执](../../results/exp18_cpu/amp_lambda_20261128/CPU_REGRESSION_RECEIPT.json) · [证据 SHA 清单](../../results/exp18_cpu/amp_lambda_20261128/SHA256SUMS)
+工程实现轮只执行合成 CPU 测试。 [CPU 日志](../../results/exp18_cpu/amp_lambda_20261128/CPU_REGRESSION.log) · [验收 SHA 回执](../../results/exp18_cpu/amp_lambda_20261128/CPU_REGRESSION_RECEIPT.json) · [证据 SHA 清单](../../results/exp18_cpu/amp_lambda_20261128/SHA256SUMS)

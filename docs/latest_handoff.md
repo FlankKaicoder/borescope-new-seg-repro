@@ -1,5 +1,7 @@
 # 当前交接：EXP18 3080 Ti 工程审查
 
+**共同 λ CPU 批次准备已封存。** `PREPARED_LAMBDA_TRAIN_PASS`，四份历史原始 A 精确恢复并补齐 N 与匹配，两份原封存包直接复用。六份成品全字节验证通过。组合 manifest SHA-256 为 `1669bb403251e6c9c9b0aae6f37d3a7d5e99a1fb5c75d1d4a0ff91154eb729e4`。本轮无 GPU、模型、标定、更新、训练、VAL 或 TEST，正式 λ=null。停在 CPU 封存等待审查。[结果和证据](../results/exp18_cpu/amp_lambda_prepare_20261128/README.md)。
+
 **TRAIN-only AMP 共同 λ 工程已通过 CPU 验收。** 固定六批、四权重，已实现共享图、候选求解、分阶段许可证、调用/显存账本和离线复算。36 项测试通过，真实批次准备、标定、模型、GPU、更新、训练、VAL、TEST 均 0。λ=null，FP32 GPU 诊断暂停，等待独立批次准备许可。[交接](exp18/EXP18_AMP_LAMBDA_HANDOFF.md)。
 
 **AMP 稳定性综合审查完成，FP32 GPU 诊断暂停。** 固定用例 AMP 可行性保留 PASS。FP32 一致性仍 HOLD，固定离散 TAL 后的 8.9770% 残差仍待解释。正式 H200 与现行 FP32 共同 λ 标定建议 HOLD。下一步仅等待独立审查是否接受另拟的 TRAIN-only AMP 候选标定路径。当前 λ=null，本轮实际 GPU、模型、更新、标定、训练、VAL、TEST 均 0。[审查报告](exp18/EXP18_AMP_NUMERICAL_STABILITY_REVIEW.md)。

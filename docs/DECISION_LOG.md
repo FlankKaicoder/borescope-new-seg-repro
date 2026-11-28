@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-AMP-LAMBDA-PREP — 六份 TRAIN 输入封存
+
+用户授权 CPU 准备。四份 R5 原始 A 按归档与成员 SHA 恢复，补齐 N 与冻结匹配。2064、2079 通过原封存 manifest 引用。独立字节复验六份成品，确认 4 次 CPU 包载入、4 次写入、0 次 Epoch 重建。本轮 GPU、标定、更新、训练、VAL、TEST 均为 0。[封存与来源](../results/exp18_cpu/amp_lambda_prepare_20261128/README.md)。
+
 ## EXP18-AMP-LAMBDA — TRAIN-only 共同候选工程验收
 
 按原草案六批、四权重和比例约束实现独立 AMP 入口。两臂在同一 A/N 图上取组件梯度，使用两个独立执行许可。36 项 CPU 测试通过。实际准备和标定待授权，λ=null，FP32 GPU 诊断暂停并保留历史 HOLD。[交接](exp18/EXP18_AMP_LAMBDA_HANDOFF.md)。

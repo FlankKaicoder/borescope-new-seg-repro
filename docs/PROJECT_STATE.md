@@ -2,6 +2,8 @@
 
 ## EXP18 RTX 3080 Ti 工程审查（2026-11-28）
 
+共同 λ 的六份 TRAIN 包已通过 `PREPARED_LAMBDA_TRAIN_PASS`。恢复四份 R5 原始 A 并补齐 N 与匹配，复用 2064、2079。六份成品 SHA 和来源独立复核，Epoch 重建、GPU、标定、训练、VAL、TEST 均 0。正式 λ=null，等待独立审查，没有启动 GPU 标定。[封存回执和六批清单](../results/exp18_cpu/amp_lambda_prepare_20261128/README.md)。
+
 TRAIN-only AMP 共同 λ 工程实现和 36 项合成 CPU/回归测试通过。六批、四权重、共享图、24 A / 24 N / 72 VJP 矩阵和求解审计已冻结。真实准备和标定均待独立许可，正式 λ=null，FP32 GPU 诊断暂停且保留 HOLD。[实现与验收](exp18/EXP18_AMP_LAMBDA_HANDOFF.md)。
 
 AMP 数值稳定性离线综合审查完成。保留既有 `AMP_FEASIBILITY_PASS` 和 `FP32_NUMERICAL_HOLD`，暂停 FP32 GPU 诊断。正式 H200 与现行 FP32 共同 λ 标定均建议 HOLD。若继续，先独立审查 TRAIN-only AMP 共同 λ 候选标定方案。λ=null，本轮模型、GPU、更新、标定、训练、VAL、TEST 均 0。[综合审查报告](exp18/EXP18_AMP_NUMERICAL_STABILITY_REVIEW.md)。
