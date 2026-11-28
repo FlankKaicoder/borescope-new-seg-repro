@@ -1,0 +1,61 @@
+{
+  "amp_feasibility": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02_control/RETRY_AUDIT.json",
+    "sha256": "2eb202754326c155d9f2a9eb55b68b204ed8abee518759ed0905abef50f2b3f0"
+  },
+  "amp_smoke_reference": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02/smoke.json",
+    "sha256": "bfb4a3725e643cc16951b1ad0c2985ad4a4256d7787cd5f01d8cbb90d7c5a4f7"
+  },
+  "approval_source": "Explicit user approval for frozen TRAIN-only AMP common lambda calibration, no updates or held-out access",
+  "code_commit": "341c339d3c484e75fb5bb77331cc05bb349690f4",
+  "decision": "APPROVED_ENGINEERING_ONLY",
+  "formal_training_authorized": false,
+  "g0_revision": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_amp01_control/G0_R_LAMBDA_AMP_RECEIPT.json",
+    "sha256": "978e4a2465f290cbccabd232d48dee6643b7dc58aefbeb3f636fad0fccb9a245"
+  },
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "lambda_packets": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_prep01/lambda_packets.json",
+    "sha256": "1669bb403251e6c9c9b0aae6f37d3a7d5e99a1fb5c75d1d4a0ff91154eb729e4"
+  },
+  "lambda_state": null,
+  "limits": {
+    "A": 24,
+    "COCO_load": 1,
+    "EMA_clone": 1,
+    "EMA_update": 0,
+    "J1_load": 3,
+    "N": 24,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 72,
+    "cuda_init": 1,
+    "joint_backward": 0,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 6,
+    "snapshot_restore": 24,
+    "stride_forward": 1,
+    "train": 0
+  },
+  "linux_filesystem": {
+    "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/LINUX_STORAGE_PROBE.json",
+    "sha256": "697aef497263f81d8da43d471e2562cf9e207b447839b6c5fc0838d3600d7a46"
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_amp01",
+  "preflight_sha256": "f09378e2a29cb0e8150a3bdbae962906798653aebb7cfe5082e862dd3a50e650",
+  "prep_audit": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_prep01_control/VERIFICATION_RECEIPT.json",
+    "sha256": "2b8695750e08c48560a3749241e4808b09553b5acc41581149606a971cffd6c0"
+  },
+  "profile_sha256": "53f91661f2a68bc0eaf7f6a2a434b8caa1ffce74c3382b5874334d7961cd0022",
+  "recorded_at": "2026-11-28T21:16:51.374524+08:00",
+  "schema": "EXP18_ENGINEERING_APPROVAL_V1",
+  "stage": "calibrate_amp",
+  "train_packets": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+    "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  }
+}

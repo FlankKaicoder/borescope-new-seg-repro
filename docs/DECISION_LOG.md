@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-AMP-LAMBDA-CAL — 共同 AMP 候选待审查
+
+按独立授权执行冻结的四状态六批。完成 24 A / 24 N / 72 VJP，联合反传和优化器更新均 0。共同区间约 [6.259581923, 13.532887071]，封存 FP32 候选 10.198122024536133。独立 CPU 复算一致，正式 λ=null，未执行训练、VAL 或 TEST。FP32 GPU 诊断保持暂停。[结果](../results/exp18_gpu/3080ti_lambda_amp_20261128/README.md)。
+
 ## EXP18-AMP-LAMBDA-PREP — 六份 TRAIN 输入封存
 
 用户授权 CPU 准备。四份 R5 原始 A 按归档与成员 SHA 恢复，补齐 N 与冻结匹配。2064、2079 通过原封存 manifest 引用。独立字节复验六份成品，确认 4 次 CPU 包载入、4 次写入、0 次 Epoch 重建。本轮 GPU、标定、更新、训练、VAL、TEST 均为 0。[封存与来源](../results/exp18_cpu/amp_lambda_prepare_20261128/README.md)。

@@ -1,0 +1,77 @@
+{
+  "CUDA_initializations": 0,
+  "active_compute_processes": 0,
+  "checkout": "/root/autodl-tmp/borescope-exp18-3080ti-lambda-amp",
+  "control_path": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_amp01_control",
+  "driver": "595.71.05",
+  "free_bytes": 46899466240,
+  "free_inodes": 361127227,
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "gpu_free_MiB": 11912,
+  "gpu_total_MiB": 12288,
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "host": "autodl-container-eq0ajecj6c-3b00788b",
+  "kernel": "5.15.0-78-generic",
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_amp01",
+  "packets": [
+    {
+      "bytes": 104329293,
+      "sha256": "58af30a0c88ef540856a39c07271e53d27af2dc9b8ede2c5f1103186ff4cd0e3",
+      "step": 2060
+    },
+    {
+      "bytes": 55038797,
+      "sha256": "c5c96d4667ab22cf88b69600939ae29f572eb7f97a38201c4a32a46c59d69e29",
+      "step": 2059
+    },
+    {
+      "bytes": 89652813,
+      "sha256": "073f42f56c179d869b95668c6f23fc391fcb4babc8573d0f7040d7337cc83a3b",
+      "step": 2064
+    },
+    {
+      "bytes": 55223693,
+      "sha256": "110ee6b97ed248373589cb61c75ef16777c60c85a42ca80765da7d6ac9b15560",
+      "step": 2068
+    },
+    {
+      "bytes": 99458765,
+      "sha256": "82bede7a67982e2d075707cd46e552273bab2e1ee709b0d2c2435ccbced2023a",
+      "step": 2076
+    },
+    {
+      "bytes": 69155853,
+      "sha256": "97acc5a38bcfaa3fe2c336c12f55d42e7c20bfc8aaf0e227a6ab45bfed067c85",
+      "step": 2079
+    }
+  ],
+  "project_id": 3857,
+  "status": "LAMBDA_AMP_PREFLIGHT_PASS",
+  "tensor_loads": 0,
+  "weight_files": [
+    {
+      "bytes": 6182636,
+      "path": "/root/autodl-tmp/borescope-new-seg-repro/weights/yolo11n-seg.pt",
+      "sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152",
+      "state": "fresh"
+    },
+    {
+      "bytes": 46654843,
+      "path": "/root/autodl-tmp/exp15_jc_formal_seed42_20261115/j1/step_0105.pt",
+      "sha256": "09c9b216ba24c73c14629057dae4078fc029c9404ed5f9be83db880604cbb1ea",
+      "state": "e5"
+    },
+    {
+      "bytes": 46654843,
+      "path": "/root/autodl-tmp/exp15_jc_formal_seed42_20261115/j1/step_1050.pt",
+      "sha256": "48d7231546d9030edb9d15eeb5af9a475591a3d15f29058eda18c21d318afab0",
+      "state": "e50"
+    },
+    {
+      "bytes": 46654843,
+      "path": "/root/autodl-tmp/exp15_jc_formal_seed42_20261115/j1/last.pt",
+      "sha256": "902fbc1efa4693e2601c162c76fb3736b38036d7eb0473438fe84317bb7895f5",
+      "state": "e100"
+    }
+  ]
+}

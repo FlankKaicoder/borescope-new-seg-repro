@@ -1,6 +1,6 @@
 # EXP18 TRAIN-only AMP 共同 λ 标定交接
 
-2026-11-28，北京时间。工程实现和合成 CPU 验收完成，测试源码为 `2c4c204cc9222194c43ea84094c1175961b87151`。随后获准的真实 CPU 批次准备已通过 `PREPARED_LAMBDA_TRAIN_PASS`。GPU 标定待独立授权。正式 `lambda_state=null`，`FP32_NUMERICAL_HOLD` 保留，FP32 GPU 诊断暂停。 [六份封存包与审计](../../results/exp18_cpu/amp_lambda_prepare_20261128/README.md)
+2026-11-28，北京时间。工程实现和合成 CPU 验收完成，测试源码为 `2c4c204cc9222194c43ea84094c1175961b87151`。真实 CPU 批次准备已通过 `PREPARED_LAMBDA_TRAIN_PASS`。独立获准的 GPU 标定完成，`AMP_LAMBDA_CANDIDATE_PENDING_REVIEW`，共同候选 10.198122024536133。正式 `lambda_state=null`，`FP32_NUMERICAL_HOLD` 保留，FP32 GPU 诊断暂停。 [六份封存包](../../results/exp18_cpu/amp_lambda_prepare_20261128/README.md) · [标定结果和复核](../../results/exp18_gpu/3080ti_lambda_amp_20261128/README.md)
 
 ## 固定输入和执行顺序
 

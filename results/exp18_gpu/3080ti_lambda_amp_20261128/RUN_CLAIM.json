@@ -1,0 +1,40 @@
+{
+  "approval_sha256": "448637c561ae543a9bbf7c7e6909d2be544e1f40ed5c8bc954313fe515bc1de4",
+  "argv": [
+    "/root/autodl-tmp/borescope-new-seg-repro/.venv/bin/python",
+    "-B",
+    "-u",
+    "-m",
+    "tools.exp18.amp_lambda",
+    "calibrate-amp",
+    "--approval",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_amp01_control/calibrate_amp_approval.json",
+    "--approval-sha256",
+    "448637c561ae543a9bbf7c7e6909d2be544e1f40ed5c8bc954313fe515bc1de4",
+    "--output",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_amp01"
+  ],
+  "checkout": "/root/autodl-tmp/borescope-exp18-3080ti-lambda-amp",
+  "claimed_at": "2026-11-28T13:16:54.204964+00:00",
+  "code_commit": "341c339d3c484e75fb5bb77331cc05bb349690f4",
+  "g0_sha256": "978e4a2465f290cbccabd232d48dee6643b7dc58aefbeb3f636fad0fccb9a245",
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_amp01",
+  "preflight_sha256": "f09378e2a29cb0e8150a3bdbae962906798653aebb7cfe5082e862dd3a50e650",
+  "read_only_prelaunch": {
+    "device": {
+      "free": 12490637312,
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "total": 12884901888,
+      "uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc"
+    },
+    "packets": [
+      2079,
+      2064,
+      2060,
+      2059,
+      2068,
+      2076
+    ]
+  },
+  "stage": "calibrate_amp"
+}
