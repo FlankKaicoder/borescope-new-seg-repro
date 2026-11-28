@@ -1,5 +1,9 @@
 # Project state
 
+## EXP18 V2 E10 恢复与 E15 验证（2026-11-29）
+
+J1 运行中。按原 Checkpoint 从第 210 步恢复，第 211–240 步 30/30 重放 SHA 一致。E15 四个正式 VAL 汇总均提交，评价 worker 已释放。修复提交 41e09fe，原 HOLD 和 E5/E10 结果保留，TEST 为 0。[续训交接](exp18/EXP18_FORMAL_H200_RUN.md)。
+
 ## EXP18 H200 正式训练运行中（2026-11-28）
 
 J1 已完成 E5 和四个 VAL pass。三臂以 d9db5c7 按冻结 H200 顺序执行，正在运行的 J1 后续由服务器监督器接续，之后启动 A1-True 和 A1-Shuffled。E5 四份汇总与 Journal SHA 一致，TEST 为 0。[运行交接](exp18/EXP18_FORMAL_H200_RUN.md)。

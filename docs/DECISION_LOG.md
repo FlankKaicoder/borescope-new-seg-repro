@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-VAL-WORKER-RECOVERY — 修复后从原 E10 续训
+
+原 E5/E10 评价结果保留。按用户授权修复 VAL worker 清理，37 项 CPU 回归通过。从第 210 步完成 30/30 SHA 一致重放再继续正式三臂。E15 按原计划评价，四个 pass 结束后无残留 worker。[恢复与验收](exp18/EXP18_FORMAL_H200_RUN.md)。
+
 ## EXP18-FORMAL-H200 — 用户批准启动三臂正式训练
 
 批准部署 a05b160，冻结 H200 依次执行 J1、A1-True、A1-Shuffled，每五轮四个 VAL pass 各保留一份汇总。普通工程修复后用 d9db5c7 运行，正式配置文件逐字节一致。保留两次失败现场。当前 J1 已完成 E5，TEST 保持封存。[运行与重启记录](exp18/EXP18_FORMAL_H200_RUN.md)。

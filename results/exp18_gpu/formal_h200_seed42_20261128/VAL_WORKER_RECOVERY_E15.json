@@ -1,0 +1,163 @@
+{
+  "as_of": "2026-11-29T00:19:18.401058+08:00",
+  "start": {
+    "TEST": 0,
+    "approval_sha256": "e1dd5d8890e93581b12132c824097340848a4b739d70c44f23ae9dd4d8557a55",
+    "checkout": "/root/autodl-tmp/borescope-exp18-formal-41e09fe",
+    "checkpoint_step": 210,
+    "commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+    "execution_id": "fb8e98a4df34480b911d5c3eedb1fdb7",
+    "hold_snapshot": "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_h200_seed42_control/val_worker_resume_20261129/hold_snapshot",
+    "original_val_commits": 8,
+    "pid": 50188,
+    "replay_steps": [
+      211,
+      240
+    ],
+    "snapshot_file_count": 74,
+    "snapshot_sha256": "3ebaf582b26227f3bc42d2e51773b639f74d224966b3dcad977e2da711aa3e9d",
+    "started_utc": "2026-11-28T16:12:48.378054+00:00",
+    "status": "FORMAL_V2_CONTINUATION_SUBMITTED"
+  },
+  "hold": null,
+  "archive_hold": [
+    "HOLD_607bd65f6342.json"
+  ],
+  "exit": null,
+  "anchor": {
+    "attempt": "f569e271dfb641759e467cd00bc0cb3a",
+    "checkpoint_sha256": "002edc223296f56732fe2254c0e4ad16acd859fba2290fffc3a572dab587f960",
+    "step": 210
+  },
+  "journal_prefix_unchanged": true,
+  "replay": {
+    "expected": 30,
+    "observed": 30,
+    "equal": 30,
+    "mismatch": []
+  },
+  "latest_new_update": 324,
+  "latest_checkpoint": 315,
+  "all_completed_val": 12,
+  "original_val_verified": 8,
+  "new_val": [
+    [
+      315,
+      "MASTER_STANDARD",
+      "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d"
+    ],
+    [
+      315,
+      "MASTER_FIXED",
+      "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d"
+    ],
+    [
+      315,
+      "EMA_STANDARD",
+      "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d"
+    ],
+    [
+      315,
+      "EMA_FIXED",
+      "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d"
+    ]
+  ],
+  "new_val_begins": [
+    315,
+    315,
+    315,
+    315
+  ],
+  "last_events": [
+    [
+      "ATTEMPT_BEGIN",
+      322
+    ],
+    [
+      "UPDATE_EXECUTED",
+      322
+    ],
+    [
+      "ATTEMPT_BEGIN",
+      323
+    ],
+    [
+      "UPDATE_EXECUTED",
+      323
+    ],
+    [
+      "ATTEMPT_BEGIN",
+      324
+    ],
+    [
+      "UPDATE_EXECUTED",
+      324
+    ]
+  ],
+  "procs": [
+    {
+      "pid": 50188,
+      "ppid": 1,
+      "name": "python",
+      "state": "S",
+      "arm": null,
+      "cache": false,
+      "supervisor": true
+    },
+    {
+      "pid": 50189,
+      "ppid": 50188,
+      "name": "python",
+      "state": "S",
+      "arm": null,
+      "cache": false,
+      "supervisor": true
+    },
+    {
+      "pid": 50206,
+      "ppid": 50189,
+      "name": "python",
+      "state": "R",
+      "arm": "j1",
+      "cache": false,
+      "supervisor": false
+    }
+  ],
+  "val_worker_children": [],
+  "E15_verified": {
+    "MASTER_STANDARD": {
+      "sha256": "8ceba8c2235ed667c8e242aebe064aeb8391fce9b172d4b3d19673e855d9c381",
+      "bytes": 9792,
+      "checkpoint_sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+      "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d"
+    },
+    "MASTER_FIXED": {
+      "sha256": "d5b35a05b74e7a112d3e713fd961d7fd002bfa136150a451e4fdd4c5502e6dcf",
+      "bytes": 9719,
+      "checkpoint_sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+      "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d"
+    },
+    "EMA_STANDARD": {
+      "sha256": "28caafc0d0d4243af2d58df02aa80988d1923a9e61d0d029cf563c74ed5b5d95",
+      "bytes": 9792,
+      "checkpoint_sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+      "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d"
+    },
+    "EMA_FIXED": {
+      "sha256": "03dffc2bb62ba4c70dd275279143e2263c39e2ca421782ebed089bd67b412c52",
+      "bytes": 9706,
+      "checkpoint_sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+      "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d"
+    }
+  },
+  "e15_best_committed": true,
+  "CPU": {
+    "suite_tests": 37,
+    "synthetic_completed_passes": 8,
+    "synthetic_error_passes": 1,
+    "exited_workers": 18,
+    "cuda_initialized": false
+  },
+  "TEST": 0,
+  "formal_config_unchanged": true
+}

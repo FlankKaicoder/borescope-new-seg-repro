@@ -1,5 +1,7 @@
 # Experiment index
 
+- **EXP18 VAL worker 修复与从 E10 恢复（2026-11-29）** — 30/30 步重放一致，E15 四个正式 VAL pass 完成且 worker 全部释放，J1 继续运行。[续训交接](exp18/EXP18_FORMAL_H200_RUN.md)。
+
 - **EXP18 H200 正式三臂训练（2026-11-28）** — 运行中。J1 E5 Checkpoint 与四个 VAL 汇总已提交，后续三臂由服务器串行监督器管理。[运行交接](exp18/EXP18_FORMAL_H200_RUN.md)。
 
 - **EXP18 H200 V2 与 VAL 汇总（2026-11-28）** — CPU 接线与容量通过，待正式训练授权。保留 480 份指标汇总，现有项目盘可容纳三臂。[报告与入口](exp18/EXP18_VAL_SUMMARY_STORAGE.md)。

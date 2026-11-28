@@ -1,5 +1,13 @@
 # EXP18 H200 正式训练运行交接
 
+## 2026-11-29 VAL worker 修复与 E10 续训
+
+J1 在第 240 步暂停。E5/E10 的八个正式 VAL 已提交，16 个 VAL 数据加载 worker 留在训练进程下。修复版 41e09fe 在评价结束或异常时调用原生 loader.close()，保留原有两个 worker 和评价配置。服务器 37 项 CPU 回归通过，连续八次合成评价和一次模拟异常的 18 个 worker 均正常退出。
+
+00:12:48 在同一执行 ID 下重新启动监督器 50189，J1 进程 50206 从 E10 第 210 步冷恢复。第 211–240 步的 30 个回放 SHA 全部等于原 Journal。原 Journal 前缀及 E5/E10 的八份 VAL 汇总逐字节保留。续训后的首个 VAL 是已计划的 E15，四个 pass 均完成，结束后观察到的残留 VAL worker 为 0。00:19:18 复核 J1 已进入 E16，完成第 324 次更新，E15 第 315 步 Checkpoint 已提交。三臂继续由服务器串行监督器执行，TEST 为 0。
+
+原 HOLD 文件以原字节保留为正式运行目录下的 HOLD_607bd65f6342.json。恢复控制目录为 /root/autodl-tmp/exp18_gpu_engineering_v2/formal_h200_seed42_control/val_worker_resume_20261129，其 hold_snapshot 保留原 Journal、E5/E10 Checkpoint 和汇总、E11/E12 缓存及控制记录，共 74 份文件。原始 J1 存储身份继续用于既有记录，从 E15 开始的评价使用修复版评价器 SHA。[恢复与 E15 回执](../../results/exp18_gpu/formal_h200_seed42_20261128/VAL_WORKER_RECOVERY_E15.json)
+
 启动于 2026-11-28 23:45:04（Asia/Shanghai）。经用户批准，在服务器 RTX 3080 Ti 上按 J1 → A1-True → A1-Shuffled 串行执行，三臂各 200 Epoch、4200 有效更新。每 5 Epoch 计划四个 VAL pass，各保留一份指标汇总。两条 A1 共用 λ=10.198122024536133，TEST 封存。
 
 | 项目 | 运行身份 |
