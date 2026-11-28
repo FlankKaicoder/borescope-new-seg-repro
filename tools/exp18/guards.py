@@ -20,22 +20,12 @@ def active_guard():
     return _ACTIVE if _ACTIVE is not None and _ACTIVE.active else None
 
 
-def configure_cpu_environment(output):
-    output = Path(output).resolve()
-    paths = {"YOLO_CONFIG_DIR": output / "runtime/ultralytics", "XDG_CACHE_HOME": output / "runtime/cache",
-             "TORCH_HOME": output / "runtime/torch", "TMPDIR": output / "runtime/ipc",
-             "TEMP": output / "runtime/ipc", "TMP": output / "runtime/ipc"}
-    for key, path in paths.items():
-        path.mkdir(parents=True, exist_ok=True)
-        os.environ[key] = str(path)
-    os.environ.update(CUDA_VISIBLE_DEVICES="", PYTHONDONTWRITEBYTECODE="1", YOLO_AUTOINSTALL="false",
-                      YOLO_OFFLINE="true", MPLCONFIGDIR=str(output / "runtime/matplotlib"))
-    sys.dont_write_bytecode = True
-    # Torch's optimizer lazily imports distributed JIT helpers that allocate a
-    # stdlib TemporaryDirectory even for CPU AdamW. Preserve these files too.
+def configure_retained_tempdir(path):
+    """Keep Python's temp-directory probes and cleanup out of guarded runs."""
     import tempfile
-    tempfile.tempdir = str(paths["TMPDIR"])
-    owned_temp = paths["TMPDIR"].resolve()
+    owned_temp = Path(path).resolve(strict=True)
+    require(owned_temp.is_dir(), "Expected an owned temporary directory")
+    tempfile.tempdir = str(owned_temp)
 
     class PersistentTemporaryDirectory:
         def __init__(self, suffix=None, prefix=None, dir=None, **_kwargs):
@@ -48,6 +38,22 @@ def configure_cpu_environment(output):
         def cleanup(self): return None
 
     tempfile.TemporaryDirectory = PersistentTemporaryDirectory
+    return owned_temp
+
+
+def configure_cpu_environment(output):
+    output = Path(output).resolve()
+    paths = {"YOLO_CONFIG_DIR": output / "runtime/ultralytics", "XDG_CACHE_HOME": output / "runtime/cache",
+             "TORCH_HOME": output / "runtime/torch", "TMPDIR": output / "runtime/ipc",
+             "TEMP": output / "runtime/ipc", "TMP": output / "runtime/ipc"}
+    for key, path in paths.items():
+        path.mkdir(parents=True, exist_ok=True)
+        os.environ[key] = str(path)
+    os.environ.update(CUDA_VISIBLE_DEVICES="", PYTHONDONTWRITEBYTECODE="1", YOLO_AUTOINSTALL="false",
+                      YOLO_OFFLINE="true", MPLCONFIGDIR=str(output / "runtime/matplotlib"))
+    sys.dont_write_bytecode = True
+    # AdamW lazily imports a distributed JIT helper that allocates a temporary directory.
+    owned_temp = configure_retained_tempdir(paths["TMPDIR"])
     # Native Torch's zero-copy CPU tensor IPC uses an AF_UNIX resource-sharer
     # socket. Retain its pathname and directory instead of registering unlink
     # or rmtree finalizers. Anonymous shared storage is released by closing FDs.

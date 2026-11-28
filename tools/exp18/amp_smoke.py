@@ -194,6 +194,8 @@ def run_smoke(permit, profile, protocol):
         os.environ[name] = str(location)
     os.environ.update(YOLO_AUTOINSTALL="false", YOLO_OFFLINE="true", PYTHONDONTWRITEBYTECODE="1")
     sys.dont_write_bytecode = True
+    from .guards import configure_retained_tempdir
+    configure_retained_tempdir(root / "tmp")
     reservations = root / "attempts.jsonl"
     with reservations.open("xb") as stream:
         os.fsync(stream.fileno())

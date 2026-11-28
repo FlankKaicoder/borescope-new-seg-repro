@@ -99,6 +99,26 @@ assert not Path(sys.argv[1]).exists()
         with self.assertRaises(PermissionError):
             guard.check_read(PRIVATE / "images" / "test" / "sentinel.jpg")
 
+    def test_amp_tempdir_survives_the_write_and_delete_guard(self):
+        child = """
+import sys, tempfile
+from pathlib import Path
+from tools.exp18.amp_smoke import isolated_io
+from tools.exp18.guards import configure_retained_tempdir
+root = Path(sys.argv[1])
+owned = root / 'tmp'
+owned.mkdir(parents=True)
+configure_retained_tempdir(owned)
+with isolated_io(root):
+    assert Path(tempfile.gettempdir()) == owned
+    with tempfile.TemporaryDirectory() as directory:
+        marker = Path(directory) / 'marker.txt'
+        marker.write_text('synthetic', encoding='utf-8')
+    assert marker.read_text(encoding='utf-8') == 'synthetic'
+"""
+        subprocess.run([sys.executable, "-B", "-c", child, str(PRIVATE / uuid.uuid4().hex)],
+                       cwd=REPO, check=True)
+
     def test_formal_v2_not_enabled_by_the_scientific_draft(self):
         with self.assertRaisesRegex(ValueError, "CPU phase forbids train"):
             run_native_v2(lambda: self.fail("constructing native bridge"), make_protocol(200), None, None, None, None)
