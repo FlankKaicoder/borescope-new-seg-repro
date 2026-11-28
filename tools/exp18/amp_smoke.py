@@ -190,7 +190,7 @@ def run_smoke(permit, profile, protocol):
                            ("TORCH_HOME", "torch"), ("TMPDIR", "tmp"), ("TMP", "tmp"),
                            ("TEMP", "tmp"), ("MPLCONFIGDIR", "matplotlib")):
         location = root / relative
-        location.mkdir()
+        location.mkdir(exist_ok=True)  # TMPDIR, TMP and TEMP share the run's private directory.
         os.environ[name] = str(location)
     os.environ.update(YOLO_AUTOINSTALL="false", YOLO_OFFLINE="true", PYTHONDONTWRITEBYTECODE="1")
     sys.dont_write_bytecode = True
