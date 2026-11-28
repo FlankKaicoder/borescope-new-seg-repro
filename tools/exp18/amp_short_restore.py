@@ -102,14 +102,17 @@ class ShortArm:
         return {"epoch": 0, "next_batch": self.step, "source_steps": list(PACKETS),
                 "next_source_step": PACKETS[self.step] if self.step < len(PACKETS) else None}
 
-    def capture(self):
-        from .checkpoint import PROBE_KIND, capture_training_state
+    def capture(self, *, journal_prefix=None):
+        from .checkpoint import COLD_PROBE_KIND, PROBE_KIND, capture_training_state
 
+        extra = {"purpose": self.permit.stage, "last_source_step": PACKETS[self.step-1] if self.step else None}
+        if journal_prefix is not None:
+            extra["journal_prefix"] = journal_prefix
+        kind = COLD_PROBE_KIND if self.permit.stage == "v2_cold_restore" else PROBE_KIND
         return capture_training_state(self.model, self.optimizer, self.scheduler, self.ema, bindings=self.bindings,
             position={"global_update": self.step, "epoch": 0, "batch_position": self.step}, sampler_state=self._cursor(),
             head_active_updates=self.head_updates, scaler=self.scaler, counters={"optimizer_attempts": self.step, "amp_skips": 0},
-            extra={"purpose": "short_restore", "last_source_step": PACKETS[self.step-1] if self.step else None},
-            model_origin=PROBE_KIND, engineering=self.permit)
+            extra=extra, model_origin=kind, engineering=self.permit)
 
     def restore(self, record):
         from .checkpoint import restore_training_state

@@ -77,7 +77,7 @@ def isolated_io(root):
     sys.addaudithook(guard._audit)
     guard.active = True
     try:
-        yield
+        yield guard
     finally:
         guard.active = False
 

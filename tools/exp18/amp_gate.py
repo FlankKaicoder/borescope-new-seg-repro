@@ -54,8 +54,11 @@ SHORT_RESTORE_LIMITS = {**LIMITS, "A": 12, "N": 6, "joint_backward": 12, "optimi
                         "prepared_packet_load": 3, "EMA_clone": 3, "EMA_update": 12,
                         "checkpoint_save": 15, "checkpoint_readback": 15, "checkpoint_restore": 3,
                         "train": 0}
+COLD_RESTORE_LIMITS = {**SHORT_RESTORE_LIMITS, "A": 4, "N": 3, "joint_backward": 4, "optimizer_update": 4,
+                       "EMA_update": 4, "cuda_init": 3, "prepared_packet_load": 4, "checkpoint_save": 4,
+                       "checkpoint_readback": 4, "checkpoint_restore": 2, "interrupt": 2, "retire": 1}
 STAGES = ("prepare_train", "amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal",
-          "fp32_fixed_targets", "prepare_lambda_train", "calibrate_amp", "short_restore")
+          "fp32_fixed_targets", "prepare_lambda_train", "calibrate_amp", "short_restore", "v2_cold_restore")
 
 
 def case_schedule():
@@ -186,7 +189,7 @@ class Permit:
         expected = {"amp_smoke": LIMITS, "fp32_numerical": FP32_LIMITS, "fp32_j1_diagnostic": FP32_J1_LIMITS,
                     "fp32_fixed_tal": FIXED_TAL_LIMITS, "fp32_fixed_targets": FIXED_TARGETS_LIMITS,
                     "prepare_lambda_train": LAMBDA_PREP_LIMITS, "calibrate_amp": LAMBDA_LIMITS,
-                    "short_restore": SHORT_RESTORE_LIMITS,
+                    "short_restore": SHORT_RESTORE_LIMITS, "v2_cold_restore": COLD_RESTORE_LIMITS,
                     "prepare_train": {"historical_A_packet_load": 3, "epoch_rebuild": 4,
                     "prepared_packet_save": 7, "CUDA": 0, "model": 0, "VAL": 0, "TEST": 0}}
         require(d.get("limits") == expected[stage], "Engineering limits differ")
@@ -209,7 +212,7 @@ class Permit:
         if stage != "prepare_train":
             spec = d.get("train_packets", {})
             require(spec.get("path") and require_digest(spec.get("sha256")), "Unbound TRAIN packet manifest")
-        if stage in ("fp32_numerical", "calibrate_amp", "short_restore"):
+        if stage in ("fp32_numerical", "calibrate_amp", "short_restore", "v2_cold_restore"):
             prior = self._receipt("amp_feasibility", "AMP_FEASIBILITY_PASS")
             reference = self._receipt("amp_smoke_reference", "AMP_FEASIBILITY_PASS")
             require(prior.get("train_manifest_sha256") == spec["sha256"]
@@ -235,6 +238,14 @@ class Permit:
                     and candidate["candidate"]["candidate_lambda"] == d.get("candidate_lambda") == profile["candidate_lambda"]
                     and candidate.get("lambda_state") is None and prior.get("lambda_state") is None,
                     "Approved temporary coefficient differs from sealed calibration")
+        if stage == "v2_cold_restore":
+            previous = self._receipt("short_verification", "AMP_SHORT_RESTORE_PASS_PENDING_REVIEW")
+            require(d["short_verification"]["sha256"] == profile["short_verification_sha256"]
+                    and previous["train_manifest"] == spec
+                    and previous["candidate_lambda"] == d.get("candidate_lambda") == profile["candidate_lambda"]
+                    and previous["lambda_state"] is None and previous["formal_training_authorized"] is False
+                    and previous["same_process_replay_scope"] is True,
+                    "Cold probe must bind the sealed short-run evidence and candidate")
         if stage == "fp32_j1_diagnostic":
             hold = self._receipt("numerical_hold", "FP32_NUMERICAL_HOLD")
             require(hold.get("profile_sha256") == profile["numerical_profile_sha256"]

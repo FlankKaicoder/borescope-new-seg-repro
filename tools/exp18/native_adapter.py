@@ -242,7 +242,7 @@ def native_trainer_factory(context, config, protocol, output, arm, *, lease=None
         from .protocol import validate_protocol
         require(isinstance(engineering, Permit)
                 and engineering.stage in ("amp_smoke", "fp32_numerical", "fp32_j1_diagnostic", "fp32_fixed_tal",
-                                          "fp32_fixed_targets", "calibrate_amp", "short_restore")
+                                          "fp32_fixed_targets", "calibrate_amp", "short_restore", "v2_cold_restore")
                 and isinstance(budget, Budget) and budget.limits == engineering.document["limits"]
                 and Path(output).resolve().parent == engineering.output,
                 "Native engineering setup is outside the approved smoke")
@@ -350,7 +350,7 @@ def native_trainer_factory(context, config, protocol, output, arm, *, lease=None
 
             stack.enter_context(patch.object(torch, "load", only_coco))
             stack.enter_context(patch.object(SegmentationModel, "forward", only_stride))
-            if engineering.stage in ("calibrate_amp", "short_restore"):
+            if engineering.stage in ("calibrate_amp", "short_restore", "v2_cold_restore"):
                 from ultralytics.engine.trainer import ModelEMA
 
                 def counted_ema(*args, **kwargs):

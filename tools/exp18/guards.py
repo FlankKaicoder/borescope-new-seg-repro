@@ -132,12 +132,17 @@ class CPUExecutionGuard:
             raise PermissionError("EXP18 output escaped its owned roots: " + str(path))
         self.writes.add(str(path))
 
-    def retire_storage_v2_payload(self, path, expected_sha256):
+    def retire_storage_v2_payload(self, path, expected_sha256, *, probe_root=None):
         """Narrow single-file exception for verified, owned V2 rotation."""
         path = Path(path).resolve(strict=True)
+        if probe_root is None:
+            v2_scope = any(p.name == "exp18_storage_v2" for p in path.parents)
+        else:
+            v2_scope = (probe_root in self.output_roots and path.parent.parent == probe_root / "checkpoints"
+                        and len(path.parent.name) == 32 and all(c in "0123456789abcdef" for c in path.parent.name)
+                        and path.name == "update_000001_r0.pt")
         require(self._v2_retirement is None and path.suffix in (".pt", ".packet")
-                and path.stat().st_nlink == 1
-                and any(p.name == "exp18_storage_v2" for p in path.parents)
+                and path.stat().st_nlink == 1 and v2_scope
                 and (path.name.startswith(("update_", "best_weights_", "batch_"))),
                 "V2 cache/checkpoint retirement path rejected")
         self.check_write(path)

@@ -47,12 +47,21 @@ def retire_payload(root, receipt):
 
 
 class CheckpointRepository:
-    def __init__(self, root, bindings, *, create, max_bytes, native_protocol=None):
+    def __init__(self, root, bindings, *, create, max_bytes, native_protocol=None, engineering=None, budget=None, retirement=None):
         if native_protocol is not None:
             from .protocol import require_operation
             require_operation("train", native_protocol)
         self.native_protocol = native_protocol
-        self.artifact_kind = "native_full" if native_protocol is not None else "synthetic_cpu"
+        self.cold_probe = bindings.get("purpose") == "v2_cold_restore"
+        self.engineering, self.budget, self.retirement = engineering, budget, retirement
+        if engineering is not None:
+            from .checkpoint import COLD_PROBE_KIND, _require_probe
+            _require_probe(engineering, bindings, COLD_PROBE_KIND)
+            require(native_protocol is None and self.cold_probe and root.parent == engineering.output
+                    and retirement is not None, "Cold probe repository escaped its bound output")
+            self.artifact_kind = COLD_PROBE_KIND
+        else:
+            self.artifact_kind = "native_full" if native_protocol is not None else "synthetic_cpu"
         self.root, self.bindings, self.max_bytes = root, bindings, max_bytes
         if create:
             self.root.mkdir()
@@ -66,7 +75,7 @@ class CheckpointRepository:
         folder = self.root / generation
         require(folder.resolve() == folder, "Unsafe checkpoint generation")
         return ImmutableCheckpointStore(folder, self.bindings, create=create, max_bytes=self.max_bytes,
-                                        native_protocol=self.native_protocol)
+                                        native_protocol=self.native_protocol, engineering=self.engineering, budget=self.budget)
 
     def publish(self, record):
         generation = attempt_id()
@@ -100,10 +109,11 @@ class CheckpointRepository:
     def load(self, spec):
         self.verify(spec)
         record = self._store(spec["generation"]).load(spec["receipt"])
+        epoch, batch = (0, spec["step"]) if self.cold_probe else (spec["step"] // BATCHES, 0)
         require(record["extra"]["journal_prefix"] == spec["prefix"]
                 and record["position"]["global_update"] == spec["step"]
-                and record["sampler"]["epoch"] == spec["step"] // BATCHES
-                and record["sampler"]["next_batch"] == 0, "Checkpoint recovery anchor differs")
+                and record["position"]["epoch"] == record["sampler"]["epoch"] == epoch
+                and record["sampler"]["next_batch"] == batch, "Checkpoint recovery anchor differs")
         return record
 
     def retire(self, journal):
@@ -113,7 +123,14 @@ class CheckpointRepository:
         self.verify(journal.checkpoints[journal.persisted])
         self.verify(spec)
         journal.append("RETIRE_BEGIN", step=step, artifact_sha256=sha)
-        retire_payload(self.root / spec["generation"], spec["receipt"])
+        if self.budget is not None:
+            self.budget.take("retire")
+        directory, receipt = self.root / spec["generation"], spec["receipt"]
+        if self.retirement is not None:
+            self.retirement(verify_receipt(directory, receipt), sha)
+            fsync_directory(directory)
+        else:
+            retire_payload(directory, receipt)
         journal.append("RETIRE_COMMIT", step=step, artifact_sha256=sha)
 
 
@@ -223,10 +240,52 @@ def _summary(rows):
             "optimizer_component_gradients": "NOT_MEASURED_NO_EXTRA_BACKWARD"}
 
 
+def publish_checkpoint(repository, journal, record, failpoint):
+    step, prefix = record["position"]["global_update"], journal.prefix
+    require(record["extra"]["journal_prefix"] == prefix, "Checkpoint Journal prefix changed before write")
+    failpoint("before_checkpoint", step)
+    generation, receipt = repository.publish(record)
+    failpoint("after_checkpoint_blob", step)
+    permanent = step == 0 if journal.cold_probe else step // BATCHES in journal.policy["permanent_epochs"]
+    from .checkpoint import state_hash
+    role_sha = {"MASTER": state_hash(record["state"]), "EMA": state_hash(record["ema"]["state"])}
+    journal.append("CHECKPOINT_COMMIT", step=step, kind="permanent" if permanent else "rolling",
+                   attempt=journal.run_attempt, generation=generation, receipt=receipt, prefix=prefix, role_state_sha256=role_sha)
+    failpoint("after_checkpoint_commit", step)
+
+
+def check_recovery(journal, *, native=False):
+    step = journal.persisted
+    require(journal.pending_val is None and journal.pending_retire is None and journal.pending_recovery is None,
+            "Interrupted VAL, retirement or restore; preserve evidence and HOLD")
+    bound = max(journal.executed, journal.pending_step or step) - step
+    require(bound <= journal.replay_limit, "Recovery would exceed its operation budget")
+    if native:
+        authorized = journal.policy.get("native_replay_updates_authorized")
+        require(type(authorized) is int and 0 <= authorized <= MAX_REPLAY_UPDATES and bound <= authorized,
+                "Native replay budget was not separately granted")
+
+
+def restore_checkpoint(repository, journal, restore, *, native=False):
+    check_recovery(journal, native=native)
+    step = journal.persisted
+    if journal.executed > step or journal.pending_step is not None:
+        journal.append("SEGMENT_ABANDONED", step=journal.executed, anchor=step, attempt=journal.run_attempt,
+                       pending_step=journal.pending_step)
+    attempt = attempt_id()
+    journal.append("RECOVERY_BEGIN", step=step, attempt=attempt, previous_attempt=journal.run_attempt)
+    state = restore(repository.load(journal.checkpoints[step]))
+    require(state["position"]["global_update"] == step, "Restored logical update disagrees")
+    journal.append("RECOVERY_COMPLETE", step=step, attempt=attempt,
+                   checkpoint_sha256=journal.checkpoints[step]["receipt"]["sha256"])
+    return step, state
+
+
 class StorageExecutor:
     """Drive the existing joint-update core with the V2 checkpoint and VAL cadence."""
 
     def __init__(self, adapter, protocol, bindings, root, journal, repository, *, failpoint=None, native=False):
+        require(not journal.cold_probe, "Short engineering transactions cannot enter the full V2 runner")
         if native:
             from .protocol import require_operation
             require_operation("train", protocol)
@@ -250,41 +309,15 @@ class StorageExecutor:
         record = self.adapter.capture(position={"epoch": epoch, "batch_position": 0, "global_update": step},
             sampler_state={"epoch": epoch, "next_batch": 0, "contract": self.bindings["data_sha256"]},
             head_active_updates=self.core.head_active_updates, extra={"journal_prefix": prefix})
-        self.failpoint("before_checkpoint", step)
-        generation, receipt = self.repository.publish(record)
-        self.failpoint("after_checkpoint_blob", step)
-        kind = "permanent" if epoch in journal.policy["permanent_epochs"] else "rolling"
-        from .checkpoint import state_hash
-        role_sha = {"MASTER": state_hash(record["state"]), "EMA": state_hash(record["ema"]["state"])}
-        journal.append("CHECKPOINT_COMMIT", step=step, kind=kind, attempt=journal.run_attempt,
-                       generation=generation, receipt=receipt, prefix=prefix, role_state_sha256=role_sha)
-        self.failpoint("after_checkpoint_commit", step)
+        publish_checkpoint(self.repository, journal, record, self.failpoint)
         if len(journal.rolling) > 2:
             self.repository.retire(journal)
 
     def _restore(self):
-        journal = self.journal
-        step = journal.persisted
-        require(journal.pending_val is None and journal.pending_retire is None and journal.pending_recovery is None,
-                "Interrupted VAL, retirement or restore; preserve evidence and HOLD")
-        replay_bound = max(journal.executed, journal.pending_step or step) - step
-        require(replay_bound <= MAX_REPLAY_UPDATES, "Recovery would exceed its operation budget")
-        if self.native:
-            authorized = journal.policy.get("native_replay_updates_authorized")
-            require(type(authorized) is int and 0 <= authorized <= MAX_REPLAY_UPDATES and replay_bound <= authorized,
-                    "Native replay budget was not separately granted")
-        if journal.executed > step or journal.pending_step is not None:
-            journal.append("SEGMENT_ABANDONED", step=journal.executed, anchor=step, attempt=journal.run_attempt,
-                           pending_step=journal.pending_step)
-        new_attempt = attempt_id()
-        journal.append("RECOVERY_BEGIN", step=step, attempt=new_attempt, previous_attempt=journal.run_attempt)
-        record = self.repository.load(journal.checkpoints[step])
-        state = self.adapter.restore(record)
+        step, state = restore_checkpoint(self.repository, self.journal, self.adapter.restore, native=self.native)
         self.core.global_update = state["position"]["global_update"]
         self.core.head_active_updates = state["head_active_updates"]
         require(self.core.global_update == step, "Restored logical update disagrees")
-        journal.append("RECOVERY_COMPLETE", step=step, attempt=new_attempt,
-                       checkpoint_sha256=journal.checkpoints[step]["receipt"]["sha256"])
 
     def _evaluate_boundary(self):
         journal, step = self.journal, self.journal.persisted

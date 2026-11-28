@@ -19,6 +19,8 @@ from .bn import cpu_rng_state, restore_cpu_rng
 
 SCHEMA = "EXP18_FULL_RECOVERY_V1"
 PROBE_KIND = "native_short_probe"
+COLD_PROBE_KIND = "native_v2_cold_probe"
+PROBE_STAGES = {PROBE_KIND: "short_restore", COLD_PROBE_KIND: "v2_cold_restore"}
 
 
 def require(value, message):
@@ -124,10 +126,10 @@ def optimizer_names(model, optimizer):
     return names
 
 
-def _require_short_probe(engineering, bindings):
+def _require_probe(engineering, bindings, kind):
     from .amp_gate import Permit
-    require(isinstance(engineering, Permit) and engineering.stage == "short_restore"
-            and bindings.get("purpose") == "short_restore"
+    require(kind in PROBE_STAGES and isinstance(engineering, Permit) and engineering.stage == PROBE_STAGES[kind]
+            and bindings.get("purpose") == engineering.stage
             and bindings.get("engineering_approval_sha256") == engineering.sha256,
             "Native short-probe checkpoint requires its own engineering permit")
 
@@ -135,17 +137,17 @@ def _require_short_probe(engineering, bindings):
 def capture_training_state(model, optimizer, scheduler, ema, *, bindings, position,
                            sampler_state, head_active_updates, scaler=None, counters=None, extra=None,
                            model_origin="synthetic", native_protocol=None, engineering=None):
-    require(model_origin in ("synthetic", "native", PROBE_KIND), "Unknown model origin")
+    require(model_origin in ("synthetic", "native", *PROBE_STAGES), "Unknown model origin")
     native = model_origin != "synthetic"
-    if model_origin == PROBE_KIND:
-        _require_short_probe(engineering, bindings)
+    if model_origin in PROBE_STAGES:
+        _require_probe(engineering, bindings, model_origin)
     elif native:
         from .protocol import require_operation
         require_operation("train", native_protocol)
     else:
         require(getattr(model, "exp18_synthetic", False) is True, "Synthetic capture requires an explicitly synthetic model")
     require(all(p.grad is None for p in model.parameters()), "Checkpoint must follow gradient clearing")
-    kind = PROBE_KIND if model_origin == PROBE_KIND else "native_full" if native else "synthetic_cpu"
+    kind = model_origin if model_origin in PROBE_STAGES else "native_full" if native else "synthetic_cpu"
     record = {"schema": SCHEMA, "artifact_kind": kind, "bindings": _tree(bindings),
               "position": _tree(position), "sampler": _tree(sampler_state),
               "head_active_updates": head_active_updates,
@@ -163,11 +165,11 @@ def capture_training_state(model, optimizer, scheduler, ema, *, bindings, positi
 
 
 def validate_payload(record, bindings, *, native_protocol=None, engineering=None):
-    require(record.get("schema") == SCHEMA and record.get("artifact_kind") in ("synthetic_cpu", "native_full", PROBE_KIND),
+    require(record.get("schema") == SCHEMA and record.get("artifact_kind") in ("synthetic_cpu", "native_full", *PROBE_STAGES),
             "Recovery schema rejected")
-    if engineering is not None or record["artifact_kind"] == PROBE_KIND:
-        _require_short_probe(engineering, bindings)
-        require(record["artifact_kind"] == PROBE_KIND and native_protocol is None, "Probe and formal checkpoints are isolated")
+    if engineering is not None or record["artifact_kind"] in PROBE_STAGES:
+        _require_probe(engineering, bindings, record["artifact_kind"])
+        require(native_protocol is None, "Probe and formal checkpoints are isolated")
     if record["artifact_kind"] == "native_full":
         from .protocol import require_operation
         require_operation("train", native_protocol)
@@ -244,6 +246,18 @@ def _exclusive_json(path, value):
         stream.write("\n"); stream.flush(); os.fsync(stream.fileno())
 
 
+class _BoundedWriter:
+    def __init__(self, stream, limit):
+        self.stream, self.limit = stream, limit
+
+    def write(self, data):
+        require(self.stream.tell() + len(data) <= self.limit, "Checkpoint probe write exceeds its byte limit")
+        return self.stream.write(data)
+
+    def flush(self):
+        self.stream.flush()
+
+
 class ImmutableCheckpointStore:
     def __init__(self, directory, bindings, *, create=False, native_protocol=None, max_bytes=None, engineering=None, budget=None):
         self.directory = Path(directory).absolute()
@@ -253,9 +267,10 @@ class ImmutableCheckpointStore:
         self.engineering, self.budget = engineering, budget
         if engineering is not None:
             from .amp_gate import Budget
-            _require_short_probe(engineering, bindings)
+            _require_probe(engineering, bindings, COLD_PROBE_KIND if engineering.stage == "v2_cold_restore" else PROBE_KIND)
             require(native_protocol is None and isinstance(budget, Budget) and budget.limits == engineering.document["limits"]
-                    and self.directory.resolve() == self.directory and self.directory.is_relative_to(engineering.output),
+                    and self.directory.resolve() == self.directory and self.directory.is_relative_to(engineering.output)
+                    and (engineering.stage != "v2_cold_restore" or max_bytes is not None),
                     "Unowned short-probe checkpoint store")
         require(max_bytes is None or type(max_bytes) is int and max_bytes > 0, "Invalid measured checkpoint byte limit")
         self.max_bytes = max_bytes
@@ -279,7 +294,9 @@ class ImmutableCheckpointStore:
         if self.budget is not None:
             self.budget.take("checkpoint_save")
         with path.open("xb") as stream:
-            torch.save(record, stream); stream.flush(); os.fsync(stream.fileno())
+            sink = _BoundedWriter(stream, self.max_bytes) if record["artifact_kind"] == COLD_PROBE_KIND else stream
+            torch.save(record, sink)
+            stream.flush(); os.fsync(stream.fileno())
         require(self.max_bytes is None or path.stat().st_size <= self.max_bytes,
                 "Checkpoint exceeds measured storage gate; preserve uncommitted file")
         digest = file_sha(path)
@@ -312,9 +329,8 @@ class ImmutableCheckpointStore:
         require(commit.is_file() and not commit.is_symlink() and json.loads(commit.read_text(encoding="utf-8")) == receipt,
                 "Completed immutable commit receipt missing/changed")
         require(path.stat().st_size == receipt["bytes"] and file_sha(path) == receipt["sha256"], "Synthetic checkpoint bytes changed")
-        if self.engineering is not None or receipt["artifact_kind"] == PROBE_KIND:
-            _require_short_probe(self.engineering, self.bindings)
-            require(receipt["artifact_kind"] == PROBE_KIND, "Checkpoint is outside the temporary engineering stage")
+        if self.engineering is not None or receipt["artifact_kind"] in PROBE_STAGES:
+            _require_probe(self.engineering, self.bindings, receipt["artifact_kind"])
         elif receipt["artifact_kind"] == "native_full":
             from .protocol import require_operation
             require_operation("train", self.native_protocol)

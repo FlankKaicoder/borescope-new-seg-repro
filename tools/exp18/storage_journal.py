@@ -43,10 +43,14 @@ def lease(root, *, create):
 
 
 class StorageJournal:
-    def __init__(self, path, bindings, policy, *, create=False):
+    def __init__(self, path, bindings, policy, *, create=False, cold_probe=False):
         self.path, self.bindings, self.policy = Path(path), digest(bindings), policy
         self.identity = {k: bindings[k] for k in ("execution_id", "arm_id")}
-        self.final_update = policy["permanent_epochs"][-1] * BATCHES
+        self.cold_probe = cold_probe
+        require(cold_probe == (bindings.get("purpose") == "v2_cold_restore"), "V2 engineering cadence identity differs")
+        self.interval = 1 if cold_probe else INTERVAL * BATCHES
+        self.replay_limit = 1 if cold_probe else MAX_REPLAY_UPDATES
+        self.final_update = 3 if cold_probe else policy["permanent_epochs"][-1] * BATCHES
         self.rows, self.bytes = [], 0
         self.run_attempt = None
         self.pending_step, self.pending_val, self.pending_retire, self.pending_recovery = None, None, None, None
@@ -86,7 +90,7 @@ class StorageJournal:
 
     @property
     def boundary_evaluation_complete(self):
-        return (self.persisted == 0 or all((self.persisted, job) in self.val for job in VAL_JOBS)
+        return (self.cold_probe or self.persisted == 0 or all((self.persisted, job) in self.val for job in VAL_JOBS)
                 and self.persisted in self.diagnostics and self.persisted in self.best)
 
     @property
@@ -99,6 +103,9 @@ class StorageJournal:
         attempt = fields.get("attempt")
         require(not self.complete or event in ("RETIRE_BEGIN", "RETIRE_COMMIT"),
                 "A completed run cannot accept training/evaluation")
+        if self.cold_probe:
+            require(event not in ("DIAGNOSTIC_COMMIT", "VALIDATION_BEGIN", "VALIDATION_COMMIT", "BEST_COMMIT", "TRAIN_COMPLETE"),
+                    "V2 engineering probe permits TRAIN state transactions only")
         if self.pending_val is not None:
             require(event == "VALIDATION_COMMIT", "VAL attempt has no commit")
         if self.pending_retire is not None:
@@ -114,7 +121,7 @@ class StorageJournal:
         elif event == "ATTEMPT_BEGIN":
             require(self.checkpoints and self.boundary_evaluation_complete and len(self.rolling) <= 2
                     and attempt == self.run_attempt and step == self.executed + 1 <= self.final_update
-                    and step <= self.persisted + MAX_REPLAY_UPDATES, "Update is out of order or over budget")
+                    and step <= self.persisted + self.replay_limit, "Update is out of order or over budget")
             self.pending_step = step
         elif event == "UPDATE_EXECUTED":
             require(step == self.pending_step and attempt == self.run_attempt, "Update has no matching reservation")
@@ -133,11 +140,12 @@ class StorageJournal:
             self.executed, self.pending_step = step, None
         elif event == "CHECKPOINT_COMMIT":
             require(self.run_attempt and attempt == self.run_attempt and fields["prefix"] == self.prefix
-                    and step == self.executed and step not in self.checkpoints and step % (INTERVAL * BATCHES) == 0
+                    and step == self.executed and step not in self.checkpoints and step % self.interval == 0
                     and ((step == 0 and not self.checkpoints) or
-                         (step > 0 and step == self.persisted + INTERVAL * BATCHES and self.boundary_evaluation_complete)),
+                         (step > 0 and step == self.persisted + self.interval and self.boundary_evaluation_complete)),
                     "Checkpoint cursor, cadence or journal anchor differs")
-            expected = "permanent" if step // BATCHES in self.policy["permanent_epochs"] else "rolling"
+            permanent = step == 0 if self.cold_probe else step // BATCHES in self.policy["permanent_epochs"]
+            expected = "permanent" if permanent else "rolling"
             require(fields["kind"] == expected, "Checkpoint retention kind differs")
             self.checkpoints[step] = fields
             self.persisted = step
@@ -169,7 +177,7 @@ class StorageJournal:
             require(attempt == self.run_attempt and fields["anchor"] == self.persisted
                     and step == self.executed and fields["pending_step"] == self.pending_step
                     and (self.executed > self.persisted or self.pending_step is not None)
-                    and self.executed - self.persisted <= MAX_REPLAY_UPDATES, "Invalid abandoned segment")
+                    and self.executed - self.persisted <= self.replay_limit, "Invalid abandoned segment")
             self.expected_replay.update(self.tail_steps)
             self.tail_steps.clear()
             self.executed, self.pending_step = self.persisted, None
