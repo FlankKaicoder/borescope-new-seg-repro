@@ -1,5 +1,7 @@
 # Experiment index
 
+- **EXP18 独立 FP32 数值验证（2026-11-28）** — `FP32_NUMERICAL_HOLD`。J1 step 2064 触发显存余量门槛。J1 step 2071 的唯一完整配对显示主及联合梯度相对 L2 13.39%，超过 5% 容差。[FP32 报告](../results/exp18_gpu/3080ti_fp32_20261128/README.md)。
+
 - **EXP18 3080 Ti AMP Smoke（2026-11-28）** — `AMP_FEASIBILITY_PASS`。修复后 17/17 用例通过，显存、梯度、BN、True/Shuffled 一致性见报告。首次工程 HOLD 独立归档。[重试报告](../results/exp18_gpu/3080ti_amp_retry_20261128/README.md) · [首次 HOLD](../results/exp18_gpu/3080ti_amp_smoke_20261128/README.md) · [七份 TRAIN 包封存](../results/exp18_gpu/3080ti_prepare_train_20261128/README.md)。
 
 - **EXP18 存储 V2（2026-11-28）** — `EXP18_STORAGE_REVISION_CPU_PASS_GPU_PENDING`。三臂 H200 永久完整状态共 9 份，训练期各臂另有最多两个滚动槽。V2 11 项 CPU 测试通过。H200 合成连续/中断恢复逐位一致，4,200 个逻辑更新、五次恢复、单次重算最多 105 步，160 模拟 VAL 无重复。封存账本补充覆盖完成。λ=null，真实 YOLO/CUDA/训练/VAL/TEST 均 0，正式容量 Gate 和真实 GPU 恢复待审。 [交接](../EXP18_STORAGE_V2_HANDOFF.md)。

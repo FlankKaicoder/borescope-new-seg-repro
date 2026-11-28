@@ -1,0 +1,47 @@
+{
+  "amp_feasibility": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02_control/RETRY_AUDIT.json",
+    "sha256": "2eb202754326c155d9f2a9eb55b68b204ed8abee518759ed0905abef50f2b3f0"
+  },
+  "amp_smoke_reference": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02/smoke.json",
+    "sha256": "bfb4a3725e643cc16951b1ad0c2985ad4a4256d7787cd5f01d8cbb90d7c5a4f7"
+  },
+  "approval_source": "Explicit user authorization for the independent FP32 numerical stage",
+  "code_commit": "3140873a046b14e7dd4e6bf9d9e59e68dd1214d1",
+  "decision": "APPROVED_ENGINEERING_ONLY",
+  "formal_training_authorized": false,
+  "g0_revision": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01_control/G0_R_FP32_CHECKOUT_RECEIPT.json",
+    "sha256": "be7a3c5857efd645af31a8066f7475c226519289acac7c9eca567247bb5cd87b"
+  },
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "lambda_state": null,
+  "limits": {
+    "A": 20,
+    "COCO_load": 3,
+    "N": 10,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 32,
+    "cuda_init": 1,
+    "joint_backward": 18,
+    "model": 3,
+    "optimizer_update": 0,
+    "prepared_packet_load": 3,
+    "stride_forward": 3
+  },
+  "linux_filesystem": {
+    "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/LINUX_STORAGE_PROBE.json",
+    "sha256": "697aef497263f81d8da43d471e2562cf9e207b447839b6c5fc0838d3600d7a46"
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01",
+  "profile_sha256": "c226ca50f82621ed2bce4bf5f16b49bee1e78ed0adde83b094b893e3834f4feb",
+  "recorded_at": "2026-11-28T19:11:15.164162+08:00",
+  "schema": "EXP18_ENGINEERING_APPROVAL_V1",
+  "stage": "fp32_numerical",
+  "train_packets": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+    "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  }
+}

@@ -1,0 +1,16 @@
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"phase": "setup"}, "operation": "prepared_packet_load", "ordinal": 1}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"phase": "setup"}, "operation": "prepared_packet_load", "ordinal": 2}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"phase": "setup"}, "operation": "prepared_packet_load", "ordinal": 3}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"phase": "setup"}, "operation": "cuda_init", "ordinal": 1}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "initialization"}, "operation": "COCO_load", "ordinal": 1}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "initialization"}, "operation": "model", "ordinal": 1}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "initialization"}, "operation": "stride_forward", "ordinal": 1}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "case", "precision": "fp32", "step": 2071}, "operation": "A", "ordinal": 1}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "case", "precision": "fp32", "step": 2071}, "operation": "component_autograd", "ordinal": 1}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "case", "precision": "fp32", "step": 2071}, "operation": "joint_backward", "ordinal": 1}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "case", "precision": "amp", "step": 2071}, "operation": "A", "ordinal": 2}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "case", "precision": "amp", "step": 2071}, "operation": "component_autograd", "ordinal": 2}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "case", "precision": "amp", "step": 2071}, "operation": "joint_backward", "ordinal": 2}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "case", "precision": "fp32", "step": 2064}, "operation": "A", "ordinal": 3}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "case", "precision": "fp32", "step": 2064}, "operation": "component_autograd", "ordinal": 3}
+{"approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79", "case": {"arm": "j1", "phase": "case", "precision": "fp32", "step": 2064}, "operation": "joint_backward", "ordinal": 3}

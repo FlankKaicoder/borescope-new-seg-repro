@@ -1,0 +1,49 @@
+{
+  "BN": {
+    "running_mean": {
+      "absolute_l2": 6.241790310793698e-05,
+      "cosine": 0.999999999997035,
+      "max_abs": 9.916722774505615e-06,
+      "observed_norm": 25.63761734816921,
+      "ref_norm": 25.637617751836608,
+      "relative_l2": 2.4346218011408465e-06
+    },
+    "running_var": {
+      "absolute_l2": 7.093797693514249e-05,
+      "cosine": 0.9999999999978584,
+      "max_abs": 1.728534698486328e-05,
+      "observed_norm": 34.18762989339121,
+      "ref_norm": 34.18762469822073,
+      "relative_l2": 2.0749606783543053e-06
+    }
+  },
+  "aa_control": false,
+  "arm": "j1",
+  "failures": [
+    "gradient:main",
+    "gradient:joint"
+  ],
+  "gradients": {
+    "joint": {
+      "absolute_l2": 610.7853154090911,
+      "cosine": 0.9909941019508551,
+      "observed_norm": 4508.674378370118,
+      "ref_norm": 4560.595624204922,
+      "relative_l2": 0.13392665470435636
+    },
+    "main": {
+      "absolute_l2": 610.7853154090911,
+      "cosine": 0.9909941019508551,
+      "observed_norm": 4508.674378370118,
+      "ref_norm": 4560.595624204922,
+      "relative_l2": 0.13392665470435636
+    }
+  },
+  "loss_relative": {
+    "state": 0.0,
+    "supcon": 2.4573028762532e-05,
+    "total": 0.00014001198699116696,
+    "yolo": 0.00014678954063541237
+  },
+  "step": 2071
+}

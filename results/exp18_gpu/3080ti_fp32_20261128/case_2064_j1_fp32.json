@@ -1,0 +1,46 @@
+{
+  "N_output_gradient_norm": null,
+  "aa_control": false,
+  "arm": "j1",
+  "bn_layers": 90,
+  "gradient_norms": {
+    "joint": 3002.01210178241,
+    "main": 3002.01210178241
+  },
+  "head_active": false,
+  "joint_decomposition": {
+    "absolute_l2": 0.0,
+    "cosine": 0.9999999999997486,
+    "observed_norm": 3002.01210178241,
+    "ref_norm": 3002.01210178241,
+    "relative_l2": 0.0
+  },
+  "loss": {
+    "state": 0.0,
+    "supcon": 4.070807456970215,
+    "total": 444.56182861328125,
+    "yolo": 411.995361328125
+  },
+  "memory": {
+    "allocator_headroom": 805306368,
+    "device_peak_used": 12486443008,
+    "free_before": 12490637312,
+    "margin": 1073741824,
+    "passes": false,
+    "peak_allocated": 10558627840,
+    "peak_reserved": 11685330944,
+    "sampled_minimum_free": 398458880,
+    "total": 12884901888
+  },
+  "memory_samples": 5,
+  "parameter_domain_sha256": "7586b3a4f9495fac6f98a21bc5035992255e957d838f96fa5420a823663f0ffa",
+  "precision": "fp32",
+  "shared": {
+    "A_loss": "98c3bbf6cfe24484d8bd37f14f6796425d5f09e923c09a222d7b5f2a428d7db5",
+    "A_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+    "BN": "aae01f9ea4706b0a7d17a728e49d3227e43535fce1cb6658b82efcacc8677fd9",
+    "N_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+    "matching": "8440a4e46c0c2d14f0daf97e9a3746c1a9fc16c52e25399f0b6340eb05b8373f"
+  },
+  "step": 2064
+}

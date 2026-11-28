@@ -1,0 +1,84 @@
+{
+  "amp_audit_sha256": "2eb202754326c155d9f2a9eb55b68b204ed8abee518759ed0905abef50f2b3f0",
+  "amp_smoke_sha256": "bfb4a3725e643cc16951b1ad0c2985ad4a4256d7787cd5f01d8cbb90d7c5a4f7",
+  "base_g0_sha256": "46e1272993b1c0e7f6e9df58407a40cc1f5744e2196521b76edd9e1478326524",
+  "branch": "codex/exp18-3080ti-gate",
+  "bundle_bytes": 55089,
+  "bundle_sha256": "9952cf33b2857373f891d4fdae1b8e1e0cdd781b56710c75d6d7f9a3db96b807",
+  "code_commit": "3140873a046b14e7dd4e6bf9d9e59e68dd1214d1",
+  "manifest_sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190",
+  "numerical_profile": {
+    "aa": {
+      "N": "original_A_in_frozen_N_slots",
+      "arm": "a1_true",
+      "step": 2064
+    },
+    "allocated_cap_bytes": 19327352832,
+    "amp_profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698",
+    "arms": [
+      "j1",
+      "a1_true",
+      "a1_shuffled"
+    ],
+    "bn_vjp_input_slice": [
+      2,
+      4,
+      4
+    ],
+    "bn_vjp_modules": [
+      "model.0.bn",
+      "model.16.cv2.bn"
+    ],
+    "diagnostic_lambda": 1.0,
+    "formal_training_authorized": false,
+    "lambda_state": null,
+    "limits": {
+      "A": 20,
+      "COCO_load": 3,
+      "N": 10,
+      "TEST": 0,
+      "VAL": 0,
+      "component_autograd": 32,
+      "cuda_init": 1,
+      "joint_backward": 18,
+      "model": 3,
+      "optimizer_update": 0,
+      "prepared_packet_load": 3,
+      "stride_forward": 3
+    },
+    "max_output_bytes": 2147483648,
+    "memory_margin_bytes": 1073741824,
+    "precisions": [
+      "fp32",
+      "amp"
+    ],
+    "profile_sha256": "c226ca50f82621ed2bce4bf5f16b49bee1e78ed0adde83b094b893e3834f4feb",
+    "reserved_and_device_cap_bytes": 21474836480,
+    "schema": "EXP18_FP32_NUMERICAL_V1",
+    "steps": [
+      2071,
+      2064,
+      2079
+    ],
+    "tolerance": {
+      "fp32_joint_relative_l2": 0.0001,
+      "gradient_cosine": 0.99,
+      "gradient_relative_l2": 0.05,
+      "loss_relative": 0.01
+    }
+  },
+  "runtime_changes": [
+    "tools/exp18/amp_gate.py",
+    "tools/exp18/fp32_numerical.py",
+    "tools/exp18/native_adapter.py",
+    "tools/exp18/tests/test_fp32_numerical.py"
+  ],
+  "source_commit": "14ffdaa08824ac55a65988505c2bb0a02493ca6f",
+  "source_sha256": {
+    "tools/exp18/amp_gate.py": "5c3ad3fd1038f2dad8ebc4e71dcfeb3dd06889832bd331f9b81a47bbc49adc27",
+    "tools/exp18/fp32_numerical.py": "0199442f9e853850bbd20f4bf8b9fa8e3344962b69d549b1836fce4f8d6bc072",
+    "tools/exp18/native_adapter.py": "0bd10fb908cda659e14923bf9cac3a1f2d6d5b2dbb296982dbf24ca762e8094b",
+    "tools/exp18/tests/test_fp32_numerical.py": "3b9c3cabae231772fc1e1b89d5901b84374b96b853b26db1bf5b074a35fdceeb"
+  },
+  "verification_sha256": "b32c4797454ede6449fcfd31123c77e1cad4511dd0bacd4b678354968c2a2fc7"
+}

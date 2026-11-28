@@ -1,0 +1,39 @@
+{
+  "claim": {
+    "approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79",
+    "argv": [
+      "/root/autodl-tmp/borescope-new-seg-repro/.venv/bin/python",
+      "-B",
+      "-u",
+      "-m",
+      "tools.exp18.fp32_numerical",
+      "run",
+      "--approval",
+      "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01_control/fp32_numerical_approval.json",
+      "--approval-sha256",
+      "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79",
+      "--output",
+      "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01"
+    ],
+    "checkout": "/root/autodl-tmp/borescope-exp18-3080ti-fp32",
+    "claimed_at": "2026-11-28T11:11:18.309979+00:00",
+    "code_commit": "3140873a046b14e7dd4e6bf9d9e59e68dd1214d1",
+    "g0_sha256": "be7a3c5857efd645af31a8066f7475c226519289acac7c9eca567247bb5cd87b",
+    "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01",
+    "read_only_prelaunch": {
+      "device": {
+        "free": 12490637312,
+        "name": "NVIDIA GeForce RTX 3080 Ti",
+        "total": 12884901888,
+        "uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc"
+      },
+      "packet_bytes_verified": 7
+    },
+    "train_manifest": {
+      "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+      "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+    }
+  },
+  "remote_control": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01_control",
+  "wrapper_pid": 34756
+}

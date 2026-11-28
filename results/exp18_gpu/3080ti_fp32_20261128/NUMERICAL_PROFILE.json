@@ -1,0 +1,60 @@
+{
+  "aa": {
+    "N": "original_A_in_frozen_N_slots",
+    "arm": "a1_true",
+    "step": 2064
+  },
+  "allocated_cap_bytes": 19327352832,
+  "amp_profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698",
+  "arms": [
+    "j1",
+    "a1_true",
+    "a1_shuffled"
+  ],
+  "bn_vjp_input_slice": [
+    2,
+    4,
+    4
+  ],
+  "bn_vjp_modules": [
+    "model.0.bn",
+    "model.16.cv2.bn"
+  ],
+  "diagnostic_lambda": 1.0,
+  "formal_training_authorized": false,
+  "lambda_state": null,
+  "limits": {
+    "A": 20,
+    "COCO_load": 3,
+    "N": 10,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 32,
+    "cuda_init": 1,
+    "joint_backward": 18,
+    "model": 3,
+    "optimizer_update": 0,
+    "prepared_packet_load": 3,
+    "stride_forward": 3
+  },
+  "max_output_bytes": 2147483648,
+  "memory_margin_bytes": 1073741824,
+  "precisions": [
+    "fp32",
+    "amp"
+  ],
+  "profile_sha256": "c226ca50f82621ed2bce4bf5f16b49bee1e78ed0adde83b094b893e3834f4feb",
+  "reserved_and_device_cap_bytes": 21474836480,
+  "schema": "EXP18_FP32_NUMERICAL_V1",
+  "steps": [
+    2071,
+    2064,
+    2079
+  ],
+  "tolerance": {
+    "fp32_joint_relative_l2": 0.0001,
+    "gradient_cosine": 0.99,
+    "gradient_relative_l2": 0.05,
+    "loss_relative": 0.01
+  }
+}

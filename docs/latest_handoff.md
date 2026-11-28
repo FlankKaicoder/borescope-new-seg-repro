@@ -1,5 +1,7 @@
 # 当前交接：EXP18 3080 Ti 工程审查
 
+**独立 FP32 数值验证进入 HOLD（2026-11-28）**。服务器在 `3140873` 完成 3 次观测和 1 组配对。J1 step 2064 FP32 设备采样最低空闲 0.37 GiB、allocator 余量 0.75 GiB，低于 1 GiB 门槛。J1 step 2071 的损失最大相对差 0.0147%，主及联合梯度相对 L2 为 13.39%，超过 5% 容差，余弦 0.990994。BN 均值及方差最大绝对差为 9.92e-6、1.73e-5。已封存并停止，λ 标定、正式训练、VAL、TEST 均为 0。[FP32 交接](../results/exp18_gpu/3080ti_fp32_20261128/README.md)。
+
 **AMP Smoke 重试通过（2026-11-28）**。`AMP_FEASIBILITY_PASS`，修复 `14ffdaa` 在独立服务器 checkout 运行，17/17 固定用例通过。最高 allocated 7.23 GiB、reserved 7.55 GiB，设备采样最低空闲 3.71 GiB。17 个用例通过梯度、BN 检查，10 次活跃 N 输出梯度有限且非零，七组 True/Shuffled 共享摘要一致。本轮按授权止于 AMP Smoke，λ=null，参数更新、正式训练、VAL、TEST 均为 0。[重试交接](../results/exp18_gpu/3080ti_amp_retry_20261128/README.md)。
 
 **首次 AMP HOLD（历史）**。J1 AdamW 延迟导入触发的 `tempfile` 删除被文件保护拒绝，完成用例 0。首次实际 CUDA 初始化 1、模型构造 1、COCO 加载 1、stride 前向 1、封存包载入 7。原始日志、现场与调用账本保留，重试回执汇总两次实际调用。[AMP HOLD 交接](../results/exp18_gpu/3080ti_amp_smoke_20261128/README.md)。

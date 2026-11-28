@@ -1,0 +1,167 @@
+{
+  "aborted": {
+    "approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79",
+    "case": {
+      "arm": "j1",
+      "phase": "case",
+      "precision": "fp32",
+      "step": 2064
+    },
+    "counts": {
+      "A": 3,
+      "COCO_load": 1,
+      "N": 0,
+      "TEST": 0,
+      "VAL": 0,
+      "component_autograd": 3,
+      "cuda_init": 1,
+      "joint_backward": 3,
+      "model": 1,
+      "optimizer_update": 0,
+      "prepared_packet_load": 3,
+      "stride_forward": 1
+    },
+    "error_type": "ValueError",
+    "peak_allocated": 10558627840,
+    "peak_reserved": 11685330944,
+    "reason": "Numerical case below memory margin or above memory cap",
+    "status": "FP32_NUMERICAL_HOLD"
+  },
+  "approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79",
+  "cgroup_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\n",
+  "code_commit": "3140873a046b14e7dd4e6bf9d9e59e68dd1214d1",
+  "completed_comparisons": 1,
+  "completed_observations": 3,
+  "component_count_by_phase": {
+    "case": 3
+  },
+  "counts": {
+    "A": 3,
+    "COCO_load": 1,
+    "N": 0,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 3,
+    "cuda_init": 1,
+    "joint_backward": 3,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 3,
+    "stride_forward": 1
+  },
+  "evidence": {
+    "PROCESS_EXIT.json": "424547d5cadf81142c0f249f0ea5300af30e6a775788a37530d6c740f2817979",
+    "RUN_CLAIM.json": "0080fbce01e17ccf85ef7a413fd4b7b6423bf10b54a27858dbca7467f28dcc4c",
+    "attempts.jsonl": "cab77b608ad44e2e0249edf3bf499c23827a8072377453ac7862cb1d7bc6f8b3",
+    "case_2064_j1_fp32.json": "ea6749817bb51737ffdc86292c30e8802a6aff2d12dba77d846327b8b232476f",
+    "case_2071_j1_amp.json": "36f436b12d17521ac3c0e84b56726d63a67be8c8b1b820f99f4bd29446794739",
+    "case_2071_j1_fp32.json": "6af56842f9742f3e1c77a0615131feb199984941e9b3cb32ae7139fd4fc39a08",
+    "fp32_numerical.log": "7c84bf665a19d15fdcf1b83bda70e0b79e0db3b052959c75d6796fae0bc21075",
+    "hold.json": "29d687dc68cfb02aa3048c811e3da63c03afec49e8ab36ebf310691dd6a31b15",
+    "pair_2071_j1.json": "936196d602ceb00d9c4b3a9ce7d8d960a3c6d520503be78d6837aa6180eeda3a"
+  },
+  "failed_pairs": [
+    {
+      "aa_control": false,
+      "arm": "j1",
+      "failures": [
+        "gradient:main",
+        "gradient:joint"
+      ],
+      "step": 2071
+    }
+  ],
+  "formal_training_authorized": false,
+  "full_matrix": false,
+  "host": "autodl-container-eq0ajecj6c-3b00788b",
+  "lambda_state": null,
+  "limits": {
+    "A": 20,
+    "COCO_load": 3,
+    "N": 10,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 32,
+    "cuda_init": 1,
+    "joint_backward": 18,
+    "model": 3,
+    "optimizer_update": 0,
+    "prepared_packet_load": 3,
+    "stride_forward": 3
+  },
+  "memory_extrema": {
+    "amp": {
+      "allocator_headroom": {
+        "aa_control": false,
+        "arm": "j1",
+        "bytes": 1960837120,
+        "step": 2071
+      },
+      "device_peak_used": {
+        "aa_control": false,
+        "arm": "j1",
+        "bytes": 11330912256,
+        "step": 2071
+      },
+      "peak_allocated": {
+        "aa_control": false,
+        "arm": "j1",
+        "bytes": 5345142784,
+        "step": 2071
+      },
+      "peak_reserved": {
+        "aa_control": false,
+        "arm": "j1",
+        "bytes": 10529800192,
+        "step": 2071
+      },
+      "sampled_minimum_free": {
+        "aa_control": false,
+        "arm": "j1",
+        "bytes": 1553989632,
+        "step": 2071
+      }
+    },
+    "fp32": {
+      "allocator_headroom": {
+        "aa_control": false,
+        "arm": "j1",
+        "bytes": 805306368,
+        "step": 2064
+      },
+      "device_peak_used": {
+        "aa_control": false,
+        "arm": "j1",
+        "bytes": 12486443008,
+        "step": 2064
+      },
+      "peak_allocated": {
+        "aa_control": false,
+        "arm": "j1",
+        "bytes": 10558627840,
+        "step": 2064
+      },
+      "peak_reserved": {
+        "aa_control": false,
+        "arm": "j1",
+        "bytes": 11685330944,
+        "step": 2064
+      },
+      "sampled_minimum_free": {
+        "aa_control": false,
+        "arm": "j1",
+        "bytes": 398458880,
+        "step": 2064
+      }
+    }
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01",
+  "post_exit_gpu_compute_processes": 0,
+  "prior_amp_audit_sha256": "2eb202754326c155d9f2a9eb55b68b204ed8abee518759ed0905abef50f2b3f0",
+  "profile_sha256": "c226ca50f82621ed2bce4bf5f16b49bee1e78ed0adde83b094b893e3834f4feb",
+  "returncode": 1,
+  "status": "FP32_NUMERICAL_HOLD",
+  "train_manifest_sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190",
+  "verified_at": "2026-11-28T11:12:40.172742+00:00",
+  "wall_seconds": 27.56165007315576
+}

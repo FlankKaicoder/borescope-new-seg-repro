@@ -2,7 +2,7 @@
 
 ## EXP18 RTX 3080 Ti 工程审查（2026-11-28）
 
-`AMP_FEASIBILITY_PASS`。G0-R 和七份固定 TRAIN 包封存通过。`14ffdaa` 在独立服务器 checkout 完成 17/17 例，A 全网/N 前缀/联合反向实际为 17/10/17。allocated/reserved 峰值为 7.23/7.55 GiB，设备采样最低空闲 3.71 GiB。梯度、BN 与七组 True/Shuffled 共享摘要一致性通过。首次 0/17 的 HOLD 和失败调用另有账本，累计 CUDA 初始化 2。λ=null，参数更新、正式训练、VAL、TEST 均 0。[AMP 重试回执](../results/exp18_gpu/3080ti_amp_retry_20261128/README.md) · [工程交接](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
+`FP32_NUMERICAL_HOLD`。J1 step 2064 FP32 设备采样最低空闲 0.37 GiB，allocator 余量 0.75 GiB，未达到 1 GiB。唯一完整配对 J1 step 2071 的损失和梯度余弦通过容差，主及联合梯度相对 L2 13.39% 超出 5%。本阶段 A/N/Component/Joint 实际 3/0/3/3。λ=null，参数更新、λ 标定、正式训练、VAL、TEST 均 0。[FP32 回执](../results/exp18_gpu/3080ti_fp32_20261128/README.md)。此前 `AMP_FEASIBILITY_PASS` 为 17/17 独立用例通过。[AMP 重试回执](../results/exp18_gpu/3080ti_amp_retry_20261128/README.md) · [工程交接](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
 
 ## EXP18 V2 storage CPU acceptance (2026-11-28)
 

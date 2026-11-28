@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-FP32-NUMERICAL-A01 — 数值验证与显存 HOLD
+
+用户批准独立 FP32 验证。沿用原三批、双精度和组件调用预算，FP32 关闭 TF32。J1 step 2071 的主及联合梯度相对 L2 均为 13.39%，超过原候选 5% 阈值；该例损失、BN 计数和梯度余弦记录完毕。J1 step 2064 FP32 的两个显存余量均低于 1 GiB，停止剩余用例。保留独立 AMP Smoke PASS、既有数据及阈值，未启动 λ 标定、恢复、训练或验证。[数值回执](../results/exp18_gpu/3080ti_fp32_20261128/README.md)。
+
 ## EXP18-AMP-SMOKE-A02 — 重试授权与验收
 
 用户批准用 `14ffdaa` 重试原七批 AMP Smoke，并授权在本阶段内自主修复普通工程错误、做定向回归及开展所需诊断。每次物理尝试保留调用账本，失败调用不计为成功用例。OOM、NaN/Inf、BN Buffer 异常、身份不一致或显存低于门槛时封存并 HOLD。Seed42、Batch32、AMP、Clip10、数据、配对和正式配置保持冻结。重试通过 17/17 用例，首次 HOLD 保留。λ 标定、正式训练、VAL、TEST 未执行。[重试交接](../results/exp18_gpu/3080ti_amp_retry_20261128/README.md)。

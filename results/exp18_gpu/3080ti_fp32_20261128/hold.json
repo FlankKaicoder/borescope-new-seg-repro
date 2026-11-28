@@ -1,0 +1,28 @@
+{
+  "approval_sha256": "241bd8367d0820c992f56e40cef394fafee667587dd36389d6c2436224cdef79",
+  "case": {
+    "arm": "j1",
+    "phase": "case",
+    "precision": "fp32",
+    "step": 2064
+  },
+  "counts": {
+    "A": 3,
+    "COCO_load": 1,
+    "N": 0,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 3,
+    "cuda_init": 1,
+    "joint_backward": 3,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 3,
+    "stride_forward": 1
+  },
+  "error_type": "ValueError",
+  "peak_allocated": 10558627840,
+  "peak_reserved": 11685330944,
+  "reason": "Numerical case below memory margin or above memory cap",
+  "status": "FP32_NUMERICAL_HOLD"
+}
