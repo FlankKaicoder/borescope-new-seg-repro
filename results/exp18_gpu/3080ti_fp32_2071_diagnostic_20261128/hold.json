@@ -1,0 +1,22 @@
+{
+  "approval_sha256": "1354f6a47ff7d698068c3db03c95c945afd2c91351efc9724f020a462fdce05d",
+  "counts": {
+    "A": 0,
+    "COCO_load": 1,
+    "N": 0,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 0,
+    "cuda_init": 1,
+    "joint_backward": 0,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 1,
+    "stride_forward": 1
+  },
+  "diagnostic_complete": false,
+  "kind": "AttributeError",
+  "phase": "setup",
+  "reason": "'_TrainCardinality' object has no attribute 'collate_fn'",
+  "status": "FP32_NUMERICAL_HOLD"
+}

@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-FP32-J1-2071 — 复用 R4-C v3 的定向证据
+
+旧摘要无法恢复分域梯度，按用户范围只执行封存 J1 step 2071。沿用 R4-C v3 的未缩放 VJP、按参数名导出 NPZ 和独立 NumPy 比较。FP32/AMP 各一张图，各直接取得 YOLO、SupCon8 和联合梯度。首次加载器初始化问题无 A 前向，在 CPU 回归后独立重试，初始化调用累计保留。联合全域 13.3927%，误差主要沿 YOLO 分支，状态保持 `FP32_NUMERICAL_HOLD`，5% 和 0.99 判据保持冻结。[定向报告](../results/exp18_gpu/3080ti_fp32_2071_diagnostic_20261128/README.md)。
+
 ## EXP18-FP32-NUMERICAL-A01 — 数值验证与显存 HOLD
 
 用户批准独立 FP32 验证。沿用原三批、双精度和组件调用预算，FP32 关闭 TF32。J1 step 2071 的主及联合梯度相对 L2 均为 13.39%，超过原候选 5% 阈值；该例损失、BN 计数和梯度余弦记录完毕。J1 step 2064 FP32 的两个显存余量均低于 1 GiB，停止剩余用例。保留独立 AMP Smoke PASS、既有数据及阈值，未启动 λ 标定、恢复、训练或验证。[数值回执](../results/exp18_gpu/3080ti_fp32_20261128/README.md)。

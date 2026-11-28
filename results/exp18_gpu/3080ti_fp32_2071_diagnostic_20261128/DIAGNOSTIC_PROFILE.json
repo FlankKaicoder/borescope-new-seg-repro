@@ -1,0 +1,41 @@
+{
+  "amp_profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698",
+  "arm": "j1",
+  "components": [
+    "yolo",
+    "supcon8",
+    "joint"
+  ],
+  "formal_training_authorized": false,
+  "lambda_state": null,
+  "limits": {
+    "A": 2,
+    "COCO_load": 1,
+    "N": 0,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 6,
+    "cuda_init": 1,
+    "joint_backward": 0,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 1,
+    "stride_forward": 1
+  },
+  "max_output_bytes": 2147483648,
+  "memory_margin_bytes": 1073741824,
+  "numerical_profile_sha256": "c226ca50f82621ed2bce4bf5f16b49bee1e78ed0adde83b094b893e3834f4feb",
+  "precisions": [
+    "fp32",
+    "amp"
+  ],
+  "profile_sha256": "8d8953590babbc7c8ba2ed2adcbc8a7986dca8d4fac60b3a2a9d3db42d550e47",
+  "schema": "EXP18_FP32_J1_DIAGNOSTIC_V1",
+  "step": 2071,
+  "tolerance": {
+    "fp32_joint_relative_l2": 0.0001,
+    "gradient_cosine": 0.99,
+    "gradient_relative_l2": 0.05,
+    "loss_relative": 0.01
+  }
+}

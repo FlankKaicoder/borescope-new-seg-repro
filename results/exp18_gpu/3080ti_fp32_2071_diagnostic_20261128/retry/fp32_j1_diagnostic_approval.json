@@ -1,0 +1,61 @@
+{
+  "approval_source": "User conditionally approved a minimal GPU follow-up when the historical evidence cannot recover the domains",
+  "code_commit": "569559b0454a1f84854b4d8643b5315583d3c84c",
+  "decision": "APPROVED_ENGINEERING_ONLY",
+  "formal_training_authorized": false,
+  "g0_revision": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_2071_r2_control/G0_R_J1_CHECKOUT_RECEIPT.json",
+    "sha256": "dcfefb4e6d0d2992d65b482ff1fb53b41444e9ef2137113f729a05c4f26193a7"
+  },
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "historical_amp": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01/case_2071_j1_amp.json",
+    "sha256": "36f436b12d17521ac3c0e84b56726d63a67be8c8b1b820f99f4bd29446794739"
+  },
+  "historical_fp32": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01/case_2071_j1_fp32.json",
+    "sha256": "6af56842f9742f3e1c77a0615131feb199984941e9b3cb32ae7139fd4fc39a08"
+  },
+  "historical_pair": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01/pair_2071_j1.json",
+    "sha256": "936196d602ceb00d9c4b3a9ce7d8d960a3c6d520503be78d6837aa6180eeda3a"
+  },
+  "lambda_state": null,
+  "limits": {
+    "A": 2,
+    "COCO_load": 1,
+    "N": 0,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 6,
+    "cuda_init": 1,
+    "joint_backward": 0,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 1,
+    "stride_forward": 1
+  },
+  "linux_filesystem": {
+    "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/LINUX_STORAGE_PROBE.json",
+    "sha256": "697aef497263f81d8da43d471e2562cf9e207b447839b6c5fc0838d3600d7a46"
+  },
+  "numerical_hold": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_01_control/NUMERICAL_AUDIT.json",
+    "sha256": "983ffc8ad0dc1a824beb2c2e8c64d5be0a05b383be7628e10f9c4f74aedb5de0"
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/fp32_2071_r2",
+  "prior_setup_attempt": {
+    "attempts": "378868059213452f5e34f57830d4d1cd91a019600f54b91227c9404a169fa7cc",
+    "hold": "0cca891941a48e69df13e5d18e99f8605a43d5f18c4f4ee633b1724cb5e07e83"
+  },
+  "profile_sha256": "8d8953590babbc7c8ba2ed2adcbc8a7986dca8d4fac60b3a2a9d3db42d550e47",
+  "r4c_v3_analysis_source_sha256": "0275f2b92b2c1f376512d2fe228a096aba9f7f74cc942e22bcaebe0ff809904f",
+  "recorded_at": "2026-11-28T19:39:03.648689+08:00",
+  "retry_scope": "Autonomous metadata-only loader repair. Previous attempt consumed setup calls and no diagnostic graph.",
+  "schema": "EXP18_ENGINEERING_APPROVAL_V1",
+  "stage": "fp32_j1_diagnostic",
+  "train_packets": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+    "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  }
+}
