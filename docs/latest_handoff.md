@@ -1,4 +1,8 @@
-# 当前交接：EXP18 3080 Ti 工程审查
+# 当前交接：EXP18 正式训练等待用户授权
+
+**`EXP18_FORMAL_TRAINING_READY_PENDING_USER_APPROVAL`**。J1 → A1-True → A1-Shuffled 原生 V2 入口通过定向 CPU 验收。两条 A1 共用已冻结 λ=10.198122024536133。每 5 Epoch 的四个 VAL pass 各保留一份统计，三臂共 480 份。项目盘 41.83 GiB 可用，预算 22.10 GiB 含预留。正式 Claim、训练、VAL、TEST 为 0，历史 `FP32_NUMERICAL_HOLD` 仍保留。[容量与正式入口](exp18/EXP18_VAL_SUMMARY_STORAGE.md)。
+
+# 历史交接：EXP18 3080 Ti 工程审查
 
 **EXP18 最终预训练验证 HOLD。** CUDA 冷探针真实通过，4 A/3 N/4 更新/2 恢复，G0 与 G2/G3 保留。三臂正式 H200 配置完成 SHA 锁定，候选 λ=10.198122024536133 已冻结为两条 A1 的正式配置值。H200 的 200 个 TRAIN 账本分片已恢复原始 SHA。下一次审查依据有效 41.882 GiB 对照 480 个 VAL pass 的逐图留存预算，并检查 NativeAdapter 到 V2 缓存、评价、导出的生产接线。正式根目录未创建，正式 Claim/训练/VAL/TEST 为 0，FP32 诊断暂停。[放行报告与证据](../EXP18_FINAL_PRETRAINING_VALIDATION_REPORT.md)。
 

@@ -41,11 +41,11 @@ def configure_retained_tempdir(path):
     return owned_temp
 
 
-def configure_cpu_environment(output):
+def configure_cpu_environment(output, *, ipc=None):
     output = Path(output).resolve()
+    ipc = Path(ipc) if ipc is not None else output / "runtime/ipc"
     paths = {"YOLO_CONFIG_DIR": output / "runtime/ultralytics", "XDG_CACHE_HOME": output / "runtime/cache",
-             "TORCH_HOME": output / "runtime/torch", "TMPDIR": output / "runtime/ipc",
-             "TEMP": output / "runtime/ipc", "TMP": output / "runtime/ipc"}
+             "TORCH_HOME": output / "runtime/torch", "TMPDIR": ipc, "TEMP": ipc, "TMP": ipc}
     for key, path in paths.items():
         path.mkdir(parents=True, exist_ok=True)
         os.environ[key] = str(path)
@@ -53,7 +53,13 @@ def configure_cpu_environment(output):
                       YOLO_OFFLINE="true", MPLCONFIGDIR=str(output / "runtime/matplotlib"))
     sys.dont_write_bytecode = True
     # AdamW lazily imports a distributed JIT helper that allocates a temporary directory.
-    owned_temp = configure_retained_tempdir(paths["TMPDIR"])
+    configure_tensor_ipc(configure_retained_tempdir(paths["TMPDIR"]))
+    return {k: os.environ[k] for k in (*paths, "CUDA_VISIBLE_DEVICES", "PYTHONDONTWRITEBYTECODE", "YOLO_AUTOINSTALL")}
+
+
+def configure_tensor_ipc(owned_temp):
+    if os.name != "posix":
+        return
     # Native Torch's zero-copy CPU tensor IPC uses an AF_UNIX resource-sharer
     # socket. Retain its pathname and directory instead of registering unlink
     # or rmtree finalizers. Anonymous shared storage is released by closing FDs.
@@ -78,7 +84,6 @@ def configure_cpu_environment(output):
             finalizer.cancel()
             listener._unlink = None
     mp_connection.SocketListener.__init__ = retained_listener_init
-    return {k: os.environ[k] for k in (*paths, "CUDA_VISIBLE_DEVICES", "PYTHONDONTWRITEBYTECODE", "YOLO_AUTOINSTALL")}
 
 
 def _test_path(path):

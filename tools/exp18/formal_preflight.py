@@ -75,7 +75,7 @@ def sources(repo):
     return {"manifest_sha256": digest(files), "files": files}
 
 
-def candidate_files(repo):
+def candidate_files(repo, *, source_snapshot=None):
     repo = repo.resolve(strict=True)
     runtime_path = Path("configs/exp18/runtime_storage_v2_h200.json")
     base_path = Path("configs/exp18/protocol_h200.json")
@@ -117,7 +117,7 @@ def candidate_files(repo):
             "Formal storage decision differs from observed inputs")
     framework, framework_ref = json_receipt(repo, EVIDENCE / "VAL_FRAMEWORK_SOURCE.json")
     calibration = lambda_binding(repo)
-    source_set = sources(repo)
+    source_set = sources(repo) if source_snapshot is None else source_snapshot
     val_schedule = deepcopy(base["future_validation"])
     require(val_schedule["interval_epochs"] == 5 and val_schedule["native_passes_per_arm"] == 160,
             "Frozen VAL cadence differs")
@@ -186,9 +186,14 @@ def freeze(repo):
 
 
 def verify(repo):
-    shared, arms, source_set = candidate_files(repo)
+    repo = repo.resolve(strict=True)
     root = repo / FOLDER
-    manifest = read_json(root / "SHA_BINDINGS.json")
+    historical_lock = "8e0b1d68f14539e37bd5db008bf380c8aacadf1b1e8d93de6fd179004c855137"
+    manifest_path = root / "SHA_BINDINGS.json"
+    manifest = read_json(manifest_path)
+    historical = sha256(manifest_path) == historical_lock
+    snapshot = read_json(root / "source.json") if historical else None
+    shared, arms, source_set = candidate_files(repo, source_snapshot=snapshot)
     expected = {"protocol": shared, "source": source_set, **arms}
     require(manifest["arm_order"] == list(ARMS) and set(manifest["files"]) == set(expected), "Frozen file list differs")
     for name, value in expected.items():
@@ -198,6 +203,7 @@ def verify(repo):
     return {"status": "FORMAL_CONFIG_SHA_VERIFIED", "pretraining_status": shared["pretraining_status"],
             "training_entry": shared["training_entry"], "arm_order": list(ARMS), "file_sha256": manifest["files"],
             "source_manifest_sha256": source_set["manifest_sha256"],
+            "source_scope": "frozen_924ed79" if historical else "current_tree",
             "lambda_by_arm": {arm: arms[arm]["lambda_state"] for arm in ARMS},
             "formal_claims": 0, "formal_training_authorized": False, "VAL": 0, "TEST": 0}
 

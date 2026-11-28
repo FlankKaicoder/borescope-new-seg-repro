@@ -16,13 +16,15 @@ class NativeV2Bridge:
     independent approval. This bridge cannot turn the CPU/draft profile into it.
     """
 
-    def __init__(self, native, *, protocol, packet_provider, validation, last_export, resources):
+    def __init__(self, native, *, protocol, packet_provider, validation, last_export, resources,
+                 weight_max_bytes=None, retirement=None):
         require_operation("train", protocol)
         require(native.protocol == protocol and callable(packet_provider) and callable(validation)
                 and callable(last_export) and callable(resources), "Native V2 stage bindings differ")
         self.native, self.protocol = native, protocol
         self.packet_provider, self.validation = packet_provider, validation
         self.last_export, self.resources_v2 = last_export, resources
+        self.weight_max_bytes, self.retirement = weight_max_bytes, retirement
 
     def __getattr__(self, name):
         if name in CORE:
@@ -32,7 +34,7 @@ class NativeV2Bridge:
     def verify_storage_v2(self, root, journal):
         from .storage_assets import BestWeights
         self.artifacts = root / "artifacts"
-        self.best = BestWeights(self.artifacts)
+        self.best = BestWeights(self.artifacts, max_bytes=self.weight_max_bytes, retirement=self.retirement)
         self.best.active()
 
     def build_cache(self, epoch):
@@ -52,8 +54,7 @@ class NativeV2Bridge:
         require_operation("evaluate", self.protocol)
         from .validation import run_isolated_native
         def callback(clone, *, epoch, role):
-            return self.validation(clone, epoch=epoch, role=role, mode=mode, bindings=bindings,
-                                   destination=self.artifacts / f"pred_{epoch:03d}_{role}_{mode}")
+            return self.validation(clone, epoch=epoch, role=role, mode=mode)
         return run_isolated_native(callback, self.native, epoch=epoch, role=role)
 
     def observe_best_v2(self, epoch, checkpoint, artifact_refs):
@@ -68,7 +69,8 @@ class NativeV2Bridge:
             best = self.best.observe(epoch=epoch, role=role, metrics={k: result[k] for k in ("mask_map", "box_map")},
                 state=_tree(native_state_dict(model), native=True), checkpoint=checkpoint,
                 permanent=epoch in (horizon//2, horizon), evaluation=evaluation,
-                metadata={"evaluation_state_sha256": value["binding"]["evaluation_state_sha256"]})
+                metadata={"evaluation_state_sha256": value["binding"]["evaluation_state_sha256"],
+                          "model_config": getattr(model, "yaml", None), "class_names": getattr(model, "names", None)})
             selected[role] = relative_receipt(self.artifacts, self.artifacts / best["record"])
         return selected
 

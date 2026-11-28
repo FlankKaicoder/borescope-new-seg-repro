@@ -294,7 +294,7 @@ class ImmutableCheckpointStore:
         if self.budget is not None:
             self.budget.take("checkpoint_save")
         with path.open("xb") as stream:
-            sink = _BoundedWriter(stream, self.max_bytes) if record["artifact_kind"] == COLD_PROBE_KIND else stream
+            sink = _BoundedWriter(stream, self.max_bytes) if self.max_bytes is not None else stream
             torch.save(record, sink)
             stream.flush(); os.fsync(stream.fileno())
         require(self.max_bytes is None or path.stat().st_size <= self.max_bytes,

@@ -134,7 +134,7 @@ class CheckpointRepository:
         journal.append("RETIRE_COMMIT", step=step, artifact_sha256=sha)
 
 
-def verify_validation(root, record):
+def verify_validation(root, record, *, formal=False):
     wrapper = json.loads(verify_receipt(root, record["artifact"]).read_text(encoding="utf-8"))
     binding = wrapper["binding"]
     require(binding["step"] == record["step"] and binding["epoch"] == record["step"] // BATCHES
@@ -142,7 +142,13 @@ def verify_validation(root, record):
             and binding["checkpoint_sha256"] == record["checkpoint_sha256"]
             and binding["evaluator_sha256"] == record["evaluator_sha256"],
             "VAL receipt differs from its planned job")
-    artifact = wrapper["evaluation"]["prediction_manifest"]
+    evaluation = wrapper["evaluation"]
+    if formal:
+        require(evaluation["schema"] == "EXP18_VAL_METRICS_V1" and evaluation["images"] == 154
+                and evaluation["instances"] == 296 and len(evaluation["per_class"]) == 7,
+                "Formal VAL summary differs from the frozen population")
+        return
+    artifact = evaluation["prediction_manifest"]
     expected_dir = f"pred_{binding['epoch']:03d}_{binding['role']}_{binding['mode']}"
     require(artifact["directory"] == expected_dir, "Validation manifest escaped its job")
     directory = root / expected_dir
@@ -353,7 +359,7 @@ class StorageExecutor:
             artifact = self._artifact(f"validation_{epoch:03d}_{job}.json", {"binding": protected, "evaluation": value})
             fields = {"step": step, "job": job, "checkpoint_sha256": checkpoint["sha256"],
                       "evaluator_sha256": self.bindings["evaluator_sha256"], "artifact": artifact}
-            verify_validation(self.root / "artifacts", fields)
+            verify_validation(self.root / "artifacts", fields, formal=self.native)
             journal.append("VALIDATION_COMMIT", **fields)
             self.failpoint("after_validation_commit", step)
         if step not in journal.best:
@@ -393,7 +399,7 @@ class StorageExecutor:
         self.repository.scan(journal)
         self.adapter.verify_storage_v2(self.root, journal)
         for fields in journal.val.values():
-            verify_validation(self.root / "artifacts", fields)
+            verify_validation(self.root / "artifacts", fields, formal=self.native)
         for selections in journal.best.values():
             for receipt in selections.values():
                 verify_receipt(self.root / "artifacts", receipt)

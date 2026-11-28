@@ -60,6 +60,9 @@ def validate_protocol(value):
 
 
 def require_operation(operation, protocol):
+    if isinstance(protocol, dict) and protocol.get("phase") == "EXP18_FORMAL":
+        from .formal_v2 import require_formal_protocol
+        return require_formal_protocol(operation, protocol)
     validate_protocol(protocol)
     require(operation not in FORBIDDEN_CPU_OPERATIONS,
             f"EXP18 CPU phase forbids {operation}: GPU Gate, lambda and formal authority are pending")

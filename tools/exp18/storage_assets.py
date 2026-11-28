@@ -11,16 +11,16 @@ from .storage_policy import BATCHES
 from .storage_v2 import owned_file, relative_receipt, retire_payload, verify_receipt
 
 
-def save_cpu_weights(path, payload):
+def save_cpu_weights(path, payload, *, max_bytes=None):
     import torch
-    from .checkpoint import state_hash
+    from .checkpoint import _BoundedWriter, state_hash
     from .guards import active_guard
     from .common import sha256
     require(all(tensor.device.type == "cpu" and (not tensor.is_floating_point() or
                 tensor.dtype == torch.float32 and bool(torch.isfinite(tensor).all()))
                 for tensor in payload["state"].values()), "Export requires finite CPU FP32 weights")
     with path.open("xb") as stream:
-        torch.save(payload, stream)
+        torch.save(payload, _BoundedWriter(stream, max_bytes) if max_bytes is not None else stream)
         stream.flush()
         os.fsync(stream.fileno())
     guard = active_guard()
@@ -32,10 +32,11 @@ def save_cpu_weights(path, payload):
     return relative_receipt(path.parent, path)
 
 
-def make_last(root, role, state, metadata):
+def make_last(root, role, state, metadata, *, max_bytes=None):
     require(role in ("MASTER", "EMA"), "Invalid Last role")
     path = root / f"last_{role.lower()}.pt"
-    return save_cpu_weights(path, {"schema": "EXP18_V2_LAST", "state": state, "metadata": metadata, "role": role})
+    return save_cpu_weights(path, {"schema": "EXP18_V2_LAST", "state": state, "metadata": metadata, "role": role},
+                            max_bytes=max_bytes)
 
 
 def _read(root, name):
@@ -45,8 +46,10 @@ def _read(root, name):
 class BestWeights:
     """The active logical package has two independently selected role entries."""
 
-    def __init__(self, root):
+    def __init__(self, root, *, max_bytes=None, retirement=None):
         self.root = root
+        self.max_bytes = max_bytes
+        self.retirement = retirement or retire_payload
 
     def _selections(self):
         choices = {}
@@ -91,7 +94,7 @@ class BestWeights:
         weights = None
         if not permanent:
             weights = save_cpu_weights(self.root / f"best_weights_{version + 1:04d}_{role.lower()}.pt",
-                {"schema": "EXP18_V2_BEST", "state": state, "epoch": epoch, "role": role, "metadata": metadata})
+                {"schema": "EXP18_V2_BEST", "state": state, "epoch": epoch, "role": role, "metadata": metadata}, max_bytes=self.max_bytes)
         path = self.root / f"best_selection_{version + 1:04d}.json"
         record = {"epoch": epoch, "role": role, "fitness": fitness, "metrics": metrics,
                   "prior": prior["record"] if prior else None, "weights": weights,
@@ -99,7 +102,7 @@ class BestWeights:
         write_json_exclusive(path, record)
         fsync_directory(self.root)
         if prior is not None and prior["weights"] is not None:
-            retire_payload(self.root, prior["weights"])
+            self.retirement(self.root, prior["weights"])
         return {**record, "record": path.name}
 
     def active(self):
@@ -109,10 +112,11 @@ class BestWeights:
 class EpochPacketCache:
     """Retain two sealed epochs and all manifests. Rebuilds get a new generation."""
 
-    def __init__(self, root, bindings, *, maximum_epoch_bytes):
+    def __init__(self, root, bindings, *, maximum_epoch_bytes, retirement=None):
         self.root, self.bindings, self.maximum_epoch_bytes = root, digest(bindings), maximum_epoch_bytes
         require(root.resolve() == root and root.is_dir() and not root.is_symlink(), "Unsafe cache root")
         self._live_catalog = None
+        self.retirement = retirement or retire_payload
 
     def _catalog(self):
         commits = self.root / "_commits"
@@ -146,7 +150,9 @@ class EpochPacketCache:
         require(len(live) <= 2, "Unfinished epoch cache rotation")
         return generations, live
 
-    def open_or_build(self, epoch, expected, prepare, *, fingerprint):
+    def open_or_build(self, epoch, expected, prepare=None, *, fingerprint=None, stage=None):
+        require((stage is not None and prepare is fingerprint is None)
+                or (stage is None and callable(prepare) and callable(fingerprint)), "Cache builder contract differs")
         require(type(epoch) is int and epoch >= 0, "Invalid cache epoch")
         require(len(expected) == BATCHES, "Cache requires an accepted 21-batch content ledger")
         if self._live_catalog is None:
@@ -166,17 +172,29 @@ class EpochPacketCache:
         folder.mkdir()
         fsync_directory(self.root)
         rows, size = [], 0
-        for i, (wire, content_sha) in enumerate(prepare()):
-            require(i < BATCHES and content_sha == expected[i] and fingerprint(wire) == content_sha,
-                    "Rebuilt batch content SHA differs")
-            size += len(wire)
+        packets = stage(folder) if stage is not None else prepare()
+        for i, item in enumerate(packets):
+            require(i < BATCHES, "Excess prepared packets")
+            name = f"batch_{i:03d}.packet"
+            if stage is not None:
+                receipt = item
+                require(set(receipt) == {"file", "bytes", "sha256", "content_sha256"} and receipt["file"] == name
+                        and receipt["content_sha256"] == expected[i], "Staged batch identity differs")
+                verify_receipt(folder, receipt)
+                size += receipt["bytes"]
+            else:
+                wire, content_sha = item
+                require(content_sha == expected[i] and fingerprint(wire) == content_sha, "Rebuilt batch content SHA differs")
+                size += len(wire)
+                require(size <= self.maximum_epoch_bytes, "Prepared epoch exceeds measured byte budget")
+                target = folder / name
+                with target.open("xb") as stream:
+                    stream.write(wire)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                receipt = {**relative_receipt(folder, target), "content_sha256": content_sha}
             require(size <= self.maximum_epoch_bytes, "Prepared epoch exceeds measured byte budget")
-            target = folder / f"batch_{i:03d}.packet"
-            with target.open("xb") as stream:
-                stream.write(wire)
-                stream.flush()
-                os.fsync(stream.fileno())
-            rows.append({**relative_receipt(folder, target), "content_sha256": content_sha})
+            rows.append(receipt)
         require(len(rows) == BATCHES, "Incomplete prepared epoch")
         manifest = {"bindings": self.bindings, "epoch": epoch, "packets": rows}
         write_json_exclusive(folder / "manifest.json", manifest)
@@ -192,7 +210,7 @@ class EpochPacketCache:
             write_json_exclusive(older / "retire_begin.json", ticket)
             fsync_directory(older)
             for row in old["packets"]:
-                retire_payload(older, row)
+                self.retirement(older, row)
             write_json_exclusive(older / "retire_commit.json", ticket)
             fsync_directory(older)
             i = next(i for i, row in enumerate(generations) if row[0] == older)

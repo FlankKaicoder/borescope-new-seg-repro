@@ -1,0 +1,46 @@
+CPU_SANDBOX=/root/autodl-tmp/exp18_formal_v2_cpu_xfc9fsy5
+Creating new Ultralytics Settings v0.0.7 file ✅
+View Ultralytics Settings with 'yolo settings' or at '/root/autodl-tmp/exp18_formal_v2_cpu_xfc9fsy5/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+test_arm_worker_wires_real_v2_components_with_a_toy_adapter (tools.exp18.tests.test_formal_v2_wiring.FormalWiringTests.test_arm_worker_wires_real_v2_components_with_a_toy_adapter) ... ok
+test_cursor_authenticates_frozen_identity_and_normal_tensor (tools.exp18.tests.test_formal_v2_wiring.FormalWiringTests.test_cursor_authenticates_frozen_identity_and_normal_tensor) ... ok
+test_formal_val_calls_one_synthetic_pass_and_keeps_only_summary (tools.exp18.tests.test_formal_v2_wiring.FormalWiringTests.test_formal_val_calls_one_synthetic_pass_and_keeps_only_summary) ... ok
+test_frozen_config_and_no_authorized_entry (tools.exp18.tests.test_formal_v2_wiring.FormalWiringTests.test_frozen_config_and_no_authorized_entry) ... ok
+test_last_exports_both_roles_and_refuses_conflicting_endpoint (tools.exp18.tests.test_formal_v2_wiring.FormalWiringTests.test_last_exports_both_roles_and_refuses_conflicting_endpoint) ... ok
+test_pinned_observer_counts_native_empty_prediction (tools.exp18.tests.test_formal_v2_wiring.FormalWiringTests.test_pinned_observer_counts_native_empty_prediction) ... ok
+test_same_pass_summary_recomputes_fixed_counts_and_keeps_only_metrics (tools.exp18.tests.test_formal_v2_wiring.FormalWiringTests.test_same_pass_summary_recomputes_fixed_counts_and_keeps_only_metrics) ... ok
+test_stage_cache_rotates_and_reopens_verified_bytes (tools.exp18.tests.test_formal_v2_wiring.FormalWiringTests.test_stage_cache_rotates_and_reopens_verified_bytes) ... ok
+test_summary_storage_fits_project_quota (tools.exp18.tests.test_formal_v2_wiring.FormalWiringTests.test_summary_storage_fits_project_quota) ... ok
+test_locked_arm_order_and_approved_lambda (tools.exp18.tests.test_formal_preflight.FormalPreflightTests.test_locked_arm_order_and_approved_lambda) ... ok
+test_project_quota_and_all_val_records (tools.exp18.tests.test_formal_preflight.FormalPreflightTests.test_project_quota_and_all_val_records) ... ok
+test_semantic_mismatch_rejected_even_with_matching_user_file_sha (tools.exp18.tests.test_formal_preflight.FormalPreflightTests.test_semantic_mismatch_rejected_even_with_matching_user_file_sha) ... ok
+test_train_entry_refuses_before_framework (tools.exp18.tests.test_formal_preflight.FormalPreflightTests.test_train_entry_refuses_before_framework) ... ok
+test_lossless_masks_and_unsupported_probabilities (tools.exp18.tests.test_validation.ValidationTests.test_lossless_masks_and_unsupported_probabilities) ... ok
+test_native_callbacks_remain_unexecuted (tools.exp18.tests.test_validation.ValidationTests.test_native_callbacks_remain_unexecuted) ... ok
+test_native_greedy_identities (tools.exp18.tests.test_validation.ValidationTests.test_native_greedy_identities) ... ok
+test_synthetic_callback_restores_rng_flags_and_refuses_live_state_pollution (tools.exp18.tests.test_validation.ValidationTests.test_synthetic_callback_restores_rng_flags_and_refuses_live_state_pollution) ... ok
+test_synthetic_dump_empty_images_gt_mapping_and_exclusive_manifest (tools.exp18.tests.test_validation.ValidationTests.test_synthetic_dump_empty_images_gt_mapping_and_exclusive_manifest) ... ok
+test_a0_invariant_and_a1_sensitive_with_fixed_marginals (tools.exp18.tests.test_model.ModelTests.test_a0_invariant_and_a1_sensitive_with_fixed_marginals) ... /root/autodl-tmp/exp18_formal_v2_cpu_xfc9fsy5/tools/exp18/tests/test_model.py:69: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  self.assertAlmostEqual(float(a0_loss(head, a, n, weights)), float(a0_loss(head, a, n.flip(0), weights)), places=14)
+ok
+test_a1_zero_head_first_gradient_is_invariant (tools.exp18.tests.test_model.ModelTests.test_a1_zero_head_first_gradient_is_invariant) ... ok
+test_j1_has_no_state_head_and_no_n_traversal (tools.exp18.tests.test_model.ModelTests.test_j1_has_no_state_head_and_no_n_traversal) ... ok
+test_joint_n_gradient_buffers_empty_and_native_view (tools.exp18.tests.test_model.ModelTests.test_joint_n_gradient_buffers_empty_and_native_view) ... ok
+test_own_roi_pooling_precedes_permutation (tools.exp18.tests.test_model.ModelTests.test_own_roi_pooling_precedes_permutation) ... ok
+test_state_head_rng_bias_and_shared_initialization (tools.exp18.tests.test_model.ModelTests.test_state_head_rng_bias_and_shared_initialization) ... ok
+test_allocated_peak_and_nvml_both_constrain_margin (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_allocated_peak_and_nvml_both_constrain_margin) ... ok
+test_amp_tempdir_survives_the_write_and_delete_guard (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_amp_tempdir_survives_the_write_and_delete_guard) ... ok
+test_budget_stops_before_extra_use (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_budget_stops_before_extra_use) ... ok
+test_exact_cases_and_call_schedule (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_exact_cases_and_call_schedule) ... ok
+test_formal_v2_not_enabled_by_the_scientific_draft (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_formal_v2_not_enabled_by_the_scientific_draft) ... ok
+test_no_permit_fails_before_frameworks_or_output (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_no_permit_fails_before_frameworks_or_output) ... ok
+test_packet_evidence_and_identity_bound (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_packet_evidence_and_identity_bound) ... ok
+test_stage_and_quota_cannot_be_swapped (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_stage_and_quota_cannot_be_swapped) ... ok
+test_train_only_guard_blocks_heldout_before_open (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_train_only_guard_blocks_heldout_before_open) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 2.470s
+
+OK
+CPU_ONLY torch=2.8.0+cu128 CUDA_initialized=False tests=33

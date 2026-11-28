@@ -84,7 +84,9 @@ def require_native(protocol):
     require(protocol.get("phase") == "EXP18_FORMAL" and protocol.get("formal_training_authorized") is True,
             "Independent native formal authority required")
     coefficient = protocol.get("lambda_state")
-    require(type(coefficient) in (int, float) and math.isfinite(coefficient) and coefficient > 0,
+    require((protocol.get("arm") == "j1" and coefficient is None)
+            or (protocol.get("arm") != "j1" and type(coefficient) in (int, float)
+                and math.isfinite(coefficient) and coefficient > 0),
             "State coefficient has not passed its independent calibration gate")
     require(protocol["storage"].get("formal_storage_gate") == "PASS",
             "Append-only native artifact capacity gate is pending")
@@ -144,12 +146,12 @@ def _prepare_epoch(spec):
     from .guards import configure_cpu_environment
     # In particular, retain native Torch FD resource-sharer socket paths under
     # this owned epoch; no worker may register a filesystem cleanup finalizer.
-    configure_cpu_environment(root)
+    configure_cpu_environment(root, ipc=spec.get("ipc"))
     import torch
     from .data import (build_dataset, compare_historical, load_references, native_evidence,
                        new_epoch_loader, prepare_fork_memory, release_cpu_memory, restore_native_batch)
     from .replay import DecodedAssets, prepare_exposure
-    from .checkpoint import state_hash
+    from .checkpoint import _BoundedWriter, state_hash
 
     require(not torch.cuda.is_initialized(), "Prepared-packet child inherited CUDA")
     protocol, config, epoch = spec["protocol"], spec["config"], spec["epoch"]
@@ -158,7 +160,8 @@ def _prepare_epoch(spec):
     exp18_reference = _replay_reference(config, protocol, epoch)
     assets = DecodedAssets(max_bytes=32 * 1024**2)
     write_json_exclusive(root / "fork_memory.json", prepare_fork_memory())
-    rows = []
+    rows, byte_count = [], 0
+    cache_limit = spec.get("v2_epoch_bytes")
     for batch_index, transported in enumerate(new_epoch_loader(context.dataset, epoch,
             seed=protocol["seed"], horizon=protocol["train"]["epochs"])):
         require(batch_index < 21, "Native epoch delivered excess batches")
@@ -179,11 +182,22 @@ def _prepare_epoch(spec):
         packet = {"schema": PACKET_SCHEMA, "bindings": spec["bindings"], "epoch": epoch,
                   "batch_index": batch_index, "native": native, "prepared": prepared,
                   "matching_sha256": prepared.plan.sha256}
-        path = root / f"batch_{batch_index:03d}.pt"
+        suffix = ".packet" if cache_limit is not None else ".pt"
+        path = root / f"batch_{batch_index:03d}{suffix}"
         with path.open("xb") as stream:
-            torch.save(packet, stream); stream.flush(); os.fsync(stream.fileno())
-        rows.append({"file": path.name, "sha256": sha256(path), "bytes": path.stat().st_size,
-                     "native": native, "matching_sha256": prepared.plan.sha256})
+            writer = _BoundedWriter(stream, cache_limit - byte_count) if cache_limit is not None else stream
+            torch.save(packet, writer)
+            stream.flush()
+            os.fsync(stream.fileno())
+        size = path.stat().st_size
+        byte_count += size
+        if cache_limit is not None:
+            from .formal_v2_cache import packet_fingerprint
+            rows.append({"file": path.name, "sha256": sha256(path), "bytes": size,
+                         "content_sha256": packet_fingerprint(packet)})
+        else:
+            rows.append({"file": path.name, "sha256": sha256(path), "bytes": size,
+                         "native": native, "matching_sha256": prepared.plan.sha256})
         # Do not retain the previous FP32 N batch while materializing the next.
         packet = prepared = batch = transported = None
         release_cpu_memory()
@@ -191,7 +205,7 @@ def _prepare_epoch(spec):
     context.postcheck(); assets.postcheck()
     manifest = {"schema": PACKET_SCHEMA, "bindings": spec["bindings"], "epoch": epoch,
                 "batches": rows, "cpu_only": True, "data_configuration_sha256": state_hash(config)}
-    write_json_exclusive(root / "manifest.json", manifest)
+    write_json_exclusive(root / ("prepared_index.json" if cache_limit is not None else "manifest.json"), manifest)
 
 
 class PreparedCursor:
@@ -429,9 +443,9 @@ def _native_joint_arms(trainer, prepared, arms, coefficient, budget, *, after_tr
 
 class NativeAdapter:
     """Transaction backend for ExperimentExecutor; current protocol rejects it."""
-    def __init__(self, config, protocol, bindings, output, *, arm, evaluator, exporter, diagnostic=None, resume=False):
+    def __init__(self, config, protocol, bindings, output, *, arm, evaluator=None, exporter=None, diagnostic=None, resume=False, v2=False):
         require_native(protocol)
-        require(arm in protocol["arms"] and callable(evaluator) and callable(exporter),
+        require(arm in protocol["arms"] and (v2 or (callable(evaluator) and callable(exporter))),
                 "Arm and concrete evaluator/exporter callbacks are required")
         requested_output = Path(output).absolute()
         require(not requested_output.is_symlink(), "Native output root is a symlink")
@@ -440,7 +454,12 @@ class NativeAdapter:
             protected = protected.resolve()
             require(not self.output.is_relative_to(protected) and not protected.is_relative_to(self.output),
                     "Native output intersects permanently read-only raw data or frozen release")
-        check_append_only_capacity(self.output, protocol, config["resources"])
+        if not v2:
+            check_append_only_capacity(self.output, protocol, config["resources"])
+        else:
+            require(protocol["storage"]["schema"] == "EXP18_STORAGE_V2"
+                    and bindings["arm_id"] == arm, "Formal adapter V2 identity differs")
+        self.v2 = v2
         require(sha256(config["weight"]) == COCO_SHA256, "Frozen COCO checkpoint bytes changed")
         require(bindings.get("replay_summary_sha256") == config["replay_summary_sha256"],
                 "Full-horizon CPU replay is not bound to this native arm")
@@ -524,6 +543,7 @@ class NativeAdapter:
     def build_cache(self, epoch):
         require_native(self.protocol)
         require(epoch == self.current_epoch, "Cache must follow native epoch start")
+        require(not self.v2, "A V2 arm must use the bounded two-epoch packet provider")
         root = self.output / "epoch_cache" / f"epoch_{epoch:03d}"
         root.mkdir(parents=True, exist_ok=False)
         spec = {"protocol": self.protocol, "config": self.config, "bindings": self.bindings,

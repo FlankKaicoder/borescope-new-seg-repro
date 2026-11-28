@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-FORMAL-V2-SUMMARY — 评价汇总留存和容量通过
+
+用户批准只保留 480 个既定 VAL pass 的汇总指标。固定阈值和分尺度统计在原 pass 内完成。现有项目配额足够，正式入口接通 V2 两轮缓存和导出。保留正式执行的独立授权边界。[容量与运行入口](exp18/EXP18_VAL_SUMMARY_STORAGE.md)。
+
 ## EXP18-FINAL-PRETRAINING-VALIDATION — CUDA 冷恢复通过，正式训练 HOLD
 
 正式 H200 冻结 J1 → A1-True → A1-Shuffled。两条 A1 正式系数共用 10.198122024536133，J1 无 A1。当前配额及逐图 VAL 留存规划不满足容量证明，生产路径缺原生 V2 接线。保持执行授权 false，未创建正式 Claim 或发起训练和 VAL/TEST。[报告](../EXP18_FINAL_PRETRAINING_VALIDATION_REPORT.md)。

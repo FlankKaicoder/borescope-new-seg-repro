@@ -1,5 +1,7 @@
 # Experiment index
 
+- **EXP18 H200 V2 与 VAL 汇总（2026-11-28）** — CPU 接线与容量通过，待正式训练授权。保留 480 份指标汇总，现有项目盘可容纳三臂。[报告与入口](exp18/EXP18_VAL_SUMMARY_STORAGE.md)。
+
 - **EXP18 正式三臂训练前验证（2026-11-28）** — `EXP18_FINAL_PRETRAINING_VALIDATION_HOLD`。单臂 CUDA 冷恢复通过，正式 H200 与共同 λ 完成 SHA 冻结，容量及原生 V2 入口仍 HOLD。[报告及回执](../EXP18_FINAL_PRETRAINING_VALIDATION_REPORT.md)。
 
 - **EXP18 A1-Shuffled V2 冷启动和双槽恢复 CPU 验收（2026-11-28）** — `V2_COLD_RESTORE_CPU_PASS_GPU_PENDING`。三份 TRAIN 包字节核验、两次 Linux SIGKILL、两次合成恢复及 HOLD 负例已验收。[证据](../results/exp18_cpu/cold_restore_v2_20261128/README.md)。

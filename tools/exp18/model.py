@@ -135,9 +135,9 @@ def forward_joint_arms(model, batch, a_regions, normal_images, normal_masks, nor
     """Share the A/N traversals and own-ROI pools before branching on N indices."""
     require((len(arms) == 1 and arms[0] in ARMS) or arms == ARMS[1:], "Unknown EXP18 arm set")
     require(model.training and torch.is_grad_enabled(), "Joint forward requires TRAIN autograd")
-    require(lambda_state > 0, "Candidate state coefficient must be positive")
-    a_rows = tuple(_get(matching, "a_rows")) if matching is not None else ()
     uses_state = arms != ("j1",)
+    require(not uses_state or (lambda_state is not None and lambda_state > 0), "Candidate state coefficient must be positive")
+    a_rows = tuple(_get(matching, "a_rows")) if matching is not None else ()
     active = uses_state and bool(a_rows)
     if uses_state:
         require(isinstance(getattr(model, "state_head", None), nn.Linear)
@@ -179,7 +179,9 @@ def forward_joint_arms(model, batch, a_regions, normal_images, normal_masks, nor
         else:
             # No reference to head parameters: empty head grad MUST remain None.
             state, gap, pair_loss = a.yolo.new_zeros(()), None, None
-        total = a.yolo + 8. * a.supcon + lambda_state * state
+        total = a.yolo + 8. * a.supcon
+        if lambda_state is not None:
+            total = total + lambda_state * state
         require(bool(torch.isfinite(total)), "Nonfinite joint loss")
         output[arm] = JointForward(a.yolo, a.supcon, state, total, active, a_raw, n_raw, a.p3,
                                    n_p3, sha, statistics, a.parts, gap, pair_loss, pair_classes)

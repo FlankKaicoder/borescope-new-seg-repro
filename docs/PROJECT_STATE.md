@@ -1,5 +1,9 @@
 # Project state
 
+## EXP18 H200 原生 V2 和 VAL 汇总（2026-11-28）
+
+**`EXP18_FORMAL_TRAINING_READY_PENDING_USER_APPROVAL`**。原生两轮缓存、汇总评价和 Last 导出通过定向 CPU 验收。按原频率保留 480 份评价汇总。项目 XFS 实测可用 41.83 GiB，三臂需 22.10 GiB（含预留）。正式 Claim、训练、VAL、TEST 为 0；保留历史 `FP32_NUMERICAL_HOLD`。[容量与运行入口](exp18/EXP18_VAL_SUMMARY_STORAGE.md)。
+
 ## EXP18 RTX 3080 Ti 工程审查（2026-11-28）
 
 **`EXP18_FINAL_PRETRAINING_VALIDATION_HOLD`**。A1-Shuffled CUDA 跨进程恢复 PASS，两次 SIGKILL、4 次临时更新、2 次冷恢复逐位一致，仅退役 G1。正式 H200 三臂配置已冻结，A1-True/Shuffled λ=10.198122024536133，J1 关闭 A1。XFS 有效空闲 41.882 GiB，正式 VAL 逐图留存容量 HOLD。原生 V2 生产入口仍缺两轮原生缓存、评价与导出接线。正式 Claim、训练、VAL、TEST 均为 0。保留 FP32 数值 HOLD。[最终报告](../EXP18_FINAL_PRETRAINING_VALIDATION_REPORT.md)。

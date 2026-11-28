@@ -178,12 +178,8 @@ def _run_isolated(callback, adapter, *, epoch, role):
     return result
 
 
-def make_observed_validator(protocol, writer, *, expected_labels, base_class=None):
-    """Factory for hooks inside the planned native pass, including empty images.
-
-    The caller stages read-only VAL and its isolated label cache, constructs the
-    returned validator with the pinned settings, and invokes that one pass.
-    """
+def make_observed_validator(protocol, summary, *, expected_labels, cache_directory):
+    """Collect summary counts inside the native pass, including empty images."""
     require_operation("evaluate", protocol)
     import numpy as np
     from ultralytics.data.augment import Format
@@ -192,9 +188,6 @@ def make_observed_validator(protocol, writer, *, expected_labels, base_class=Non
     from ultralytics.utils.metrics import mask_iou, box_iou
     import ultralytics.data.dataset as dataset_module
     from unittest.mock import patch
-    import uuid
-    from .data import exclusive_label_cache
-    base_class = base_class or SegmentationValidator
 
     class OrdinalFormat(Format):
         def apply_instances(self, labels, params):
@@ -205,22 +198,32 @@ def make_observed_validator(protocol, writer, *, expected_labels, base_class=Non
             labels["exp18_gt_order"] = tuple(int(i) for i in order)
             return super().apply_instances(labels, params)
 
-    class ObservedValidator(base_class):
+    class ObservedValidator(SegmentationValidator):
         def run_callbacks(self, _event): pass
 
         def build_dataset(self, img_path, mode="val", batch=None):
             require(mode == "val", "Observer accepts VAL only")
-            cache = writer.directory / ("labels_" + uuid.uuid4().hex + ".cache")
+            cache = cache_directory / "val_labels.cache"
             original = dataset_module.YOLODataset._load_or_scan_cache
             def isolated_load(dataset, _native_path, cache_hash):
-                require(not cache.exists(), "VAL label cache must have a fresh name")
+                require(not cache.exists(), "Formal VAL label scans use memory only")
                 loaded, reused = original(dataset, cache, cache_hash)
                 require(not reused and not loaded["msgs"], "VAL scan found stale cache or source warnings")
                 return loaded, reused
             with patch.object(dataset_module.YOLODataset, "_load_or_scan_cache", isolated_load), \
-                 patch.object(dataset_module, "save_dataset_cache_file", exclusive_label_cache):
+                 patch.object(dataset_module, "save_dataset_cache_file", lambda *_a, **_kw: None):
                 dataset = super().build_dataset(img_path, mode, batch)
-            found = {str(Path(row["im_file"]).resolve()) for row in dataset.labels}
+            found = set()
+            for row in dataset.labels:
+                path = str(Path(row["im_file"]).resolve())
+                require(path in expected_labels and path not in found, "Native VAL membership changed")
+                expected = expected_labels[path]
+                require(np.array_equal(row["cls"].reshape(-1), expected["classes"])
+                        and tuple(row["shape"]) == tuple(expected["dimensions"])[::-1]
+                        and len(row["segments"]) == len(expected["polygons"])
+                        and all(np.array_equal(a, b) for a, b in zip(row["segments"], expected["polygons"], strict=True)),
+                        "Native VAL polygon identity changed")
+                found.add(path)
             require(found == set(expected_labels), "Native VAL dataset changed frozen membership")
             formatter = dataset.transforms[-1]
             require(type(formatter) is Format and formatter.mask_overlap and formatter.mask_ratio == 4,
@@ -236,29 +239,14 @@ def make_observed_validator(protocol, writer, *, expected_labels, base_class=Non
             require(np.array_equal(_numpy(target["cls"]), np.asarray(expected_labels[image]["classes"])[list(order)]),
                     "GT ordinal/class identity differs")
             target["exp18_gt_ordinals"] = order
-            self._exp18_targets[si] = target
             return target
 
         def _process_batch(self, prediction, target):
             processed = super()._process_batch(prediction, target)
-            self._record(prediction, target, processed)
-            return processed
-
-        def _record(self, prediction, target, processed):
             nc, ng = len(prediction["cls"]), len(target["cls"])
             miou = mask_iou(target["masks"].flatten(1), prediction["masks"].flatten(1).float()) if nc and ng else np.zeros((ng, nc))
             biou = box_iou(target["bboxes"], prediction["bboxes"]) if nc and ng else np.zeros((ng, nc))
-            writer.add(str(Path(target["im_file"]).resolve()), prediction, target,
-                       gt_ordinals=target["exp18_gt_ordinals"], thresholds=self.iouv.cpu().tolist(),
-                       mask_iou=miou, box_iou=biou, native_tp=processed)
-
-        def update_metrics(self, predictions, batch):
-            self._exp18_targets = {}
-            super().update_metrics(predictions, batch)
-            for si, prediction in enumerate(predictions):
-                target = self._exp18_targets[si]
-                image = str(Path(target["im_file"]).resolve())
-                if image not in writer.identities:
-                    native_prediction = self._prepare_pred(prediction, target)
-                    self._record(native_prediction, target, super()._process_batch(native_prediction, target))
+            summary.add(str(Path(target["im_file"]).resolve()), prediction, target,
+                        gt_ordinals=target["exp18_gt_ordinals"], mask_iou=miou, box_iou=biou)
+            return processed
     return ObservedValidator

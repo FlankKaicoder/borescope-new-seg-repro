@@ -124,7 +124,8 @@ class ModelTests(unittest.TestCase):
         def forbidden(*args):
             raise AssertionError("J1 executed N")
         result = forward_joint(model, batch, regions(), None, None, None, None,
-                               arm="j1", lambda_state=1., a_forward=a_forward, n_forward=forbidden)
+                               arm="j1", lambda_state=None, a_forward=a_forward, n_forward=forbidden)
+        self.assertTrue(torch.equal(result.total, result.yolo + 8. * result.supcon))
         result.total.backward()
         self.assertFalse(result.head_active)
         self.assertFalse(hasattr(model, "state_head"))
