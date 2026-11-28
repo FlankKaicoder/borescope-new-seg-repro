@@ -1,0 +1,42 @@
+{
+  "branch": "codex/exp18-amp-retry-code",
+  "bundle_sha256": "0057159dfb7eba35e63e03212e99893429d98deafd1768b92561af34c4ff8260",
+  "checkout": "/root/autodl-tmp/borescope-exp18-3080ti-amp-r2",
+  "code_commit": "14ffdaa08824ac55a65988505c2bb0a02493ca6f",
+  "control_path": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02_control",
+  "deployed_temp_preflight": {
+    "cuda_initializations": 0,
+    "framework_imports": 0,
+    "guard_write_delete_and_heldout_restrictions": true,
+    "retained_temporary_directory": true
+  },
+  "device": "8:16",
+  "driver": "595.71.05",
+  "free_bytes": 47647076352,
+  "free_inodes": 361232009,
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "gpu_free_MiB": 11912,
+  "gpu_total_MiB": 12288,
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "host": "autodl-container-eq0ajecj6c-3b00788b",
+  "kernel": "5.15.0-78-generic",
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02",
+  "output_root": "/root/autodl-tmp/exp18_gpu_engineering_v2",
+  "prior_amp_checkout_clean": true,
+  "prior_hold_digests": {
+    "attempts": "25402bcacd6bdd91a5399a9503f2720cb9d2c24b75fcb486172839c678f943e9",
+    "audit": "f9bb1c233fa22b2f513ed52dbf959f32cc0d0a3ec361a203939914bf61d6b203",
+    "hold": "a2dcf33cb1321b80d2424a96a63813bad2fed6d2a66997d2d26d0a182bcc07e7"
+  },
+  "profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698",
+  "project_id": 3857,
+  "source_checkout": "/root/autodl-tmp/borescope-exp18-3080ti-amp",
+  "source_commit": "763e76c97632f3b1f3b4c625f954c146cac2e9d5",
+  "source_sha256": {
+    "tools/exp18/amp_smoke.py": "483e8d4af39e54c7b4a6114d21224199ca227aa8b6c82cec7e7708d4f6cc5a08",
+    "tools/exp18/guards.py": "4c6c852b5753343c541be1e2bd4768150bfacdc51cf6afa89ba019262a38b84b"
+  },
+  "status": "AMP_CHECKOUT_PASS",
+  "verified_manifest_sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190",
+  "verified_prepare_receipt_sha256": "b32c4797454ede6449fcfd31123c77e1cad4511dd0bacd4b678354968c2a2fc7"
+}

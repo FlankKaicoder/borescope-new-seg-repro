@@ -1,0 +1,24 @@
+{
+  "base_g0_sha256": "5ca58e0d043f12dac45273762a41cde1aa8bc74345ab194e0ab4654cb3a49768",
+  "branch": "codex/exp18-amp-retry-code",
+  "bundle_bytes": 1512,
+  "bundle_sha256": "0057159dfb7eba35e63e03212e99893429d98deafd1768b92561af34c4ff8260",
+  "code_commit": "14ffdaa08824ac55a65988505c2bb0a02493ca6f",
+  "manifest_sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190",
+  "prior_hold_digests": {
+    "attempts": "25402bcacd6bdd91a5399a9503f2720cb9d2c24b75fcb486172839c678f943e9",
+    "audit": "f9bb1c233fa22b2f513ed52dbf959f32cc0d0a3ec361a203939914bf61d6b203",
+    "hold": "a2dcf33cb1321b80d2424a96a63813bad2fed6d2a66997d2d26d0a182bcc07e7"
+  },
+  "runtime_changes": [
+    "tools/exp18/amp_smoke.py",
+    "tools/exp18/guards.py",
+    "tools/exp18/tests/test_3080ti_engineering.py"
+  ],
+  "source_commit": "763e76c97632f3b1f3b4c625f954c146cac2e9d5",
+  "source_sha256": {
+    "tools/exp18/amp_smoke.py": "483e8d4af39e54c7b4a6114d21224199ca227aa8b6c82cec7e7708d4f6cc5a08",
+    "tools/exp18/guards.py": "4c6c852b5753343c541be1e2bd4768150bfacdc51cf6afa89ba019262a38b84b"
+  },
+  "verification_sha256": "b32c4797454ede6449fcfd31123c77e1cad4511dd0bacd4b678354968c2a2fc7"
+}

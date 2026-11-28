@@ -1,6 +1,8 @@
 # 当前交接：EXP18 3080 Ti 工程审查
 
-**AMP Smoke 首次尝试进入 HOLD（2026-11-28）**。J1 的 AdamW 延迟导入触发 `tempfile` 试写和删除，文件保护拒绝删除后启动失败。本轮 CUDA 初始化 1、模型构造 1、COCO 加载 1、stride 前向 1、封存包载入 7。A 全网、N 前缀、联合反向、更新、VAL、TEST 均 0。修复提交 `14ffdaa` 已在同一服务器完成定向 CPU 回归。已封存现场，重试待另行批准。[AMP HOLD 交接](../results/exp18_gpu/3080ti_amp_smoke_20261128/README.md)。
+**AMP Smoke 重试通过（2026-11-28）**。`AMP_FEASIBILITY_PASS`，修复 `14ffdaa` 在独立服务器 checkout 运行，17/17 固定用例通过。最高 allocated 7.23 GiB、reserved 7.55 GiB，设备采样最低空闲 3.71 GiB。17 个用例通过梯度、BN 检查，10 次活跃 N 输出梯度有限且非零，七组 True/Shuffled 共享摘要一致。本轮按授权止于 AMP Smoke，λ=null，参数更新、正式训练、VAL、TEST 均为 0。[重试交接](../results/exp18_gpu/3080ti_amp_retry_20261128/README.md)。
+
+**首次 AMP HOLD（历史）**。J1 AdamW 延迟导入触发的 `tempfile` 删除被文件保护拒绝，完成用例 0。首次实际 CUDA 初始化 1、模型构造 1、COCO 加载 1、stride 前向 1、封存包载入 7。原始日志、现场与调用账本保留，重试回执汇总两次实际调用。[AMP HOLD 交接](../results/exp18_gpu/3080ti_amp_smoke_20261128/README.md)。
 
 已完成原生 AMP 工程接口、CPU 验证和服务器准备。项目状态为 `EXP18_3080TI_ENGINEERING_REVIEW_READY_GPU_PENDING`，基础设施回执为 `G0_R_ENGINEERING_PASS`。服务器独立 checkout 固定为 `a28201be141bc2f19c1011c84f96e6908454904c`。有效可用空间 45.07 GiB，Linux 合成探针通过，七个固定用例及 H100/H200 配置身份一致。[服务器准备交接](../results/exp18_gpu/3080ti_server_prep_20261128/README.md) · [工程协议](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
 

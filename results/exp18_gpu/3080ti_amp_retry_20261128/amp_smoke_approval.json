@@ -1,0 +1,42 @@
+{
+  "approval_source": "Explicit revised retry authorization in this Codex conversation",
+  "code_commit": "14ffdaa08824ac55a65988505c2bb0a02493ca6f",
+  "decision": "APPROVED_ENGINEERING_ONLY",
+  "formal_training_authorized": false,
+  "g0_revision": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02_control/G0_R_AMP_CHECKOUT_RECEIPT.json",
+    "sha256": "46e1272993b1c0e7f6e9df58407a40cc1f5744e2196521b76edd9e1478326524"
+  },
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "lambda_state": null,
+  "limits": {
+    "A": 17,
+    "COCO_load": 3,
+    "N": 10,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 0,
+    "cuda_init": 1,
+    "joint_backward": 17,
+    "model": 3,
+    "optimizer_update": 0,
+    "prepared_packet_load": 7,
+    "stride_forward": 3
+  },
+  "linux_filesystem": {
+    "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/LINUX_STORAGE_PROBE.json",
+    "sha256": "697aef497263f81d8da43d471e2562cf9e207b447839b6c5fc0838d3600d7a46"
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02",
+  "preceding_hold_sha256": "f9bb1c233fa22b2f513ed52dbf959f32cc0d0a3ec361a203939914bf61d6b203",
+  "profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698",
+  "recorded_at": "2026-11-28T18:58:03.453234+08:00",
+  "recovery_policy": "Ordinary engineering repairs may continue within AMP Smoke; OOM, nonfinite, BN, identity and memory failures HOLD.",
+  "schema": "EXP18_ENGINEERING_APPROVAL_V1",
+  "sealed_prepare_receipt_sha256": "b32c4797454ede6449fcfd31123c77e1cad4511dd0bacd4b678354968c2a2fc7",
+  "stage": "amp_smoke",
+  "train_packets": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+    "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  }
+}

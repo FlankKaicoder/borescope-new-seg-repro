@@ -2,7 +2,7 @@
 
 ## EXP18 RTX 3080 Ti 工程审查（2026-11-28）
 
-`AMP_FEASIBILITY_HOLD`。G0-R 与七份固定 TRAIN 包封存均已通过。AMP 首次尝试固定 `763e76c`，在 J1 AdamW 初始化时因临时目录探测与删除保护冲突退出。CUDA 初始化 1、模型构造 1、COCO 加载 1、stride 前向 1、TRAIN 包载入 7。A/N/联合反向/更新/验证均 0。CPU 定向修复验收通过，GPU 重试需独立批准。正式 λ=null。[AMP 回执](../results/exp18_gpu/3080ti_amp_smoke_20261128/README.md) · [批次封存](../results/exp18_gpu/3080ti_prepare_train_20261128/README.md) · [工程交接](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
+`AMP_FEASIBILITY_PASS`。G0-R 和七份固定 TRAIN 包封存通过。`14ffdaa` 在独立服务器 checkout 完成 17/17 例，A 全网/N 前缀/联合反向实际为 17/10/17。allocated/reserved 峰值为 7.23/7.55 GiB，设备采样最低空闲 3.71 GiB。梯度、BN 与七组 True/Shuffled 共享摘要一致性通过。首次 0/17 的 HOLD 和失败调用另有账本，累计 CUDA 初始化 2。λ=null，参数更新、正式训练、VAL、TEST 均 0。[AMP 重试回执](../results/exp18_gpu/3080ti_amp_retry_20261128/README.md) · [工程交接](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
 
 ## EXP18 V2 storage CPU acceptance (2026-11-28)
 

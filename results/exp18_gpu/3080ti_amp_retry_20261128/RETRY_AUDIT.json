@@ -1,0 +1,321 @@
+{
+  "active_N_gradient_norms": [
+    {
+      "arm": "a1_shuffled",
+      "norm": 0.00404391810297966,
+      "step": 355
+    },
+    {
+      "arm": "a1_true",
+      "norm": 0.004049137234687805,
+      "step": 355
+    },
+    {
+      "arm": "a1_shuffled",
+      "norm": 0.003095112042501569,
+      "step": 932
+    },
+    {
+      "arm": "a1_true",
+      "norm": 0.00309744942933321,
+      "step": 932
+    },
+    {
+      "arm": "a1_shuffled",
+      "norm": 0.004815197084099054,
+      "step": 2064
+    },
+    {
+      "arm": "a1_true",
+      "norm": 0.004810249898582697,
+      "step": 2064
+    },
+    {
+      "arm": "a1_shuffled",
+      "norm": 0.0073222327046096325,
+      "step": 2079
+    },
+    {
+      "arm": "a1_true",
+      "norm": 0.007321666460484266,
+      "step": 2079
+    },
+    {
+      "arm": "a1_shuffled",
+      "norm": 0.0038942296523600817,
+      "step": 2129
+    },
+    {
+      "arm": "a1_true",
+      "norm": 0.0038886696565896273,
+      "step": 2129
+    }
+  ],
+  "active_pairs": 5,
+  "approval_sha256": "70eca20e0969d00ba60a198b5a30621b5155ec278ceb15b910a36e96081cc6b6",
+  "baseline": {
+    "free": 12490637312,
+    "name": "NVIDIA GeForce RTX 3080 Ti",
+    "total": 12884901888,
+    "uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc"
+  },
+  "checkout": "/root/autodl-tmp/borescope-exp18-3080ti-amp-r2",
+  "code_commit": "14ffdaa08824ac55a65988505c2bb0a02493ca6f",
+  "completed_case_files": 17,
+  "counts": {
+    "A": 17,
+    "COCO_load": 3,
+    "N": 10,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 0,
+    "cuda_init": 1,
+    "joint_backward": 17,
+    "model": 3,
+    "optimizer_update": 0,
+    "prepared_packet_load": 7,
+    "stride_forward": 3
+  },
+  "cumulative_counts": {
+    "A": 17,
+    "COCO_load": 4,
+    "N": 10,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 0,
+    "cuda_init": 2,
+    "joint_backward": 17,
+    "model": 4,
+    "optimizer_update": 0,
+    "prepared_packet_load": 14,
+    "stride_forward": 4
+  },
+  "defined_nonzero_N_gradient": 10,
+  "evidence": {
+    "PROCESS_EXIT.json": "6910a786243c3db35110e26fffff74fb28af37851d665fc5dd12a9ca7ec376e4",
+    "RUN_CLAIM.json": "becfc9401467a11d20cd8f161c0e06b5b9c565492cee204735dbb1f38b382aef",
+    "amp_smoke.log": "605576f188066221554f210d1f9238ddecb9cbd172fe0635d5f1fab8f466dbcb",
+    "attempts.jsonl": "dfe3ab1f4610fadfe0964fe9378883ca41379ce347e06373361940c17251226c",
+    "case_0355_a1_shuffled.json": "b10278bff110eb79bd2c8d55026e859f438ca71b30f417cad5921e52975ed407",
+    "case_0355_a1_true.json": "6f8f68d3415a04c9b851008006e0dbec4a224ed55517cbd3bc55be282d9e87d3",
+    "case_0932_a1_shuffled.json": "e5a17d77a1384be43abd44696b022200b1271963ddb2c10ff7466cbe24702c83",
+    "case_0932_a1_true.json": "3227ad91ccc4ce7f9f3d818f5de05d2df7f2c8e32c70b80635c67e64eb08660c",
+    "case_0984_a1_shuffled.json": "ab59bc5edaf557c6f5b0bc98b40633b5b8f171023242a037f58f2a841ba0bc30",
+    "case_0984_a1_true.json": "f1366ff206ee25b95fe75f1cae40374bec17bfd9683f0bf3ac58e3bd386e8e32",
+    "case_0984_j1.json": "f53536c677fb561148a174b0db057578004a732bf9f20643bc574767b9cc80a2",
+    "case_2064_a1_shuffled.json": "846093a917ceb650b8c64635ccd4611bac327bff529dabb2b8c5128ca3cca3a1",
+    "case_2064_a1_true.json": "dc92390c9ad03e1ec304e20d1ed64da00de69a7ba4725f91fb5fb86f8ec2c98c",
+    "case_2071_a1_shuffled.json": "57c9c65f45156ba2af830a428db001232536a1ecdc2f39382a0659b7e18220c9",
+    "case_2071_a1_true.json": "9e8379d01bae7374c04ee787d296b78512e06d2464d33b5f1b93a1688330f682",
+    "case_2071_j1.json": "576258daf9d27fc97ea6eb0bff3065f053bc2a28140354a73510da3d339a15c7",
+    "case_2079_a1_shuffled.json": "d922269a49aac210b076c8a465cefdc0fc731bae11ba3bb64c452622f1124288",
+    "case_2079_a1_true.json": "99d6ac2ad30c3e8d30f4aa54932e1560e02c87e991c342106b248d9926f6aded",
+    "case_2079_j1.json": "8530942d9ba963eee586ef0f562f942c80c84e6ea1b53ad55483a43675288f03",
+    "case_2129_a1_shuffled.json": "97680f6594d12710d74837667c7adab8750f570c9f6903fe119e495d2a2be940",
+    "case_2129_a1_true.json": "8eb4f679f21b90647a0c70ea31debe1b07d8a1aa18f427905642fea5be439a86",
+    "smoke.json": "bfb4a3725e643cc16951b1ad0c2985ad4a4256d7787cd5f01d8cbb90d7c5a4f7"
+  },
+  "finite_case_losses": 17,
+  "fixed_case_count": 17,
+  "formal_training_authorized": false,
+  "initialization": [
+    {
+      "arm": "j1",
+      "head_sha256": null,
+      "native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+      "sampled_minimum_free": 12123635712
+    },
+    {
+      "arm": "a1_true",
+      "head_sha256": "655098ba5aafbfcb7fc138dfda62890af056d03b9ea026225686cce322b45bdd",
+      "native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+      "sampled_minimum_free": 11966349312
+    },
+    {
+      "arm": "a1_shuffled",
+      "head_sha256": "655098ba5aafbfcb7fc138dfda62890af056d03b9ea026225686cce322b45bdd",
+      "native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+      "sampled_minimum_free": 11964252160
+    }
+  ],
+  "joint_gradient_and_bn_gate_pass_cases": 17,
+  "lambda_state": null,
+  "matched_pairs": [
+    {
+      "N_images": 0,
+      "S": 0,
+      "shared_digests_equal": true,
+      "shuffled_state_loss": 0.0,
+      "state_loss_delta_true_minus_shuffled": 0.0,
+      "step": 2071,
+      "true_state_loss": 0.0
+    },
+    {
+      "N_images": 6,
+      "S": 6,
+      "shared_digests_equal": true,
+      "shuffled_state_loss": 0.6696712970733643,
+      "state_loss_delta_true_minus_shuffled": 4.0531158447265625e-06,
+      "step": 2079,
+      "true_state_loss": 0.669675350189209
+    },
+    {
+      "N_images": 9,
+      "S": 12,
+      "shared_digests_equal": true,
+      "shuffled_state_loss": 0.6759893298149109,
+      "state_loss_delta_true_minus_shuffled": 2.6524066925048828e-05,
+      "step": 2064,
+      "true_state_loss": 0.6760158538818359
+    },
+    {
+      "N_images": 0,
+      "S": 0,
+      "shared_digests_equal": true,
+      "shuffled_state_loss": 0.0,
+      "state_loss_delta_true_minus_shuffled": 0.0,
+      "step": 984,
+      "true_state_loss": 0.0
+    },
+    {
+      "N_images": 13,
+      "S": 15,
+      "shared_digests_equal": true,
+      "shuffled_state_loss": 0.6820606589317322,
+      "state_loss_delta_true_minus_shuffled": 2.4437904357910156e-06,
+      "step": 932,
+      "true_state_loss": 0.682063102722168
+    },
+    {
+      "N_images": 16,
+      "S": 18,
+      "shared_digests_equal": true,
+      "shuffled_state_loss": 0.6738003492355347,
+      "state_loss_delta_true_minus_shuffled": -0.0001512765884399414,
+      "step": 355,
+      "true_state_loss": 0.6736490726470947
+    },
+    {
+      "N_images": 14,
+      "S": 25,
+      "shared_digests_equal": true,
+      "shuffled_state_loss": 0.6774555444717407,
+      "state_loss_delta_true_minus_shuffled": -5.710124969482422e-05,
+      "step": 2129,
+      "true_state_loss": 0.6773984432220459
+    }
+  ],
+  "memory_by_arm": {
+    "a1_shuffled": {
+      "allocator_headroom": {
+        "arm": "a1_shuffled",
+        "bytes": 4383047680,
+        "step": 2129
+      },
+      "peak_allocated": {
+        "arm": "a1_shuffled",
+        "bytes": 7765835776,
+        "step": 355
+      },
+      "peak_reserved": {
+        "arm": "a1_shuffled",
+        "bytes": 8107589632,
+        "step": 2129
+      },
+      "sampled_minimum_free": {
+        "arm": "a1_shuffled",
+        "bytes": 3978297344,
+        "step": 2129
+      }
+    },
+    "a1_true": {
+      "allocator_headroom": {
+        "arm": "a1_true",
+        "bytes": 4383047680,
+        "step": 2129
+      },
+      "peak_allocated": {
+        "arm": "a1_true",
+        "bytes": 7765835776,
+        "step": 355
+      },
+      "peak_reserved": {
+        "arm": "a1_true",
+        "bytes": 8107589632,
+        "step": 2129
+      },
+      "sampled_minimum_free": {
+        "arm": "a1_true",
+        "bytes": 3978297344,
+        "step": 2129
+      }
+    },
+    "j1": {
+      "allocator_headroom": {
+        "arm": "j1",
+        "bytes": 6838812672,
+        "step": 984
+      },
+      "peak_allocated": {
+        "arm": "j1",
+        "bytes": 5221310976,
+        "step": 984
+      },
+      "peak_reserved": {
+        "arm": "j1",
+        "bytes": 5651824640,
+        "step": 984
+      },
+      "sampled_minimum_free": {
+        "arm": "j1",
+        "bytes": 6436159488,
+        "step": 984
+      }
+    }
+  },
+  "memory_extrema": {
+    "allocator_headroom": {
+      "arm": "a1_shuffled",
+      "bytes": 4383047680,
+      "step": 2129
+    },
+    "peak_allocated": {
+      "arm": "a1_shuffled",
+      "bytes": 7765835776,
+      "step": 355
+    },
+    "peak_reserved": {
+      "arm": "a1_shuffled",
+      "bytes": 8107589632,
+      "step": 2129
+    },
+    "sampled_minimum_free": {
+      "arm": "a1_shuffled",
+      "bytes": 3978297344,
+      "step": 2129
+    }
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02",
+  "post_exit_gpu_compute_processes": 0,
+  "preceding_hold_sha256": "f9bb1c233fa22b2f513ed52dbf959f32cc0d0a3ec361a203939914bf61d6b203",
+  "previous_failed_counts": {
+    "A": 0,
+    "COCO_load": 1,
+    "N": 0,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 0,
+    "cuda_init": 1,
+    "joint_backward": 0,
+    "model": 1,
+    "optimizer_update": 0,
+    "prepared_packet_load": 7,
+    "stride_forward": 1
+  },
+  "profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698",
+  "returncode": 0,
+  "shared_pairs_pass": 7,
+  "status": "AMP_FEASIBILITY_PASS",
+  "train_manifest_sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190",
+  "verified_at": "2026-11-28T10:59:46.269375+00:00"
+}

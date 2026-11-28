@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-AMP-SMOKE-A02 — 重试授权与验收
+
+用户批准用 `14ffdaa` 重试原七批 AMP Smoke，并授权在本阶段内自主修复普通工程错误、做定向回归及开展所需诊断。每次物理尝试保留调用账本，失败调用不计为成功用例。OOM、NaN/Inf、BN Buffer 异常、身份不一致或显存低于门槛时封存并 HOLD。Seed42、Batch32、AMP、Clip10、数据、配对和正式配置保持冻结。重试通过 17/17 用例，首次 HOLD 保留。λ 标定、正式训练、VAL、TEST 未执行。[重试交接](../results/exp18_gpu/3080ti_amp_retry_20261128/README.md)。
+
 ## EXP18-3080TI-ENGINEERING — 资源路线修订
 
 优先用 RTX 3080 Ti 12 GiB 实测，不沿用早期 22 GiB 设备假定或 20 GiB 静态门槛。冻结首轮 AMP 的七批和 17 A / 10 N / 17 联合反向预算，实际 GPU 执行仍为 0。原 G0 记录和正式研究定义保留。下一关为独立 checkout、存储与三份历史 A 包的可用性。[工程交接](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。

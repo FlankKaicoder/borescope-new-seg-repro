@@ -1,0 +1,578 @@
+{
+  "approval_sha256": "70eca20e0969d00ba60a198b5a30621b5155ec278ceb15b910a36e96081cc6b6",
+  "baseline": {
+    "free": 12490637312,
+    "name": "NVIDIA GeForce RTX 3080 Ti",
+    "total": 12884901888,
+    "uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc"
+  },
+  "cases": [
+    {
+      "N_output_gradient_norm": null,
+      "arm": "j1",
+      "head_active": false,
+      "loss": {
+        "state": 0.0,
+        "supcon": 3.609222650527954,
+        "total": 521.7328491210938,
+        "yolo": 492.85906982421875
+      },
+      "memory": {
+        "allocator_headroom": 7354712064,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 4916412928,
+        "peak_reserved": 5135925248,
+        "sampled_minimum_free": 6952058880,
+        "total": 12884901888
+      },
+      "memory_samples": 47,
+      "shared": {
+        "A_loss": "045c307372345ae617a0e2395da1517a81011def980ec3ccfa8f15ea6c307b77",
+        "A_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "BN": "b9cdedc6079d4aa888bfb00ce649244f3b4307acc9d9682f1355e5dc674d8134",
+        "N_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "matching": "fa177a534e85998d09dceb1712240772781a5dda59ae9df14b658856eeecb157"
+      },
+      "step": 2071
+    },
+    {
+      "N_output_gradient_norm": null,
+      "arm": "j1",
+      "head_active": false,
+      "loss": {
+        "state": 0.0,
+        "supcon": 3.857034206390381,
+        "total": 389.6451721191406,
+        "yolo": 358.7889099121094
+      },
+      "memory": {
+        "allocator_headroom": 7354712064,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 4514833408,
+        "peak_reserved": 5135925248,
+        "sampled_minimum_free": 6952058880,
+        "total": 12884901888
+      },
+      "memory_samples": 35,
+      "shared": {
+        "A_loss": "b6b09d89c9ddaf37566b0de1e5620b86655d8b05d2ca2edf8157bdfd87f118bc",
+        "A_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "BN": "ec08aade96a961a3b821c27df24d30bf3d619db861d4c191346c81a922487b00",
+        "N_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "matching": "0983711482bf1d9f917d4b398d3c0ace9c10ecd625961c76f10d634fbcd10322"
+      },
+      "step": 2079
+    },
+    {
+      "N_output_gradient_norm": null,
+      "arm": "j1",
+      "head_active": false,
+      "loss": {
+        "state": 0.0,
+        "supcon": 4.545865058898926,
+        "total": 416.66412353515625,
+        "yolo": 380.2972106933594
+      },
+      "memory": {
+        "allocator_headroom": 6838812672,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 5221310976,
+        "peak_reserved": 5651824640,
+        "sampled_minimum_free": 6436159488,
+        "total": 12884901888
+      },
+      "memory_samples": 3,
+      "shared": {
+        "A_loss": "925135479614fe576f08938ee4187e6ea95fda7789d7d21f80d19ceced38f720",
+        "A_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "BN": "34bb972ee3d976e2310386469eb08b9aae94bd29cfa95d33dc2990da9a21c1d5",
+        "N_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "matching": "66706209d3cae89ccf932fdc6306bf60ba882ba572ea780f197451d9b56f2375"
+      },
+      "step": 984
+    },
+    {
+      "N_output_gradient_norm": null,
+      "arm": "a1_true",
+      "head_active": false,
+      "loss": {
+        "state": 0.0,
+        "supcon": 3.609222650527954,
+        "total": 521.7328491210938,
+        "yolo": 492.85906982421875
+      },
+      "memory": {
+        "allocator_headroom": 7457472512,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 4869987328,
+        "peak_reserved": 5033164800,
+        "sampled_minimum_free": 7054819328,
+        "total": 12884901888
+      },
+      "memory_samples": 3,
+      "shared": {
+        "A_loss": "045c307372345ae617a0e2395da1517a81011def980ec3ccfa8f15ea6c307b77",
+        "A_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "BN": "b9cdedc6079d4aa888bfb00ce649244f3b4307acc9d9682f1355e5dc674d8134",
+        "N_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "matching": "fa177a534e85998d09dceb1712240772781a5dda59ae9df14b658856eeecb157"
+      },
+      "step": 2071
+    },
+    {
+      "N_output_gradient_norm": [
+        0.007321666460484266
+      ],
+      "arm": "a1_true",
+      "head_active": true,
+      "loss": {
+        "state": 0.669675350189209,
+        "supcon": 3.857034206390381,
+        "total": 390.3148498535156,
+        "yolo": 358.7889099121094
+      },
+      "memory": {
+        "allocator_headroom": 6125780992,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 6129413120,
+        "peak_reserved": 6364856320,
+        "sampled_minimum_free": 5721030656,
+        "total": 12884901888
+      },
+      "memory_samples": 9,
+      "shared": {
+        "A_loss": "b6b09d89c9ddaf37566b0de1e5620b86655d8b05d2ca2edf8157bdfd87f118bc",
+        "A_pool": "f44c4a3a9376d779dd2fd314511df318d3b0d7a345bcd14d5d78dd1d4c1caf4f",
+        "BN": "ec08aade96a961a3b821c27df24d30bf3d619db861d4c191346c81a922487b00",
+        "N_pool": "cb7d625cda5d6252b31384d35ef4ddc34174df0f066439ca1fa53db656dbeebc",
+        "matching": "0983711482bf1d9f917d4b398d3c0ace9c10ecd625961c76f10d634fbcd10322"
+      },
+      "step": 2079
+    },
+    {
+      "N_output_gradient_norm": [
+        0.004810249898582697
+      ],
+      "arm": "a1_true",
+      "head_active": true,
+      "loss": {
+        "state": 0.6760158538818359,
+        "supcon": 4.071020126342773,
+        "total": 445.03485107421875,
+        "yolo": 411.7906494140625
+      },
+      "memory": {
+        "allocator_headroom": 4911529984,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 7178025472,
+        "peak_reserved": 7579107328,
+        "sampled_minimum_free": 4506779648,
+        "total": 12884901888
+      },
+      "memory_samples": 9,
+      "shared": {
+        "A_loss": "10fc0e5b2d5ec21b5c7e753fd4b87da4e22481dac869389fca1d6130efb8c323",
+        "A_pool": "46db7d82b3064076216542e1ebddca8e3587708b322d987ddec77d4babc9fb67",
+        "BN": "ac773771573fe625b5b455945bc047810976c4c51c33d03265ad1900c59d5e4f",
+        "N_pool": "af85390e2f47dfd3bc338bf9cfa843c134982753369276b58cdbcbb339fdf94d",
+        "matching": "8440a4e46c0c2d14f0daf97e9a3746c1a9fc16c52e25399f0b6340eb05b8373f"
+      },
+      "step": 2064
+    },
+    {
+      "N_output_gradient_norm": null,
+      "arm": "a1_true",
+      "head_active": false,
+      "loss": {
+        "state": 0.0,
+        "supcon": 4.545865058898926,
+        "total": 416.66412353515625,
+        "yolo": 380.2972106933594
+      },
+      "memory": {
+        "allocator_headroom": 4911529984,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 5042962944,
+        "peak_reserved": 7579107328,
+        "sampled_minimum_free": 4506779648,
+        "total": 12884901888
+      },
+      "memory_samples": 3,
+      "shared": {
+        "A_loss": "925135479614fe576f08938ee4187e6ea95fda7789d7d21f80d19ceced38f720",
+        "A_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "BN": "34bb972ee3d976e2310386469eb08b9aae94bd29cfa95d33dc2990da9a21c1d5",
+        "N_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "matching": "66706209d3cae89ccf932fdc6306bf60ba882ba572ea780f197451d9b56f2375"
+      },
+      "step": 984
+    },
+    {
+      "N_output_gradient_norm": [
+        0.00309744942933321
+      ],
+      "arm": "a1_true",
+      "head_active": true,
+      "loss": {
+        "state": 0.682063102722168,
+        "supcon": 4.29266881942749,
+        "total": 422.3983459472656,
+        "yolo": 387.37493896484375
+      },
+      "memory": {
+        "allocator_headroom": 4645191680,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 7656355840,
+        "peak_reserved": 7845445632,
+        "sampled_minimum_free": 4240441344,
+        "total": 12884901888
+      },
+      "memory_samples": 9,
+      "shared": {
+        "A_loss": "22c57057b0b3e41f7ddac657a3c6c3ba4c55ccaec7c00967a12e6bda4e500dde",
+        "A_pool": "5ff6f9f4d8b945c4d220be56e64a08a96e5a28d3677c7063b21b8970e5efde44",
+        "BN": "c0e4dd93751064de74e4b0f6dc94da04d48881d4fd12e14a96b8d34ccc1eee37",
+        "N_pool": "bce3ab89e55928d6ea19f5bf87e785117aacd0f7215cba436b8b0f81d9c9a5d9",
+        "matching": "0f2be1ac74a2b618aee18057d1d8f83a2c1d29ea1233c1bf38bf9e68907b7e4b"
+      },
+      "step": 932
+    },
+    {
+      "N_output_gradient_norm": [
+        0.004049137234687805
+      ],
+      "arm": "a1_true",
+      "head_active": true,
+      "loss": {
+        "state": 0.6736490726470947,
+        "supcon": 3.754812717437744,
+        "total": 473.70166015625,
+        "yolo": 442.989501953125
+      },
+      "memory": {
+        "allocator_headroom": 4594860032,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 7765835776,
+        "peak_reserved": 7895777280,
+        "sampled_minimum_free": 4190109696,
+        "total": 12884901888
+      },
+      "memory_samples": 9,
+      "shared": {
+        "A_loss": "7bfb6f9f862ce997250061010d0b36734a82b8080d96dd1641ff0c0c970a6afd",
+        "A_pool": "2a47863d1b836bb8705b7799fcf0b1be151b48775f68ebdeb3a98fe6460581e2",
+        "BN": "c256b33e874ac6f9f1b36607e1cd4012f35a44bccfa72b84096c10eaea2e6b43",
+        "N_pool": "2d6e69aa1715e48af48670672de0871dea29ee557990b9130b86062205fd8926",
+        "matching": "54d247924763a125178e7e54ef457f061d9525a7b2e12a6c408aafe443ac9433"
+      },
+      "step": 355
+    },
+    {
+      "N_output_gradient_norm": [
+        0.0038886696565896273
+      ],
+      "arm": "a1_true",
+      "head_active": true,
+      "loss": {
+        "state": 0.6773984432220459,
+        "supcon": 4.289970874786377,
+        "total": 420.9210510253906,
+        "yolo": 385.92388916015625
+      },
+      "memory": {
+        "allocator_headroom": 4383047680,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 7650199040,
+        "peak_reserved": 8107589632,
+        "sampled_minimum_free": 3978297344,
+        "total": 12884901888
+      },
+      "memory_samples": 9,
+      "shared": {
+        "A_loss": "67474a55c4bc7a6eab9fe8693d0c3618989846e1e305c3007deda8753bfe6ea6",
+        "A_pool": "a0e102b8b9808fcba95cfe9672eb6744529dc6dde11641c26ba6fc7cfd50c6d2",
+        "BN": "bc3570607721d42311b3239e3fba6fd33fe6f76a82cf26f726feec62e5fdb281",
+        "N_pool": "c4c4361525b925e857f596a69f32ec7d275d91b2903d477ab419577fb7c44f2e",
+        "matching": "f8d0c1b24ca5592310e25f09e8312a8d31f2db119fe91162cc09cc781c565f6e"
+      },
+      "step": 2129
+    },
+    {
+      "N_output_gradient_norm": null,
+      "arm": "a1_shuffled",
+      "head_active": false,
+      "loss": {
+        "state": 0.0,
+        "supcon": 3.609222650527954,
+        "total": 521.7328491210938,
+        "yolo": 492.85906982421875
+      },
+      "memory": {
+        "allocator_headroom": 7457472512,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 4869987328,
+        "peak_reserved": 5033164800,
+        "sampled_minimum_free": 7052722176,
+        "total": 12884901888
+      },
+      "memory_samples": 3,
+      "shared": {
+        "A_loss": "045c307372345ae617a0e2395da1517a81011def980ec3ccfa8f15ea6c307b77",
+        "A_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "BN": "b9cdedc6079d4aa888bfb00ce649244f3b4307acc9d9682f1355e5dc674d8134",
+        "N_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "matching": "fa177a534e85998d09dceb1712240772781a5dda59ae9df14b658856eeecb157"
+      },
+      "step": 2071
+    },
+    {
+      "N_output_gradient_norm": [
+        0.0073222327046096325
+      ],
+      "arm": "a1_shuffled",
+      "head_active": true,
+      "loss": {
+        "state": 0.6696712970733643,
+        "supcon": 3.857034206390381,
+        "total": 390.3148498535156,
+        "yolo": 358.7889099121094
+      },
+      "memory": {
+        "allocator_headroom": 6125780992,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 6129413120,
+        "peak_reserved": 6364856320,
+        "sampled_minimum_free": 5721030656,
+        "total": 12884901888
+      },
+      "memory_samples": 3,
+      "shared": {
+        "A_loss": "b6b09d89c9ddaf37566b0de1e5620b86655d8b05d2ca2edf8157bdfd87f118bc",
+        "A_pool": "f44c4a3a9376d779dd2fd314511df318d3b0d7a345bcd14d5d78dd1d4c1caf4f",
+        "BN": "ec08aade96a961a3b821c27df24d30bf3d619db861d4c191346c81a922487b00",
+        "N_pool": "cb7d625cda5d6252b31384d35ef4ddc34174df0f066439ca1fa53db656dbeebc",
+        "matching": "0983711482bf1d9f917d4b398d3c0ace9c10ecd625961c76f10d634fbcd10322"
+      },
+      "step": 2079
+    },
+    {
+      "N_output_gradient_norm": [
+        0.004815197084099054
+      ],
+      "arm": "a1_shuffled",
+      "head_active": true,
+      "loss": {
+        "state": 0.6759893298149109,
+        "supcon": 4.071020126342773,
+        "total": 445.0348205566406,
+        "yolo": 411.7906494140625
+      },
+      "memory": {
+        "allocator_headroom": 4911529984,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 7178025472,
+        "peak_reserved": 7579107328,
+        "sampled_minimum_free": 4506779648,
+        "total": 12884901888
+      },
+      "memory_samples": 3,
+      "shared": {
+        "A_loss": "10fc0e5b2d5ec21b5c7e753fd4b87da4e22481dac869389fca1d6130efb8c323",
+        "A_pool": "46db7d82b3064076216542e1ebddca8e3587708b322d987ddec77d4babc9fb67",
+        "BN": "ac773771573fe625b5b455945bc047810976c4c51c33d03265ad1900c59d5e4f",
+        "N_pool": "af85390e2f47dfd3bc338bf9cfa843c134982753369276b58cdbcbb339fdf94d",
+        "matching": "8440a4e46c0c2d14f0daf97e9a3746c1a9fc16c52e25399f0b6340eb05b8373f"
+      },
+      "step": 2064
+    },
+    {
+      "N_output_gradient_norm": null,
+      "arm": "a1_shuffled",
+      "head_active": false,
+      "loss": {
+        "state": 0.0,
+        "supcon": 4.545865058898926,
+        "total": 416.66412353515625,
+        "yolo": 380.2972106933594
+      },
+      "memory": {
+        "allocator_headroom": 4911529984,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 5042962944,
+        "peak_reserved": 7579107328,
+        "sampled_minimum_free": 4506779648,
+        "total": 12884901888
+      },
+      "memory_samples": 3,
+      "shared": {
+        "A_loss": "925135479614fe576f08938ee4187e6ea95fda7789d7d21f80d19ceced38f720",
+        "A_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "BN": "34bb972ee3d976e2310386469eb08b9aae94bd29cfa95d33dc2990da9a21c1d5",
+        "N_pool": "99bf08d8dc95c6aeb2d65ed7025a39215e31b4c92fccc2b5ed130b640db2cd7d",
+        "matching": "66706209d3cae89ccf932fdc6306bf60ba882ba572ea780f197451d9b56f2375"
+      },
+      "step": 984
+    },
+    {
+      "N_output_gradient_norm": [
+        0.003095112042501569
+      ],
+      "arm": "a1_shuffled",
+      "head_active": true,
+      "loss": {
+        "state": 0.6820606589317322,
+        "supcon": 4.29266881942749,
+        "total": 422.3983459472656,
+        "yolo": 387.37493896484375
+      },
+      "memory": {
+        "allocator_headroom": 4645191680,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 7656355840,
+        "peak_reserved": 7845445632,
+        "sampled_minimum_free": 4240441344,
+        "total": 12884901888
+      },
+      "memory_samples": 4,
+      "shared": {
+        "A_loss": "22c57057b0b3e41f7ddac657a3c6c3ba4c55ccaec7c00967a12e6bda4e500dde",
+        "A_pool": "5ff6f9f4d8b945c4d220be56e64a08a96e5a28d3677c7063b21b8970e5efde44",
+        "BN": "c0e4dd93751064de74e4b0f6dc94da04d48881d4fd12e14a96b8d34ccc1eee37",
+        "N_pool": "bce3ab89e55928d6ea19f5bf87e785117aacd0f7215cba436b8b0f81d9c9a5d9",
+        "matching": "0f2be1ac74a2b618aee18057d1d8f83a2c1d29ea1233c1bf38bf9e68907b7e4b"
+      },
+      "step": 932
+    },
+    {
+      "N_output_gradient_norm": [
+        0.00404391810297966
+      ],
+      "arm": "a1_shuffled",
+      "head_active": true,
+      "loss": {
+        "state": 0.6738003492355347,
+        "supcon": 3.754812717437744,
+        "total": 473.7018127441406,
+        "yolo": 442.989501953125
+      },
+      "memory": {
+        "allocator_headroom": 4594860032,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 7765835776,
+        "peak_reserved": 7895777280,
+        "sampled_minimum_free": 4190109696,
+        "total": 12884901888
+      },
+      "memory_samples": 4,
+      "shared": {
+        "A_loss": "7bfb6f9f862ce997250061010d0b36734a82b8080d96dd1641ff0c0c970a6afd",
+        "A_pool": "2a47863d1b836bb8705b7799fcf0b1be151b48775f68ebdeb3a98fe6460581e2",
+        "BN": "c256b33e874ac6f9f1b36607e1cd4012f35a44bccfa72b84096c10eaea2e6b43",
+        "N_pool": "2d6e69aa1715e48af48670672de0871dea29ee557990b9130b86062205fd8926",
+        "matching": "54d247924763a125178e7e54ef457f061d9525a7b2e12a6c408aafe443ac9433"
+      },
+      "step": 355
+    },
+    {
+      "N_output_gradient_norm": [
+        0.0038942296523600817
+      ],
+      "arm": "a1_shuffled",
+      "head_active": true,
+      "loss": {
+        "state": 0.6774555444717407,
+        "supcon": 4.289970874786377,
+        "total": 420.9211120605469,
+        "yolo": 385.92388916015625
+      },
+      "memory": {
+        "allocator_headroom": 4383047680,
+        "free_before": 12490637312,
+        "margin": 1073741824,
+        "passes": true,
+        "peak_allocated": 7650199040,
+        "peak_reserved": 8107589632,
+        "sampled_minimum_free": 3978297344,
+        "total": 12884901888
+      },
+      "memory_samples": 3,
+      "shared": {
+        "A_loss": "67474a55c4bc7a6eab9fe8693d0c3618989846e1e305c3007deda8753bfe6ea6",
+        "A_pool": "a0e102b8b9808fcba95cfe9672eb6744529dc6dde11641c26ba6fc7cfd50c6d2",
+        "BN": "bc3570607721d42311b3239e3fba6fd33fe6f76a82cf26f726feec62e5fdb281",
+        "N_pool": "c4c4361525b925e857f596a69f32ec7d275d91b2903d477ab419577fb7c44f2e",
+        "matching": "f8d0c1b24ca5592310e25f09e8312a8d31f2db119fe91162cc09cc781c565f6e"
+      },
+      "step": 2129
+    }
+  ],
+  "counts": {
+    "A": 17,
+    "COCO_load": 3,
+    "N": 10,
+    "TEST": 0,
+    "VAL": 0,
+    "component_autograd": 0,
+    "cuda_init": 1,
+    "joint_backward": 17,
+    "model": 3,
+    "optimizer_update": 0,
+    "prepared_packet_load": 7,
+    "stride_forward": 3
+  },
+  "formal_training_authorized": false,
+  "initialization": [
+    {
+      "arm": "j1",
+      "head_sha256": null,
+      "native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+      "sampled_minimum_free": 12123635712
+    },
+    {
+      "arm": "a1_true",
+      "head_sha256": "655098ba5aafbfcb7fc138dfda62890af056d03b9ea026225686cce322b45bdd",
+      "native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+      "sampled_minimum_free": 11966349312
+    },
+    {
+      "arm": "a1_shuffled",
+      "head_sha256": "655098ba5aafbfcb7fc138dfda62890af056d03b9ea026225686cce322b45bdd",
+      "native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+      "sampled_minimum_free": 11964252160
+    }
+  ],
+  "lambda_state": null,
+  "status": "AMP_FEASIBILITY_PASS"
+}
