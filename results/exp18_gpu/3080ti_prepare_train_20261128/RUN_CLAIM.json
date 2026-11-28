@@ -1,0 +1,26 @@
+{
+  "approval_sha256": "8375116985ddb3bd04ee1d85a2f3e493beae1f4d739d1489cae15b70e8da1e07",
+  "argv": [
+    "/root/autodl-tmp/borescope-new-seg-repro/.venv/bin/python",
+    "-B",
+    "-u",
+    "-m",
+    "tools.exp18.engineering3080",
+    "prepare-train",
+    "--approval",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01_control/prepare_train_approval.json",
+    "--approval-sha256",
+    "8375116985ddb3bd04ee1d85a2f3e493beae1f4d739d1489cae15b70e8da1e07",
+    "--output",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01",
+    "--historical-dir",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01_control/historical"
+  ],
+  "checkout": "/root/autodl-tmp/borescope-exp18-3080ti-gate",
+  "claimed_at": "2026-11-28T10:33:43.760048+00:00",
+  "manifest_precheck": {
+    "profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698",
+    "sealed_cases": 7
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01"
+}

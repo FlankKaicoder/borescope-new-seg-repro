@@ -1,0 +1,30 @@
+{
+  "approval_source": "Explicit user authorization in this Codex conversation",
+  "code_commit": "a28201be141bc2f19c1011c84f96e6908454904c",
+  "decision": "APPROVED_ENGINEERING_ONLY",
+  "formal_training_authorized": false,
+  "g0_revision": {
+    "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/G0_R_ENGINEERING_RECEIPT.json",
+    "sha256": "a07a49252e28b0308bb2859c57cc8562b7cd4745a8f064be0f41473b10216adb"
+  },
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "lambda_state": null,
+  "limits": {
+    "CUDA": 0,
+    "TEST": 0,
+    "VAL": 0,
+    "epoch_rebuild": 4,
+    "historical_A_packet_load": 3,
+    "model": 0,
+    "prepared_packet_save": 7
+  },
+  "linux_filesystem": {
+    "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/LINUX_STORAGE_PROBE.json",
+    "sha256": "697aef497263f81d8da43d471e2562cf9e207b447839b6c5fc0838d3600d7a46"
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01",
+  "profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698",
+  "recorded_at": "2026-11-28T18:31:46.471710+08:00",
+  "schema": "EXP18_ENGINEERING_APPROVAL_V1",
+  "stage": "prepare_train"
+}

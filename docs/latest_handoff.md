@@ -2,7 +2,7 @@
 
 已完成原生 AMP 工程接口、CPU 验证和服务器准备。项目状态为 `EXP18_3080TI_ENGINEERING_REVIEW_READY_GPU_PENDING`，基础设施回执为 `G0_R_ENGINEERING_PASS`。服务器独立 checkout 固定为 `a28201be141bc2f19c1011c84f96e6908454904c`。有效可用空间 45.07 GiB，Linux 合成探针通过，七个固定用例及 H100/H200 配置身份一致。[服务器准备交接](../results/exp18_gpu/3080ti_server_prep_20261128/README.md) · [工程协议](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
 
-**归档位置复核（2026-11-28）**：`E:/autodlwenjian/exp17/r5/cache-01.tar.gz` 在原位置。归档与第 2064、2071、2079 批的三个成员均通过 SHA-256 核对。下一步审查并单独授权 `prepare-train`，再根据其封存回执审查 `amp-smoke`。正式 λ 仍为 null。[只读复核回执](../results/exp18_gpu/3080ti_engineering/R5_ARCHIVE_RECHECK.json)。
+**固定 TRAIN 包已封存（2026-11-28）**：`PREPARED_TRAIN_PASS`，七份成品再次逐字节核对通过。R5 原始成员 2064、2071、2079 从本地归档按原 SHA 恢复。355、932、984、2129 按冻结 Epoch 和增强轨迹重建。封存 manifest 路径为 `/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json`，SHA-256 为 `e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190`。到此停止，等待 ChatGPT 审查。GPU Smoke、训练、VAL、TEST 为 0，正式 λ 为 null。[批次清单与封存交接](../results/exp18_gpu/3080ti_prepare_train_20261128/README.md)。
 
 # 历史交接：EXP18 V2 存储 CPU 验收，GPU 待 Gate
 

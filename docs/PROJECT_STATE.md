@@ -2,7 +2,7 @@
 
 ## EXP18 RTX 3080 Ti 工程审查（2026-11-28）
 
-`EXP18_3080TI_ENGINEERING_REVIEW_READY_GPU_PENDING`。R5 同型号单卡训练峰值 8.09/8.70 GiB allocated/reserved，GPU 资源路线改为 3080 Ti 实测优先。七批元数据和三份 R5 历史 A 归档成员 SHA 已核对，CPU 验收通过。`G0_R_ENGINEERING_PASS`，独立 checkout 固定于 `a28201b`，Linux 合成探针通过，工程卷有效可用 45.07 GiB。固定 TRAIN 包准备与 AMP Smoke 待各自批准。真实 CUDA、模型和训练均 0。正式 λ=null。[交接](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
+`EXP18_3080TI_ENGINEERING_REVIEW_READY_GPU_PENDING`。R5 同型号单卡训练峰值 8.09/8.70 GiB allocated/reserved，GPU 资源路线改为 3080 Ti 实测优先。`G0_R_ENGINEERING_PASS`，独立 checkout 固定于 `a28201b`，Linux 合成探针通过，工程卷有效可用 45.07 GiB。经批准的 `prepare-train` 已完成，三份 R5 原始成员精确恢复、四份定向重建、七份成品 SHA 核对通过。等待 ChatGPT 审查，CUDA 初始化、真实模型、GPU Smoke、训练、VAL、TEST 均 0。正式 λ=null。[批次封存](../results/exp18_gpu/3080ti_prepare_train_20261128/README.md) · [工程交接](exp18/EXP18_3080TI_ENGINEERING_HANDOFF.md)。
 
 ## EXP18 V2 storage CPU acceptance (2026-11-28)
 

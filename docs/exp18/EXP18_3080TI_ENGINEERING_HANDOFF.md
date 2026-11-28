@@ -13,21 +13,21 @@ R5 在单张 RTX 3080 Ti 12 GiB 正式完成 2,100 次更新。日志的高水�
 | 阶段 | 交付代码 | 当前授权 |
 |---|---|---|
 | 描述草案 | `python -B -m tools.exp18.engineering3080 describe`。校验封存 CSV，生成固定案例及哈希 | 允许，只读 |
-| 冻结 TRAIN 数据准备 | `prepare-train`。三个 R5 A 旧包、四个定向 Epoch，验证七份 A/N、增强、匹配和原记录 SHA。只发布选定的七份 CPU 包 | 单独审批，未运行 |
+| 冻结 TRAIN 数据准备 | `prepare-train`。三个 R5 A 旧包、四个定向 Epoch，验证七份 A/N、增强、匹配和原记录 SHA。只发布选定的七份 CPU 包 | 用户批准并已完成。[封存回执](../../results/exp18_gpu/3080ti_prepare_train_20261128/README.md) |
 | 首轮真实 AMP | `amp-smoke`。复用原生 YOLO、J1 SupCon、原 Connected BN 和 A1。按臂串行，各臂内部按固定表顺序。做一次处置用联合反向，无 optimizer update | 单独审批，未运行 |
 | 原生 V2 恢复 | 接入原生 callback、指纹、Checkpoint/Journaling 及已批准的回调接口。原正式入口继续要求正式授权，尚无正式执行配置 | GPU、真实恢复和正式训练均未授权 |
 
 AMP 预算为 CUDA 初始化 1、A 全网 17、N 前缀 10、联合反向 17、最多 3 次模型构造/3 次 COCO 加载/3 次 stride 前向。七份已封存 TRAIN 输入每份反序列化一次后跨实验臂复用。组件 Autograd、optimizer update、VAL、TEST 均为 0。每次真实调用预留预算并持久化尝试记录。授权下运行时，每臂只构造一次，True/Shuffled 使用相同的 A/N 和 BN 身份，Shuffled 只改池化后索引。诊断系数 1 只出现在 AMP 计算图，正式配置保持 null。
 
-三个 R5 A 包按源归档和成员 SHA 首先校验字节，才允许定向复制。四个重建批次使用原 Epoch seed 和冻结 TRAIN loader。该准备阶段还须使用冻结 TRAIN 构建同一 dataset/cache 元数据。AMP 原生 trainer 初始化也复用冻结 TRAIN 的 dataset 元数据。两阶段均拦截 VAL 和 TEST，允许的原始输入范围须随阶段审定。具体用例按 [机器可读草案](../../configs/exp18/amp_3080ti_draft.json) 固定，七个已封存的 JSON/GZIP 元数据记录均重新核对。TRAIN 像素与真实包张量本轮均未读取或重建。
+三个 R5 A 包按源归档和成员 SHA 校验后定向复制。四个重建批次使用原 Epoch seed 和冻结 TRAIN loader，准备阶段使用冻结 TRAIN 构建 dataset/cache 元数据。AMP 原生 trainer 初始化也复用冻结 TRAIN 的 dataset 元数据。两阶段均拦截 VAL 和 TEST。七个用例与封存账本一致，成品逐成员字节复验通过。[机器可读草案](../../configs/exp18/amp_3080ti_draft.json) · [批次来源和 SHA](../../results/exp18_gpu/3080ti_prepare_train_20261128/TRAIN_PACKET_SHA256.csv)。
 
 ## 准备结果与后续条件
 
-1. **三份历史 A 缓存已定位。** `E:/autodlwenjian/exp17/r5/cache-01.tar.gz` 整包和第 2064、2071、2079 批成员的字节 SHA-256 均已确认。解包和定向上传随 `prepare-train` 独立审批。[归档复核](../../results/exp18_gpu/3080ti_engineering/R5_ARCHIVE_RECHECK.json)。
+1. **固定 TRAIN 包已封存。** 第 2064、2071、2079 批的 R5 原始成员从 `E:/autodlwenjian/exp17/r5/cache-01.tar.gz` 恢复，原 SHA 精确一致。第 355、932、984、2129 批完成定向重建，增强与匹配 SHA 一致。入口采用 `/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json` 及其固定 SHA。[独立复验回执](../../results/exp18_gpu/3080ti_prepare_train_20261128/VERIFICATION_RECEIPT.json)。
 2. **服务器 checkout 和工程存储通过。** 独立稀疏 checkout 固定在 `a28201be141bc2f19c1011c84f96e6908454904c`。历史三个 checkout 的 HEAD 和状态摘要一致。对实际输出目录核实 XFS 项目继承，有效可用 45.07 GiB 和 361,233,159 inode。Linux 合成探针通过两种进程中断测试。[G0-R 回执](../../results/exp18_gpu/3080ti_server_prep_20261128/G0_R_ENGINEERING_RECEIPT.json)。
-3. **可审核入口。** 阶段审批 JSON 的独立 SHA 随执行参数提供，绑定阶段、代码 commit、草案 SHA、输出根和 GPU UUID。G0 修订回执需记录同一代码、GPU、挂载和期内有效的至少 32 GiB 余量，以及可用 inode 和预计 inode 上界。Linux 文件探针回执需绑定同一挂载。AMP 同时绑定准备完成的包 manifest SHA。任何一个必要回执缺失都拒绝执行。此分支交付尚无批准文件。
+3. **可审核入口。** 阶段审批 JSON 的独立 SHA 随执行参数提供，绑定阶段、代码 commit、草案 SHA、输出根和 GPU UUID。G0 修订回执需记录同一代码、GPU、挂载和期内有效的至少 32 GiB 余量，以及可用 inode 和预计 inode 上界。Linux 文件探针回执需绑定同一挂载。AMP 同时绑定准备完成的包 manifest SHA。已归档的审批仅适用 `prepare-train`，当前停在该阶段等 ChatGPT 审查。
 4. **正式研究后续。** AMP feasibility PASS 后，FP32 数值、原定六批 TRAIN-only 共同 λ、真实更新/EMA/Checkpoint 和最长 105 步恢复分别验收。真实 VAL 上界及正式容量仍是独立 Gate。FP32 在 3080 Ti 超限时再按实测决定资源，用另批准的方案处理。
 
-迄今完成代码、CPU 测试、封存元数据复核及服务器准备。CUDA、真实 YOLO 模型构造、真实 Checkpoint 张量加载、TRAIN 像素回放、前后向、更新、VAL 和 TEST 都为 0。真实 GPU 验证与正式训练须独立放行。
+迄今完成代码、CPU 测试、服务器准备和固定 TRAIN 包封存。`prepare-train` 的真实张量载入为三份历史 TRAIN 批次。CUDA、真实 YOLO 模型构造、Checkpoint 张量载入、模型前后向、更新、VAL 和 TEST 都为 0。真实 GPU 验证与正式训练须独立放行。
 
 [工程结果和测试](../../results/exp18_gpu/3080ti_engineering/README.md) · [V2 原交接](../../EXP18_STORAGE_V2_HANDOFF.md)。
