@@ -87,6 +87,22 @@ assert 'torch' not in sys.modules and 'ultralytics' not in sys.modules
         result = subprocess.run([sys.executable, "-B", "-S", "-c", code], cwd=REPO, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_module_entry_uses_the_imported_authority_type(self):
+        import runpy
+        import warnings
+
+        authority = fake_authority(owned())
+
+        def inspect_entry():
+            require_operation("train", authority.protocol("j1"))
+            return 0
+
+        with patch.object(runtime, "main", side_effect=inspect_entry), warnings.catch_warnings():
+            warnings.filterwarnings("ignore", category=RuntimeWarning, module="runpy")
+            with self.assertRaises(SystemExit) as exit_code:
+                runpy.run_module(runtime.__name__, run_name="__main__")
+        self.assertEqual(exit_code.exception.code, 0)
+
     def test_arm_worker_wires_real_v2_components_with_a_toy_adapter(self):
         from tools.exp18.formal_v2_cache import NativePacketProvider
         from tools.exp18.formal_v2_outputs import NativeValidation

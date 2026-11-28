@@ -424,4 +424,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # Use the imported module for both the CLI and the protocol type check.
+    from tools.exp18.formal_v2 import main as entry
+
+    raise SystemExit(entry())
