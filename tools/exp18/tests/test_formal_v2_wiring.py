@@ -304,6 +304,36 @@ assert 'torch' not in sys.modules and 'ultralytics' not in sys.modules
         self.assertEqual(calls, [(clone, .001), (clone, .25)])
         self.assertEqual(list(root.iterdir()), [])
 
+    def test_pinned_observer_scans_labels_without_writing_a_cache(self):
+        from importlib.util import find_spec
+        from tools.exp18.validation import make_observed_validator
+
+        if find_spec("ultralytics") is None:
+            self.skipTest("Pinned validator dependency is covered on Linux")
+        import cv2
+        from ultralytics.cfg import get_cfg
+        from tools.exp14.a11_full_eval import polygon_metadata
+        from tools.exp18.data import CLASSES
+
+        root = owned()
+        image = root / "images" / "val" / "synthetic.png"
+        label = root / "labels" / "val" / "synthetic.txt"
+        image.parent.mkdir(parents=True)
+        label.parent.mkdir(parents=True)
+        self.assertTrue(cv2.imwrite(str(image), np.zeros((32, 48, 3), dtype=np.uint8)))
+        label.write_text("0 .1 .1 .2 .1 .2 .2 .1 .2\n1 .3 .3 .7 .3 .7 .7 .3 .7\n", encoding="utf-8")
+        labels = {str(image): {**polygon_metadata(label, 48, 32), "dimensions": (48, 32)}}
+        kind = make_observed_validator(fake_authority(root).protocol("j1"), SummaryStats(labels, .25),
+                                       expected_labels=labels, cache_directory=root)
+        observer = object.__new__(kind)
+        observer.args = get_cfg(overrides={"task": "segment", "imgsz": 64, "cache": False,
+                                          "overlap_mask": True, "mask_ratio": 4})
+        observer.stride = 32
+        observer.data = {"names": dict(enumerate(CLASSES)), "channels": 3}
+        dataset = observer.build_dataset(str(image.parent), batch=1)
+        self.assertEqual(dataset[0]["exp18_gt_order"], (1, 0))
+        self.assertFalse(list(root.rglob("*.cache")))
+
     def test_pinned_observer_counts_native_empty_prediction(self):
         from importlib.util import find_spec
         from tools.exp18.validation import make_observed_validator

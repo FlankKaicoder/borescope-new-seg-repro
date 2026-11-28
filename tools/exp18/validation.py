@@ -189,6 +189,10 @@ def make_observed_validator(protocol, summary, *, expected_labels, cache_directo
     import ultralytics.data.dataset as dataset_module
     from unittest.mock import patch
 
+    def memory_label_cache(_prefix, _path, labels, version):
+        # The native scanner returns this same dict to get_labels().
+        labels["version"] = version
+
     class OrdinalFormat(Format):
         def apply_instances(self, labels, params):
             order = ()
@@ -211,7 +215,7 @@ def make_observed_validator(protocol, summary, *, expected_labels, cache_directo
                 require(not reused and not loaded["msgs"], "VAL scan found stale cache or source warnings")
                 return loaded, reused
             with patch.object(dataset_module.YOLODataset, "_load_or_scan_cache", isolated_load), \
-                 patch.object(dataset_module, "save_dataset_cache_file", lambda *_a, **_kw: None):
+                 patch.object(dataset_module, "save_dataset_cache_file", memory_label_cache):
                 dataset = super().build_dataset(img_path, mode, batch)
             found = set()
             for row in dataset.labels:
