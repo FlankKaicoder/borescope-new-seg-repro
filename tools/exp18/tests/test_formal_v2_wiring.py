@@ -56,6 +56,8 @@ def fake_authority(root):
         a.arms[name]["output"] = str(root / name)
     a.document = {"execution_id": "a"*32, "implementation_source_sha256": "b"*64}
     a.sha = "c"*64
+    a.origin_document, a.origin_sha = a.document, a.sha
+    a.continuation = None
     return a
 
 
@@ -140,11 +142,25 @@ assert 'torch' not in sys.modules and 'ultralytics' not in sys.modules
 
         with (patch.object(authority, "check_capacity"), patch.object(authority, "native_config", return_value={}),
               patch("tools.exp18.fp32_j1_diagnostic.configure_j1_workspace", new=lambda p: p.mkdir()),
+              patch("tools.exp18.guards.configure_tensor_ipc"),
               patch("tools.exp18.native_adapter.NativeAdapter", new=Toy),
               patch("tools.exp18.native_v2_bridge.run_native_v2", new=v2_executor)):
             runtime.run_arm(authority, "j1", resume=False)
         self.assertTrue(setups[0].v2 and setups[0].closed)
         self.assertEqual(json.loads((base / "j1" / "DONE.json").read_bytes())["updates"],4200)
+
+    def test_continuation_keeps_original_run_and_j1_bindings(self):
+        a = fake_authority(owned())
+        runtime.assert_owner(a.root, a, create=True)
+        original_j1 = a.bindings("j1")
+        a.document = {**a.document, "implementation_source_sha256": "d"*64}
+        a.sha = "e"*64
+        a.continuation = {"arm": "j1"}
+        runtime.assert_owner(a.root, a, create=False)
+        self.assertEqual(a.bindings("j1"), original_j1)
+        self.assertNotEqual(a.active_evaluator_sha256, original_j1["evaluator_sha256"])
+        self.assertEqual(a.active_evaluator_sha256, a.bindings("a1_true")["evaluator_sha256"])
+        self.assertEqual(a.bindings("a1_true")["approval_sha256"], a.sha)
 
     def test_summary_storage_fits_project_quota(self):
         a = fake_authority(owned())
@@ -280,6 +296,7 @@ assert 'torch' not in sys.modules and 'ultralytics' not in sys.modules
                 def __init__(self, *, save_dir, args):
                     self.args = args
                     self.seen = 1
+                    self.dataloader = None
                     metric = SimpleNamespace(ap_class_index=[0], ap=[.3], map=.3, mp=.5, mr=.7)
                     self.metrics = SimpleNamespace(box=metric, seg=metric, nt_per_class=np.array([1, 0, 0, 0, 0, 0, 0]))
 
@@ -303,6 +320,64 @@ assert 'torch' not in sys.modules and 'ultralytics' not in sys.modules
                 self.assertEqual(summary["fixed_counts"]["overall"]["mask_tp"], 1)
         self.assertEqual(calls, [(clone, .001), (clone, .25)])
         self.assertEqual(list(root.iterdir()), [])
+
+    def test_native_val_releases_workers_on_repeated_passes_and_failure(self):
+        import os
+        from contextlib import nullcontext
+        from importlib.util import find_spec
+        from tools.exp18.formal_v2_outputs import NativeValidation
+
+        if os.name != "posix" or find_spec("ultralytics") is None:
+            self.skipTest("Pinned multiprocessing regression runs on Linux")
+        from torch.utils.data import TensorDataset
+        from ultralytics.data.build import InfiniteDataLoader
+
+        root = owned()
+        authority = fake_authority(root)
+        frozen = authority.shared["VAL"]
+        frozen["val_metadata"] = {**frozen["val_metadata"], "images": 1, "expected_instances": 1}
+        labels = {"synthetic": {"areas": np.array([.01])}}
+        pools, loaders = [], []
+
+        def factory(_protocol, summary, **_kwargs):
+            class ToyValidator:
+                def __init__(self, *, save_dir, args):
+                    self.dataloader = None
+                    self.worker_count = args["workers"]
+                    self.seen = 1
+                    metric = SimpleNamespace(ap_class_index=[0], ap=[.3], map=.3, mp=.5, mr=.7)
+                    self.metrics = SimpleNamespace(box=metric, seg=metric, nt_per_class=np.array([1, 0, 0, 0, 0, 0, 0]))
+
+                def __call__(self, *, model):
+                    data = TensorDataset(torch.arange(2))
+                    self.dataloader = InfiniteDataLoader(data, batch_size=1, num_workers=self.worker_count)
+                    loaders.append(self.dataloader)
+                    pools.append(tuple(self.dataloader.iterator._workers))
+                    for _ in self.dataloader:
+                        if model == "fail":
+                            raise RuntimeError("Synthetic evaluation failed")
+                    summary.add("synthetic", {"conf": np.array([.8]), "cls": np.array([0])},
+                                {"cls": np.array([0])}, gt_ordinals=[0],
+                                mask_iou=np.array([[.9]]), box_iou=np.array([[.9]]))
+                    return {"metric": .3}
+            return ToyValidator
+
+        def assert_stopped():
+            self.assertEqual(len(pools[-1]), 2)
+            self.assertTrue(all(not worker.is_alive() and worker.exitcode == 0 for worker in pools[-1]))
+
+        with (patch("tools.exp18.validation.make_observed_validator", side_effect=factory),
+              patch("tools.exp18.formal_v2_outputs.frozen_val_labels", return_value=labels)):
+            evaluator = NativeValidation(authority.protocol("j1"), frozen, root, SimpleNamespace(val_reads=nullcontext))
+            for epoch in (5, 10):
+                for role in ("MASTER", "EMA"):
+                    for mode in ("STANDARD", "FIXED"):
+                        evaluator("ok", epoch=epoch, role=role, mode=mode)
+                        assert_stopped()
+            with self.assertRaisesRegex(RuntimeError, "Synthetic evaluation failed"):
+                evaluator("fail", epoch=15, role="MASTER", mode="STANDARD")
+            assert_stopped()
+        self.assertEqual(len(pools), 9)
 
     def test_pinned_observer_scans_labels_without_writing_a_cache(self):
         from importlib.util import find_spec

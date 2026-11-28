@@ -135,7 +135,8 @@ class StorageJournal:
                                             if k not in ("resource", "checkpoint_anchor_sha256")}),
                     "Update evidence fingerprint differs")
             expected = self.expected_replay.get(step)
-            require(expected is None or identity == expected, "Restarted step differs from its abandoned evidence")
+            require(expected is None or identity == expected,
+                    f"Restarted step differs from its abandoned evidence at step {step}: expected {expected}, got {identity}")
             self.tail_steps[step] = identity
             self.executed, self.pending_step = step, None
         elif event == "CHECKPOINT_COMMIT":

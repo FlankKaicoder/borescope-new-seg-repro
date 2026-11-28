@@ -121,7 +121,13 @@ class NativeValidation:
                 validator = validator_type(save_dir=self.scratch, args=args)
                 torch.backends.cuda.matmul.allow_tf32 = False
                 torch.backends.cudnn.allow_tf32 = False
-                metrics = validator(model=clone)
+                try:
+                    metrics = validator(model=clone)
+                finally:
+                    # The native loader repeats batches and retains its worker pool.
+                    if validator.dataloader is not None:
+                        validator.dataloader.close()
+                        validator.dataloader = None
         nt = validator.metrics.nt_per_class
         require(validator.seen == self.frozen["val_metadata"]["images"]
                 and int(nt.sum()) == self.frozen["val_metadata"]["expected_instances"]

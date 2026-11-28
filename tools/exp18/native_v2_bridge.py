@@ -16,7 +16,7 @@ class NativeV2Bridge:
     independent approval. This bridge cannot turn the CPU/draft profile into it.
     """
 
-    def __init__(self, native, *, protocol, packet_provider, validation, last_export, resources,
+    def __init__(self, native, *, protocol, packet_provider, validation, last_export, resources, evaluator_sha256,
                  weight_max_bytes=None, retirement=None):
         require_operation("train", protocol)
         require(native.protocol == protocol and callable(packet_provider) and callable(validation)
@@ -24,6 +24,7 @@ class NativeV2Bridge:
         self.native, self.protocol = native, protocol
         self.packet_provider, self.validation = packet_provider, validation
         self.last_export, self.resources_v2 = last_export, resources
+        self.evaluator_sha256 = evaluator_sha256
         self.weight_max_bytes, self.retirement = weight_max_bytes, retirement
 
     def __getattr__(self, name):

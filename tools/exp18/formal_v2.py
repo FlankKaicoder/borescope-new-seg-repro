@@ -101,6 +101,23 @@ class FormalAuthority:
                 "Authorized formal implementation SHA differs")
         self.shared, self.arms = collect_plan(self.repo)
         self.document = doc
+        self.origin_document, self.origin_sha = doc, self.sha
+        self.continuation = doc.get("continuation")
+        if self.continuation is not None:
+            record = self.continuation
+            require(record["arm"] == "j1" and 0 < record["checkpoint_step"] < record["executed_step"],
+                    "Formal continuation anchor differs")
+            original = Path(record["origin_approval"])
+            require(original.is_absolute() and original.resolve(strict=True) == original
+                    and sha256(original) == record["origin_approval_sha256"],
+                    "Original formal approval SHA differs")
+            origin = read_json(original)
+            runtime_changes = {"code_commit", "implementation_source_sha256", "issued_utc", "authorization_source", "continuation"}
+            require("continuation" not in origin and
+                    {key: value for key, value in origin.items() if key not in runtime_changes} ==
+                    {key: value for key, value in doc.items() if key not in runtime_changes},
+                    "Formal continuation changed the original authorization scope")
+            self.origin_document, self.origin_sha = origin, record["origin_approval_sha256"]
         self.root = Path(RUN_ROOT)
         parent = self.root.parent
         require(parent.resolve(strict=True) == parent and self.root.resolve() == self.root,
@@ -138,14 +155,21 @@ class FormalAuthority:
     def protocol(self, arm):
         return FormalV2Protocol(self.protocol_values(arm), self)
 
+    @property
+    def active_evaluator_sha256(self):
+        return evaluator_sha256(self.shared, self.document["implementation_source_sha256"])
+
     def bindings(self, arm):
-        return {"execution_id": self.document["execution_id"], "arm_id": arm, "approval_sha256": self.sha,
-                "code_sha256": self.document["implementation_source_sha256"],
+        historical = self.continuation is not None and arm == self.continuation["arm"]
+        document, approval_sha = (self.origin_document, self.origin_sha) if historical else (self.document, self.sha)
+        code_sha = document["implementation_source_sha256"]
+        return {"execution_id": document["execution_id"], "arm_id": arm, "approval_sha256": approval_sha,
+                "code_sha256": code_sha,
                 "protocol_sha256": self.arms[arm]["shared_protocol_sha256"],
                 "matching_sha256": self.shared["data"]["sealed_matching_activity_sha256"],
                 "data_sha256": self.shared["data"]["release_manifest_sha256"],
                 "replay_summary_sha256": self.shared["data"]["runtime_replay_summary_sha256"],
-                "evaluator_sha256": evaluator_sha256(self.shared, self.document["implementation_source_sha256"])}
+                "evaluator_sha256": evaluator_sha256(self.shared, code_sha)}
 
     def work(self, arm):
         return Path(self.arms[arm]["output"])
@@ -237,8 +261,8 @@ class FormalIOGuard(TrainOnlyGuard):
 
 def assert_owner(root, authority, *, create):
     path = root / "V2_OWNER.json"
-    value = {"approval_sha256": authority.sha, "execution_id": authority.document["execution_id"],
-             "runtime_source_sha256": authority.document["implementation_source_sha256"]}
+    value = {"approval_sha256": authority.origin_sha, "execution_id": authority.origin_document["execution_id"],
+             "runtime_source_sha256": authority.origin_document["implementation_source_sha256"]}
     if create:
         write_json_exclusive(path, value)
         fsync_directory(root)
@@ -318,7 +342,7 @@ def run_arm(authority, arm, *, resume):
             outcome = run_native_v2(lambda: NativeV2Bridge(
                 native, protocol=protocol, packet_provider=provider, validation=val,
                 last_export=partial(last_v2, bindings=bindings, max_bytes=authority.sizing["weight_bytes"]),
-                resources=resources,
+                resources=resources, evaluator_sha256=authority.active_evaluator_sha256,
                 weight_max_bytes=authority.sizing["weight_bytes"], retirement=guard.retire_receipt),
                 protocol, bindings, root, journal, repository, resume=resume)
             require(outcome["updates"] == 4200 and outcome["validation_jobs"] == 160
@@ -348,6 +372,44 @@ def verify_completed_arm(authority, arm):
         verify_validation(root / "artifacts", receipt, formal=True)
 
 
+def release_repaired_hold(authority):
+    """Reopen one authorized V2 checkpoint while retaining the original HOLD."""
+    from .storage_journal import StorageJournal
+    from .storage_v2 import CheckpointRepository, check_recovery, verify_validation
+
+    anchor = authority.continuation
+    marker = authority.root / "HOLD.json"
+    archived = authority.root / f"HOLD_{anchor['hold_sha256'][:12]}.json"
+    if not marker.exists():
+        require(sha256(archived) == anchor["hold_sha256"], "Original HOLD evidence is missing or differs")
+        return
+    require(not archived.exists() and sha256(marker) == anchor["hold_sha256"], "Active HOLD differs from the authorized repair")
+    stop = read_json(marker)
+    arm = anchor["arm"]
+    require(stop["arm"] == arm and stop["execution_id"] == authority.document["execution_id"]
+            and stop["reason"] == "VAL_WORKERS_NOT_RELEASED_AFTER_COMPLETED_PASSES"
+            and stop["journal_sha256"] == anchor["journal_sha256"], "Original HOLD identity differs")
+    work, bindings, protocol = authority.work(arm), authority.bindings(arm), authority.protocol(arm)
+    journal_path = work / "journal.jsonl"
+    require(sha256(journal_path) == anchor["journal_sha256"], "HOLD journal bytes differ")
+    journal = StorageJournal(journal_path, bindings, protocol["storage"])
+    check_recovery(journal, native=True)
+    require(journal.persisted == stop["J1_committed_update"] == anchor["checkpoint_step"]
+            and journal.executed == stop["J1_executed_update"] == anchor["executed_step"]
+            and journal.pending_step is None and journal.boundary_evaluation_complete
+            and len(journal.val) == stop["validation_commits"]
+            and set(journal.tail_steps) == set(range(journal.persisted + 1, journal.executed + 1))
+            and journal.checkpoints[journal.persisted]["receipt"]["sha256"] == anchor["checkpoint_sha256"],
+            "HOLD checkpoint, completed VAL or replay range differs")
+    repository = CheckpointRepository(work / "checkpoints", bindings, create=False, native_protocol=protocol,
+                                      max_bytes=authority.sizing["checkpoint_bytes"])
+    repository.scan(journal)
+    for receipt in journal.val.values():
+        verify_validation(work / "artifacts", receipt, formal=True)
+    marker.rename(archived)
+    fsync_directory(authority.root)
+
+
 def oom_events():
     path = Path("/sys/fs/cgroup/memory.events")
     return {key: int(n) for key, n in (line.split() for line in path.read_text().splitlines())} if path.is_file() else None
@@ -357,11 +419,14 @@ def supervise(authority, *, resume):
     require(os.name == "posix", "Formal runtime requires Linux")
     root = authority.root
     authority.check_capacity(fresh=not resume)
+    require(authority.continuation is None or resume, "Formal repair must resume the original run")
     if not resume:
         require(not root.exists(), "Formal root already exists")
         root.mkdir()
     with lease(root, create=not resume):
         assert_owner(root, authority, create=not resume)
+        if authority.continuation is not None:
+            release_repaired_hold(authority)
         require(not (root / "HOLD.json").exists() and not (root / "FORMAL_COMPLETE.json").exists(),
                 "Formal V2 run is held or complete")
         for arm in ARMS:

@@ -341,6 +341,7 @@ class StorageExecutor:
             require(len(interval) == BATCHES * INTERVAL, "Diagnostic interval is incomplete")
             artifact = self._artifact(f"diagnostic_{epoch:03d}.json", _summary(interval.values()))
             journal.append("DIAGNOSTIC_COMMIT", step=step, checkpoint_sha256=checkpoint["sha256"], artifact=artifact)
+        evaluator_sha = self.adapter.evaluator_sha256 if self.native else self.bindings["evaluator_sha256"]
         for job in VAL_JOBS:
             if (step, job) in journal.val:
                 continue
@@ -350,7 +351,7 @@ class StorageExecutor:
             require(role_sha == journal.checkpoints[step]["role_state_sha256"][role],
                     "VAL source differs from its saved Checkpoint")
             protected = {"checkpoint_sha256": checkpoint["sha256"], "evaluation_state_sha256": role_sha,
-                         "evaluator_sha256": self.bindings["evaluator_sha256"],
+                         "evaluator_sha256": evaluator_sha,
                          "epoch": epoch, "step": step, "role": role, "mode": mode}
             journal.append("VALIDATION_BEGIN", step=step, job=job, checkpoint_sha256=checkpoint["sha256"])
             self.failpoint("after_validation_begin", step)
@@ -358,7 +359,7 @@ class StorageExecutor:
             require(_training_fingerprints(self.adapter, native=self.native) == snapshot, "Evaluation modified protected training state")
             artifact = self._artifact(f"validation_{epoch:03d}_{job}.json", {"binding": protected, "evaluation": value})
             fields = {"step": step, "job": job, "checkpoint_sha256": checkpoint["sha256"],
-                      "evaluator_sha256": self.bindings["evaluator_sha256"], "artifact": artifact}
+                      "evaluator_sha256": evaluator_sha, "artifact": artifact}
             verify_validation(self.root / "artifacts", fields, formal=self.native)
             journal.append("VALIDATION_COMMIT", **fields)
             self.failpoint("after_validation_commit", step)
