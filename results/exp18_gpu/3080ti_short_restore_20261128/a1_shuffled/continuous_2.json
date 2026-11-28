@@ -1,0 +1,75 @@
+{
+  "clip_coefficient": 0.002793667785604081,
+  "global_update": 2,
+  "gradient_after_clip": {
+    "joint_norm": 9.999999046325684,
+    "main": {
+      "elements": 2868789,
+      "frozen_tensors": 1,
+      "max_abs": 0.26679524779319763,
+      "missing_tensors": 0,
+      "nonfinite_elements": 0,
+      "norm": 9.999999046325684,
+      "present_tensors": 294,
+      "trainable_tensors": 294,
+      "zero_elements": 7721
+    },
+    "main_scope": "native_model_and_unchanged_J1_SupCon_projection",
+    "state_head": {
+      "elements": 0,
+      "frozen_tensors": 0,
+      "max_abs": 0.0,
+      "missing_tensors": 1,
+      "nonfinite_elements": 0,
+      "norm": 0.0,
+      "present_tensors": 0,
+      "trainable_tensors": 1,
+      "zero_elements": 0
+    }
+  },
+  "gradient_before_clip": {
+    "joint_norm": 3579.523681640625,
+    "main": {
+      "elements": 2868789,
+      "frozen_tensors": 1,
+      "max_abs": 95.5,
+      "missing_tensors": 0,
+      "nonfinite_elements": 0,
+      "norm": 3579.523681640625,
+      "present_tensors": 294,
+      "trainable_tensors": 294,
+      "zero_elements": 7721
+    },
+    "main_scope": "native_model_and_unchanged_J1_SupCon_projection",
+    "state_head": {
+      "elements": 0,
+      "frozen_tensors": 0,
+      "max_abs": 0.0,
+      "missing_tensors": 1,
+      "nonfinite_elements": 0,
+      "norm": 0.0,
+      "present_tensors": 0,
+      "trainable_tensors": 1,
+      "zero_elements": 0
+    }
+  },
+  "gradient_norm": 3579.523681640625,
+  "head_active": false,
+  "head_active_updates": 1,
+  "head_after": "c8b6a54cd7b36d12f4b8868bed1fb2b88bed5274f70e9e8750455748d697a3e3",
+  "head_before": "c8b6a54cd7b36d12f4b8868bed1fb2b88bed5274f70e9e8750455748d697a3e3",
+  "input_record_sha256": "eb7a13f40dac9f08fb54c11a116d24eb1fee6490dc4281ae7c9d6704d73383ed",
+  "loss": 528.4193115234375,
+  "lr": [
+    0.00015873015873015873,
+    0.00015873015873015873,
+    0.09857142857142857
+  ],
+  "matching_sha256": "fa177a534e85998d09dceb1712240772781a5dda59ae9df14b658856eeecb157",
+  "scale_after": 1.0,
+  "scale_before": 1.0,
+  "source_step": 2071,
+  "state_loss": 0.0,
+  "supcon_loss": 3.6459336280822754,
+  "yolo_loss": 499.2518310546875
+}

@@ -1,5 +1,7 @@
 # 当前交接：EXP18 3080 Ti 工程审查
 
+**三臂 AMP 短程更新、EMA、Checkpoint 恢复 PASS，等待独立审查。** `AMP_SHORT_RESTORE_PASS_PENDING_REVIEW`。三份 TRAIN 包复核 SHA 后执行 12 次临时更新，三臂各恢复第 2 步并重做末步，完整状态和逐步指标一致。两条 A1 的空配对批保持状态头、EMA 与 AdamW slot 不变。峰值 allocated/reserved 为 6.688/7.074 GiB。15 份临时状态全部回读并封存于服务器独立目录。正式 λ=null，训练、VAL、TEST 为 0，FP32 诊断继续暂停。[结果、预算与等待审查的范围](../results/exp18_gpu/3080ti_short_restore_20261128/README.md)。
+
 **TRAIN-only AMP 共同候选已封存，等待审查。** 四权重 × 六批全完成，24 A / 24 N / 72 VJP。共同区间约 [6.259581923, 13.532887071]，FP32 候选 10.198122024536133，离线独立复算一致。实际最低设备空闲 3.430 GiB，allocator 最小余量 3.807 GiB。参数更新、训练、VAL、TEST 为 0。正式 λ=null，FP32 诊断继续暂停。[结果、逐图证据与账本](../results/exp18_gpu/3080ti_lambda_amp_20261128/README.md)。
 
 **共同 λ CPU 批次准备已封存。** `PREPARED_LAMBDA_TRAIN_PASS`，四份历史原始 A 精确恢复并补齐 N 与匹配，两份原封存包直接复用。六份成品全字节验证通过。组合 manifest SHA-256 为 `1669bb403251e6c9c9b0aae6f37d3a7d5e99a1fb5c75d1d4a0ff91154eb729e4`。本轮无 GPU、模型、标定、更新、训练、VAL 或 TEST，正式 λ=null。停在 CPU 封存等待审查。[结果和证据](../results/exp18_cpu/amp_lambda_prepare_20261128/README.md)。

@@ -1,0 +1,75 @@
+{
+  "clip_coefficient": 0.004966649419563057,
+  "global_update": 3,
+  "gradient_after_clip": {
+    "joint_norm": 10.00000038792802,
+    "main": {
+      "elements": 2868789,
+      "frozen_tensors": 1,
+      "max_abs": 0.23902001976966858,
+      "missing_tensors": 0,
+      "nonfinite_elements": 0,
+      "norm": 9.999998092651367,
+      "present_tensors": 294,
+      "trainable_tensors": 294,
+      "zero_elements": 8498
+    },
+    "main_scope": "native_model_and_unchanged_J1_SupCon_projection",
+    "state_head": {
+      "elements": 64,
+      "frozen_tensors": 0,
+      "max_abs": 0.0021137527655810118,
+      "missing_tensors": 0,
+      "nonfinite_elements": 0,
+      "norm": 0.006775361951440573,
+      "present_tensors": 1,
+      "trainable_tensors": 1,
+      "zero_elements": 0
+    }
+  },
+  "gradient_before_clip": {
+    "joint_norm": 2013.4299054971686,
+    "main": {
+      "elements": 2868789,
+      "frozen_tensors": 1,
+      "max_abs": 48.125,
+      "missing_tensors": 0,
+      "nonfinite_elements": 0,
+      "norm": 2013.429443359375,
+      "present_tensors": 294,
+      "trainable_tensors": 294,
+      "zero_elements": 8498
+    },
+    "main_scope": "native_model_and_unchanged_J1_SupCon_projection",
+    "state_head": {
+      "elements": 64,
+      "frozen_tensors": 0,
+      "max_abs": 0.42558926343917847,
+      "missing_tensors": 0,
+      "nonfinite_elements": 0,
+      "norm": 1.3641715049743652,
+      "present_tensors": 1,
+      "trainable_tensors": 1,
+      "zero_elements": 0
+    }
+  },
+  "gradient_norm": 2013.4298095703125,
+  "head_active": true,
+  "head_active_updates": 2,
+  "head_after": "2b4fe74359d1361037a55ff9cf595847aa5fef9e63135e38d155d3f071321a9a",
+  "head_before": "91163f3fbbf56252247225c19d89f1d06c767f8b7462c6660ae5e8d3a2afda8c",
+  "input_record_sha256": "84023c1927e76cc5e1035f9de9a8344d196d5fefeb99f71a6750c5fb5b4160f7",
+  "loss": 398.1591796875,
+  "lr": [
+    0.00031746031746031746,
+    0.00031746031746031746,
+    0.09714285714285714
+  ],
+  "matching_sha256": "0983711482bf1d9f917d4b398d3c0ace9c10ecd625961c76f10d634fbcd10322",
+  "scale_after": 1.0,
+  "scale_before": 1.0,
+  "source_step": 2079,
+  "state_loss": 0.6788544058799744,
+  "supcon_loss": 3.8485875129699707,
+  "yolo_loss": 360.44744873046875
+}

@@ -1,0 +1,167 @@
+{
+  "approval_sha256": "fa4a65bc5b48648137e401055470c4051a9cfa2f3ff62cbb02c5ce736b2c1434",
+  "arms": {
+    "a1_shuffled": {
+      "checkpoint_bytes": 210120820,
+      "checkpoint_count": 5,
+      "empty_head_freeze": true,
+      "gradient_norms": [
+        3017.529541015625,
+        3579.523681640625,
+        1984.287109375
+      ],
+      "head_updates": 2,
+      "largest_checkpoint_bytes": 46662323,
+      "losses": [
+        451.2526550292969,
+        528.4193115234375,
+        398.35235595703125
+      ],
+      "memory": {
+        "min_allocator_headroom": 4894752768,
+        "min_sampled_free": 4490002432,
+        "peak_allocated": 7180917248,
+        "peak_reserved": 7595884544
+      },
+      "replay_fingerprint": "f8727ddf34daee4d5efee57d201027e4c28cfb27f3186b10742d8361b3a14756",
+      "restore_fingerprint": "4d8e38ee5a287458cab2765716570f2d10d8ab5add8e5174cc9a21b2e3d9c760"
+    },
+    "a1_true": {
+      "checkpoint_bytes": 210120820,
+      "checkpoint_count": 5,
+      "empty_head_freeze": true,
+      "gradient_norms": [
+        3017.29638671875,
+        3575.115478515625,
+        2013.4298095703125
+      ],
+      "head_updates": 2,
+      "largest_checkpoint_bytes": 46662323,
+      "losses": [
+        451.2529296875,
+        528.3220825195312,
+        398.1591796875
+      ],
+      "memory": {
+        "min_allocator_headroom": 4894752768,
+        "min_sampled_free": 4490002432,
+        "peak_allocated": 7180917248,
+        "peak_reserved": 7595884544
+      },
+      "replay_fingerprint": "d8773bdd6fd57e852f32085edb3f55b21f14ddfb4cd2ea5e2cf32b37936a8dc2",
+      "restore_fingerprint": "401a9195bc2988c8649b4954178ba684a15586e6ebe6970db0ce7a78e2d86324"
+    },
+    "j1": {
+      "checkpoint_bytes": 210109642,
+      "checkpoint_count": 5,
+      "empty_head_freeze": true,
+      "gradient_norms": [
+        3017.313232421875,
+        3285.85693359375,
+        1908.5357666015625
+      ],
+      "head_updates": 0,
+      "largest_checkpoint_bytes": 46659832,
+      "losses": [
+        444.35882568359375,
+        528.7922973632812,
+        388.5365295410156
+      ],
+      "memory": {
+        "min_allocator_headroom": 7388266496,
+        "min_sampled_free": 6985613312,
+        "peak_allocated": 4897917440,
+        "peak_reserved": 5102370816
+      },
+      "replay_fingerprint": "f6f32468a2faee765c8669a272554cb41e6421f9501eaad1acb1f3f28e686c0a",
+      "restore_fingerprint": "8a0ec9864e59f7f99fddd0fa6a2963b7f4c336ccf9a1df31f446e49b354c2b8b"
+    }
+  },
+  "candidate_lambda": 10.198122024536133,
+  "checkpoint_payload_bytes": 630351282,
+  "checkpoint_payloads": 15,
+  "code_commit": "6d7addcd2c03d29f876198d4414ffec3b7809e37",
+  "counts": {
+    "A": 12,
+    "COCO_load": 3,
+    "EMA_clone": 3,
+    "EMA_update": 12,
+    "N": 6,
+    "TEST": 0,
+    "VAL": 0,
+    "checkpoint_readback": 15,
+    "checkpoint_restore": 3,
+    "checkpoint_save": 15,
+    "component_autograd": 0,
+    "cuda_init": 1,
+    "joint_backward": 12,
+    "model": 3,
+    "optimizer_update": 12,
+    "prepared_packet_load": 3,
+    "stride_forward": 3,
+    "train": 0
+  },
+  "elapsed_seconds": 71.93437221832573,
+  "evidence": {
+    "G0_R_SHORT_RESTORE_RECEIPT.json": "666ad6c5a5af7501406744f228e04719e1059d422e4dfc080adf310ba154dda5",
+    "PREFLIGHT_RECEIPT.json": "fc72e0acc7c36ec9106c12f4ba5af8443435c2af2119527767228289a00e5066",
+    "PROCESS_EXIT.json": "4e35ba115412b40c76b27fa0fd2f6068052d897e8e074af709b4b0c261a84007",
+    "RUN_CLAIM.json": "95cfb7d0128ce562bbd294f1ee5442104113481398a7b7407c15efa98b3b194d",
+    "a1_shuffled/comparison.json": "01770006c0107c0cd5b665cf4816d6d5eb3e5c79db01d263578b928cfaaf4acf",
+    "a1_shuffled/continuous/update_000000_r0.commit.json": "fd8d07b615e53b0f0ef07c651256c83c17d78fb8ae88f0f230e0723e0a646ab5",
+    "a1_shuffled/continuous/update_000001_r0.commit.json": "3bb9e7f42315819556547618a538c09e0117169a64b1edfa083c8e2f8994bbc9",
+    "a1_shuffled/continuous/update_000002_r0.commit.json": "4d192e023d2595418b3d9ecfc7dff2a6a52f66101a6977f51fe75f24681ff4e6",
+    "a1_shuffled/continuous/update_000003_r0.commit.json": "9b8c299aa94303313ca96d76539616edc68a952324f6220c4e750c48ab82ad15",
+    "a1_shuffled/continuous_1.json": "3e3d6fe6446b8c977e3b0e1b0bacd524bfafc3620df62c66f4b6a4e9c0997efb",
+    "a1_shuffled/continuous_2.json": "f571c77a1ffc174038a9215719cc4290ec46e28b7cf95c0a6b7727995c6b2767",
+    "a1_shuffled/continuous_3.json": "b62fb0927f8b2b7684666597f893deb315aa1c721bf5345c8d5cb210ebddc0c1",
+    "a1_shuffled/replayed/update_000003_r0.commit.json": "daf308d8f0fc3d20183e7d4e8c611567161aa4b50e048eebbfd9a789a1afba67",
+    "a1_shuffled/replayed_3.json": "b62fb0927f8b2b7684666597f893deb315aa1c721bf5345c8d5cb210ebddc0c1",
+    "a1_shuffled/restore.json": "e07056bc8280300c3ee0bd072130c340463731be7ee0ae3d64bb7425f5927209",
+    "a1_true/comparison.json": "89d7e3017c7e62f78befbb1b71c8998cee7e8047f67b82f1afc3203d3fa5a049",
+    "a1_true/continuous/update_000000_r0.commit.json": "4bffc36e7b0e846d49efa7d0392791c7f787068eef7917ff76f566c883a2d887",
+    "a1_true/continuous/update_000001_r0.commit.json": "4ca5fae69e8cb3b9158c3b5ecb7c8c06ac8b1d273f74796a149b863d3576078a",
+    "a1_true/continuous/update_000002_r0.commit.json": "6320a4aeacdaff1a88ded99cca3258d37c9ba4aa98427d873101183246675a8c",
+    "a1_true/continuous/update_000003_r0.commit.json": "c482a64b4d6b6a4ed687c98afa86fb6c8fd801242318a7acd0a3f3da8702e1d8",
+    "a1_true/continuous_1.json": "a0d03cc4465e1cc8d6d74af2c7db1ba84330c115ce2a008dd1c0ddd391ca279c",
+    "a1_true/continuous_2.json": "ab7934562b208295fbcf070ae2dc87f8c22f6a6b9d6b0be7811e9cbce87b9451",
+    "a1_true/continuous_3.json": "ae656bb2b441690bd49d2460b2303c8f27930c313964f205468149f2536dfb59",
+    "a1_true/replayed/update_000003_r0.commit.json": "73a7afc0b9cd6601011e84443295f82b5a8ccd6daaebd9625980901460afe65b",
+    "a1_true/replayed_3.json": "ae656bb2b441690bd49d2460b2303c8f27930c313964f205468149f2536dfb59",
+    "a1_true/restore.json": "8e2d4242af605576c0ed933934bdd301b79c29f68a658ef09add3a54a100db68",
+    "attempts.jsonl": "2a340905fd2b1ea992e1aa65245392fc4d375a8d327393ca34483c4308bd1bd1",
+    "j1/comparison.json": "93b0f6d65c88c930e10cdaa7fbd1578be3274055b494557df16a96774a618091",
+    "j1/continuous/update_000000_r0.commit.json": "70207da62aadfa73a94154adf204b8b0a9a46e124a7c5ab86e885718f7a4b218",
+    "j1/continuous/update_000001_r0.commit.json": "526591b1e985150f4c0db16516916a3474830ad0e80ea316343f0201acd48833",
+    "j1/continuous/update_000002_r0.commit.json": "3d661bbca8a806a5aac2fe9f852858c781bd9f6a64b1bddbe6f19a6ceb83a69c",
+    "j1/continuous/update_000003_r0.commit.json": "dc00a390bc49db1b4b06272f08c5e2f7f47070b5c275cc1f6a4aae63e018eb8d",
+    "j1/continuous_1.json": "fa343824e8706338f70b934adbb074a5583dfaa78123577911b1384640c7c4f4",
+    "j1/continuous_2.json": "390334e8454019098e38eab4fcfab1da3621151c8a58f08a7c6a8ba9cb5a9fa3",
+    "j1/continuous_3.json": "11e63537b7341bd3f52156c9c111420f58c63576ab7e2256da3e6d391f8fd57a",
+    "j1/replayed/update_000003_r0.commit.json": "913194d4a9ffff50f7641568ebc5b84563c08d10a23c13a3cc499f368073d5d5",
+    "j1/replayed_3.json": "11e63537b7341bd3f52156c9c111420f58c63576ab7e2256da3e6d391f8fd57a",
+    "j1/restore.json": "025e82a463523433fd09f165573af8b4494b9b82091e1c3bbd0f2ce2e9e0c929",
+    "memory.jsonl": "fee9d58f428ede2bdeaea7b908a8564de741d90e3b1ead85e979a47cb722f913",
+    "short_restore.log": "debb1ca884793ca4a3b9a7e698db65de7c7704195824d55d347f6309c09f73b6",
+    "short_restore_approval.json": "fa4a65bc5b48648137e401055470c4051a9cfa2f3ff62cbb02c5ce736b2c1434",
+    "short_result.json": "54dd01a0e7f80743cdd5ccef789d284cccc7b004f098b703c146f301af0beaa2"
+  },
+  "formal_training_authorized": false,
+  "lambda_state": null,
+  "memory": {
+    "min_allocator_headroom": 4894752768,
+    "min_sampled_free": 4490002432,
+    "peak_allocated": 7180917248,
+    "peak_reserved": 7595884544
+  },
+  "output": "/root/autodl-tmp/exp18_gpu_engineering_v2/short_restore01",
+  "output_bytes": 630547602,
+  "profile_sha256": "0d582ab0c8c6a05da80bfd07eb25fb4642fecebce854f11392077887c1b05dfd",
+  "same_process_replay_scope": true,
+  "status": "AMP_SHORT_RESTORE_PASS_PENDING_REVIEW",
+  "train_manifest": {
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+    "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+  },
+  "verified_in_stdlib_only_process": true
+}

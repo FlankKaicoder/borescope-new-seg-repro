@@ -1,0 +1,151 @@
+test_exact_replay_reuses_core_and_separates_temporary_checkpoint (tools.exp18.tests.test_amp_short_restore.ShortRestoreTests.test_exact_replay_reuses_core_and_separates_temporary_checkpoint) ... ok
+test_matrix_and_missing_permit (tools.exp18.tests.test_amp_short_restore.ShortRestoreTests.test_matrix_and_missing_permit) ... ok
+test_append_only_capacity_includes_every_epoch_and_checkpoint (tools.exp18.tests.test_recovery.RecoveryTests.test_append_only_capacity_includes_every_epoch_and_checkpoint) ... ok
+test_backend_policy_is_restored_with_full_state (tools.exp18.tests.test_recovery.RecoveryTests.test_backend_policy_is_restored_with_full_state) ... ok
+test_counter_and_binding_tampering_rejected (tools.exp18.tests.test_recovery.RecoveryTests.test_counter_and_binding_tampering_rejected) ... ok
+test_domain_gradient_stats_clip_and_empty_head (tools.exp18.tests.test_recovery.RecoveryTests.test_domain_gradient_stats_clip_and_empty_head) ... ok
+test_ema_requires_fresh_matching_activity (tools.exp18.tests.test_recovery.RecoveryTests.test_ema_requires_fresh_matching_activity) ... ok
+test_empty_active_empty_active_full_recovery (tools.exp18.tests.test_recovery.RecoveryTests.test_empty_active_empty_active_full_recovery) ... ok
+test_groups_and_native_export_filter (tools.exp18.tests.test_recovery.RecoveryTests.test_groups_and_native_export_filter) ... ok
+test_head_ema_freezes_while_native_ema_is_exact (tools.exp18.tests.test_recovery.RecoveryTests.test_head_ema_freezes_while_native_ema_is_exact) ... ok
+test_native_factory_rejected_before_construction (tools.exp18.tests.test_recovery.RecoveryTests.test_native_factory_rejected_before_construction) ... ok
+test_protocol_event_machine_complete_budget_and_callbacks (tools.exp18.tests.test_recovery.RecoveryTests.test_protocol_event_machine_complete_budget_and_callbacks) ... ok
+test_retained_lease_excludes_other_fds_and_processes_and_survives_failure (tools.exp18.tests.test_recovery.RecoveryTests.test_retained_lease_excludes_other_fds_and_processes_and_survives_failure) ... ok
+test_stale_journal_is_rejected_before_attempt_reservation (tools.exp18.tests.test_recovery.RecoveryTests.test_stale_journal_is_rejected_before_attempt_reservation) ... ok
+test_uncommitted_orphan_and_torn_receipt_are_preserved_and_rejected (tools.exp18.tests.test_recovery.RecoveryTests.test_uncommitted_orphan_and_torn_receipt_are_preserved_and_rejected) ... ok
+test_amp_skip_and_validation_mutation_hold (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_amp_skip_and_validation_mutation_hold) ... FAIL
+test_cache_rebuild_equivalence_and_reject_altered_content (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_cache_rebuild_equivalence_and_reject_altered_content) ... ok
+test_corrupt_checkpoint_and_binding_hold_before_resume (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_corrupt_checkpoint_and_binding_hold_before_resume) ... ERROR
+test_fsync_failure_keeps_old_checkpoint_and_orphan (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_fsync_failure_keeps_old_checkpoint_and_orphan) ... ERROR
+test_full_h200_uninterrupted_and_recovered_are_identical (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_full_h200_uninterrupted_and_recovered_are_identical) ... ERROR
+test_interrupted_val_and_nonfinite_do_not_publish_a_false_commit (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_interrupted_val_and_nonfinite_do_not_publish_a_false_commit) ... ERROR
+test_orphan_and_truncated_journal_hold (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_orphan_and_truncated_journal_hold) ... ERROR
+test_profile_and_single_writer (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_profile_and_single_writer) ... ok
+test_repeat_skip_budget_and_chain_rejected (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_repeat_skip_budget_and_chain_rejected) ... ERROR
+test_allocated_peak_and_nvml_both_constrain_margin (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_allocated_peak_and_nvml_both_constrain_margin) ... ok
+test_amp_tempdir_survives_the_write_and_delete_guard (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_amp_tempdir_survives_the_write_and_delete_guard) ... ok
+test_budget_stops_before_extra_use (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_budget_stops_before_extra_use) ... ok
+test_exact_cases_and_call_schedule (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_exact_cases_and_call_schedule) ... ok
+test_formal_v2_not_enabled_by_the_scientific_draft (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_formal_v2_not_enabled_by_the_scientific_draft) ... ok
+test_no_permit_fails_before_frameworks_or_output (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_no_permit_fails_before_frameworks_or_output) ... ok
+test_packet_evidence_and_identity_bound (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_packet_evidence_and_identity_bound) ... ok
+test_stage_and_quota_cannot_be_swapped (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_stage_and_quota_cannot_be_swapped) ... ok
+test_train_only_guard_blocks_heldout_before_open (tools.exp18.tests.test_3080ti_engineering.Gate3080TiTests.test_train_only_guard_blocks_heldout_before_open) ... ok
+test_a0_invariant_and_a1_sensitive_with_fixed_marginals (tools.exp18.tests.test_model.ModelTests.test_a0_invariant_and_a1_sensitive_with_fixed_marginals) ... /root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_model.py:69: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  self.assertAlmostEqual(float(a0_loss(head, a, n, weights)), float(a0_loss(head, a, n.flip(0), weights)), places=14)
+ok
+test_a1_zero_head_first_gradient_is_invariant (tools.exp18.tests.test_model.ModelTests.test_a1_zero_head_first_gradient_is_invariant) ... ok
+test_j1_has_no_state_head_and_no_n_traversal (tools.exp18.tests.test_model.ModelTests.test_j1_has_no_state_head_and_no_n_traversal) ... ok
+test_joint_n_gradient_buffers_empty_and_native_view (tools.exp18.tests.test_model.ModelTests.test_joint_n_gradient_buffers_empty_and_native_view) ... ok
+test_own_roi_pooling_precedes_permutation (tools.exp18.tests.test_model.ModelTests.test_own_roi_pooling_precedes_permutation) ... ok
+test_state_head_rng_bias_and_shared_initialization (tools.exp18.tests.test_model.ModelTests.test_state_head_rng_bias_and_shared_initialization) ... ok
+
+======================================================================
+ERROR: test_corrupt_checkpoint_and_binding_hold_before_resume (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_corrupt_checkpoint_and_binding_hold_before_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 357, in test_corrupt_checkpoint_and_binding_hold_before_resume
+    run(root, failpoint=at("after_checkpoint_commit", 105))
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 197, in run
+    result = run_storage_cpu(make, profile=PROFILE, repository=REPO, output=root,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/storage_v2.py", line 403, in run_storage_cpu
+    require(torch.version.cuda is None and not torch.cuda.is_initialized(), "V2 requires a CPU-only Torch build")
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/common.py", line 12, in require
+    raise ValueError(message)
+ValueError: V2 requires a CPU-only Torch build
+
+======================================================================
+ERROR: test_fsync_failure_keeps_old_checkpoint_and_orphan (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_fsync_failure_keeps_old_checkpoint_and_orphan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 378, in test_fsync_failure_keeps_old_checkpoint_and_orphan
+    run(root)
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 197, in run
+    result = run_storage_cpu(make, profile=PROFILE, repository=REPO, output=root,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/storage_v2.py", line 403, in run_storage_cpu
+    require(torch.version.cuda is None and not torch.cuda.is_initialized(), "V2 requires a CPU-only Torch build")
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/common.py", line 12, in require
+    raise ValueError(message)
+ValueError: V2 requires a CPU-only Torch build
+
+======================================================================
+ERROR: test_full_h200_uninterrupted_and_recovered_are_identical (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_full_h200_uninterrupted_and_recovered_are_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 225, in test_full_h200_uninterrupted_and_recovered_are_identical
+    info, reference = run(control, val_calls=control_val)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 197, in run
+    result = run_storage_cpu(make, profile=PROFILE, repository=REPO, output=root,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/storage_v2.py", line 403, in run_storage_cpu
+    require(torch.version.cuda is None and not torch.cuda.is_initialized(), "V2 requires a CPU-only Torch build")
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/common.py", line 12, in require
+    raise ValueError(message)
+ValueError: V2 requires a CPU-only Torch build
+
+======================================================================
+ERROR: test_interrupted_val_and_nonfinite_do_not_publish_a_false_commit (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_interrupted_val_and_nonfinite_do_not_publish_a_false_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 327, in test_interrupted_val_and_nonfinite_do_not_publish_a_false_commit
+    run(root, failpoint=at("after_validation_begin", 105), val_calls=calls)
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 197, in run
+    result = run_storage_cpu(make, profile=PROFILE, repository=REPO, output=root,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/storage_v2.py", line 403, in run_storage_cpu
+    require(torch.version.cuda is None and not torch.cuda.is_initialized(), "V2 requires a CPU-only Torch build")
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/common.py", line 12, in require
+    raise ValueError(message)
+ValueError: V2 requires a CPU-only Torch build
+
+======================================================================
+ERROR: test_orphan_and_truncated_journal_hold (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_orphan_and_truncated_journal_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 312, in test_orphan_and_truncated_journal_hold
+    run(root, failpoint=at("after_checkpoint_blob", 105))
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 197, in run
+    result = run_storage_cpu(make, profile=PROFILE, repository=REPO, output=root,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/storage_v2.py", line 403, in run_storage_cpu
+    require(torch.version.cuda is None and not torch.cuda.is_initialized(), "V2 requires a CPU-only Torch build")
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/common.py", line 12, in require
+    raise ValueError(message)
+ValueError: V2 requires a CPU-only Torch build
+
+======================================================================
+ERROR: test_repeat_skip_budget_and_chain_rejected (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_repeat_skip_budget_and_chain_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 386, in test_repeat_skip_budget_and_chain_rejected
+    run(root, failpoint=at("after_update", 1))
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 197, in run
+    result = run_storage_cpu(make, profile=PROFILE, repository=REPO, output=root,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/storage_v2.py", line 403, in run_storage_cpu
+    require(torch.version.cuda is None and not torch.cuda.is_initialized(), "V2 requires a CPU-only Torch build")
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/common.py", line 12, in require
+    raise ValueError(message)
+ValueError: V2 requires a CPU-only Torch build
+
+======================================================================
+FAIL: test_amp_skip_and_validation_mutation_hold (tools.exp18.tests.test_storage_v2.StorageV2Tests.test_amp_skip_and_validation_mutation_hold)
+----------------------------------------------------------------------
+ValueError: V2 requires a CPU-only Torch build
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/autodl-tmp/exp18_amp_short_cpu__yy6gg6z/tools/exp18/tests/test_storage_v2.py", line 343, in test_amp_skip_and_validation_mutation_hold
+    with self.assertRaisesRegex((ValueError, AssertionError), "No inf checks|AMP skipped"):
+AssertionError: "No inf checks|AMP skipped" does not match "V2 requires a CPU-only Torch build"
+
+----------------------------------------------------------------------
+Ran 39 tests in 37.781s
+
+FAILED (failures=1, errors=6)
+CPU_ONLY torch=2.8.0+cu128 cuda_initialized=False tests=39

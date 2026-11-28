@@ -1,0 +1,41 @@
+{
+  "base_commit": "341c339d3c484e75fb5bb77331cc05bb349690f4",
+  "bindings": {
+    "amp_feasibility": {
+      "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02_control/RETRY_AUDIT.json",
+      "sha256": "2eb202754326c155d9f2a9eb55b68b204ed8abee518759ed0905abef50f2b3f0"
+    },
+    "amp_smoke_reference": {
+      "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/amp02/smoke.json",
+      "sha256": "bfb4a3725e643cc16951b1ad0c2985ad4a4256d7787cd5f01d8cbb90d7c5a4f7"
+    },
+    "lambda_audit": {
+      "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_amp01_control/CALIBRATION_VERIFICATION.json",
+      "sha256": "f1f51c072993bdb16d5c9c052722522e87b9b72203c8bb3489fe8295e36ba650"
+    },
+    "lambda_result": {
+      "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_amp01/lambda_result.json",
+      "sha256": "cf9c971c87db824c1293d172e44d135d9008f3c3c5bc5f1817e720474b101c39"
+    },
+    "linux_filesystem": {
+      "path": "/root/autodl-tmp/exp18_linux_probe_20261128T101501Z_d0a503b1/LINUX_STORAGE_PROBE.json",
+      "sha256": "697aef497263f81d8da43d471e2562cf9e207b447839b6c5fc0838d3600d7a46"
+    },
+    "prior_g0": {
+      "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/lambda_amp01_control/G0_R_LAMBDA_AMP_RECEIPT.json",
+      "sha256": "978e4a2465f290cbccabd232d48dee6643b7dc58aefbeb3f636fad0fccb9a245"
+    },
+    "train_packets": {
+      "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/prep01/train_packets.json",
+      "sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190"
+    }
+  },
+  "candidate_lambda": 10.198122024536133,
+  "gpu_uuid": "GPU-c1fe2d56-efa7-6311-064b-f0d2474df7fc",
+  "weight": {
+    "bytes": 6182636,
+    "path": "/root/autodl-tmp/borescope-new-seg-repro/weights/yolo11n-seg.pt",
+    "sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152",
+    "state": "fresh"
+  }
+}
