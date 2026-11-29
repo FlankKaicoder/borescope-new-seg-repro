@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS v0.4 候选准备完成，待 ChatGPT 审计（2026-11-29）
+
+独立工作树和分支 `codex/pcss-v04-preparation`。冻结 497 个 TRAIN 配对 Polygon 的 1.3× ROI 几何统计完成。16×16、28×28 均保留 497/497 个中心采样标签，stride 4 占用率诊断均保留 496/497。建议先审计 16×16，未冻结尺寸。真实 RTX 3080 Ti Smoke 通过，N 无梯度且停在 Proto.cv2，BN 的 270 个缓冲逐位一致，两尺寸的 A 梯度到达 Proto.cv2 / Neck / Backbone。按实际 22,437 曝光核算六类全局权重。本阶段优化器、正式训练、VAL、TEST 均 0，下一阶段仍待授权。[完整交接](pcss_v04/PCSS_V04_HANDOFF_20261129.md)
+
 ## EXP18 A1-Shuffled H200 验收通过（2026-11-29）
 
 A1-Shuffled 完成 200 Epoch、4,200 次有效更新与 160 次 VAL，AMP Skip 为 0。E200 MASTER Standard 的 Mask mAP50–95 为 29.22%，Box 为 34.55%。三个实验臂均已完成。 TEST 为 0。[A1-Shuffled 交接](../results/exp18_gpu/formal_h200_seed42_20261128/a1_shuffled_HANDOFF.md)

@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-V04-PREPARATION-20261129 — 配对几何与最小 CUDA Smoke
+
+按授权复用冻结 TRAIN 配对身份统计 497 例几何，检测共同 Valid、其他 GT、截断和 16/28 的标签及 stride 4 支持。16 为建议，28 保留作敏感性对照。新隔离实现验证 A 原生训练前向、N 停止梯度且使用当前 A 的 FP32 biased BN 统计至 Proto.cv2、同参数量 A-only 对照、双掩膜 Dice 及全局权重按实例数归约。真实 CUDA Smoke 通过，只使用合成模型输入和冻结曝光统计。无研究参数冻结或短程实验放行。[证据与交接](pcss_v04/PCSS_V04_HANDOFF_20261129.md)
+
 ## EXP18-FORMAL-H200-COMPLETE — 三臂通过运行验收
 
 依批准次序完成 J1、A1-True 和 A1-Shuffled，每臂 200 Epoch、4,200 次有效更新、160 个 VAL pass。三臂输入和学习率逐步对账，两条 A1 的 N 输入和状态头初值相同。E0/E100/E200 及 Best/Last 保留，TEST 封存。[完整交接](exp18/EXP18_FORMAL_H200_RUN.md)。

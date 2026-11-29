@@ -1,0 +1,11 @@
+{
+  "remote_job_dir": "/root/autodl-tmp/pcss-v04-smoke-20261129.b9uNAIYb",
+  "command": "cd /root/autodl-tmp/pcss-v04-smoke-20261129.b9uNAIYb && sha256sum tools/pcss_v04/core.py tools/pcss_v04/smoke_cuda.py results/pcss_v04/class_weights_20261129/weights.json && env CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_INDEX=1 YOLO_CONFIG_DIR=/root/autodl-tmp/pcss-v04-smoke-20261129.b9uNAIYb/ultralytics-config XDG_CACHE_HOME=/root/autodl-tmp/pcss-v04-smoke-20261129.b9uNAIYb/xdg-cache TORCH_HOME=/root/autodl-tmp/pcss-v04-smoke-20261129.b9uNAIYb/torch-cache MPLCONFIGDIR=/root/autodl-tmp/pcss-v04-smoke-20261129.b9uNAIYb/matplotlib-config HF_HOME=/root/autodl-tmp/pcss-v04-smoke-20261129.b9uNAIYb/huggingface-cache YOLO_AUTOINSTALL=false /root/autodl-tmp/borescope-new-seg-repro/.venv/bin/python -B -m tools.pcss_v04.smoke_cuda --weights-json results/pcss_v04/class_weights_20261129/weights.json --output-json receipt.json",
+  "returncode": 0,
+  "input_sha256": {
+    "tools/pcss_v04/core.py": "310a1811c85ba55f02098fdb3a6c6f285966792631a926233eb27335e85c1f0e",
+    "tools/pcss_v04/smoke_cuda.py": "6150f0a9afa566a51f3706b66473310225ec0fb991cad1151f12d3a01370bfe0",
+    "results/pcss_v04/class_weights_20261129/weights.json": "81a90fb5e468cd426c2976c97bba0eef7c89e3c495a8325674fda2af9cc17abe"
+  },
+  "local_branch_base": "77dda61f4cc0fba3cf237e28043532ad4315d3e6"
+}

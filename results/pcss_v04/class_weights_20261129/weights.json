@@ -1,0 +1,86 @@
+{
+  "schema": "pcss_v04_train_exposure_weights_v1",
+  "status": "candidate_preparation",
+  "basis": "observed common S anchor exposures in one EXP18 arm; do not sum both arms",
+  "formula": "p_c = count_c / sum(count); w_c = (1/sqrt(p_c)) / sum(p_i/sqrt(p_i))",
+  "reduction": "mean(w_c * instance_loss) over valid paired instances, count denominator",
+  "decoder_classes": [
+    "Background",
+    "Burn",
+    "Crack",
+    "Dent",
+    "Material missing",
+    "Tears",
+    "corrosion"
+  ],
+  "exp18_class_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "weights_by_decoder_index": [
+    0.0,
+    1.5175723259862,
+    1.1488666080155696,
+    0.8538727123483938,
+    0.9084309858386862,
+    1.3467118435737626,
+    0.8448789769613284
+  ],
+  "background_weight_slot": "placeholder; weight selected by target instance foreground class only",
+  "weights_by_class": {
+    "Burn": 1.5175723259862,
+    "Crack": 1.1488666080155696,
+    "Dent": 0.8538727123483938,
+    "Material missing": 0.9084309858386862,
+    "Tears": 1.3467118435737626,
+    "corrosion": 0.8448789769613284
+  },
+  "pair_exposures_by_class": {
+    "Dent": 5373,
+    "Material missing": 4747,
+    "corrosion": 5488,
+    "Crack": 2968,
+    "Burn": 1701,
+    "Tears": 2160
+  },
+  "unique_paired_polygons_by_class": {
+    "Dent": 91,
+    "Material missing": 77,
+    "corrosion": 195,
+    "Crack": 49,
+    "Burn": 46,
+    "Tears": 39
+  },
+  "p_by_class": {
+    "Burn": 0.07581227436823104,
+    "Crack": 0.13228149930917682,
+    "Dent": 0.2394705174488568,
+    "Material missing": 0.2115701742657218,
+    "Tears": 0.09626955475330927,
+    "corrosion": 0.24459597985470427
+  },
+  "total_unique_paired_polygons": 497,
+  "total_paired_exposures": 22437,
+  "expected_weight": 0.9999999999999999,
+  "formal_train_summary_crosscheck": {
+    "source_file": "training_class_exposure.csv",
+    "sha256": "01a94929ce5aec244e7bed437a1e16d9f948151cce2248e6dd434d0396a457aa",
+    "arms_crosschecked": [
+      "a1_true",
+      "a1_shuffled"
+    ],
+    "epochs_per_arm": 200,
+    "same_exposure_totals_in_both_arms": true
+  },
+  "inputs": {
+    "results/exp18_cpu/storage_v2/coverage/partner_diversity_by_anchor.csv": "fe8abca2add95db5280dec677c23f9dda0fa267f4ebbf1b3a62479bff1e72d66",
+    "results/exp18_cpu/storage_v2/coverage/coverage_receipt.json": "5875470c69120e09cdbfc01ce0d68bfc0fed07d8ef919bcd989c4a24ec6928ab",
+    "results/exp18_cpu/full_replay_20261128/coverage/population_by_class.csv": "c6b7986cca3b9d796a9f25fc9706e79f2f089e74dc0f4ffa9439f0bfb7c2821d"
+  },
+  "VAL_accesses": 0,
+  "TEST_accesses": 0
+}

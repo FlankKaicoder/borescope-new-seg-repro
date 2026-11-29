@@ -1,0 +1,307 @@
+{
+  "schema": "PCSS_V04_MINIMAL_CUDA_SMOKE_V1",
+  "status": "PASS",
+  "seed": 4029,
+  "provenance": {
+    "smoke_cuda.py": "6150f0a9afa566a51f3706b66473310225ec0fb991cad1151f12d3a01370bfe0",
+    "core.py": "310a1811c85ba55f02098fdb3a6c6f285966792631a926233eb27335e85c1f0e",
+    "weights_json": {
+      "sha256": "81a90fb5e468cd426c2976c97bba0eef7c89e3c495a8325674fda2af9cc17abe",
+      "decoder_classes": [
+        "Background",
+        "Burn",
+        "Crack",
+        "Dent",
+        "Material missing",
+        "Tears",
+        "corrosion"
+      ],
+      "weights_by_decoder_index": [
+        0.0,
+        1.5175723259862,
+        1.1488666080155696,
+        0.8538727123483938,
+        0.9084309858386862,
+        1.3467118435737626,
+        0.8448789769613284
+      ],
+      "total_train_pair_exposures": 22437,
+      "expected_weight": 0.9999999999999999
+    },
+    "ultralytics_path": "/root/autodl-tmp/borescope-new-seg-repro/.venv/lib/python3.12/site-packages/ultralytics/__init__.py"
+  },
+  "environment": {
+    "gpu_name": "NVIDIA GeForce RTX 3080 Ti",
+    "gpu_total_memory_bytes": 12491292672,
+    "gpu_compute_capability": [
+      8,
+      6
+    ],
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "torch_cuda": "12.8",
+    "ultralytics": "8.4.117",
+    "nvidia_smi_before": [
+      "0, NVIDIA GeForce RTX 3080 Ti, 12288, 4, 11909, 0, 595.71.05"
+    ],
+    "nvidia_smi_after": [
+      "0, NVIDIA GeForce RTX 3080 Ti, 12288, 718, 11196, 15, 595.71.05"
+    ],
+    "shape_only_random_model": true
+  },
+  "execution_counts": {
+    "actual_A_forward": 1,
+    "actual_N_forward": 1,
+    "pcss_model_backwards": 2,
+    "optimizer_steps": 0,
+    "training_epochs": 0,
+    "VAL": 0,
+    "TEST": 0,
+    "checkpoint_loads": 0,
+    "dataset_image_reads": 0,
+    "historical_validation_repeats": 0
+  },
+  "weight_definition": "one per-instance exposure weight applied to CE and Dice; mean over active non-all-ignore pairs",
+  "loss_checks": {
+    "weighted_ce": 2.9219110012054443,
+    "weighted_dice": 0.6344821453094482,
+    "reference_weighted_ce": 2.9219107627868652,
+    "reference_weighted_dice": 0.6344821453094482,
+    "valid_count": 2,
+    "valid_weight_sum": 2.3624513149261475,
+    "background_only_ce": 2.1546967029571533,
+    "background_only_dice": 0.0,
+    "all_ignore_loss": 0.0,
+    "empty_roi_loss": 0.0,
+    "empty_pair_batch_loss": 0.0,
+    "ignored_logits_invariant_both_terms": true,
+    "ignored_and_inactive_gradients_zero": true
+  },
+  "loss_checks_ms": 330.89795149862766,
+  "model_smoke": {
+    "synthetic_A_shape": [
+      2,
+      3,
+      640,
+      640
+    ],
+    "synthetic_N_shape": [
+      2,
+      3,
+      640,
+      640
+    ],
+    "proto_cv2_shape": [
+      2,
+      64,
+      160,
+      160
+    ],
+    "feature_dtype": "torch.float16",
+    "p3_index": 16,
+    "bn_buffers_count": 270,
+    "bn_module_counters_count": 90,
+    "replayed_bn_count": 50,
+    "A_updates_every_bn_counter_by_one": true,
+    "N_bn_running_stats_and_counters_bitwise_unchanged": true,
+    "N_cv2_matches_independent_FP32_biased_A_bn_reference": true,
+    "A_N_reuse_identical_parameter_storage": true,
+    "A_N_route": {
+      "A": [
+        {
+          "module": "p3",
+          "grad_enabled": true,
+          "output_requires_grad": true
+        },
+        {
+          "module": "proto.cv1",
+          "grad_enabled": true,
+          "output_requires_grad": true
+        },
+        {
+          "module": "proto.upsample",
+          "grad_enabled": true,
+          "output_requires_grad": true
+        },
+        {
+          "module": "proto.cv2",
+          "grad_enabled": true,
+          "output_requires_grad": true
+        },
+        {
+          "module": "proto.cv3",
+          "grad_enabled": true,
+          "output_requires_grad": true
+        },
+        {
+          "module": "segment",
+          "grad_enabled": true,
+          "output_requires_grad": null
+        }
+      ],
+      "N": [
+        {
+          "module": "p3",
+          "grad_enabled": false,
+          "output_requires_grad": false
+        },
+        {
+          "module": "proto.cv1",
+          "grad_enabled": false,
+          "output_requires_grad": false
+        },
+        {
+          "module": "proto.upsample",
+          "grad_enabled": false,
+          "output_requires_grad": false
+        },
+        {
+          "module": "proto.cv2",
+          "grad_enabled": false,
+          "output_requires_grad": false
+        }
+      ]
+    },
+    "pcss_decoder_parameters": 18695,
+    "a_only_decoder_parameters": 18695,
+    "A_only_starts_with_equal_decoder_values": true,
+    "timing_ms": {
+      "model_build_and_device_ms": 87.8335926681757,
+      "full_A_training_forward_ms": 3004.16686758399,
+      "prefix_N_no_grad_forward_ms": 45.462148264050484
+    },
+    "graph_before_decoder_memory": {
+      "allocated_bytes": 248907776,
+      "reserved_bytes": 352321536,
+      "peak_allocated_bytes": 323068416,
+      "peak_reserved_bytes": 352321536
+    },
+    "roi_size_trials": [
+      {
+        "roi_size": 16,
+        "pcss_amp_logits_dtype": "torch.float16",
+        "logits_shape": [
+          6,
+          7,
+          16,
+          16
+        ],
+        "valid_instances": 6,
+        "pcss_loss": 3.0061607360839844,
+        "pcss_ce": 2.0809648036956787,
+        "pcss_dice": 0.9251959323883057,
+        "a_only_loss": 3.0502071380615234,
+        "pcss_decoder_ms": 17.56223291158676,
+        "loss_ms": 1.906663179397583,
+        "a_only_decoder_ms": 0.5121678113937378,
+        "pcss_backward_ms": 1651.0586366057396,
+        "decoder_input_paths_match_roi_align_reference": true,
+        "gradients": {
+          "A_Input": {
+            "gradient_tensors": 1,
+            "l2_norm": 0.16787451531231098,
+            "max_abs": 0.00814056396484375
+          },
+          "A_Proto_cv2_feature": {
+            "gradient_tensors": 1,
+            "l2_norm": 0.003499201976277679,
+            "max_abs": 4.786252975463867e-05
+          },
+          "Shared_Proto_cv2": {
+            "gradient_tensors": 3,
+            "l2_norm": 0.18480825289391406,
+            "max_abs": 0.023903608322143555
+          },
+          "Shared_Neck": {
+            "gradient_tensors": 24,
+            "l2_norm": 0.2328477886280514,
+            "max_abs": 0.007099151611328125
+          },
+          "Shared_Backbone": {
+            "gradient_tensors": 120,
+            "l2_norm": 2.719870614653342,
+            "max_abs": 0.06414794921875
+          },
+          "PCSS_Decoder": {
+            "gradient_tensors": 4,
+            "l2_norm": 1.593888485326754,
+            "max_abs": 0.70654296875
+          },
+          "N_input_gradient_is_none": true
+        },
+        "memory": {
+          "allocated_bytes": 282083328,
+          "reserved_bytes": 400556032,
+          "peak_allocated_bytes": 323068416,
+          "peak_reserved_bytes": 400556032
+        }
+      },
+      {
+        "roi_size": 28,
+        "pcss_amp_logits_dtype": "torch.float16",
+        "logits_shape": [
+          6,
+          7,
+          28,
+          28
+        ],
+        "valid_instances": 6,
+        "pcss_loss": 3.0138707160949707,
+        "pcss_ce": 2.084057092666626,
+        "pcss_dice": 0.9298136830329895,
+        "a_only_loss": 3.057865619659424,
+        "pcss_decoder_ms": 6.053881719708443,
+        "loss_ms": 1.216243952512741,
+        "a_only_decoder_ms": 0.44845230877399445,
+        "pcss_backward_ms": 452.1168079227209,
+        "decoder_input_paths_match_roi_align_reference": true,
+        "gradients": {
+          "A_Input": {
+            "gradient_tensors": 1,
+            "l2_norm": 0.18207143461019368,
+            "max_abs": 0.0086669921875
+          },
+          "A_Proto_cv2_feature": {
+            "gradient_tensors": 1,
+            "l2_norm": 0.003284027147514238,
+            "max_abs": 4.178285598754883e-05
+          },
+          "Shared_Proto_cv2": {
+            "gradient_tensors": 3,
+            "l2_norm": 0.1914562752039993,
+            "max_abs": 0.025400638580322266
+          },
+          "Shared_Neck": {
+            "gradient_tensors": 24,
+            "l2_norm": 0.22692767045695025,
+            "max_abs": 0.00684356689453125
+          },
+          "Shared_Backbone": {
+            "gradient_tensors": 120,
+            "l2_norm": 2.9260981464564684,
+            "max_abs": 0.07354736328125
+          },
+          "PCSS_Decoder": {
+            "gradient_tensors": 4,
+            "l2_norm": 1.6461923808255876,
+            "max_abs": 0.720703125
+          },
+          "N_input_gradient_is_none": true
+        },
+        "memory": {
+          "allocated_bytes": 88502784,
+          "reserved_bytes": 400556032,
+          "peak_allocated_bytes": 323068416,
+          "peak_reserved_bytes": 400556032
+        }
+      }
+    ],
+    "final_memory": {
+      "allocated_bytes": 88502784,
+      "reserved_bytes": 400556032,
+      "peak_allocated_bytes": 323068416,
+      "peak_reserved_bytes": 400556032
+    }
+  },
+  "elapsed_seconds_excluding_import": 6.26272514089942
+}
