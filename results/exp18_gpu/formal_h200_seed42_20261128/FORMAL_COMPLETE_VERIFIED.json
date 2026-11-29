@@ -1,0 +1,306 @@
+{
+  "cgroup_memory_events": {
+    "high": "0",
+    "low": "0",
+    "max": "0",
+    "oom": "0",
+    "oom_kill": "0"
+  },
+  "checkpoint_paths": "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_h200_seed42",
+  "completed_arms": {
+    "a1_shuffled": {
+      "AMP_skip": 0,
+      "E200_master_standard": {
+        "artifact": {
+          "bytes": 9810,
+          "file": "validation_200_MASTER_STANDARD.json",
+          "sha256": "2755f4b3dc389988a612033c384438749360202dc67aa78717fcb0cbde7d6c72"
+        },
+        "box_map": 0.34550703442900565,
+        "box_precision": 0.7160129895983011,
+        "box_recall": 0.5486913761740796,
+        "fixed_counts": {
+          "box_fn": 176,
+          "box_fp": 65,
+          "box_tp": 120,
+          "detections": 185,
+          "gt": 296,
+          "mask_fn": 185,
+          "mask_fp": 74,
+          "mask_tp": 111
+        },
+        "mask_map": 0.2921815182389782,
+        "mask_precision": 0.6702272584997474,
+        "mask_recall": 0.5090922171912945,
+        "mask_size_recall": {
+          "large": {
+            "gt": 55,
+            "mask_fn": 44,
+            "mask_recall": 0.2,
+            "mask_tp": 11
+          },
+          "medium": {
+            "gt": 62,
+            "mask_fn": 35,
+            "mask_recall": 0.43548387096774194,
+            "mask_tp": 27
+          },
+          "small": {
+            "gt": 76,
+            "mask_fn": 35,
+            "mask_recall": 0.5394736842105263,
+            "mask_tp": 41
+          },
+          "tiny": {
+            "gt": 103,
+            "mask_fn": 71,
+            "mask_recall": 0.3106796116504854,
+            "mask_tp": 32
+          }
+        }
+      },
+      "gpu": {
+        "count": 920,
+        "first": "2026-11-29T01:16:17.442888+00:00",
+        "interval_seconds": 20,
+        "kind": "NVML_device_sampled",
+        "last": "2026-11-29T06:23:40.729087+00:00",
+        "sample_errors": 0,
+        "sampled_max_device_used_mib": 9674,
+        "sampled_min_device_free_mib": 2240
+      },
+      "handoff_sha256": "bfc3c272f7c769bd3023cb19761a79aeee75e3594a7b8a3fdf7c3aa3348bfe4c",
+      "permanent_checkpoints": [
+        0,
+        2100,
+        4200
+      ],
+      "report_sha256": "cc0ac37441c59d1df18b04adf909e7ca2c80b45a8873ec7cada58b30cc2851b1",
+      "summary_count": 160,
+      "train_identity": {
+        "a1_true": {
+          "fields": [
+            "images_sha256",
+            "A_sha256",
+            "augmentation_sha256",
+            "matching_sha256",
+            "lr",
+            "N_sha256"
+          ],
+          "matched_updates": 4200
+        },
+        "j1": {
+          "fields": [
+            "images_sha256",
+            "A_sha256",
+            "augmentation_sha256",
+            "matching_sha256",
+            "lr"
+          ],
+          "matched_updates": 4200
+        }
+      }
+    },
+    "a1_true": {
+      "AMP_skip": 0,
+      "E200_master_standard": {
+        "artifact": {
+          "bytes": 9820,
+          "file": "validation_200_MASTER_STANDARD.json",
+          "sha256": "45bb5a4da85aeb03a850ac51e5d2f2b939f14774ef6deb774d3d756b085283f8"
+        },
+        "box_map": 0.330627417570211,
+        "box_precision": 0.761039187465343,
+        "box_recall": 0.5151854270097652,
+        "fixed_counts": {
+          "box_fn": 176,
+          "box_fp": 90,
+          "box_tp": 120,
+          "detections": 210,
+          "gt": 296,
+          "mask_fn": 179,
+          "mask_fp": 93,
+          "mask_tp": 117
+        },
+        "mask_map": 0.29276594911238857,
+        "mask_precision": 0.7486024238235932,
+        "mask_recall": 0.5048677343526206,
+        "mask_size_recall": {
+          "large": {
+            "gt": 55,
+            "mask_fn": 44,
+            "mask_recall": 0.2,
+            "mask_tp": 11
+          },
+          "medium": {
+            "gt": 62,
+            "mask_fn": 33,
+            "mask_recall": 0.46774193548387094,
+            "mask_tp": 29
+          },
+          "small": {
+            "gt": 76,
+            "mask_fn": 34,
+            "mask_recall": 0.5526315789473685,
+            "mask_tp": 42
+          },
+          "tiny": {
+            "gt": 103,
+            "mask_fn": 68,
+            "mask_recall": 0.33980582524271846,
+            "mask_tp": 35
+          }
+        }
+      },
+      "gpu": {
+        "count": 923,
+        "first": "2026-11-28T20:07:29.435003+00:00",
+        "interval_seconds": 20,
+        "kind": "NVML_device_sampled",
+        "last": "2026-11-29T01:15:57.351991+00:00",
+        "sample_errors": 0,
+        "sampled_max_device_used_mib": 9670,
+        "sampled_min_device_free_mib": 2244
+      },
+      "handoff_sha256": "49b98f676cbe9f26cfd0fd59e971767bd82343cc1b178672b385b919093771b4",
+      "permanent_checkpoints": [
+        0,
+        2100,
+        4200
+      ],
+      "report_sha256": "697fa113a352871bfafbd9afe6d3cc2ea46f2da0908c563a24e3c167d30b2e8c",
+      "summary_count": 160,
+      "train_identity": {
+        "j1": {
+          "fields": [
+            "images_sha256",
+            "A_sha256",
+            "augmentation_sha256",
+            "matching_sha256",
+            "lr"
+          ],
+          "matched_updates": 4200
+        }
+      }
+    },
+    "j1": {
+      "AMP_skip": 0,
+      "E200_master_standard": {
+        "artifact": {
+          "bytes": 9836,
+          "file": "validation_200_MASTER_STANDARD.json",
+          "sha256": "0f0aba74edc96fbfca04a516376fab89fc92ed9e1348ef22931d6b946323b1c0"
+        },
+        "box_map": 0.350896817962524,
+        "box_precision": 0.696707118102504,
+        "box_recall": 0.5435393547885415,
+        "fixed_counts": {
+          "box_fn": 166,
+          "box_fp": 102,
+          "box_tp": 130,
+          "detections": 232,
+          "gt": 296,
+          "mask_fn": 174,
+          "mask_fp": 110,
+          "mask_tp": 122
+        },
+        "mask_map": 0.2894236751911319,
+        "mask_precision": 0.708026749718995,
+        "mask_recall": 0.5056647751477397,
+        "mask_size_recall": {
+          "large": {
+            "gt": 55,
+            "mask_fn": 39,
+            "mask_recall": 0.2909090909090909,
+            "mask_tp": 16
+          },
+          "medium": {
+            "gt": 62,
+            "mask_fn": 29,
+            "mask_recall": 0.532258064516129,
+            "mask_tp": 33
+          },
+          "small": {
+            "gt": 76,
+            "mask_fn": 37,
+            "mask_recall": 0.5131578947368421,
+            "mask_tp": 39
+          },
+          "tiny": {
+            "gt": 103,
+            "mask_fn": 69,
+            "mask_recall": 0.3300970873786408,
+            "mask_tp": 34
+          }
+        }
+      },
+      "gpu": {
+        "count": 665,
+        "first": "2026-11-28T16:24:58.393244+00:00",
+        "interval_seconds": 20,
+        "kind": "NVML_device_sampled",
+        "last": "2026-11-28T20:07:09.404324+00:00",
+        "sample_errors": 0,
+        "sampled_max_device_used_mib": 7114,
+        "sampled_min_device_free_mib": 4800
+      },
+      "handoff_sha256": "daefbf42c65ef5bdfaf2b2c3388a6e336decb5dc0958fab589d5e12b8d741edb",
+      "permanent_checkpoints": [
+        0,
+        2100,
+        4200
+      ],
+      "report_sha256": "db99066452c5c0c34d721b356a5fcb5aa6eb16a4fa81f6f1568737622e067a7f",
+      "summary_count": 160,
+      "train_identity": {}
+    }
+  },
+  "effective_workspace_free_bytes": 29817573376,
+  "formal_complete": {
+    "TEST": 0,
+    "VAL": 480,
+    "arms": [
+      "j1",
+      "a1_true",
+      "a1_shuffled"
+    ],
+    "reports": {
+      "a1_shuffled": "a1_shuffled/DONE.json",
+      "a1_true": "a1_true/DONE.json",
+      "j1": "j1/DONE.json"
+    },
+    "updates": 12600
+  },
+  "gpu_samples_path": "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_h200_seed42_control/val_worker_resume_20261129/arm_monitor_20261129/gpu_samples.jsonl",
+  "gpu_samples_sha256": "b9f260f440611553cfa1826ec6e22a43c6362dba63e5e8e2b7cd04439b50b74c",
+  "launcher_exit": {
+    "returncode": 0,
+    "utc": "2026-11-29T06:24:00.596927+00:00",
+    "wrapper_pid": 50188
+  },
+  "reporter_exit": {
+    "hold": false,
+    "reported": [
+      "a1_shuffled",
+      "a1_true",
+      "j1"
+    ],
+    "utc": "2026-11-29T06:24:21.149728+00:00"
+  },
+  "status": "EXP18_FORMAL_TRAINING_COMPLETE_VERIFIED",
+  "terminal_gpu_sample": {
+    "arm": null,
+    "arm_pid": null,
+    "complete": true,
+    "gpu": {
+      "device": 0,
+      "free_mib": 11912,
+      "total_mib": 12288,
+      "used_mib": 1,
+      "util_pct": 0
+    },
+    "hold": false,
+    "process_exit": true,
+    "utc": "2026-11-29T06:24:00.823179+00:00"
+  }
+}

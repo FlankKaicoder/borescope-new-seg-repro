@@ -1,5 +1,9 @@
 # Project state
 
+## EXP18 A1-Shuffled H200 验收通过（2026-11-29）
+
+A1-Shuffled 完成 200 Epoch、4,200 次有效更新与 160 次 VAL，AMP Skip 为 0。E200 MASTER Standard 的 Mask mAP50–95 为 29.22%，Box 为 34.55%。三个实验臂均已完成。 TEST 为 0。[A1-Shuffled 交接](../results/exp18_gpu/formal_h200_seed42_20261128/a1_shuffled_HANDOFF.md)
+
 ## EXP18 A1-True H200 验收通过（2026-11-29）
 
 A1-True 完成 200 Epoch、4,200 次有效更新与 160 次 VAL，AMP Skip 为 0。E200 MASTER Standard 的 Mask mAP50–95 为 29.28%，Box 为 33.06%。A1-Shuffled 已从独立 E0 启动，两个 A1 的状态头初值和 λ 均一致。 TEST 为 0。[A1-True 交接](../results/exp18_gpu/formal_h200_seed42_20261128/a1_true_HANDOFF.md)

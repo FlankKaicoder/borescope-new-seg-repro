@@ -1,5 +1,9 @@
 # Decision log
 
+## EXP18-FORMAL-H200-COMPLETE — 三臂通过运行验收
+
+依批准次序完成 J1、A1-True 和 A1-Shuffled，每臂 200 Epoch、4,200 次有效更新、160 个 VAL pass。三臂输入和学习率逐步对账，两条 A1 的 N 输入和状态头初值相同。E0/E100/E200 及 Best/Last 保留，TEST 封存。[完整交接](exp18/EXP18_FORMAL_H200_RUN.md)。
+
 ## EXP18-VAL-WORKER-RECOVERY — 修复后从原 E10 续训
 
 原 E5/E10 评价结果保留。按用户授权修复 VAL worker 清理，37 项 CPU 回归通过。从第 210 步完成 30/30 SHA 一致重放再继续正式三臂。E15 按原计划评价，四个 pass 结束后无残留 worker。[恢复与验收](exp18/EXP18_FORMAL_H200_RUN.md)。

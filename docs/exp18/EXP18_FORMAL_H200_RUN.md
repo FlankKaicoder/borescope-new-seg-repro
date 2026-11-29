@@ -1,5 +1,21 @@
 # EXP18 H200 正式训练运行交接
 
+## 2026-11-29 三臂训练完成
+
+2026-11-29 14:24:00（Asia/Shanghai），串行监督器退出码 0。三臂均验收 200 Epoch，共 12,600 次逻辑有效更新、480 个 VAL pass、9 份永久 Checkpoint。三臂 AMP Skip 均为 0，TEST 访问为 0。Best/Last 文件及引用 SHA、BN、E0 独立初始化和完整 Journal 已核验。
+
+E200 MASTER Standard 结果与对应实验臂的 20 秒 NVML 设备显存采样如下。显存采样覆盖两个 A1 的整臂运行，J1 的采样约从 E20 开始。
+
+| 实验臂 | Box mAP50–95 | Mask mAP50–95 | Box Recall | Mask Recall | 设备显存最高采样值 |
+|---|---:|---:|---:|---:|---:|
+| J1 | 35.09% | 28.94% | 54.35% | 50.57% | 7,114 MiB |
+| A1-True | 33.06% | 29.28% | 51.52% | 50.49% | 9,670 MiB |
+| A1-Shuffled | 34.55% | 29.22% | 54.87% | 50.91% | 9,674 MiB |
+
+两个 A1 的状态头初值与 λ 相同。三臂在 4,200 步的 A 输入、增强、匹配账本和学习率对账一致，两个 A1 的 N 输入也在 4,200 步逐步一致。所有 VAL 仅留存指标汇总。三臂滚动 Checkpoint 已按 V2 退役，E0/E100/E200 和 Best/Last 保留。HOLD 历史及 E5/E10 原结果仍保存在恢复控制目录，项目盘最终有效可用 27.77 GiB。
+
+[J1](../../results/exp18_gpu/formal_h200_seed42_20261128/j1_HANDOFF.md) · [A1-True](../../results/exp18_gpu/formal_h200_seed42_20261128/a1_true_HANDOFF.md) · [A1-Shuffled](../../results/exp18_gpu/formal_h200_seed42_20261128/a1_shuffled_HANDOFF.md) · [总验收回执](../../results/exp18_gpu/formal_h200_seed42_20261128/FORMAL_COMPLETE_VERIFIED.json)
+
 ## 2026-11-29 VAL worker 修复与 E10 续训
 
 J1 在第 240 步暂停。E5/E10 的八个正式 VAL 已提交，16 个 VAL 数据加载 worker 留在训练进程下。修复版 41e09fe 在评价结束或异常时调用原生 loader.close()，保留原有两个 worker 和评价配置。服务器 37 项 CPU 回归通过，连续八次合成评价和一次模拟异常的 18 个 worker 均正常退出。
