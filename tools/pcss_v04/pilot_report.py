@@ -185,8 +185,8 @@ def validate_val(document, checkpoint, epoch, job, arm_binding):
             and document["evaluation_sha256"] == digest(metrics), f"VAL saved state or evaluation digest differs: E{epoch}/{job}")
     config = metrics["configuration"]
     require(config["split"].lower() == "val" and config["conf"] == {"STANDARD": .001, "FIXED": .25}[mode]
-            and config["iou"] == .70 and config["half"] is False and config["fixed_conf"] == .25
-            and config["precision"] == "FP32" and config["matching_iou"] == .50,
+            and config["iou"] == .70 and config["fixed_conf"] == .25 and config["matching_iou"] == .50
+            and config["precision"] == "FP32" and config["quantize"] is None and config.get("half", False) is False,
             f"Frozen VAL evaluator configuration differs: E{epoch}/{job}")
     require(metrics["images"] == 154 and metrics["instances"] == 296, f"Frozen VAL population differs: E{epoch}/{job}")
     require(all(nonnegative(metrics[key]) and metrics[key] <= 1 for key in (*AP, *PR)), f"Invalid VAL metric: E{epoch}/{job}")
