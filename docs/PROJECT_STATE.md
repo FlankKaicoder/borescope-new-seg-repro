@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS v0.4 TRAIN 管线集成通过，Pilot HOLD（2026-11-30）
+
+在独立分支 `codex/pcss-v04-preparation` 将 16×16 ROIAlign、1.3 倍 ROI 和同源 N 接入原生 J1。真实 Batch32 的三份正配对共 45/45 ROI 有前景，在 Fresh/E5/E50 通过 9 个 CUDA FP16 用例。N 复用 50 份 FP32 biased A 统计，270 个 BN 缓冲逐位一致。真实空批推进 J1，四个 Decoder 参数及其 AdamW 状态逐位相同。峰值 allocated/reserved 为 5,749.51/6,410 MiB。共同 Lambda 历史参考区间为空，折中测点 56.2490 待审，正式值为 `null`。本轮训练 Epoch、VAL、TEST 为 0。Pilot-A 与 Pilot-AN 保持 HOLD。[集成交接](pcss_v04/PCSS_V04_INTEGRATION_HANDOFF_20261130.md)
+
 ## PCSS v0.4 候选准备完成，待 ChatGPT 审计（2026-11-29）
 
 独立工作树和分支 `codex/pcss-v04-preparation`。冻结 497 个 TRAIN 配对 Polygon 的 1.3× ROI 几何统计完成。16×16、28×28 均保留 497/497 个中心采样标签，stride 4 占用率诊断均保留 496/497。建议先审计 16×16，未冻结尺寸。真实 RTX 3080 Ti Smoke 通过，N 无梯度且停在 Proto.cv2，BN 的 270 个缓冲逐位一致，两尺寸的 A 梯度到达 Proto.cv2 / Neck / Backbone。按实际 22,437 曝光核算六类全局权重。本阶段优化器、正式训练、VAL、TEST 均 0，下一阶段仍待授权。[完整交接](pcss_v04/PCSS_V04_HANDOFF_20261129.md)

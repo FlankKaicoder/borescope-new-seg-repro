@@ -1,0 +1,54 @@
+2026-11-30T00:25:57+08:00
+name, memory.free [MiB], memory.total [MiB], driver_version
+NVIDIA GeForce RTX 3080 Ti, 11912 MiB, 12288 MiB, 595.71.05
+712ff518b98a68bdd2ec76512ab025c85026a71d312f041734a0bcd93df7c164  tools/pcss_v04/integration_cuda.py
+3a514bb9a0671a23bdf889ea4183b77fcb10b5c7f0da5ec1bf2c503b4a00903e  tools/pcss_v04/train_model.py
+9e94cc1417ce45c5a6d1a4e6277e54fdcd9f4fa98599786151bf3dd83c1815d2  tools/pcss_v04/train_packets.py
+310a1811c85ba55f02098fdb3a6c6f285966792631a926233eb27335e85c1f0e  tools/pcss_v04/core.py
+81a90fb5e468cd426c2976c97bba0eef7c89e3c495a8325674fda2af9cc17abe  /root/autodl-tmp/pcss_v04_integration_20261130/weights.json
+Overriding model.yaml nc=80 with nc=7
+Transferred 510/561 items from pretrained weights
+[34m[1moptimizer:[0m AdamW(lr=0.01, momentum=0.937) with parameter groups 90 weight(decay=0.0), 103 weight(decay=0.0005), 102 bias(decay=0.0)
+[34m[1moptimizer:[0m AdamW(lr=0.01, momentum=0.937) with parameter groups 90 weight(decay=0.0), 105 weight(decay=0.0005), 104 bias(decay=0.0)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/autodl-tmp/pcss_v04_integration_20261130/code/tools/pcss_v04/integration_cuda.py", line 491, in <module>
+    main()
+  File "/root/autodl-tmp/pcss_v04_integration_20261130/code/tools/pcss_v04/integration_cuda.py", line 468, in main
+    row, decoder_gradient = run_case(model, packet, weights, state, decoder_digest)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/pcss_v04_integration_20261130/code/tools/pcss_v04/integration_cuda.py", line 282, in run_case
+    all_gradients, timing[arm] = timed(
+                                 ^^^^^^
+  File "/root/autodl-tmp/pcss_v04_integration_20261130/code/tools/pcss_v04/integration_cuda.py", line 58, in timed
+    value = action()
+            ^^^^^^^^
+  File "/root/autodl-tmp/pcss_v04_integration_20261130/code/tools/pcss_v04/integration_cuda.py", line 283, in <lambda>
+    lambda: scaled_vjp(loss["loss"], (*inputs, feature_a), scaler, retain_graph=keep))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/pcss_v04_integration_20261130/code/tools/pcss_v04/integration_cuda.py", line 189, in scaled_vjp
+    gradients = torch.autograd.grad(value, inputs, retain_graph=retain_graph, allow_unused=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/autograd/__init__.py", line 503, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/autograd/graph.py", line 829, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/autograd/function.py", line 311, in apply
+    return user_fn(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2259, in backward
+    return impl_fn()
+           ^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2245, in impl_fn
+    out = CompiledFunction._backward_impl(ctx, all_args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2364, in _backward_impl
+    torch._check(
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/__init__.py", line 1684, in _check
+    _check_with(RuntimeError, cond, message)
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/__init__.py", line 1666, in _check_with
+    raise error_type(message_evaluated)
+RuntimeError: This backward function was compiled with non-empty donated buffers which requires create_graph=False and retain_graph=False. Please keep backward(create_graph=False, retain_graph=False) across all backward() function calls, or set torch._functorch.config.donated_buffer=False to disable donated buffer.

@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-V04-TRAIN-INTEGRATION-20261130 — Batch32 接线和 Lambda 审计
+
+按授权集成 16×16、1.3 倍 ROI、同源回放和冻结六类权重。三个固定真实 Batch32 在 Fresh/E5/E50 做两臂同图标定。历史尺度参照产生空区间，记录折中测点及越界，正式 Lambda 保持 `null`。空配对以真实封存共同曝光为口径，完成一次隔离 J1 更新和 Decoder AdamW 状态一致性检查。Pilot-A / Pilot-AN 未获放行。配对定义沿用冻结共同曝光口径，Burn 只覆盖合成标签，供下一轮审计。[集成交接](pcss_v04/PCSS_V04_INTEGRATION_HANDOFF_20261130.md)
+
 ## PCSS-V04-PREPARATION-20261129 — 配对几何与最小 CUDA Smoke
 
 按授权复用冻结 TRAIN 配对身份统计 497 例几何，检测共同 Valid、其他 GT、截断和 16/28 的标签及 stride 4 支持。16 为建议，28 保留作敏感性对照。新隔离实现验证 A 原生训练前向、N 停止梯度且使用当前 A 的 FP32 biased BN 统计至 Proto.cv2、同参数量 A-only 对照、双掩膜 Dice 及全局权重按实例数归约。真实 CUDA Smoke 通过，只使用合成模型输入和冻结曝光统计。无研究参数冻结或短程实验放行。[证据与交接](pcss_v04/PCSS_V04_HANDOFF_20261129.md)

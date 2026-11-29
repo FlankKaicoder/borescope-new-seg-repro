@@ -1,0 +1,146 @@
+{
+  "status": "INTEGRATION_CUDA_PASS_AWAITING_AUDIT",
+  "runtime": {
+    "torch": "2.8.0+cu128",
+    "ultralytics": "8.4.117",
+    "cuda": "12.8",
+    "device": "NVIDIA GeForce RTX 3080 Ti",
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "amp_dtype": "float16",
+    "amp_scale": 1.0,
+    "calibration_roi_align_donated_buffers": false,
+    "created": "2026-11-30T00:27:14.516644+08:00",
+    "initial_memory": {
+      "free_bytes": 12141985792,
+      "total_bytes": 12491292672,
+      "allocated_bytes": 11746816,
+      "reserved_bytes": 33554432,
+      "peak_allocated_bytes": 11746816,
+      "peak_reserved_bytes": 33554432
+    }
+  },
+  "case_count": 9,
+  "training_epochs": 0,
+  "execution_counts": {
+    "A": 10,
+    "N": 9,
+    "VJP": 27,
+    "optimizer_steps": 2,
+    "VAL": 0,
+    "TEST": 0
+  },
+  "cuda_tal_calls": 10,
+  "loss_contract": {
+    "two_valid_instances": true,
+    "empty_foreground_only_ce": true,
+    "all_ignore_excluded": true,
+    "ignore_gradient_exact_zero": true,
+    "ce": 2.307309388887616,
+    "dice": 0.5901669992340935
+  },
+  "empty_adamw": {
+    "batch_step": 2071,
+    "images": 32,
+    "pairing": "archived real TRAIN empty-pair batch",
+    "packet_evidence": {
+      "native_batch_sha256": "8a2ed43bd4db34982cc734f9305be5876639a34a212144823525f54ee0cd7e94",
+      "pair_manifest_sha256": "fe6a36601c6c8d90cfddfc19ab58335552c18653b66f3535e84c97b4c222dc22",
+      "native_identity_sha256": "289848daad87bbb8601251a88305d58dd48f41963f7d6adff0c4777603b14c4e",
+      "matching_sha256": "fa177a534e85998d09dceb1712240772781a5dda59ae9df14b658856eeecb157",
+      "replay_trace_sha256": "d06b0abd83e4214a39a695d8e5aa424a3ea8db6c76a4f427675de92b939a0972",
+      "normal_replay_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "target_bytes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "boxes_a_bytes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "boxes_n_bytes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "batch_size": 32,
+      "native_target_count": 44,
+      "selected_pair_count": 0,
+      "normal_image_count": 0,
+      "decoder_class_counts": {},
+      "valid_pair_count": 0,
+      "foreground_survival_count": 0,
+      "geometry": [],
+      "step": 2071,
+      "sealed_packet_sha256": "841a3bfafefb1f3492439611004b156913738d7566c89d51b81159034dee7353",
+      "sealed_source_record_sha256": "eb7a13f40dac9f08fb54c11a116d24eb1fee6490dc4281ae7c9d6704d73383ed",
+      "train_packet_manifest_sha256": "e03252b36fc1beff41d9d573a78d9c699f7c60bf08697465893a0aa95a7a7190",
+      "train_profile_sha256": "aedc2cb7b5ff849974735beb89c87a770b473a9e0329e6af35568ea5df8cf698"
+    },
+    "decoder_calls": 0,
+    "n_forward": false,
+    "decoder_all_grad_none": true,
+    "empty_auxiliary_losses": {
+      "PCSS-Aonly": 0.0,
+      "PCSS-Pair": 0.0
+    },
+    "decoder_tensors": 4,
+    "adamw_state_before_sha256": "676ac59e8b64120dbc4d012f344ea3f5cdf9d33df60135af425d80f2c0e4c096",
+    "adamw_state_after_sha256": "676ac59e8b64120dbc4d012f344ea3f5cdf9d33df60135af425d80f2c0e4c096",
+    "adamw_state_and_parameters_bitwise_equal": true,
+    "decoder_adamw_steps": {
+      "pcss_decoder.0.weight": 1,
+      "pcss_decoder.0.bias": 1,
+      "pcss_decoder.2.weight": 1,
+      "pcss_decoder.2.bias": 1
+    },
+    "native_parameter_advanced": true,
+    "native_preclip_norm": 104.20927429199219,
+    "optimizer_steps": {
+      "decoder_moments_fixture": 1,
+      "empty_pair_J1_only": 1
+    },
+    "native_schedule_point": {
+      "step": 2071,
+      "epoch": 99,
+      "batch_index": 12,
+      "images": 32,
+      "lr": [
+        0.005149,
+        0.005149,
+        0.005149
+      ],
+      "betas": [
+        0.937,
+        0.999
+      ],
+      "weight_decay": [
+        0.0005,
+        0.0,
+        0.0
+      ],
+      "accumulate": 1
+    },
+    "times_memory": {
+      "forward": {
+        "ms": 91.38014540076256,
+        "free_bytes": 5366087680,
+        "total_bytes": 12491292672,
+        "allocated_bytes": 4763838464,
+        "reserved_bytes": 6721372160,
+        "peak_allocated_bytes": 4863878144,
+        "peak_reserved_bytes": 6721372160
+      },
+      "backward": {
+        "ms": 2371.4834433048964,
+        "free_bytes": 5363990528,
+        "total_bytes": 12491292672,
+        "allocated_bytes": 252046848,
+        "reserved_bytes": 6721372160,
+        "peak_allocated_bytes": 4910635008,
+        "peak_reserved_bytes": 6721372160
+      },
+      "optimizer": {
+        "ms": 33.36796723306179,
+        "free_bytes": 5363990528,
+        "total_bytes": 12491292672,
+        "allocated_bytes": 264353280,
+        "reserved_bytes": 6721372160,
+        "peak_allocated_bytes": 4910635008,
+        "peak_reserved_bytes": 6721372160
+      }
+    }
+  },
+  "wall_seconds_after_imports": 59.66344602033496,
+  "lambda_frozen": null
+}

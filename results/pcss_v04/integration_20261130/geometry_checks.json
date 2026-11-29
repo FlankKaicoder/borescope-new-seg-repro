@@ -1,0 +1,123 @@
+{
+  "guards": {
+    "TEST": 0,
+    "VAL": 0,
+    "cuda_initialized": false,
+    "model_forwards": 0,
+    "training": 0
+  },
+  "real_train_receipt": {
+    "archive_empty": {
+      "meaning": "No eligible S rows selected by the archived closed matching. Pre-matching same-source candidates still exist.",
+      "native_step": 2071,
+      "normal_image_count": 0,
+      "pre_matching_support_complete_candidates": 28,
+      "selected_pair_count": 0
+    },
+    "decoder_class_counts": {
+      "2": 6,
+      "3": 7,
+      "4": 8,
+      "5": 5,
+      "6": 19
+    },
+    "sha256": "89bf3740cafd3bc6e4769259ef7dbb1eb075abf188dc7d0bacb0495ea1949ef8",
+    "totals": {
+      "background_centers": 7409,
+      "dropped_other_gt_ignore_centers": 0,
+      "foreground_centers": 4006,
+      "foreground_survival_count": 45,
+      "frame_clipped_rois": 6,
+      "ignored_centers": 105,
+      "in_frame_invalid_centers": 48,
+      "other_gt_ignore_centers": 57,
+      "outside_frame_centers": 0,
+      "same_target_precedence_centers": 0,
+      "selected_pair_count": 45,
+      "valid_centers": 11472,
+      "valid_pair_count": 45
+    },
+    "unobserved_target_classes": [
+      1
+    ]
+  },
+  "schema": "PCSS_V04_TRAIN_ROI_CENTER_CHECK_V1",
+  "status": "PASS",
+  "synthetic": {
+    "center_counts_per_class": {
+      "background_centers": 107,
+      "dropped_other_gt_ignore_centers": 20,
+      "foreground_centers": 15,
+      "ignored_centers": 134,
+      "in_frame_invalid_centers": 2,
+      "other_gt_ignore_centers": 20,
+      "outside_frame_centers": 112,
+      "same_target_precedence_centers": 4,
+      "target_centers_invalid": 21,
+      "valid_centers": 142
+    },
+    "labels_by_native_class": {
+      "0": {
+        "clean_background": 0,
+        "foreground": 1,
+        "invalid_other": -100,
+        "invalid_target": -100,
+        "other_only": -100,
+        "outside_background": -100,
+        "outside_target": -100,
+        "target_over_other": 1
+      },
+      "1": {
+        "clean_background": 0,
+        "foreground": 2,
+        "invalid_other": -100,
+        "invalid_target": -100,
+        "other_only": -100,
+        "outside_background": -100,
+        "outside_target": -100,
+        "target_over_other": 2
+      },
+      "2": {
+        "clean_background": 0,
+        "foreground": 3,
+        "invalid_other": -100,
+        "invalid_target": -100,
+        "other_only": -100,
+        "outside_background": -100,
+        "outside_target": -100,
+        "target_over_other": 3
+      },
+      "3": {
+        "clean_background": 0,
+        "foreground": 4,
+        "invalid_other": -100,
+        "invalid_target": -100,
+        "other_only": -100,
+        "outside_background": -100,
+        "outside_target": -100,
+        "target_over_other": 4
+      },
+      "4": {
+        "clean_background": 0,
+        "foreground": 5,
+        "invalid_other": -100,
+        "invalid_target": -100,
+        "other_only": -100,
+        "outside_background": -100,
+        "outside_target": -100,
+        "target_over_other": 5
+      },
+      "6": {
+        "clean_background": 0,
+        "foreground": 6,
+        "invalid_other": -100,
+        "invalid_target": -100,
+        "other_only": -100,
+        "outside_background": -100,
+        "outside_target": -100,
+        "target_over_other": 6
+      }
+    },
+    "roi_align_ramp_max_abs_error_feature_pixels": 0.0
+  }
+}

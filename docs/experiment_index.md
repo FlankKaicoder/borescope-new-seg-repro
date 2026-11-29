@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS v0.4 TRAIN 管线集成（2026-11-30）** — 真实 Batch32、45 个配对、9 个 CUDA 标定用例及空配对 AdamW 检查通过。历史参考下无共用 Lambda，折中读数留档。Pilot、VAL、TEST 为 0。[集成交接](pcss_v04/PCSS_V04_INTEGRATION_HANDOFF_20261130.md)
+
 - **PCSS v0.4 候选准备（2026-11-29）** — 冻结 497 配对 Polygon 几何、六类曝光权重及两档真实 CUDA Smoke 完成。16×16 为候选推荐。0 优化器更新、0 VAL、0 TEST，待审计。[PCSS v0.4 交接](pcss_v04/PCSS_V04_HANDOFF_20261129.md)
 
 - **EXP18 A1-Shuffled H200 终验（2026-11-29）** — 4,200 次更新、160 个 VAL 与原生 Best/Last 验收通过。[A1-Shuffled 交接](../results/exp18_gpu/formal_h200_seed42_20261128/a1_shuffled_HANDOFF.md)

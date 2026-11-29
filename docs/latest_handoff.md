@@ -1,4 +1,8 @@
-# 当前交接：PCSS v0.4 候选准备完成
+# 当前交接：PCSS v0.4 TRAIN 管线集成通过，Pilot HOLD
+
+2026-11-30。真实 TRAIN Batch32 的几何标签、FP16 A/N、PCSS 反向及空配对 Decoder AdamW 检查已通过。历史尺度参照没有共同 Lambda，记录折中测点 56.2490 及边界，正式 λ 为 `null`。Pilot-A、Pilot-AN 等待 ChatGPT 审计和用户授权。[本轮交接和证据](pcss_v04/PCSS_V04_INTEGRATION_HANDOFF_20261130.md)
+
+# 历史交接：PCSS v0.4 候选准备完成
 
 2026-11-29。已在 `codex/pcss-v04-preparation` 完成 497 例只读几何统计和最小 CUDA Smoke。16×16 与 28×28 在有效标签存活上相同，建议先审计 16×16。N 复用 A 当前 FP32 biased BN 统计并在无梯度下停止于 Proto.cv2，N 前后全部 270 个 BN 缓冲逐位一致。正式训练、VAL、TEST 为 0。ROI 尺寸、Lambda 和短程实验仍待 ChatGPT 审计及用户决定。[本轮交接和文件索引](pcss_v04/PCSS_V04_HANDOFF_20261129.md)
 
