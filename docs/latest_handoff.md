@@ -1,4 +1,8 @@
-# 当前交接：EXP18 J1 E200 已验收
+# 当前交接：EXP18 A1-True E200 已验收
+
+A1-True 完成 200 Epoch、4,200 次有效更新与 160 次 VAL。E200 MASTER Standard 的 Mask mAP50–95 为 29.28%，Box 为 33.06%。A1-Shuffled 已从独立 E0 启动，两个 A1 的状态头初值和 λ 均一致。 TEST 为 0。[A1-True 交接](../results/exp18_gpu/formal_h200_seed42_20261128/a1_true_HANDOFF.md)
+
+# 历史交接：EXP18 J1 E200 已验收
 
 J1 200 Epoch、4,200 次有效更新、160 VAL pass 已通过独立验收。E200 MASTER Standard Mask mAP50–95 为 28.94%。原串行监督器继续按顺序执行 A1-True、A1-Shuffled，TEST 为 0。[J1 交接与验收](../results/exp18_gpu/formal_h200_seed42_20261128/j1_HANDOFF.md)。
 

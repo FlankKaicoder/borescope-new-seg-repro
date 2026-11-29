@@ -1,5 +1,7 @@
 # Experiment index
 
+- **EXP18 A1-True H200 终验（2026-11-29）** — 4,200 次更新、160 个 VAL 与原生 Best/Last 验收通过。[A1-True 交接](../results/exp18_gpu/formal_h200_seed42_20261128/a1_true_HANDOFF.md)
+
 - **EXP18 J1 H200 终验（2026-11-29）** — 4,200 更新和 160 个 VAL 完成。E200、Best、Last 及三永久状态验收通过。[J1 交接](../results/exp18_gpu/formal_h200_seed42_20261128/j1_HANDOFF.md)。
 
 - **EXP18 VAL worker 修复与从 E10 恢复（2026-11-29）** — 30/30 步重放一致，E15 四个正式 VAL pass 完成且 worker 全部释放，J1 继续运行。[续训交接](exp18/EXP18_FORMAL_H200_RUN.md)。
