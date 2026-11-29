@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS v0.4 两臂 50 Epoch Pilot 验收通过（2026-11-30）
+
+按 Pilot-A → Pilot-AN 串行完成，两臂独立 Fresh COCO、各 1,050 次更新和 40 个正式 VAL Pass。共 102 份完整检查点、AMP Skip 和 TEST 均为 0。E50 MASTER Standard 的 Mask AP50–95 为 9.54% → 14.20%，Box AP50–95 为 10.72% → 17.03%。A 在 E45 的最高 Mask 指标高于 AN 的 E50，结论限本轮单种子和当前 VAL。200 Epoch 正式训练保持待审。[结果与交接](pcss_v04/PCSS_V04_PILOT_HANDOFF_20261130.md)
+
 ## PCSS v0.4 共同 Lambda 专项审计完成，Pilot HOLD（2026-11-30）
 
 冻结 TRAIN 新增步骤 2060 的真实 Burn Batch32，六类各两例，与原三批在 Fresh/E5/E50 得到 12 组完整及 3 组 Burn 条件梯度。旧 1%–3% 参照仍无交集。按建议扰动上限，现行混合 PCSS 的实测共同范围为 `0 < λ ≤ 31.0139`，优先审计 λ=24。若对 Burn 条件梯度的局部支持也约束在 50%，共同上界为 19.9968，λ=16 是更保守的候选。正式 λ 为 `null`，训练、优化器更新、VAL、TEST 均为 0。Pilot-A、Pilot-AN 保持 HOLD。[专项交接](pcss_v04/PCSS_V04_LAMBDA_AUDIT_HANDOFF_20261130.md)

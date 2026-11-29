@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-V04-PILOT-SEED42-20261130 — 两臂串行 50 Epoch 已验收
+
+按用户授权 λ=24，H200 学习率前 50 轮，先完成并验收 A 再从独立 Fresh COCO 启动 AN。验收兼容修正原生 FP32 摘要的字段格式，保留原始停止回执，额外更新与 VAL 均为 0。两臂训练输入逐步一致，共 2,100 次更新、80 个 VAL Pass，AMP Skip 和 TEST 为 0。AN 的同轮 E50 Mask 与 Box 均更高；Best Mask 与类别结果保留差异。停止等待下一步决策。[结果与交接](pcss_v04/PCSS_V04_PILOT_HANDOFF_20261130.md)
+
 ## PCSS-V04-LAMBDA-AUDIT-20261130 — 共同尺度与局部 Proto.cv2 梯度
 
 原始配对规则下确定步骤 2060，并与原三批在三种状态上测量完整梯度和 Burn 条件梯度。完整及局部 Proto.cv2 激活余弦均接近正交，λ=56.249 的 E5 Proto.cv2 参数最大转角约 46°。EXP18 中位数区间作为历史参照，本轮扰动范围作为新的待审建议。λ=24 是混合目标的优先候选，λ=16 覆盖更严格的 Burn 局部条件压力，两个数值均未冻结。优化器更新、训练、VAL、TEST 为 0。[专项交接](pcss_v04/PCSS_V04_LAMBDA_AUDIT_HANDOFF_20261130.md)

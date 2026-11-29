@@ -1,4 +1,8 @@
-# 当前交接：PCSS v0.4 Lambda 专项审计完成，Pilot HOLD
+# 当前交接：PCSS v0.4 两臂 50 Epoch Pilot 完成
+
+2026-11-30。Pilot-A 与 Pilot-AN 按顺序验收，两臂各 1,050 次更新和 40 个正式 VAL Pass。E50 MASTER Standard 下 AN 的 Mask/Box AP50–95 为 14.20%/17.03%，A 为 9.54%/10.72%。跨 Epoch 和各 Best 的结论边界见报告。AMP Skip、TEST 均为 0，等待下一步决策。[本轮回执与交接](pcss_v04/PCSS_V04_PILOT_HANDOFF_20261130.md)
+
+# 历史交接：PCSS v0.4 Lambda 专项审计完成，Pilot HOLD
 
 2026-11-30。按冻结匹配增加真实 Burn Batch32，四批三状态的完整与局部梯度方向已测量。混合目标优先审计 λ=24，Burn 局部压力下的保守候选为 λ=16。旧尺度参考区间为空，新的扰动上界及依据已留档。正式 λ 保持 `null`，Pilot-A、Pilot-AN 等待 ChatGPT 审计与最终决策。[本轮交接与证据](pcss_v04/PCSS_V04_LAMBDA_AUDIT_HANDOFF_20261130.md)
 

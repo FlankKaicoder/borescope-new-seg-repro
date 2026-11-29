@@ -1,0 +1,53 @@
+{
+  "code_commit": "8b90519ff7f0fc7281bc71ffb21eab8c614fd97d",
+  "execution_id": "b02e6ea6d5ea4ed4bc79e432d38ffde5",
+  "profile": {
+    "amp_dtype": "float16",
+    "amp_initial_scale": 1.0,
+    "arms_serial": [
+      "pilot_a",
+      "pilot_an"
+    ],
+    "base_commit": "8b2380f55c072849f3d70b874c0b40942462947f",
+    "batch_size": 32,
+    "batches_per_epoch": 21,
+    "clip_global_norm": 10.0,
+    "epochs_per_arm": 50,
+    "formal_h200_authorized": false,
+    "imgsz": 640,
+    "lambda": 24.0,
+    "last_batch_size": 28,
+    "native_images_per_epoch": 668,
+    "optimizer": "AdamW",
+    "roi_expansion": 1.3,
+    "roi_size": [
+      16,
+      16
+    ],
+    "schedule_epochs": 200,
+    "schema": "PCSS_V04_PILOT_V1",
+    "seed": 42,
+    "supcon": 8.0,
+    "test_authorized": false,
+    "val_epochs": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ],
+    "val_jobs": [
+      "MASTER_STANDARD",
+      "MASTER_FIXED",
+      "EMA_STANDARD",
+      "EMA_FIXED"
+    ]
+  },
+  "source_sha256": "ebca2dde6d8f3668809482699ddbc104656e308c033878be5fd3534f5bc5de2f",
+  "started_at": "2026-11-30T01:21:10.596365+08:00"
+}

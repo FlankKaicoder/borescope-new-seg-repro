@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/pilot_run.py", line 538, in <module>
+    main()
+  File "/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/pilot_run.py", line 530, in main
+    supervise(options)
+  File "/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/pilot_run.py", line 501, in supervise
+    accept_arm(root, arm, write=True)
+  File "/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/pilot_report.py", line 334, in accept_arm
+    data = load_arm(root, arm, verify_binary=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/pilot_report.py", line 288, in load_arm
+    evaluations, val_identity = verify_epochs(epochs, directory, start["bindings"], verify_binary=verify_binary)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/pilot_report.py", line 242, in verify_epochs
+    metrics = validate_val(document, checkpoint, epoch, job, arm_binding)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/pilot_report.py", line 188, in validate_val
+    and config["iou"] == .70 and config["half"] is False and config["fixed_conf"] == .25
+                                 ~~~~~~^^^^^^^^
+KeyError: 'half'

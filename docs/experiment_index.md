@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS v0.4 两臂 Pilot 50 Epoch（2026-11-30）** — Pilot-A → Pilot-AN 串行验收，2,100 次更新，80 个 VAL Pass，TEST 为 0。E50 主口径 AN 的 Mask/Box AP50–95 分别高 4.66/6.31 个百分点。[双臂交接](pcss_v04/PCSS_V04_PILOT_HANDOFF_20261130.md)
+
 - **PCSS v0.4 Lambda 专项审计（2026-11-30）** — 四个真实 TRAIN Batch32、三状态、Burn 条件及 Proto.cv2 激活方向。混合目标优先候选 λ=24，Burn 局部压力保守候选 λ=16。正式值和两臂 Pilot 待审。[专项交接](pcss_v04/PCSS_V04_LAMBDA_AUDIT_HANDOFF_20261130.md)
 
 - **PCSS v0.4 TRAIN 管线集成（2026-11-30）** — 真实 Batch32、45 个配对、9 个 CUDA 标定用例及空配对 AdamW 检查通过。历史参考下无共用 Lambda，折中读数留档。Pilot、VAL、TEST 为 0。[集成交接](pcss_v04/PCSS_V04_INTEGRATION_HANDOFF_20261130.md)
