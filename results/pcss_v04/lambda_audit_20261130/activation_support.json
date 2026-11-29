@@ -1,0 +1,1251 @@
+{
+  "source_sha256": "4d5c838ee0034520c5338cba281af2a574f7a4a62d9a56d395598d46fbd63f49",
+  "verified_dense_archives": 12,
+  "scope": "union of nonzero native-dtype auxiliary activation gradient coordinates",
+  "advisory_activation_caps": {
+    "burn_only": {
+      "max_unweighted_ratio": 0.025003955374748945,
+      "max_lambda_at_advisory_half": 19.996836200761308,
+      "case_id": "e50_2060",
+      "arm": "aonly"
+    },
+    "mixed": {
+      "max_unweighted_ratio": 0.00281303479415024,
+      "max_lambda_at_advisory_half": 177.74397993219264,
+      "case_id": "e50_2060",
+      "arm": "aonly"
+    },
+    "mixed_on_burn_support": {
+      "max_unweighted_ratio": 0.004167711093222387,
+      "max_lambda_at_advisory_half": 119.96992805310083,
+      "case_id": "e50_2060",
+      "arm": "aonly"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "fresh_2064",
+      "scope": "mixed",
+      "aonly_nonzero": 348170,
+      "an_nonzero": 348012,
+      "intersection": 343445,
+      "union": 352737,
+      "coordinates": 52428800,
+      "support_fraction": 0.006727924346923828,
+      "j_norm": 11.340074089806647,
+      "aonly_norm": 0.0032513093269105455,
+      "an_norm": 0.003201154885666301,
+      "j_aonly_cosine": 0.014953613910487652,
+      "j_an_cosine": 0.011701375835217695,
+      "aonly_an_cosine": 0.9916324122210037,
+      "aonly_over_j": 0.00028670970764054166,
+      "an_over_j": 0.00028228694630344183,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.0045873553222486665,
+            "joint_rotation_degrees": 0.2627868416547842,
+            "joint_projection_on_j_ratio": 1.0000685975403591
+          },
+          "an": {
+            "weighted_aux_to_j": 0.004516591140855069,
+            "joint_rotation_degrees": 0.2587484590247074,
+            "joint_projection_on_j_ratio": 1.0000528503304331
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.006881032983373,
+            "joint_rotation_degrees": 0.3941632896085203,
+            "joint_projection_on_j_ratio": 1.0001028963105387
+          },
+          "an": {
+            "weighted_aux_to_j": 0.006774886711282604,
+            "joint_rotation_degrees": 0.38810913547637393,
+            "joint_projection_on_j_ratio": 1.0000792754956498
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.008888000936856792,
+            "joint_rotation_degrees": 0.5091069374436573,
+            "joint_projection_on_j_ratio": 1.0001329077344459
+          },
+          "an": {
+            "weighted_aux_to_j": 0.008750895335406697,
+            "joint_rotation_degrees": 0.50129091923593,
+            "joint_projection_on_j_ratio": 1.0001023975152143
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.01612713434507283,
+            "joint_rotation_degrees": 0.9236106514098726,
+            "joint_projection_on_j_ratio": 1.0002411589404787
+          },
+          "an": {
+            "weighted_aux_to_j": 0.0158783584426223,
+            "joint_rotation_degrees": 0.9094552617942578,
+            "joint_projection_on_j_ratio": 1.0001857986397835
+          }
+        }
+      }
+    },
+    {
+      "case_id": "fresh_932",
+      "scope": "mixed",
+      "aonly_nonzero": 764779,
+      "an_nonzero": 765423,
+      "intersection": 748989,
+      "union": 781213,
+      "coordinates": 52428800,
+      "support_fraction": 0.014900455474853516,
+      "j_norm": 8.634817575612288,
+      "aonly_norm": 0.0023224362777482166,
+      "an_norm": 0.002299896167436963,
+      "j_aonly_cosine": -0.0043345483129293635,
+      "j_an_cosine": -0.003414505846221345,
+      "aonly_an_cosine": 0.9919278419197726,
+      "aonly_over_j": 0.0002689618231550809,
+      "an_over_j": 0.0002663514483424253,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.004303389170481294,
+            "joint_rotation_degrees": 0.24656679799010767,
+            "joint_projection_on_j_ratio": 0.9999813467517312
+          },
+          "an": {
+            "weighted_aux_to_j": 0.004261623173478805,
+            "joint_rotation_degrees": 0.24417367319815064,
+            "joint_projection_on_j_ratio": 0.9999854486627597
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.006455083755721942,
+            "joint_rotation_degrees": 0.36985079256462083,
+            "joint_projection_on_j_ratio": 0.9999720201275968
+          },
+          "an": {
+            "weighted_aux_to_j": 0.006392434760218208,
+            "joint_rotation_degrees": 0.36626040299602053,
+            "joint_projection_on_j_ratio": 0.9999781729941396
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.008337816517807508,
+            "joint_rotation_degrees": 0.47772340395484053,
+            "joint_projection_on_j_ratio": 0.9999638593314792
+          },
+          "an": {
+            "weighted_aux_to_j": 0.008256894898615185,
+            "joint_rotation_degrees": 0.473085058492631,
+            "joint_projection_on_j_ratio": 0.999971806784097
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.015128833590650146,
+            "joint_rotation_degrees": 0.8668008818929067,
+            "joint_projection_on_j_ratio": 0.999934423339883
+          },
+          "an": {
+            "weighted_aux_to_j": 0.014982002617813083,
+            "joint_rotation_degrees": 0.8583802032288914,
+            "joint_projection_on_j_ratio": 0.9999488438644734
+          }
+        }
+      }
+    },
+    {
+      "case_id": "fresh_355",
+      "scope": "mixed",
+      "aonly_nonzero": 339628,
+      "an_nonzero": 341755,
+      "intersection": 335737,
+      "union": 345646,
+      "coordinates": 52428800,
+      "support_fraction": 0.006592674255371094,
+      "j_norm": 28.169690604783487,
+      "aonly_norm": 0.0034495422316674217,
+      "an_norm": 0.0034134981726694122,
+      "j_aonly_cosine": 0.0025158416759859083,
+      "j_an_cosine": 0.0016862593951612835,
+      "aonly_an_cosine": 0.992797432063381,
+      "aonly_over_j": 0.0001224558082679707,
+      "an_over_j": 0.00012117627490341577,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.001959292932287531,
+            "joint_rotation_degrees": 0.11225816358350497,
+            "joint_projection_on_j_ratio": 1.0000049292708144
+          },
+          "an": {
+            "weighted_aux_to_j": 0.0019388203984546523,
+            "joint_rotation_degrees": 0.11108556576181139,
+            "joint_projection_on_j_ratio": 1.0000032693541123
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.0029389393984312964,
+            "joint_rotation_degrees": 0.1683865610368246,
+            "joint_projection_on_j_ratio": 1.0000073939062217
+          },
+          "an": {
+            "weighted_aux_to_j": 0.0029082305976819785,
+            "joint_rotation_degrees": 0.16662781528315673,
+            "joint_projection_on_j_ratio": 1.0000049040311687
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.0037961300563070914,
+            "joint_rotation_degrees": 0.2174984204213065,
+            "joint_projection_on_j_ratio": 1.000009550462203
+          },
+          "an": {
+            "weighted_aux_to_j": 0.0037564645220058888,
+            "joint_rotation_degrees": 0.2152268813301402,
+            "joint_projection_on_j_ratio": 1.0000063343735928
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.006888016759265084,
+            "joint_rotation_degrees": 0.39463996079152275,
+            "joint_projection_on_j_ratio": 1.000017329159628
+          },
+          "an": {
+            "weighted_aux_to_j": 0.006816044287042234,
+            "joint_rotation_degrees": 0.39051947942537835,
+            "joint_projection_on_j_ratio": 1.0000114936187168
+          }
+        }
+      }
+    },
+    {
+      "case_id": "fresh_2060",
+      "scope": "mixed",
+      "aonly_nonzero": 601541,
+      "an_nonzero": 603693,
+      "intersection": 591668,
+      "union": 613566,
+      "coordinates": 52428800,
+      "support_fraction": 0.011702842712402343,
+      "j_norm": 11.16475137122233,
+      "aonly_norm": 0.0029393616109403475,
+      "an_norm": 0.002894617568563591,
+      "j_aonly_cosine": -0.015887445474306365,
+      "j_an_cosine": -0.014740993853889701,
+      "aonly_an_cosine": 0.9928836166082439,
+      "aonly_over_j": 0.0002632715689949612,
+      "an_over_j": 0.00025926395244453034,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.004212345103919379,
+            "joint_rotation_degrees": 0.2413338585048565,
+            "joint_projection_on_j_ratio": 0.9999330765968425
+          },
+          "an": {
+            "weighted_aux_to_j": 0.004148223239112485,
+            "joint_rotation_degrees": 0.23766302942565462,
+            "joint_projection_on_j_ratio": 0.9999388510667276
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.006318517655879069,
+            "joint_rotation_degrees": 0.36201022574784086,
+            "joint_projection_on_j_ratio": 0.9998996148952638
+          },
+          "an": {
+            "weighted_aux_to_j": 0.006222334858668728,
+            "joint_rotation_degrees": 0.35650288869369257,
+            "joint_projection_on_j_ratio": 0.9999082766000915
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.008161418638843797,
+            "joint_rotation_degrees": 0.467606074530832,
+            "joint_projection_on_j_ratio": 0.9998703359063824
+          },
+          "an": {
+            "weighted_aux_to_j": 0.00803718252578044,
+            "joint_rotation_degrees": 0.46049124593375235,
+            "joint_projection_on_j_ratio": 0.9998815239417849
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.014808762484397574,
+            "joint_rotation_degrees": 0.8485101112736416,
+            "joint_projection_on_j_ratio": 0.9997647265934871
+          },
+          "an": {
+            "weighted_aux_to_j": 0.014583338061052388,
+            "joint_rotation_degrees": 0.8355933316363501,
+            "joint_projection_on_j_ratio": 0.9997850271032729
+          }
+        }
+      }
+    },
+    {
+      "case_id": "fresh_2060",
+      "scope": "burn_only",
+      "aonly_nonzero": 328813,
+      "an_nonzero": 329510,
+      "intersection": 326243,
+      "union": 332080,
+      "coordinates": 52428800,
+      "support_fraction": 0.00633392333984375,
+      "j_norm": 1.0959581044265414,
+      "aonly_norm": 0.0051702334774213175,
+      "an_norm": 0.00508791270133535,
+      "j_aonly_cosine": -0.041836205439407415,
+      "j_an_cosine": -0.040098721035977385,
+      "aonly_an_cosine": 0.9942737948298986,
+      "aonly_over_j": 0.004717546643926353,
+      "an_over_j": 0.004642433575503868,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.07548074630282164,
+            "joint_rotation_degrees": 4.326388426256601,
+            "joint_projection_on_j_ratio": 0.9968421719909554
+          },
+          "an": {
+            "weighted_aux_to_j": 0.07427893720806189,
+            "joint_rotation_degrees": 4.257298137944274,
+            "joint_projection_on_j_ratio": 0.997021509618045
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.11322111945423247,
+            "joint_rotation_degrees": 6.4844317454545255,
+            "joint_projection_on_j_ratio": 0.995263257986433
+          },
+          "an": {
+            "weighted_aux_to_j": 0.11141840581209284,
+            "joint_rotation_degrees": 6.380785789115825,
+            "joint_projection_on_j_ratio": 0.9955322644270675
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.14624394596171694,
+            "joint_rotation_degrees": 8.363450224626568,
+            "joint_projection_on_j_ratio": 0.993881708232476
+          },
+          "an": {
+            "weighted_aux_to_j": 0.1439154408406199,
+            "joint_rotation_degrees": 8.229867510106216,
+            "joint_projection_on_j_ratio": 0.9942291748849623
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.2653572811742134,
+            "joint_rotation_degrees": 15.008130688484265,
+            "joint_projection_on_j_ratio": 0.988898458269953
+          },
+          "an": {
+            "weighted_aux_to_j": 0.2611322461885171,
+            "joint_rotation_degrees": 14.771711340599104,
+            "joint_projection_on_j_ratio": 0.9895289309065884
+          }
+        }
+      }
+    },
+    {
+      "case_id": "fresh_2060",
+      "scope": "mixed_on_burn_support",
+      "aonly_nonzero": 328813,
+      "an_nonzero": 329510,
+      "intersection": 326243,
+      "union": 332080,
+      "coordinates": 52428800,
+      "support_fraction": 0.00633392333984375,
+      "j_norm": 1.0959581044265414,
+      "aonly_norm": 0.000861728375334049,
+      "an_norm": 0.000848061414784788,
+      "j_aonly_cosine": -0.04180500487949428,
+      "j_an_cosine": -0.0400805167726828,
+      "aonly_an_cosine": 0.9941450176693908,
+      "aonly_over_j": 0.000786278573837407,
+      "an_over_j": 0.0007738082426321716,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.012580457181398512,
+            "joint_rotation_degrees": 0.7205179387133613,
+            "joint_projection_on_j_ratio": 0.9994740739261454
+          },
+          "an": {
+            "weighted_aux_to_j": 0.012380931882114745,
+            "joint_rotation_degrees": 0.7091208257691284,
+            "joint_projection_on_j_ratio": 0.9995037658520375
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.01887068577209777,
+            "joint_rotation_degrees": 1.080990046693211,
+            "joint_projection_on_j_ratio": 0.9992111108892181
+          },
+          "an": {
+            "weighted_aux_to_j": 0.018571397823172117,
+            "joint_rotation_degrees": 1.063877396671284,
+            "joint_projection_on_j_ratio": 0.9992556487780562
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.02437463578895962,
+            "joint_rotation_degrees": 1.396489546778121,
+            "joint_projection_on_j_ratio": 0.9989810182319067
+          },
+          "an": {
+            "weighted_aux_to_j": 0.02398805552159732,
+            "joint_rotation_degrees": 1.3743679195691378,
+            "joint_projection_on_j_ratio": 0.9990385463383226
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.04422738349978031,
+            "joint_rotation_degrees": 2.5348618101939064,
+            "joint_projection_on_j_ratio": 0.9981510740169844
+          },
+          "an": {
+            "weighted_aux_to_j": 0.04352593983981702,
+            "joint_rotation_degrees": 2.4946259213626254,
+            "joint_projection_on_j_ratio": 0.9982554578382035
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e5_2064",
+      "scope": "mixed",
+      "aonly_nonzero": 348412,
+      "an_nonzero": 348455,
+      "intersection": 344154,
+      "union": 352713,
+      "coordinates": 52428800,
+      "support_fraction": 0.006727466583251953,
+      "j_norm": 2.030413641440644,
+      "aonly_norm": 0.0032109693623454684,
+      "an_norm": 0.003226016666255502,
+      "j_aonly_cosine": 0.012563648700382192,
+      "j_an_cosine": 0.008710926090479455,
+      "aonly_an_cosine": 0.9930489349275797,
+      "aonly_over_j": 0.0015814360664298838,
+      "an_over_j": 0.0015888470213224824,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.02530297706287814,
+            "joint_rotation_degrees": 1.4488697708491909,
+            "joint_projection_on_j_ratio": 1.0003178977148919
+          },
+          "an": {
+            "weighted_aux_to_j": 0.02542155234115972,
+            "joint_rotation_degrees": 1.4558565315161451,
+            "joint_projection_on_j_ratio": 1.0002214452635492
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.03795446559431721,
+            "joint_rotation_degrees": 2.172381091854385,
+            "joint_projection_on_j_ratio": 1.0004768465723377
+          },
+          "an": {
+            "weighted_aux_to_j": 0.038132328511739574,
+            "joint_rotation_degrees": 2.1829562655356094,
+            "joint_projection_on_j_ratio": 1.0003321678953236
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.0490245180593264,
+            "joint_rotation_degrees": 2.804705016928681,
+            "joint_projection_on_j_ratio": 1.000615926822603
+          },
+          "an": {
+            "weighted_aux_to_j": 0.049254257660996954,
+            "joint_rotation_degrees": 2.8184681878839846,
+            "joint_projection_on_j_ratio": 1.0004290501981263
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.08895419730061453,
+            "joint_rotation_degrees": 5.077276696444078,
+            "joint_projection_on_j_ratio": 1.0011175892853095
+          },
+          "an": {
+            "weighted_aux_to_j": 0.08937105610236831,
+            "joint_rotation_degrees": 5.1028719180998445,
+            "joint_projection_on_j_ratio": 1.0007785046643358
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e5_932",
+      "scope": "mixed",
+      "aonly_nonzero": 765409,
+      "an_nonzero": 764934,
+      "intersection": 749272,
+      "union": 781071,
+      "coordinates": 52428800,
+      "support_fraction": 0.014897747039794922,
+      "j_norm": 1.4903876019509072,
+      "aonly_norm": 0.0022959576758753565,
+      "an_norm": 0.0023053656090996906,
+      "j_aonly_cosine": -0.013648313515859687,
+      "j_an_cosine": -0.014619992883163692,
+      "aonly_an_cosine": 0.9921902806355914,
+      "aonly_over_j": 0.0015405104503485962,
+      "an_over_j": 0.0015468228574110404,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.02464816720557754,
+            "joint_rotation_degrees": 1.412293517046059,
+            "joint_projection_on_j_ratio": 0.9996635940863869
+          },
+          "an": {
+            "weighted_aux_to_j": 0.024749165718576646,
+            "joint_rotation_degrees": 1.4180947666486186,
+            "joint_projection_on_j_ratio": 0.9996381673733302
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.03697225080836631,
+            "joint_rotation_degrees": 2.1182603755860767,
+            "joint_projection_on_j_ratio": 0.9994953911295804
+          },
+          "an": {
+            "weighted_aux_to_j": 0.03712374857786497,
+            "joint_rotation_degrees": 2.126984119319784,
+            "joint_projection_on_j_ratio": 0.9994572510599953
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.047755823960806486,
+            "joint_rotation_degrees": 2.735656000064798,
+            "joint_projection_on_j_ratio": 0.9993482135423747
+          },
+          "an": {
+            "weighted_aux_to_j": 0.04795150857974225,
+            "joint_rotation_degrees": 2.7469460439150932,
+            "joint_projection_on_j_ratio": 0.9992989492858272
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.0866521723216582,
+            "joint_rotation_degrees": 4.957808424084883,
+            "joint_projection_on_j_ratio": 0.9988173439853237
+          },
+          "an": {
+            "weighted_aux_to_j": 0.08700723890651361,
+            "joint_rotation_degrees": 4.978396969080806,
+            "joint_projection_on_j_ratio": 0.9987279547864031
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e5_355",
+      "scope": "mixed",
+      "aonly_nonzero": 339877,
+      "an_nonzero": 341708,
+      "intersection": 335967,
+      "union": 345618,
+      "coordinates": 52428800,
+      "support_fraction": 0.006592140197753906,
+      "j_norm": 3.9375379434631808,
+      "aonly_norm": 0.003379154825709785,
+      "an_norm": 0.003374465616085342,
+      "j_aonly_cosine": 0.005615203428556557,
+      "j_an_cosine": 0.002713100454070399,
+      "aonly_an_cosine": 0.9904112759651105,
+      "aonly_over_j": 0.0008581897810837903,
+      "an_over_j": 0.0008569988821789994,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.013731036497340645,
+            "joint_rotation_degrees": 0.7866079588531364,
+            "joint_projection_on_j_ratio": 1.0000771025632176
+          },
+          "an": {
+            "weighted_aux_to_j": 0.013711982114863991,
+            "joint_rotation_degrees": 0.7855573597012101,
+            "joint_projection_on_j_ratio": 1.000037201984902
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.020596554746010968,
+            "joint_rotation_degrees": 1.1797738257099832,
+            "joint_projection_on_j_ratio": 1.0001156538448261
+          },
+          "an": {
+            "weighted_aux_to_j": 0.020567973172295986,
+            "joint_rotation_degrees": 1.178221853992349,
+            "joint_projection_on_j_ratio": 1.000055802977353
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.0266038832135975,
+            "joint_rotation_degrees": 1.5236792421582943,
+            "joint_projection_on_j_ratio": 1.0001493862162338
+          },
+          "an": {
+            "weighted_aux_to_j": 0.02656696534754898,
+            "joint_rotation_degrees": 1.5217017922872147,
+            "joint_projection_on_j_ratio": 1.0000720788457478
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.04827231699618212,
+            "joint_rotation_degrees": 2.7628634851072316,
+            "joint_projection_on_j_ratio": 1.0002710588799013
+          },
+          "an": {
+            "weighted_aux_to_j": 0.04820533012368654,
+            "joint_rotation_degrees": 2.7594550891209813,
+            "joint_projection_on_j_ratio": 1.0001307859030473
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e5_2060",
+      "scope": "mixed",
+      "aonly_nonzero": 600659,
+      "an_nonzero": 604235,
+      "intersection": 591475,
+      "union": 613419,
+      "coordinates": 52428800,
+      "support_fraction": 0.011700038909912109,
+      "j_norm": 2.4083316093137492,
+      "aonly_norm": 0.002877576802173456,
+      "an_norm": 0.002879975766918928,
+      "j_aonly_cosine": 0.018430736261013967,
+      "j_an_cosine": 0.017082635193544273,
+      "aonly_an_cosine": 0.9934292491790367,
+      "aonly_over_j": 0.0011948424340921296,
+      "an_over_j": 0.001195838544734117,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.019117478945474074,
+            "joint_rotation_degrees": 1.0946458530179217,
+            "joint_projection_on_j_ratio": 1.0003523492124196
+          },
+          "an": {
+            "weighted_aux_to_j": 0.019133416715745873,
+            "joint_rotation_degrees": 1.0956123588862163,
+            "joint_projection_on_j_ratio": 1.000326849177761
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.02867621841821111,
+            "joint_rotation_degrees": 1.6414302264591805,
+            "joint_projection_on_j_ratio": 1.0005285238186292
+          },
+          "an": {
+            "weighted_aux_to_j": 0.02870012507361881,
+            "joint_rotation_degrees": 1.6428999864813227,
+            "joint_projection_on_j_ratio": 1.0004902737666417
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.03704011545685602,
+            "joint_rotation_degrees": 2.1194669547288867,
+            "joint_projection_on_j_ratio": 1.0006826765990628
+          },
+          "an": {
+            "weighted_aux_to_j": 0.03707099488675763,
+            "joint_rotation_degrees": 2.12138767918178,
+            "joint_projection_on_j_ratio": 1.0006332702819123
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.0672086920752482,
+            "joint_rotation_degrees": 3.839599038697629,
+            "joint_projection_on_j_ratio": 1.0012387056780867
+          },
+          "an": {
+            "weighted_aux_to_j": 0.06726472230274935,
+            "joint_rotation_degrees": 3.8432252494949175,
+            "joint_projection_on_j_ratio": 1.001149058712493
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e5_2060",
+      "scope": "burn_only",
+      "aonly_nonzero": 328399,
+      "an_nonzero": 329718,
+      "intersection": 326081,
+      "union": 332036,
+      "coordinates": 52428800,
+      "support_fraction": 0.006333084106445313,
+      "j_norm": 0.23671281104604383,
+      "aonly_norm": 0.00512299158490802,
+      "an_norm": 0.005063476290587704,
+      "j_aonly_cosine": -0.01416471325750002,
+      "j_an_cosine": -0.012226022652789333,
+      "aonly_an_cosine": 0.9952281381424554,
+      "aonly_over_j": 0.021642223596894928,
+      "an_over_j": 0.021390799544021257,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.34627557755031885,
+            "joint_rotation_degrees": 19.18521260799326,
+            "joint_projection_on_j_ratio": 0.9950951057359245
+          },
+          "an": {
+            "weighted_aux_to_j": 0.3422527927043401,
+            "joint_rotation_degrees": 18.96606461871876,
+            "joint_projection_on_j_ratio": 0.9958156096034163
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.5194133663254783,
+            "joint_rotation_degrees": 27.619045530438658,
+            "joint_projection_on_j_ratio": 0.9926426586038868
+          },
+          "an": {
+            "weighted_aux_to_j": 0.5133791890565101,
+            "joint_rotation_degrees": 27.320116394520088,
+            "joint_projection_on_j_ratio": 0.9937234144051245
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.6709089315037428,
+            "joint_rotation_degrees": 34.10891924780644,
+            "joint_projection_on_j_ratio": 0.9904967673633538
+          },
+          "an": {
+            "weighted_aux_to_j": 0.663114785864659,
+            "joint_rotation_degrees": 33.76212573670919,
+            "joint_projection_on_j_ratio": 0.9918927436066192
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 1.2173534351017428,
+            "joint_rotation_degrees": 51.08361995292817,
+            "joint_projection_on_j_ratio": 0.9827565376587512
+          },
+          "an": {
+            "weighted_aux_to_j": 1.2032110835516518,
+            "joint_rotation_degrees": 50.684425364200706,
+            "joint_projection_on_j_ratio": 0.9852895140364103
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e5_2060",
+      "scope": "mixed_on_burn_support",
+      "aonly_nonzero": 328399,
+      "an_nonzero": 329718,
+      "intersection": 326081,
+      "union": 332036,
+      "coordinates": 52428800,
+      "support_fraction": 0.006333084106445313,
+      "j_norm": 0.23671281104604383,
+      "aonly_norm": 0.0008538860307531903,
+      "an_norm": 0.0008439493617661546,
+      "j_aonly_cosine": -0.014171528048150034,
+      "j_an_cosine": -0.012201204589727666,
+      "aonly_an_cosine": 0.9951055794686171,
+      "aonly_over_j": 0.0036072658128634113,
+      "an_over_j": 0.0035652880722285667,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.05771625300581458,
+            "joint_rotation_degrees": 3.3055998592888045,
+            "joint_projection_on_j_ratio": 0.999182072501694
+          },
+          "an": {
+            "weighted_aux_to_j": 0.05704460915565707,
+            "joint_rotation_degrees": 3.266903401700039,
+            "joint_projection_on_j_ratio": 0.9993039870529508
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.08657437950872188,
+            "joint_rotation_degrees": 4.953562071205523,
+            "joint_projection_on_j_ratio": 0.998773108752541
+          },
+          "an": {
+            "weighted_aux_to_j": 0.0855669137334856,
+            "joint_rotation_degrees": 4.895433982404429,
+            "joint_projection_on_j_ratio": 0.9989559805794261
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.11182524019876575,
+            "joint_rotation_degrees": 6.390013618065636,
+            "joint_projection_on_j_ratio": 0.9984152654720321
+          },
+          "an": {
+            "weighted_aux_to_j": 0.11052393023908556,
+            "joint_rotation_degrees": 6.3149384039924765,
+            "joint_projection_on_j_ratio": 0.9986514749150921
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.20290509470775403,
+            "joint_rotation_degrees": 11.50096236052244,
+            "joint_projection_on_j_ratio": 0.9971245247592365
+          },
+          "an": {
+            "weighted_aux_to_j": 0.20054388877478466,
+            "joint_rotation_degrees": 11.366161304841539,
+            "joint_projection_on_j_ratio": 0.9975531229838392
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e50_2064",
+      "scope": "mixed",
+      "aonly_nonzero": 347917,
+      "an_nonzero": 348578,
+      "intersection": 343838,
+      "union": 352657,
+      "coordinates": 52428800,
+      "support_fraction": 0.0067263984680175784,
+      "j_norm": 1.4747996572013782,
+      "aonly_norm": 0.0033367864891653263,
+      "an_norm": 0.003375527562751675,
+      "j_aonly_cosine": 0.016266232338854828,
+      "j_an_cosine": 0.014724519040336736,
+      "aonly_an_cosine": 0.9941218727809839,
+      "aonly_over_j": 0.002262535438540383,
+      "an_over_j": 0.0022888041411381747,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.036200567016646125,
+            "joint_rotation_degrees": 2.0717414454340544,
+            "joint_projection_on_j_ratio": 1.000588846833891
+          },
+          "an": {
+            "weighted_aux_to_j": 0.036620866258210795,
+            "joint_rotation_degrees": 2.095927532565995,
+            "joint_projection_on_j_ratio": 1.0005392246424927
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.05430085052496919,
+            "joint_rotation_degrees": 3.105009467553008,
+            "joint_projection_on_j_ratio": 1.0008832702508366
+          },
+          "an": {
+            "weighted_aux_to_j": 0.054931299387316196,
+            "joint_rotation_degrees": 3.1412958184676185,
+            "joint_projection_on_j_ratio": 1.000808836963739
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.07013859859475187,
+            "joint_rotation_degrees": 4.0069895566300024,
+            "joint_projection_on_j_ratio": 1.0011408907406638
+          },
+          "an": {
+            "weighted_aux_to_j": 0.07095292837528341,
+            "joint_rotation_degrees": 4.053842243732884,
+            "joint_projection_on_j_ratio": 1.0010447477448294
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.127265355882458,
+            "joint_rotation_degrees": 7.237007433594896,
+            "joint_projection_on_j_ratio": 1.002070127847471
+          },
+          "an": {
+            "weighted_aux_to_j": 0.1287429441348812,
+            "joint_rotation_degrees": 7.3215588123238025,
+            "joint_projection_on_j_ratio": 1.001895677932223
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e50_932",
+      "scope": "mixed",
+      "aonly_nonzero": 763842,
+      "an_nonzero": 765016,
+      "intersection": 747680,
+      "union": 781178,
+      "coordinates": 52428800,
+      "support_fraction": 0.01489978790283203,
+      "j_norm": 1.0173599393881656,
+      "aonly_norm": 0.0023524093462298137,
+      "an_norm": 0.0023631478342464227,
+      "j_aonly_cosine": 0.002021606229315481,
+      "j_an_cosine": 0.0016665072850344479,
+      "aonly_an_cosine": 0.9922092800109048,
+      "aonly_over_j": 0.0023122685051315656,
+      "an_over_j": 0.0023228237546562,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.03699629608210505,
+            "joint_rotation_degrees": 2.1186026703893606,
+            "joint_projection_on_j_ratio": 1.0000747919426212
+          },
+          "an": {
+            "weighted_aux_to_j": 0.0371651800744992,
+            "joint_rotation_degrees": 2.1282937097550385,
+            "joint_projection_on_j_ratio": 1.0000619360433438
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.05549444412315757,
+            "joint_rotation_degrees": 3.1759774003841192,
+            "joint_projection_on_j_ratio": 1.0001121879139319
+          },
+          "an": {
+            "weighted_aux_to_j": 0.05574777011174879,
+            "joint_rotation_degrees": 3.1905089787864753,
+            "joint_projection_on_j_ratio": 1.0000929040650157
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.07168032365907853,
+            "joint_rotation_degrees": 4.099367282534293,
+            "joint_projection_on_j_ratio": 1.0001449093888286
+          },
+          "an": {
+            "weighted_aux_to_j": 0.0720075363943422,
+            "joint_rotation_degrees": 4.118121102384558,
+            "joint_projection_on_j_ratio": 1.0001200010839786
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.13006279114514543,
+            "joint_rotation_degrees": 7.408508689448238,
+            "joint_projection_on_j_ratio": 1.0002629357487811
+          },
+          "an": {
+            "weighted_aux_to_j": 0.1306565133756566,
+            "joint_rotation_degrees": 7.4422867955482,
+            "joint_projection_on_j_ratio": 1.0002177400313776
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e50_355",
+      "scope": "mixed",
+      "aonly_nonzero": 340037,
+      "an_nonzero": 341871,
+      "intersection": 336081,
+      "union": 345827,
+      "coordinates": 52428800,
+      "support_fraction": 0.006596126556396484,
+      "j_norm": 2.8010211526213946,
+      "aonly_norm": 0.003467378184376728,
+      "an_norm": 0.003449568265602205,
+      "j_aonly_cosine": 0.0073064927263583514,
+      "j_an_cosine": 0.006711774215151981,
+      "aonly_an_cosine": 0.989946379709506,
+      "aonly_over_j": 0.0012378978934634995,
+      "an_over_j": 0.0012315395270663535,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.019806366295415993,
+            "joint_rotation_degrees": 1.1344784244646822,
+            "joint_projection_on_j_ratio": 1.000144715071273
+          },
+          "an": {
+            "weighted_aux_to_j": 0.019704632433061656,
+            "joint_rotation_degrees": 1.1286715389874933,
+            "joint_projection_on_j_ratio": 1.0001322530438832
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.02970954944312399,
+            "joint_rotation_degrees": 1.7013167409074375,
+            "joint_projection_on_j_ratio": 1.0002170726069095
+          },
+          "an": {
+            "weighted_aux_to_j": 0.029556948649592484,
+            "joint_rotation_degrees": 1.6926218225630925,
+            "joint_projection_on_j_ratio": 1.000198379565825
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.038374834697368486,
+            "joint_rotation_degrees": 2.196963727079246,
+            "joint_projection_on_j_ratio": 1.0002803854505915
+          },
+          "an": {
+            "weighted_aux_to_j": 0.03817772533905696,
+            "joint_rotation_degrees": 2.18575197826617,
+            "joint_projection_on_j_ratio": 1.000256240272524
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.06963051860942839,
+            "joint_rotation_degrees": 3.980981096586305,
+            "joint_projection_on_j_ratio": 1.0005087548777523
+          },
+          "an": {
+            "weighted_aux_to_j": 0.06927286685795532,
+            "joint_rotation_degrees": 3.9607876833675277,
+            "joint_projection_on_j_ratio": 1.000464943841587
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e50_2060",
+      "scope": "mixed",
+      "aonly_nonzero": 600913,
+      "an_nonzero": 604297,
+      "intersection": 591432,
+      "union": 613778,
+      "coordinates": 52428800,
+      "support_fraction": 0.011706886291503906,
+      "j_norm": 1.0462534070147107,
+      "aonly_norm": 0.0029431472374306144,
+      "an_norm": 0.0029379171667505877,
+      "j_aonly_cosine": -0.002893671082893207,
+      "j_an_cosine": -0.002388685867604681,
+      "aonly_an_cosine": 0.9937358859795693,
+      "aonly_over_j": 0.00281303479415024,
+      "an_over_j": 0.002808035937616096,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.04500855670640384,
+            "joint_rotation_degrees": 2.57738555371533,
+            "joint_projection_on_j_ratio": 0.9998697600409759
+          },
+          "an": {
+            "weighted_aux_to_j": 0.04492857500185753,
+            "joint_rotation_degrees": 2.5727561451706564,
+            "joint_projection_on_j_ratio": 0.9998926797478415
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.06751283505960576,
+            "joint_rotation_degrees": 3.86307575274262,
+            "joint_projection_on_j_ratio": 0.9998046400614639
+          },
+          "an": {
+            "weighted_aux_to_j": 0.0673928625027863,
+            "joint_rotation_degrees": 3.8561045997051755,
+            "joint_projection_on_j_ratio": 0.9998390196217621
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.08720407861865745,
+            "joint_rotation_degrees": 4.985048775151441,
+            "joint_projection_on_j_ratio": 0.9997476600793909
+          },
+          "an": {
+            "weighted_aux_to_j": 0.08704911406609897,
+            "joint_rotation_degrees": 4.9760213857262325,
+            "joint_projection_on_j_ratio": 0.9997920670114429
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.15823039413615686,
+            "joint_rotation_degrees": 8.995403955671367,
+            "joint_projection_on_j_ratio": 0.9995421332840534
+          },
+          "an": {
+            "weighted_aux_to_j": 0.1579492134549678,
+            "joint_rotation_degrees": 8.978979282111808,
+            "joint_projection_on_j_ratio": 0.9996227089460208
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e50_2060",
+      "scope": "burn_only",
+      "aonly_nonzero": 328559,
+      "an_nonzero": 329587,
+      "intersection": 326014,
+      "union": 332132,
+      "coordinates": 52428800,
+      "support_fraction": 0.006334915161132813,
+      "j_norm": 0.20253769624915707,
+      "aonly_norm": 0.00506424351871838,
+      "an_norm": 0.005042141397063265,
+      "j_aonly_cosine": -0.003003666333132867,
+      "j_an_cosine": -0.00023152917212849127,
+      "aonly_an_cosine": 0.9949268724361539,
+      "aonly_over_j": 0.025003955374748945,
+      "an_over_j": 0.024894829409240156,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.4000632859959831,
+            "joint_rotation_degrees": 21.828214753310725,
+            "joint_projection_on_j_ratio": 0.9987983433767313
+          },
+          "an": {
+            "weighted_aux_to_j": 0.3983172705478425,
+            "joint_rotation_degrees": 21.720062480980047,
+            "joint_projection_on_j_ratio": 0.9999077779321056
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.6000949289939747,
+            "joint_rotation_degrees": 31.013267769882603,
+            "joint_projection_on_j_ratio": 0.998197515065097
+          },
+          "an": {
+            "weighted_aux_to_j": 0.5974759058217638,
+            "joint_rotation_degrees": 30.86078936090232,
+            "joint_projection_on_j_ratio": 0.9998616668981584
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.7751226166172173,
+            "joint_rotation_degrees": 37.84463333614938,
+            "joint_projection_on_j_ratio": 0.997671790292417
+          },
+          "an": {
+            "weighted_aux_to_j": 0.7717397116864448,
+            "joint_rotation_degrees": 37.66374653317684,
+            "joint_projection_on_j_ratio": 0.9998213197434546
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 1.4064474858742535,
+            "joint_rotation_degrees": 54.70109450660692,
+            "joint_projection_on_j_ratio": 0.9957755010373601
+          },
+          "an": {
+            "weighted_aux_to_j": 1.4003092594403497,
+            "joint_rotation_degrees": 54.47709312365958,
+            "joint_projection_on_j_ratio": 0.9996757875564379
+          }
+        }
+      }
+    },
+    {
+      "case_id": "e50_2060",
+      "scope": "mixed_on_burn_support",
+      "aonly_nonzero": 328559,
+      "an_nonzero": 329587,
+      "intersection": 326014,
+      "union": 332132,
+      "coordinates": 52428800,
+      "support_fraction": 0.006334915161132813,
+      "j_norm": 0.20253769624915707,
+      "aonly_norm": 0.0008441186034533183,
+      "an_norm": 0.0008404140649181092,
+      "j_aonly_cosine": -0.003024946899224716,
+      "j_an_cosine": -0.0002196541402510931,
+      "aonly_an_cosine": 0.9947954463641568,
+      "aonly_over_j": 0.004167711093222387,
+      "an_over_j": 0.004149420480641055,
+      "sensitivity": {
+        "16.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.0666833774915582,
+            "joint_rotation_degrees": 3.81577807504701,
+            "joint_projection_on_j_ratio": 0.9997982863240271
+          },
+          "an": {
+            "weighted_aux_to_j": 0.06639072769025688,
+            "joint_rotation_degrees": 3.7983895024160916,
+            "joint_projection_on_j_ratio": 0.9999854170017886
+          }
+        },
+        "24.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.1000250662373373,
+            "joint_rotation_degrees": 5.713706508769764,
+            "joint_projection_on_j_ratio": 0.9996974294860406
+          },
+          "an": {
+            "weighted_aux_to_j": 0.09958609153538531,
+            "joint_rotation_degrees": 5.68723522603157,
+            "joint_projection_on_j_ratio": 0.9999781255026828
+          }
+        },
+        "31.0": {
+          "aonly": {
+            "weighted_aux_to_j": 0.129199043889894,
+            "joint_rotation_degrees": 7.3645921280153805,
+            "joint_projection_on_j_ratio": 0.9996091797528025
+          },
+          "an": {
+            "weighted_aux_to_j": 0.1286320348998727,
+            "joint_rotation_degrees": 7.33002733141804,
+            "joint_projection_on_j_ratio": 0.9999717454409653
+          }
+        },
+        "56.249": {
+          "aonly": {
+            "weighted_aux_to_j": 0.23442958128266608,
+            "joint_rotation_degrees": 13.202551703495644,
+            "joint_projection_on_j_ratio": 0.9992908629650125
+          },
+          "an": {
+            "weighted_aux_to_j": 0.2334007526155787,
+            "joint_rotation_degrees": 13.138335540942306,
+            "joint_projection_on_j_ratio": 0.9999487325583503
+          }
+        }
+      }
+    }
+  ]
+}

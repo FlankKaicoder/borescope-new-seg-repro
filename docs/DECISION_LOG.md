@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-V04-LAMBDA-AUDIT-20261130 — 共同尺度与局部 Proto.cv2 梯度
+
+原始配对规则下确定步骤 2060，并与原三批在三种状态上测量完整梯度和 Burn 条件梯度。完整及局部 Proto.cv2 激活余弦均接近正交，λ=56.249 的 E5 Proto.cv2 参数最大转角约 46°。EXP18 中位数区间作为历史参照，本轮扰动范围作为新的待审建议。λ=24 是混合目标的优先候选，λ=16 覆盖更严格的 Burn 局部条件压力，两个数值均未冻结。优化器更新、训练、VAL、TEST 为 0。[专项交接](pcss_v04/PCSS_V04_LAMBDA_AUDIT_HANDOFF_20261130.md)
+
 ## PCSS-V04-TRAIN-INTEGRATION-20261130 — Batch32 接线和 Lambda 审计
 
 按授权集成 16×16、1.3 倍 ROI、同源回放和冻结六类权重。三个固定真实 Batch32 在 Fresh/E5/E50 做两臂同图标定。历史尺度参照产生空区间，记录折中测点及越界，正式 Lambda 保持 `null`。空配对以真实封存共同曝光为口径，完成一次隔离 J1 更新和 Decoder AdamW 状态一致性检查。Pilot-A / Pilot-AN 未获放行。配对定义沿用冻结共同曝光口径，Burn 只覆盖合成标签，供下一轮审计。[集成交接](pcss_v04/PCSS_V04_INTEGRATION_HANDOFF_20261130.md)

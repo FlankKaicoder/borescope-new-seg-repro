@@ -1,4 +1,8 @@
-# 当前交接：PCSS v0.4 TRAIN 管线集成通过，Pilot HOLD
+# 当前交接：PCSS v0.4 Lambda 专项审计完成，Pilot HOLD
+
+2026-11-30。按冻结匹配增加真实 Burn Batch32，四批三状态的完整与局部梯度方向已测量。混合目标优先审计 λ=24，Burn 局部压力下的保守候选为 λ=16。旧尺度参考区间为空，新的扰动上界及依据已留档。正式 λ 保持 `null`，Pilot-A、Pilot-AN 等待 ChatGPT 审计与最终决策。[本轮交接与证据](pcss_v04/PCSS_V04_LAMBDA_AUDIT_HANDOFF_20261130.md)
+
+# 历史交接：PCSS v0.4 TRAIN 管线集成通过，Pilot HOLD
 
 2026-11-30。真实 TRAIN Batch32 的几何标签、FP16 A/N、PCSS 反向及空配对 Decoder AdamW 检查已通过。历史尺度参照没有共同 Lambda，记录折中测点 56.2490 及边界，正式 λ 为 `null`。Pilot-A、Pilot-AN 等待 ChatGPT 审计和用户授权。[本轮交接和证据](pcss_v04/PCSS_V04_INTEGRATION_HANDOFF_20261130.md)
 
