@@ -1,4 +1,8 @@
-# 当前交接：PCSS v0.4 两臂 50 Epoch Pilot 完成
+# 当前交接：J1-H200 与 PCSS 早期结果对照审计完成
+
+2026-11-30。E5–E50 的 120 个现有 VAL 按四模式对齐。Pilot-A 在 E50 同轮落后 J1。AN 的 Standard AP50–95 改善，AP50 回落，Fixed AP50–95 结果混合。J1 AP50 恢复自控制台并保留显示精度。无训练、更新、新 VAL、TEST 或续训，等待 ChatGPT 审计。[本轮交接与证据](pcss_v04/PCSS_V04_J1_EARLY_AUDIT_HANDOFF_20261130.md)
+
+# 历史交接：PCSS v0.4 两臂 50 Epoch Pilot 完成
 
 2026-11-30。Pilot-A 与 Pilot-AN 按顺序验收，两臂各 1,050 次更新和 40 个正式 VAL Pass。E50 MASTER Standard 下 AN 的 Mask/Box AP50–95 为 14.20%/17.03%，A 为 9.54%/10.72%。跨 Epoch 和各 Best 的结论边界见报告。AMP Skip、TEST 均为 0，等待下一步决策。[本轮回执与交接](pcss_v04/PCSS_V04_PILOT_HANDOFF_20261130.md)
 

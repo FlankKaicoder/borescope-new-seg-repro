@@ -1,0 +1,2784 @@
+{
+  "schema": "PCSS_J1_H200_CONSOLE_AP50_V1",
+  "source": "native_console_3sigfigs",
+  "phase_order": "E5/E10 original worker, E15 onward resumed worker; MASTER Standard, MASTER Fixed, EMA Standard, EMA Fixed",
+  "note": "AP50 fields retain the displayed precision. Aggregate/class AP50–95 and supports bind each block to the committed structured summary.",
+  "sources": [
+    {
+      "file": "worker_j1_c53e5db122504b4d9af16abebf02c318.log",
+      "sha256": "6f93c287752860ffbce36537a93c1fa8a978dbe650992d625edf2af0cf467d66",
+      "bytes": 38261,
+      "complete_val_blocks_in_log": 8,
+      "selected_blocks": 8
+    },
+    {
+      "file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+      "sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+      "bytes": 510710,
+      "complete_val_blocks_in_log": 152,
+      "selected_blocks": 32
+    }
+  ],
+  "records": {
+    "validation_005_MASTER_STANDARD.json": {
+      "box_map50": 0.0,
+      "mask_map50": 0.0,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "3": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "4": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_c53e5db122504b4d9af16abebf02c318.log",
+        "console_sha256": "6f93c287752860ffbce36537a93c1fa8a978dbe650992d625edf2af0cf467d66",
+        "pass_ordinal_in_log_1based": 1,
+        "decoded_start_line_1based": 81,
+        "structured_summary_sha256": "8842db69e1219cdf2a17e351ed9f3204a749f8f91cc8a15b4107b9efa1df027b",
+        "epoch": 5,
+        "role": "MASTER",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296          0          0          0          0          0          0          0          0",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37          0          0          0          0          0          0          0          0",
+          "Material missing         29         32          0          0          0          0          0          0          0          0",
+          "Tears         10         10          0          0          0          0          0          0          0          0",
+          "Tip curl          3          3          0          0          0          0          0          0          0          0",
+          "corrosion         34        109          0          0          0          0          0          0          0          0"
+        ]
+      }
+    },
+    "validation_005_MASTER_FIXED.json": {
+      "box_map50": 0.0,
+      "mask_map50": 0.0,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "3": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "4": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_c53e5db122504b4d9af16abebf02c318.log",
+        "console_sha256": "6f93c287752860ffbce36537a93c1fa8a978dbe650992d625edf2af0cf467d66",
+        "pass_ordinal_in_log_1based": 2,
+        "decoded_start_line_1based": 104,
+        "structured_summary_sha256": "6ae7b1d0407dce82d02b3a72a2cde162239b1abea0c47ff272a55ff53d1b0157",
+        "epoch": 5,
+        "role": "MASTER",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296          0          0          0          0          0          0          0          0",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37          0          0          0          0          0          0          0          0",
+          "Material missing         29         32          0          0          0          0          0          0          0          0",
+          "Tears         10         10          0          0          0          0          0          0          0          0",
+          "Tip curl          3          3          0          0          0          0          0          0          0          0",
+          "corrosion         34        109          0          0          0          0          0          0          0          0"
+        ]
+      }
+    },
+    "validation_005_EMA_STANDARD.json": {
+      "box_map50": 0.0,
+      "mask_map50": 0.0,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "3": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "4": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_c53e5db122504b4d9af16abebf02c318.log",
+        "console_sha256": "6f93c287752860ffbce36537a93c1fa8a978dbe650992d625edf2af0cf467d66",
+        "pass_ordinal_in_log_1based": 3,
+        "decoded_start_line_1based": 126,
+        "structured_summary_sha256": "75b995184a423663f6a0640551df15cb22e9f745880aa8eeda4e54cc212c71dc",
+        "epoch": 5,
+        "role": "EMA",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296          0          0          0          0          0          0          0          0",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37          0          0          0          0          0          0          0          0",
+          "Material missing         29         32          0          0          0          0          0          0          0          0",
+          "Tears         10         10          0          0          0          0          0          0          0          0",
+          "Tip curl          3          3          0          0          0          0          0          0          0          0",
+          "corrosion         34        109          0          0          0          0          0          0          0          0"
+        ]
+      }
+    },
+    "validation_005_EMA_FIXED.json": {
+      "box_map50": 0.0,
+      "mask_map50": 0.0,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "3": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "4": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_c53e5db122504b4d9af16abebf02c318.log",
+        "console_sha256": "6f93c287752860ffbce36537a93c1fa8a978dbe650992d625edf2af0cf467d66",
+        "pass_ordinal_in_log_1based": 4,
+        "decoded_start_line_1based": 148,
+        "structured_summary_sha256": "6780f428935d3548533c69b488cd1d83cb4d75731c8a68d1c772798593c8441c",
+        "epoch": 5,
+        "role": "EMA",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296          0          0          0          0          0          0          0          0",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37          0          0          0          0          0          0          0          0",
+          "Material missing         29         32          0          0          0          0          0          0          0          0",
+          "Tears         10         10          0          0          0          0          0          0          0          0",
+          "Tip curl          3          3          0          0          0          0          0          0          0          0",
+          "corrosion         34        109          0          0          0          0          0          0          0          0"
+        ]
+      }
+    },
+    "validation_010_MASTER_STANDARD.json": {
+      "box_map50": 0.00378,
+      "mask_map50": 0.00236,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0259,
+          "mask_ap50": 0.0157
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 5.78e-05,
+          "mask_ap50": 8.75e-05
+        },
+        "3": {
+          "box_ap50": 0.000295,
+          "mask_ap50": 0.000556
+        },
+        "4": {
+          "box_ap50": 0.000112,
+          "mask_ap50": 0.000112
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 4.46e-05,
+          "mask_ap50": 4.46e-05
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_c53e5db122504b4d9af16abebf02c318.log",
+        "console_sha256": "6f93c287752860ffbce36537a93c1fa8a978dbe650992d625edf2af0cf467d66",
+        "pass_ordinal_in_log_1based": 5,
+        "decoded_start_line_1based": 171,
+        "structured_summary_sha256": "69e34aba9f41e9c5f3eb6930a79a560de77c10151a0f87df74691a84b5a910a5",
+        "epoch": 10,
+        "role": "MASTER",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296     0.0104      0.068    0.00378     0.0012      0.357     0.0196    0.00236   0.000254",
+          "Burn         32         81     0.0711     0.0988     0.0259    0.00829        0.5     0.0123     0.0157    0.00163",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37   0.000317      0.027   5.78e-05   1.25e-05          0          0   8.75e-05   9.07e-06",
+          "Material missing         29         32   0.000597       0.25   0.000295   4.43e-05     0.0006      0.125   0.000556   9.51e-05",
+          "Tears         10         10    0.00107        0.1   0.000112   2.24e-05          0          0   0.000112   3.48e-05",
+          "Tip curl          3          3          0          0          0          0          1          0          0          0",
+          "corrosion         34        109          0          0   4.46e-05   1.34e-05          1          0   4.46e-05   8.93e-06"
+        ]
+      }
+    },
+    "validation_010_MASTER_FIXED.json": {
+      "box_map50": 0.00241,
+      "mask_map50": 0.00222,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0167,
+          "mask_ap50": 0.015
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 1.65e-05,
+          "mask_ap50": 1.65e-05
+        },
+        "3": {
+          "box_ap50": 0.000129,
+          "mask_ap50": 0.000526
+        },
+        "4": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_c53e5db122504b4d9af16abebf02c318.log",
+        "console_sha256": "6f93c287752860ffbce36537a93c1fa8a978dbe650992d625edf2af0cf467d66",
+        "pass_ordinal_in_log_1based": 6,
+        "decoded_start_line_1based": 194,
+        "structured_summary_sha256": "aadd32d296e4bed160f39c75bff76f8bddeb00080e5a3826f468781ab285dc1c",
+        "epoch": 10,
+        "role": "MASTER",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296     0.0114     0.0359    0.00241   0.000742      0.214     0.0196    0.00222   0.000226",
+          "Burn         32         81     0.0789      0.037     0.0167    0.00517        0.5     0.0123      0.015     0.0015",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37   0.000464      0.027   1.65e-05   4.94e-06          0          0   1.65e-05   1.65e-06",
+          "Material missing         29         32   0.000572      0.188   0.000129   1.99e-05     0.0006      0.125   0.000526   8.12e-05",
+          "Tears         10         10          0          0          0          0          0          0          0          0",
+          "Tip curl          3          3          0          0          0          0          1          0          0          0",
+          "corrosion         34        109          0          0          0          0          0          0          0          0"
+        ]
+      }
+    },
+    "validation_010_EMA_STANDARD.json": {
+      "box_map50": 0.0038,
+      "mask_map50": 0.00236,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0261,
+          "mask_ap50": 0.0158
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 5.53e-05,
+          "mask_ap50": 5.53e-05
+        },
+        "3": {
+          "box_ap50": 0.000285,
+          "mask_ap50": 0.000531
+        },
+        "4": {
+          "box_ap50": 0.000113,
+          "mask_ap50": 0.000113
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 3.85e-05,
+          "mask_ap50": 3.85e-05
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_c53e5db122504b4d9af16abebf02c318.log",
+        "console_sha256": "6f93c287752860ffbce36537a93c1fa8a978dbe650992d625edf2af0cf467d66",
+        "pass_ordinal_in_log_1based": 7,
+        "decoded_start_line_1based": 216,
+        "structured_summary_sha256": "9709298bf18b57c4eebe33ac86edd5037663a9fc0ac802d85ed37a0126e3468e",
+        "epoch": 10,
+        "role": "EMA",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296     0.0091     0.0662     0.0038     0.0012      0.357     0.0196    0.00236   0.000254",
+          "Burn         32         81     0.0619     0.0864     0.0261    0.00834      0.496     0.0123     0.0158    0.00166",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37   0.000291      0.027   5.53e-05   1.19e-05          0          0   5.53e-05   5.85e-06",
+          "Material missing         29         32   0.000568       0.25   0.000285   4.71e-05   0.000565      0.125   0.000531   8.24e-05",
+          "Tears         10         10   0.000976        0.1   0.000113   2.25e-05          0          0   0.000113   2.64e-05",
+          "Tip curl          3          3          0          0          0          0          1          0          0          0",
+          "corrosion         34        109          0          0   3.85e-05   1.15e-05          1          0   3.85e-05   7.69e-06"
+        ]
+      }
+    },
+    "validation_010_EMA_FIXED.json": {
+      "box_map50": 0.00225,
+      "mask_map50": 0.00222,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0156,
+          "mask_ap50": 0.015
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 1.54e-05,
+          "mask_ap50": 1.54e-05
+        },
+        "3": {
+          "box_ap50": 0.000122,
+          "mask_ap50": 0.0005
+        },
+        "4": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_c53e5db122504b4d9af16abebf02c318.log",
+        "console_sha256": "6f93c287752860ffbce36537a93c1fa8a978dbe650992d625edf2af0cf467d66",
+        "pass_ordinal_in_log_1based": 8,
+        "decoded_start_line_1based": 239,
+        "structured_summary_sha256": "4bef39717066c0bdf10e7d0576466ef7218f8d8734beb5db8e69c7c10c5b31f5",
+        "epoch": 10,
+        "role": "EMA",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296    0.00807     0.0342    0.00225   0.000726      0.214     0.0196    0.00222   0.000224",
+          "Burn         32         81     0.0556     0.0247     0.0156    0.00506      0.496     0.0123      0.015     0.0015",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37   0.000422      0.027   1.54e-05   4.61e-06          0          0   1.54e-05   1.54e-06",
+          "Material missing         29         32   0.000544      0.188   0.000122    1.9e-05   0.000565      0.125     0.0005   6.86e-05",
+          "Tears         10         10          0          0          0          0          0          0          0          0",
+          "Tip curl          3          3          0          0          0          0          1          0          0          0",
+          "corrosion         34        109          0          0          0          0          0          0          0          0"
+        ]
+      }
+    },
+    "validation_015_MASTER_STANDARD.json": {
+      "box_map50": 0.0588,
+      "mask_map50": 0.0582,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.00113,
+          "mask_ap50": 0.000375
+        },
+        "1": {
+          "box_ap50": 0.00334,
+          "mask_ap50": 0.000776
+        },
+        "2": {
+          "box_ap50": 0.07,
+          "mask_ap50": 0.0872
+        },
+        "3": {
+          "box_ap50": 0.093,
+          "mask_ap50": 0.081
+        },
+        "4": {
+          "box_ap50": 0.164,
+          "mask_ap50": 0.164
+        },
+        "5": {
+          "box_ap50": 0.0111,
+          "mask_ap50": 0.0098
+        },
+        "6": {
+          "box_ap50": 0.0689,
+          "mask_ap50": 0.0649
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 1,
+        "decoded_start_line_1based": 75,
+        "structured_summary_sha256": "8ceba8c2235ed667c8e242aebe064aeb8391fce9b172d4b3d19673e855d9c381",
+        "epoch": 15,
+        "role": "MASTER",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.462      0.127     0.0588     0.0209      0.446      0.131     0.0582     0.0223",
+          "Burn         32         81          1          0    0.00113   0.000302          1          0   0.000375   6.38e-05",
+          "Crack         21         24          1          0    0.00334    0.00127          1          0   0.000776    0.00031",
+          "Dent         34         37      0.234      0.108       0.07     0.0221      0.236      0.135     0.0872     0.0334",
+          "Material missing         29         32       0.21     0.0938      0.093     0.0243       0.19     0.0938      0.081     0.0287",
+          "Tears         10         10      0.253        0.3      0.164     0.0659      0.208        0.3      0.164     0.0684",
+          "Tip curl          3          3     0.0203      0.333     0.0111    0.00476     0.0194      0.333     0.0098    0.00332",
+          "corrosion         34        109      0.515      0.055     0.0689      0.028      0.467      0.055     0.0649     0.0222"
+        ]
+      }
+    },
+    "validation_015_MASTER_FIXED.json": {
+      "box_map50": 0.0498,
+      "mask_map50": 0.0503,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.049,
+          "mask_ap50": 0.0642
+        },
+        "3": {
+          "box_ap50": 0.08,
+          "mask_ap50": 0.071
+        },
+        "4": {
+          "box_ap50": 0.155,
+          "mask_ap50": 0.155
+        },
+        "5": {
+          "box_ap50": 0.00761,
+          "mask_ap50": 0.00761
+        },
+        "6": {
+          "box_ap50": 0.0567,
+          "mask_ap50": 0.0542
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 2,
+        "decoded_start_line_1based": 98,
+        "structured_summary_sha256": "d5b35a05b74e7a112d3e713fd961d7fd002bfa136150a451e4fdd4c5502e6dcf",
+        "epoch": 15,
+        "role": "MASTER",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.319      0.127     0.0498     0.0176      0.303      0.131     0.0503     0.0196",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          1          0          0          0          1          0          0          0",
+          "Dent         34         37      0.234      0.108      0.049     0.0154      0.236      0.135     0.0642     0.0276",
+          "Material missing         29         32       0.21     0.0938       0.08     0.0186       0.19     0.0938      0.071     0.0224",
+          "Tears         10         10      0.253        0.3      0.155      0.062      0.208        0.3      0.155     0.0653",
+          "Tip curl          3          3     0.0203      0.333    0.00761    0.00381     0.0194      0.333    0.00761    0.00305",
+          "corrosion         34        109      0.515      0.055     0.0567     0.0237      0.467      0.055     0.0542     0.0188"
+        ]
+      }
+    },
+    "validation_015_EMA_STANDARD.json": {
+      "box_map50": 0.0591,
+      "mask_map50": 0.0651,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.00101,
+          "mask_ap50": 0.000195
+        },
+        "1": {
+          "box_ap50": 0.00486,
+          "mask_ap50": 0.000652
+        },
+        "2": {
+          "box_ap50": 0.0722,
+          "mask_ap50": 0.0947
+        },
+        "3": {
+          "box_ap50": 0.0911,
+          "mask_ap50": 0.122
+        },
+        "4": {
+          "box_ap50": 0.165,
+          "mask_ap50": 0.164
+        },
+        "5": {
+          "box_ap50": 0.0106,
+          "mask_ap50": 0.00933
+        },
+        "6": {
+          "box_ap50": 0.0689,
+          "mask_ap50": 0.065
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 3,
+        "decoded_start_line_1based": 121,
+        "structured_summary_sha256": "28caafc0d0d4243af2d58df02aa80988d1923a9e61d0d029cf563c74ed5b5d95",
+        "epoch": 15,
+        "role": "EMA",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.458      0.129     0.0591     0.0212      0.476      0.139     0.0651     0.0219",
+          "Burn         32         81          1          0    0.00101   0.000286          1          0   0.000195    4.5e-05",
+          "Crack         21         24          1          0    0.00486    0.00191          1          0   0.000652   0.000255",
+          "Dent         34         37       0.23      0.121     0.0722     0.0231      0.301      0.162     0.0947     0.0358",
+          "Material missing         29         32       0.21     0.0938     0.0911     0.0234      0.274      0.125      0.122     0.0318",
+          "Tears         10         10      0.257        0.3      0.165     0.0662      0.256        0.3      0.164     0.0618",
+          "Tip curl          3          3     0.0201      0.333     0.0106    0.00483     0.0201      0.333    0.00933    0.00312",
+          "corrosion         34        109      0.486      0.055     0.0689     0.0288       0.48      0.055      0.065     0.0207"
+        ]
+      }
+    },
+    "validation_015_EMA_FIXED.json": {
+      "box_map50": 0.0502,
+      "mask_map50": 0.0572,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.00187,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.0506,
+          "mask_ap50": 0.0719
+        },
+        "3": {
+          "box_ap50": 0.08,
+          "mask_ap50": 0.112
+        },
+        "4": {
+          "box_ap50": 0.155,
+          "mask_ap50": 0.155
+        },
+        "5": {
+          "box_ap50": 0.00728,
+          "mask_ap50": 0.00728
+        },
+        "6": {
+          "box_ap50": 0.0564,
+          "mask_ap50": 0.054
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 4,
+        "decoded_start_line_1based": 144,
+        "structured_summary_sha256": "03dffc2bb62ba4c70dd275279143e2263c39e2ca421782ebed089bd67b412c52",
+        "epoch": 15,
+        "role": "EMA",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.315      0.129     0.0502      0.018      0.333      0.139     0.0572     0.0191",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          1          0    0.00187    0.00112          1          0          0          0",
+          "Dent         34         37       0.23      0.121     0.0506      0.016      0.301      0.162     0.0719     0.0293",
+          "Material missing         29         32       0.21     0.0938       0.08     0.0185      0.274      0.125      0.112      0.026",
+          "Tears         10         10      0.257        0.3      0.155      0.062      0.256        0.3      0.155     0.0585",
+          "Tip curl          3          3     0.0201      0.333    0.00728    0.00392     0.0201      0.333    0.00728    0.00291",
+          "corrosion         34        109      0.486      0.055     0.0564     0.0246       0.48      0.055      0.054     0.0172"
+        ]
+      }
+    },
+    "validation_020_MASTER_STANDARD.json": {
+      "box_map50": 0.118,
+      "mask_map50": 0.116,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0138,
+          "mask_ap50": 0.00173
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.0624,
+          "mask_ap50": 0.0538
+        },
+        "3": {
+          "box_ap50": 0.26,
+          "mask_ap50": 0.269
+        },
+        "4": {
+          "box_ap50": 0.0116,
+          "mask_ap50": 0.0121
+        },
+        "5": {
+          "box_ap50": 0.337,
+          "mask_ap50": 0.337
+        },
+        "6": {
+          "box_ap50": 0.142,
+          "mask_ap50": 0.142
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 5,
+        "decoded_start_line_1based": 167,
+        "structured_summary_sha256": "38ee68053863889c30392b9212940f2fd6c32733df4709586de1e625168d409a",
+        "epoch": 20,
+        "role": "MASTER",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296       0.45      0.175      0.118     0.0427      0.451      0.173      0.116     0.0514",
+          "Burn         32         81          1          0     0.0138     0.0037          1          0    0.00173   0.000273",
+          "Crack         21         24          1          0          0          0          1          0          0          0",
+          "Dent         34         37       0.12      0.189     0.0624     0.0124      0.103      0.162     0.0538     0.0139",
+          "Material missing         29         32     0.0484      0.375       0.26      0.111     0.0484      0.375      0.269      0.137",
+          "Tears         10         10     0.0134        0.2     0.0116    0.00491     0.0134        0.2     0.0121    0.00471",
+          "Tip curl          3          3      0.657      0.333      0.337      0.101      0.657      0.333      0.337      0.134",
+          "corrosion         34        109      0.313      0.128      0.142     0.0656      0.335      0.138      0.142     0.0698"
+        ]
+      }
+    },
+    "validation_020_MASTER_FIXED.json": {
+      "box_map50": 0.0503,
+      "mask_map50": 0.0533,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.0125,
+          "mask_ap50": 0.0125
+        },
+        "3": {
+          "box_ap50": 0.249,
+          "mask_ap50": 0.262
+        },
+        "4": {
+          "box_ap50": 0.00679,
+          "mask_ap50": 0.00679
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.084,
+          "mask_ap50": 0.0923
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 6,
+        "decoded_start_line_1based": 190,
+        "structured_summary_sha256": "15290e5e2797f1a91b5d2057f4733cbe193a5775f19156a1045f95cec96bfa50",
+        "epoch": 20,
+        "role": "MASTER",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.332     0.0649     0.0503     0.0222      0.332     0.0741     0.0533     0.0271",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37          1          0     0.0125    0.00125          1          0     0.0125     0.0025",
+          "Material missing         29         32      0.361      0.281      0.249      0.106      0.386      0.344      0.262      0.131",
+          "Tears         10         10     0.0476        0.1    0.00679    0.00271     0.0456        0.1    0.00679    0.00339",
+          "Tip curl          3          3          0          0          0          0          0          0          0          0",
+          "corrosion         34        109      0.916     0.0734      0.084     0.0452       0.89     0.0746     0.0923     0.0525"
+        ]
+      }
+    },
+    "validation_020_EMA_STANDARD.json": {
+      "box_map50": 0.122,
+      "mask_map50": 0.118,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0165,
+          "mask_ap50": 0.00176
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.0645,
+          "mask_ap50": 0.0478
+        },
+        "3": {
+          "box_ap50": 0.28,
+          "mask_ap50": 0.281
+        },
+        "4": {
+          "box_ap50": 0.014,
+          "mask_ap50": 0.0141
+        },
+        "5": {
+          "box_ap50": 0.337,
+          "mask_ap50": 0.337
+        },
+        "6": {
+          "box_ap50": 0.144,
+          "mask_ap50": 0.145
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 7,
+        "decoded_start_line_1based": 213,
+        "structured_summary_sha256": "e682fc032c1f7c4d5f0f92fbe80209d94bf9302757527f122738854107f80536",
+        "epoch": 20,
+        "role": "EMA",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.444      0.165      0.122     0.0439      0.445      0.177      0.118     0.0524",
+          "Burn         32         81          1          0     0.0165    0.00436          1          0    0.00176   0.000259",
+          "Crack         21         24          1          0          0          0          1          0          0          0",
+          "Dent         34         37      0.115      0.189     0.0645     0.0134     0.0986      0.162     0.0478     0.0116",
+          "Material missing         29         32     0.0495      0.375       0.28      0.115     0.0495      0.375      0.281      0.144",
+          "Tears         10         10    0.00732        0.1      0.014    0.00606     0.0146        0.2     0.0141    0.00536",
+          "Tip curl          3          3       0.63      0.333      0.337      0.101       0.63      0.333      0.337      0.134",
+          "corrosion         34        109      0.306      0.156      0.144     0.0668      0.324      0.165      0.145     0.0712"
+        ]
+      }
+    },
+    "validation_020_EMA_FIXED.json": {
+      "box_map50": 0.0548,
+      "mask_map50": 0.0543,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.0125,
+          "mask_ap50": 0.0
+        },
+        "3": {
+          "box_ap50": 0.273,
+          "mask_ap50": 0.273
+        },
+        "4": {
+          "box_ap50": 0.00792,
+          "mask_ap50": 0.00792
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.0902,
+          "mask_ap50": 0.0992
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 8,
+        "decoded_start_line_1based": 236,
+        "structured_summary_sha256": "d53546d157731be7728a02382584c76696286fcb1146b9dcd038a12ddde20401",
+        "epoch": 20,
+        "role": "EMA",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.345     0.0694     0.0548     0.0235      0.345     0.0694     0.0543     0.0284",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37          1          0     0.0125    0.00125          1          0          0          0",
+          "Material missing         29         32      0.426      0.312      0.273      0.112      0.426      0.312      0.273      0.139",
+          "Tears         10         10      0.077        0.1    0.00792    0.00317      0.077        0.1    0.00792    0.00396",
+          "Tip curl          3          3          0          0          0          0          0          0          0          0",
+          "corrosion         34        109      0.911     0.0734     0.0902     0.0489      0.911     0.0734     0.0992     0.0557"
+        ]
+      }
+    },
+    "validation_025_MASTER_STANDARD.json": {
+      "box_map50": 0.0951,
+      "mask_map50": 0.0844,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.00476,
+          "mask_ap50": 0.00298
+        },
+        "1": {
+          "box_ap50": 0.0125,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.268,
+          "mask_ap50": 0.23
+        },
+        "3": {
+          "box_ap50": 0.264,
+          "mask_ap50": 0.267
+        },
+        "4": {
+          "box_ap50": 0.00699,
+          "mask_ap50": 0.00207
+        },
+        "5": {
+          "box_ap50": 0.00508,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.105,
+          "mask_ap50": 0.0889
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 9,
+        "decoded_start_line_1based": 258,
+        "structured_summary_sha256": "094e0f4e42ed948e711f8d1e64b0c968e13606ae7f0f4239fe5c7d9513d60b5d",
+        "epoch": 25,
+        "role": "MASTER",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.493      0.122     0.0951     0.0395      0.492      0.108     0.0844     0.0389",
+          "Burn         32         81          1          0    0.00476    0.00108          1          0    0.00298    0.00088",
+          "Crack         21         24          1          0     0.0125     0.0072          1          0          0          0",
+          "Dent         34         37      0.543      0.321      0.268      0.104      0.551       0.27       0.23     0.0908",
+          "Material missing         29         32     0.0466      0.469      0.264      0.112      0.051      0.438      0.267       0.13",
+          "Tears         10         10          0          0    0.00699    0.00173          0          0    0.00207   0.000823",
+          "Tip curl          3          3          0          0    0.00508    0.00232          0          0          0          0",
+          "corrosion         34        109      0.863     0.0642      0.105     0.0481      0.842     0.0491     0.0889     0.0499"
+        ]
+      }
+    },
+    "validation_025_MASTER_FIXED.json": {
+      "box_map50": 0.0793,
+      "mask_map50": 0.0734,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.227,
+          "mask_ap50": 0.197
+        },
+        "3": {
+          "box_ap50": 0.263,
+          "mask_ap50": 0.265
+        },
+        "4": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.065,
+          "mask_ap50": 0.0521
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 10,
+        "decoded_start_line_1based": 280,
+        "structured_summary_sha256": "f6f9ba01ecaffd6d33236c9fd49c1d48c9747ad29d8eab0053aab7032e50b50a",
+        "epoch": 25,
+        "role": "MASTER",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.192      0.126     0.0793     0.0338      0.206      0.108     0.0734     0.0344",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37      0.433      0.351      0.227     0.0939      0.551       0.27      0.197     0.0821",
+          "Material missing         29         32     0.0375      0.469      0.263      0.112      0.051      0.438      0.265      0.129",
+          "Tears         10         10          0          0          0          0          0          0          0          0",
+          "Tip curl          3          3          0          0          0          0          0          0          0          0",
+          "corrosion         34        109      0.875     0.0642      0.065     0.0308      0.842     0.0491     0.0521     0.0292"
+        ]
+      }
+    },
+    "validation_025_EMA_STANDARD.json": {
+      "box_map50": 0.0938,
+      "mask_map50": 0.0816,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.00417,
+          "mask_ap50": 0.00338
+        },
+        "1": {
+          "box_ap50": 0.0119,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.269,
+          "mask_ap50": 0.218
+        },
+        "3": {
+          "box_ap50": 0.263,
+          "mask_ap50": 0.268
+        },
+        "4": {
+          "box_ap50": 0.0108,
+          "mask_ap50": 0.00156
+        },
+        "5": {
+          "box_ap50": 0.00338,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.095,
+          "mask_ap50": 0.0804
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 11,
+        "decoded_start_line_1based": 303,
+        "structured_summary_sha256": "6f89a96a98fd2caaba47b066ed33559f17471870ecac7cdce4447be414ebef87",
+        "epoch": 25,
+        "role": "EMA",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.515      0.113     0.0938     0.0386      0.491      0.102     0.0816     0.0375",
+          "Burn         32         81          1          0    0.00417   0.000948          1          0    0.00338    0.00114",
+          "Crack         21         24          1          0     0.0119    0.00569          1          0          0          0",
+          "Dent         34         37      0.557      0.306      0.269      0.102       0.48      0.243      0.218     0.0782",
+          "Material missing         29         32     0.0486      0.438      0.263      0.112     0.0585      0.438      0.268      0.135",
+          "Tears         10         10          0          0     0.0108    0.00243          0          0    0.00156   0.000699",
+          "Tip curl          3          3          0          0    0.00338    0.00154          0          0          0          0",
+          "corrosion         34        109          1     0.0448      0.095     0.0461      0.901     0.0367     0.0804     0.0472"
+        ]
+      }
+    },
+    "validation_025_EMA_FIXED.json": {
+      "box_map50": 0.0774,
+      "mask_map50": 0.0705,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.236,
+          "mask_ap50": 0.191
+        },
+        "3": {
+          "box_ap50": 0.261,
+          "mask_ap50": 0.267
+        },
+        "4": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.045,
+          "mask_ap50": 0.035
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 12,
+        "decoded_start_line_1based": 326,
+        "structured_summary_sha256": "e1bd40f8b1428831f74c3bf162a4d93c4c26c5c17dff58f9f9db829839c5e5ee",
+        "epoch": 25,
+        "role": "EMA",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.227      0.107     0.0774     0.0322      0.206      0.102     0.0705     0.0321",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37       0.53       0.27      0.236     0.0942       0.48      0.243      0.191     0.0712",
+          "Material missing         29         32     0.0573      0.438      0.261      0.111     0.0585      0.438      0.267      0.134",
+          "Tears         10         10          0          0          0          0          0          0          0          0",
+          "Tip curl          3          3          0          0          0          0          0          0          0          0",
+          "corrosion         34        109          1     0.0416      0.045     0.0203      0.901     0.0367      0.035      0.019"
+        ]
+      }
+    },
+    "validation_030_MASTER_STANDARD.json": {
+      "box_map50": 0.184,
+      "mask_map50": 0.156,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0195,
+          "mask_ap50": 0.00326
+        },
+        "1": {
+          "box_ap50": 0.0308,
+          "mask_ap50": 0.00142
+        },
+        "2": {
+          "box_ap50": 0.474,
+          "mask_ap50": 0.345
+        },
+        "3": {
+          "box_ap50": 0.189,
+          "mask_ap50": 0.169
+        },
+        "4": {
+          "box_ap50": 0.0474,
+          "mask_ap50": 0.0463
+        },
+        "5": {
+          "box_ap50": 0.405,
+          "mask_ap50": 0.401
+        },
+        "6": {
+          "box_ap50": 0.123,
+          "mask_ap50": 0.126
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 13,
+        "decoded_start_line_1based": 349,
+        "structured_summary_sha256": "f16ab245a2bf0426dd4879bb88f302e9b8707f6d45957c73202c13747197f742",
+        "epoch": 30,
+        "role": "MASTER",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.291      0.227      0.184     0.0685      0.245      0.214      0.156     0.0594",
+          "Burn         32         81       0.22     0.0109     0.0195     0.0067          0          0    0.00326   0.000715",
+          "Crack         21         24    0.00146   0.000365     0.0308     0.0134          0          0    0.00142   0.000179",
+          "Dent         34         37      0.591      0.486      0.474      0.142      0.492      0.405      0.345      0.106",
+          "Material missing         29         32      0.182      0.438      0.189     0.0794      0.182      0.438      0.169     0.0822",
+          "Tears         10         10      0.131        0.1     0.0474      0.016      0.131        0.1     0.0463     0.0152",
+          "Tip curl          3          3      0.738      0.333      0.405      0.162      0.738      0.333      0.401      0.147",
+          "corrosion         34        109      0.175       0.22      0.123     0.0601      0.175       0.22      0.126     0.0644"
+        ]
+      }
+    },
+    "validation_030_MASTER_FIXED.json": {
+      "box_map50": 0.143,
+      "mask_map50": 0.123,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.353,
+          "mask_ap50": 0.234
+        },
+        "3": {
+          "box_ap50": 0.18,
+          "mask_ap50": 0.162
+        },
+        "4": {
+          "box_ap50": 0.0238,
+          "mask_ap50": 0.0238
+        },
+        "5": {
+          "box_ap50": 0.335,
+          "mask_ap50": 0.335
+        },
+        "6": {
+          "box_ap50": 0.107,
+          "mask_ap50": 0.109
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 14,
+        "decoded_start_line_1based": 372,
+        "structured_summary_sha256": "e6bdd208bd124ac5762d620f5f29103bb8f6b957e74f7539e8ef0574e4d3cc7c",
+        "epoch": 30,
+        "role": "MASTER",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.312      0.205      0.143     0.0534      0.292      0.193      0.123     0.0497",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37      0.591      0.351      0.353      0.103      0.455       0.27      0.234     0.0709",
+          "Material missing         29         32      0.209      0.438       0.18     0.0741      0.209      0.438      0.162     0.0771",
+          "Tears         10         10      0.167        0.1     0.0238     0.0095      0.167        0.1     0.0238    0.00713",
+          "Tip curl          3          3          1      0.333      0.335      0.134          1      0.333      0.335      0.134",
+          "corrosion         34        109      0.215      0.211      0.107     0.0534      0.215      0.211      0.109     0.0586"
+        ]
+      }
+    },
+    "validation_030_EMA_STANDARD.json": {
+      "box_map50": 0.173,
+      "mask_map50": 0.157,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0197,
+          "mask_ap50": 0.00294
+        },
+        "1": {
+          "box_ap50": 0.0254,
+          "mask_ap50": 0.00109
+        },
+        "2": {
+          "box_ap50": 0.452,
+          "mask_ap50": 0.38
+        },
+        "3": {
+          "box_ap50": 0.148,
+          "mask_ap50": 0.146
+        },
+        "4": {
+          "box_ap50": 0.0468,
+          "mask_ap50": 0.0507
+        },
+        "5": {
+          "box_ap50": 0.399,
+          "mask_ap50": 0.395
+        },
+        "6": {
+          "box_ap50": 0.123,
+          "mask_ap50": 0.126
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 15,
+        "decoded_start_line_1based": 395,
+        "structured_summary_sha256": "b39b09bd368db31171a3e687f9d196180f3d8b0896c904c4409da666d08f36d5",
+        "epoch": 30,
+        "role": "EMA",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.437      0.205      0.173     0.0644       0.43      0.201      0.157     0.0564",
+          "Burn         32         81          1          0     0.0197     0.0066          1          0    0.00294   0.000662",
+          "Crack         21         24          0          0     0.0254     0.0112          0          0    0.00109   0.000316",
+          "Dent         34         37      0.611      0.351      0.452      0.127      0.564      0.324       0.38     0.0923",
+          "Material missing         29         32      0.201      0.438      0.148     0.0674      0.201      0.438      0.146     0.0741",
+          "Tears         10         10      0.153        0.1     0.0468      0.019      0.153        0.1     0.0507     0.0168",
+          "Tip curl          3          3      0.856      0.333      0.399      0.159      0.856      0.333      0.395      0.146",
+          "corrosion         34        109      0.239      0.211      0.123     0.0603      0.239      0.211      0.126     0.0648"
+        ]
+      }
+    },
+    "validation_030_EMA_FIXED.json": {
+      "box_map50": 0.135,
+      "mask_map50": 0.127,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.338,
+          "mask_ap50": 0.278
+        },
+        "3": {
+          "box_ap50": 0.14,
+          "mask_ap50": 0.138
+        },
+        "4": {
+          "box_ap50": 0.0238,
+          "mask_ap50": 0.0238
+        },
+        "5": {
+          "box_ap50": 0.335,
+          "mask_ap50": 0.335
+        },
+        "6": {
+          "box_ap50": 0.107,
+          "mask_ap50": 0.11
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 16,
+        "decoded_start_line_1based": 418,
+        "structured_summary_sha256": "40b6ebcfa9d37c6fb458064e30773a59ed1c51a877a7984c43073c365e766727",
+        "epoch": 30,
+        "role": "EMA",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.317      0.205      0.135     0.0499       0.31      0.201      0.127     0.0471",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37      0.611      0.351      0.338     0.0884      0.564      0.324      0.278     0.0604",
+          "Material missing         29         32      0.201      0.438       0.14     0.0609      0.201      0.438      0.138     0.0685",
+          "Tears         10         10      0.167        0.1     0.0238     0.0119      0.167        0.1     0.0238    0.00713",
+          "Tip curl          3          3          1      0.333      0.335      0.134          1      0.333      0.335      0.134",
+          "corrosion         34        109      0.239      0.211      0.107     0.0539      0.239      0.211       0.11     0.0593"
+        ]
+      }
+    },
+    "validation_035_MASTER_STANDARD.json": {
+      "box_map50": 0.171,
+      "mask_map50": 0.168,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0479,
+          "mask_ap50": 0.00553
+        },
+        "1": {
+          "box_ap50": 0.000319,
+          "mask_ap50": 0.000213
+        },
+        "2": {
+          "box_ap50": 0.471,
+          "mask_ap50": 0.516
+        },
+        "3": {
+          "box_ap50": 0.168,
+          "mask_ap50": 0.165
+        },
+        "4": {
+          "box_ap50": 0.119,
+          "mask_ap50": 0.114
+        },
+        "5": {
+          "box_ap50": 0.173,
+          "mask_ap50": 0.173
+        },
+        "6": {
+          "box_ap50": 0.221,
+          "mask_ap50": 0.205
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 17,
+        "decoded_start_line_1based": 440,
+        "structured_summary_sha256": "7389877596132770ece1891276ea3282f43a4e8cfd926977e2e25a889b8f329d",
+        "epoch": 35,
+        "role": "MASTER",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.561      0.198      0.171     0.0754       0.57      0.195      0.168     0.0688",
+          "Burn         32         81          1          0     0.0479     0.0209          1          0    0.00553    0.00113",
+          "Crack         21         24          1          0   0.000319   0.000128          1          0   0.000213   4.27e-05",
+          "Dent         34         37      0.413      0.459      0.471      0.175      0.462      0.486      0.516      0.153",
+          "Material missing         29         32      0.137      0.406      0.168     0.0853      0.141      0.375      0.165     0.0943",
+          "Tears         10         10     0.0224        0.1      0.119     0.0645     0.0253        0.1      0.114     0.0572",
+          "Tip curl          3          3       0.45      0.333      0.173     0.0859      0.474      0.333      0.173     0.0843",
+          "corrosion         34        109      0.903     0.0854      0.221     0.0959      0.888     0.0727      0.205     0.0916"
+        ]
+      }
+    },
+    "validation_035_MASTER_FIXED.json": {
+      "box_map50": 0.104,
+      "mask_map50": 0.11,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.414,
+          "mask_ap50": 0.46
+        },
+        "3": {
+          "box_ap50": 0.153,
+          "mask_ap50": 0.153
+        },
+        "4": {
+          "box_ap50": 0.095,
+          "mask_ap50": 0.095
+        },
+        "5": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "6": {
+          "box_ap50": 0.0638,
+          "mask_ap50": 0.0638
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 18,
+        "decoded_start_line_1based": 462,
+        "structured_summary_sha256": "386b6b91d1a9219788b50fed03efe24959c1f27f43fcdf0641c5542cf0f024ff",
+        "epoch": 35,
+        "role": "MASTER",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.432      0.126      0.104     0.0465      0.438       0.13       0.11     0.0431",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37      0.702      0.445      0.414      0.158      0.744      0.472       0.46      0.138",
+          "Material missing         29         32      0.279      0.281      0.153     0.0784      0.279      0.281      0.153      0.085",
+          "Tears         10         10     0.0607        0.1      0.095      0.057     0.0607        0.1      0.095     0.0478",
+          "Tip curl          3          3          1          0          0          0          1          0          0          0",
+          "corrosion         34        109      0.985      0.055     0.0638     0.0325      0.985      0.055     0.0638     0.0306"
+        ]
+      }
+    },
+    "validation_035_EMA_STANDARD.json": {
+      "box_map50": 0.202,
+      "mask_map50": 0.198,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0479,
+          "mask_ap50": 0.00416
+        },
+        "1": {
+          "box_ap50": 0.000556,
+          "mask_ap50": 0.000556
+        },
+        "2": {
+          "box_ap50": 0.49,
+          "mask_ap50": 0.535
+        },
+        "3": {
+          "box_ap50": 0.192,
+          "mask_ap50": 0.187
+        },
+        "4": {
+          "box_ap50": 0.12,
+          "mask_ap50": 0.117
+        },
+        "5": {
+          "box_ap50": 0.339,
+          "mask_ap50": 0.339
+        },
+        "6": {
+          "box_ap50": 0.224,
+          "mask_ap50": 0.206
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 19,
+        "decoded_start_line_1based": 485,
+        "structured_summary_sha256": "26f0559ad1782d6ad1636e3150017db99f67ff7e66f2534e0c1743ddc0173838",
+        "epoch": 35,
+        "role": "EMA",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.599      0.195      0.202     0.0913        0.6      0.195      0.198     0.0749",
+          "Burn         32         81          1          0     0.0479     0.0218          1          0    0.00416   0.000808",
+          "Crack         21         24          1          0   0.000556   0.000167          1          0   0.000556   5.56e-05",
+          "Dent         34         37      0.469      0.459       0.49      0.186      0.497      0.486      0.535      0.164",
+          "Material missing         29         32      0.221      0.406      0.192     0.0952      0.204      0.375      0.187       0.11",
+          "Tears         10         10     0.0256        0.1       0.12     0.0649     0.0256        0.1      0.117     0.0495",
+          "Tip curl          3          3      0.593      0.333      0.339      0.169      0.593      0.333      0.339      0.105",
+          "corrosion         34        109      0.882      0.069      0.224      0.101      0.882      0.069      0.206     0.0957"
+        ]
+      }
+    },
+    "validation_035_EMA_FIXED.json": {
+      "box_map50": 0.155,
+      "mask_map50": 0.162,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.421,
+          "mask_ap50": 0.465
+        },
+        "3": {
+          "box_ap50": 0.174,
+          "mask_ap50": 0.174
+        },
+        "4": {
+          "box_ap50": 0.095,
+          "mask_ap50": 0.095
+        },
+        "5": {
+          "box_ap50": 0.335,
+          "mask_ap50": 0.335
+        },
+        "6": {
+          "box_ap50": 0.0638,
+          "mask_ap50": 0.0638
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 20,
+        "decoded_start_line_1based": 507,
+        "structured_summary_sha256": "a0ada7cf4f16f4a0cdaa861e67b1a67c1967ae8a85e28a7768d91ceb8b9ef924",
+        "epoch": 35,
+        "role": "EMA",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.377       0.19      0.155     0.0729      0.382      0.194      0.162     0.0594",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37      0.486      0.459      0.421      0.166      0.514      0.486      0.465      0.145",
+          "Material missing         29         32       0.25      0.375      0.174      0.086       0.25      0.375      0.174     0.0996",
+          "Tears         10         10     0.0312        0.1      0.095      0.057     0.0312        0.1      0.095     0.0387",
+          "Tip curl          3          3          1      0.333      0.335      0.168          1      0.333      0.335      0.101",
+          "corrosion         34        109      0.875     0.0642     0.0638     0.0341      0.875     0.0642     0.0638     0.0318"
+        ]
+      }
+    },
+    "validation_040_MASTER_STANDARD.json": {
+      "box_map50": 0.23,
+      "mask_map50": 0.242,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.015,
+          "mask_ap50": 0.00178
+        },
+        "1": {
+          "box_ap50": 0.00484,
+          "mask_ap50": 0.00042
+        },
+        "2": {
+          "box_ap50": 0.328,
+          "mask_ap50": 0.309
+        },
+        "3": {
+          "box_ap50": 0.391,
+          "mask_ap50": 0.389
+        },
+        "4": {
+          "box_ap50": 0.133,
+          "mask_ap50": 0.28
+        },
+        "5": {
+          "box_ap50": 0.555,
+          "mask_ap50": 0.555
+        },
+        "6": {
+          "box_ap50": 0.18,
+          "mask_ap50": 0.161
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 21,
+        "decoded_start_line_1based": 530,
+        "structured_summary_sha256": "cd4bd7f152289dbf0ce36faf46a86794f67f167ba8b0069d7dfa21b8eb49061a",
+        "epoch": 40,
+        "role": "MASTER",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.296      0.251       0.23      0.102      0.341      0.232      0.242      0.085",
+          "Burn         32         81      0.306     0.0113      0.015    0.00547          0          0    0.00178   0.000341",
+          "Crack         21         24          0          0    0.00484    0.00124          0          0    0.00042   6.67e-05",
+          "Dent         34         37      0.472      0.324      0.328      0.122      0.526      0.301      0.309     0.0897",
+          "Material missing         29         32      0.369      0.469      0.391      0.178      0.483      0.375      0.389      0.174",
+          "Tears         10         10      0.249        0.2      0.133     0.0298      0.544        0.2       0.28      0.051",
+          "Tip curl          3          3     0.0359      0.667      0.555        0.3     0.0525      0.667      0.555      0.217",
+          "corrosion         34        109      0.638     0.0826       0.18     0.0754      0.782     0.0826      0.161     0.0629"
+        ]
+      }
+    },
+    "validation_040_MASTER_FIXED.json": {
+      "box_map50": 0.146,
+      "mask_map50": 0.146,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.132,
+          "mask_ap50": 0.132
+        },
+        "3": {
+          "box_ap50": 0.285,
+          "mask_ap50": 0.285
+        },
+        "4": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "5": {
+          "box_ap50": 0.555,
+          "mask_ap50": 0.555
+        },
+        "6": {
+          "box_ap50": 0.0493,
+          "mask_ap50": 0.0493
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 22,
+        "decoded_start_line_1based": 553,
+        "structured_summary_sha256": "bb8cf3c94110e4ad6a9497cfa168f8eec125c104f7fc51955c70e57a639eee7a",
+        "epoch": 40,
+        "role": "MASTER",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.333       0.17      0.146     0.0723      0.333       0.17      0.146     0.0587",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37        0.5      0.189      0.132     0.0557        0.5      0.189      0.132     0.0499",
+          "Material missing         29         32        0.9      0.281      0.285      0.127        0.9      0.281      0.285      0.124",
+          "Tears         10         10          0          0          0          0          0          0          0          0",
+          "Tip curl          3          3      0.182      0.667      0.555        0.3      0.182      0.667      0.555      0.217",
+          "corrosion         34        109       0.75      0.055     0.0493     0.0237       0.75      0.055     0.0493     0.0197"
+        ]
+      }
+    },
+    "validation_040_EMA_STANDARD.json": {
+      "box_map50": 0.242,
+      "mask_map50": 0.228,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0132,
+          "mask_ap50": 0.00181
+        },
+        "1": {
+          "box_ap50": 0.00465,
+          "mask_ap50": 0.000172
+        },
+        "2": {
+          "box_ap50": 0.372,
+          "mask_ap50": 0.317
+        },
+        "3": {
+          "box_ap50": 0.385,
+          "mask_ap50": 0.383
+        },
+        "4": {
+          "box_ap50": 0.183,
+          "mask_ap50": 0.186
+        },
+        "5": {
+          "box_ap50": 0.555,
+          "mask_ap50": 0.555
+        },
+        "6": {
+          "box_ap50": 0.182,
+          "mask_ap50": 0.155
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 23,
+        "decoded_start_line_1based": 575,
+        "structured_summary_sha256": "cbb664d5012d2d52d3b84ca5722eca9599cad2e23845a2c285ca893e218b767b",
+        "epoch": 40,
+        "role": "EMA",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.336      0.228      0.242      0.103      0.329      0.225      0.228     0.0889",
+          "Burn         32         81          0          0     0.0132     0.0051          0          0    0.00181   0.000318",
+          "Crack         21         24          0          0    0.00465    0.00117          0          0   0.000172   5.71e-05",
+          "Dent         34         37      0.626      0.351      0.372      0.131      0.577      0.324      0.317      0.101",
+          "Material missing         29         32      0.513      0.395      0.385      0.173      0.515      0.399      0.383       0.17",
+          "Tears         10         10      0.286        0.1      0.183     0.0341      0.285        0.1      0.186     0.0402",
+          "Tip curl          3          3      0.127      0.667      0.555        0.3      0.126      0.667      0.555       0.25",
+          "corrosion         34        109      0.799     0.0826      0.182     0.0749      0.798     0.0826      0.155     0.0606"
+        ]
+      }
+    },
+    "validation_040_EMA_FIXED.json": {
+      "box_map50": 0.146,
+      "mask_map50": 0.146,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.132,
+          "mask_ap50": 0.132
+        },
+        "3": {
+          "box_ap50": 0.285,
+          "mask_ap50": 0.285
+        },
+        "4": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "5": {
+          "box_ap50": 0.555,
+          "mask_ap50": 0.555
+        },
+        "6": {
+          "box_ap50": 0.0507,
+          "mask_ap50": 0.0507
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 24,
+        "decoded_start_line_1based": 598,
+        "structured_summary_sha256": "0a1a4926c4e7c35c92cb8ea68d65e81055b60d19f67ac8270011a23766b07095",
+        "epoch": 40,
+        "role": "EMA",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.327       0.17      0.146     0.0726      0.327       0.17      0.146     0.0644",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37        0.5      0.189      0.132     0.0586        0.5      0.189      0.132     0.0571",
+          "Material missing         29         32      0.818      0.281      0.285      0.125      0.818      0.281      0.285      0.124",
+          "Tears         10         10          0          0          0          0          0          0          0          0",
+          "Tip curl          3          3      0.222      0.667      0.555        0.3      0.222      0.667      0.555       0.25",
+          "corrosion         34        109       0.75      0.055     0.0507     0.0243       0.75      0.055     0.0507     0.0192"
+        ]
+      }
+    },
+    "validation_045_MASTER_STANDARD.json": {
+      "box_map50": 0.203,
+      "mask_map50": 0.188,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.00911,
+          "mask_ap50": 0.00257
+        },
+        "1": {
+          "box_ap50": 0.0567,
+          "mask_ap50": 0.045
+        },
+        "2": {
+          "box_ap50": 0.495,
+          "mask_ap50": 0.407
+        },
+        "3": {
+          "box_ap50": 0.364,
+          "mask_ap50": 0.364
+        },
+        "4": {
+          "box_ap50": 0.0952,
+          "mask_ap50": 0.11
+        },
+        "5": {
+          "box_ap50": 0.242,
+          "mask_ap50": 0.241
+        },
+        "6": {
+          "box_ap50": 0.155,
+          "mask_ap50": 0.147
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 25,
+        "decoded_start_line_1based": 621,
+        "structured_summary_sha256": "1b20baa095c56da86682be3503e282c9a48d38c62473ddb7f30753c68ca07936",
+        "epoch": 45,
+        "role": "MASTER",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.478       0.24      0.203     0.0842      0.469      0.263      0.188     0.0863",
+          "Burn         32         81          0          0    0.00911    0.00253          0          0    0.00257   0.000692",
+          "Crack         21         24          1          0     0.0567      0.034          1          0      0.045     0.0135",
+          "Dent         34         37      0.652      0.514      0.495      0.178      0.574      0.459      0.407      0.172",
+          "Material missing         29         32      0.414      0.375      0.364      0.155      0.371      0.375      0.364      0.175",
+          "Tears         10         10      0.142        0.4     0.0952     0.0441      0.164        0.5       0.11     0.0538",
+          "Tip curl          3          3      0.138      0.378      0.242     0.0969      0.171      0.492      0.241      0.125",
+          "corrosion         34        109          1     0.0157      0.155     0.0783          1     0.0171      0.147     0.0635"
+        ]
+      }
+    },
+    "validation_045_MASTER_FIXED.json": {
+      "box_map50": 0.146,
+      "mask_map50": 0.138,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.411,
+          "mask_ap50": 0.332
+        },
+        "3": {
+          "box_ap50": 0.356,
+          "mask_ap50": 0.356
+        },
+        "4": {
+          "box_ap50": 0.082,
+          "mask_ap50": 0.105
+        },
+        "5": {
+          "box_ap50": 0.168,
+          "mask_ap50": 0.168
+        },
+        "6": {
+          "box_ap50": 0.005,
+          "mask_ap50": 0.005
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 26,
+        "decoded_start_line_1based": 644,
+        "structured_summary_sha256": "495571750f2eac89bb3ba5178d4d3e9269f2213f0799be3bf2422400df3e0932",
+        "epoch": 45,
+        "role": "MASTER",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.339      0.218      0.146     0.0593      0.333      0.225      0.138     0.0704",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37      0.678      0.512      0.411      0.153      0.604      0.459      0.332      0.147",
+          "Material missing         29         32      0.427      0.375      0.356      0.153      0.424      0.375      0.356      0.174",
+          "Tears         10         10      0.138        0.3      0.082     0.0383      0.172        0.4      0.105       0.05",
+          "Tip curl          3          3       0.13      0.333      0.168      0.067      0.128      0.333      0.168      0.117",
+          "corrosion         34        109          1    0.00917      0.005      0.004          1    0.00917      0.005      0.004"
+        ]
+      }
+    },
+    "validation_045_EMA_STANDARD.json": {
+      "box_map50": 0.216,
+      "mask_map50": 0.205,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0127,
+          "mask_ap50": 0.00439
+        },
+        "1": {
+          "box_ap50": 0.0523,
+          "mask_ap50": 0.045
+        },
+        "2": {
+          "box_ap50": 0.494,
+          "mask_ap50": 0.42
+        },
+        "3": {
+          "box_ap50": 0.364,
+          "mask_ap50": 0.364
+        },
+        "4": {
+          "box_ap50": 0.271,
+          "mask_ap50": 0.289
+        },
+        "5": {
+          "box_ap50": 0.145,
+          "mask_ap50": 0.144
+        },
+        "6": {
+          "box_ap50": 0.174,
+          "mask_ap50": 0.165
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 27,
+        "decoded_start_line_1based": 667,
+        "structured_summary_sha256": "9755a0295e63c25c4d50027e80026b17007d2b62ff748c0fce76242da60abc57",
+        "epoch": 45,
+        "role": "EMA",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.524       0.21      0.216     0.0937       0.52      0.207      0.205     0.0948",
+          "Burn         32         81          0          0     0.0127    0.00335          0          0    0.00439    0.00103",
+          "Crack         21         24          1          0     0.0523     0.0254          1          0      0.045     0.0046",
+          "Dent         34         37      0.688      0.478      0.494      0.195      0.663      0.459       0.42      0.182",
+          "Material missing         29         32      0.449      0.344      0.364      0.166      0.449      0.344      0.364      0.184",
+          "Tears         10         10      0.321        0.3      0.271      0.122      0.321        0.3      0.289      0.163",
+          "Tip curl          3          3      0.208      0.333      0.145     0.0582      0.208      0.333      0.144     0.0572",
+          "corrosion         34        109          1     0.0135      0.174     0.0862          1     0.0135      0.165     0.0718"
+        ]
+      }
+    },
+    "validation_045_EMA_FIXED.json": {
+      "box_map50": 0.165,
+      "mask_map50": 0.162,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.426,
+          "mask_ap50": 0.378
+        },
+        "3": {
+          "box_ap50": 0.356,
+          "mask_ap50": 0.356
+        },
+        "4": {
+          "box_ap50": 0.255,
+          "mask_ap50": 0.282
+        },
+        "5": {
+          "box_ap50": 0.0838,
+          "mask_ap50": 0.0838
+        },
+        "6": {
+          "box_ap50": 0.035,
+          "mask_ap50": 0.035
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 28,
+        "decoded_start_line_1based": 689,
+        "structured_summary_sha256": "745f3340b38d2a86234cd04e3e64e28f66299f5a3d85b49d1620e0f3bff677bd",
+        "epoch": 45,
+        "role": "EMA",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.381       0.21      0.165     0.0725      0.377      0.207      0.162     0.0818",
+          "Burn         32         81          0          0          0          0          0          0          0          0",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37      0.688      0.478      0.426      0.176      0.663      0.459      0.378      0.165",
+          "Material missing         29         32      0.449      0.344      0.356      0.162      0.449      0.344      0.356      0.181",
+          "Tears         10         10      0.321        0.3      0.255      0.115      0.321        0.3      0.282      0.158",
+          "Tip curl          3          3      0.208      0.333     0.0838     0.0335      0.208      0.333     0.0838     0.0503",
+          "corrosion         34        109          1     0.0135      0.035       0.02          1     0.0135      0.035      0.019"
+        ]
+      }
+    },
+    "validation_050_MASTER_STANDARD.json": {
+      "box_map50": 0.328,
+      "mask_map50": 0.309,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0564,
+          "mask_ap50": 0.0503
+        },
+        "1": {
+          "box_ap50": 0.0402,
+          "mask_ap50": 0.00489
+        },
+        "2": {
+          "box_ap50": 0.489,
+          "mask_ap50": 0.454
+        },
+        "3": {
+          "box_ap50": 0.421,
+          "mask_ap50": 0.42
+        },
+        "4": {
+          "box_ap50": 0.466,
+          "mask_ap50": 0.438
+        },
+        "5": {
+          "box_ap50": 0.665,
+          "mask_ap50": 0.665
+        },
+        "6": {
+          "box_ap50": 0.159,
+          "mask_ap50": 0.134
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 29,
+        "decoded_start_line_1based": 712,
+        "structured_summary_sha256": "cc397ee4a05d15b87bb7e3e1e408778f22abf3ecd06904bfc6d083b683b5f0ef",
+        "epoch": 50,
+        "role": "MASTER",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296       0.57      0.269      0.328      0.159      0.584      0.269      0.309      0.125",
+          "Burn         32         81      0.186     0.0123     0.0564     0.0173      0.364     0.0247     0.0503     0.0106",
+          "Crack         21         24          0          0     0.0402     0.0112          0          0    0.00489    0.00151",
+          "Dent         34         37       0.71      0.398      0.489      0.206      0.654      0.378      0.454       0.15",
+          "Material missing         29         32      0.922       0.37      0.421      0.219      0.921      0.375       0.42      0.206",
+          "Tears         10         10      0.625        0.4      0.466      0.256      0.616        0.4      0.438      0.223",
+          "Tip curl          3          3      0.803      0.667      0.665      0.333      0.796      0.667      0.665      0.233",
+          "corrosion         34        109      0.745     0.0367      0.159     0.0696      0.735     0.0367      0.134     0.0534"
+        ]
+      }
+    },
+    "validation_050_MASTER_FIXED.json": {
+      "box_map50": 0.262,
+      "mask_map50": 0.259,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.015,
+          "mask_ap50": 0.019
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.367,
+          "mask_ap50": 0.341
+        },
+        "3": {
+          "box_ap50": 0.387,
+          "mask_ap50": 0.387
+        },
+        "4": {
+          "box_ap50": 0.355,
+          "mask_ap50": 0.355
+        },
+        "5": {
+          "box_ap50": 0.665,
+          "mask_ap50": 0.665
+        },
+        "6": {
+          "box_ap50": 0.046,
+          "mask_ap50": 0.046
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 30,
+        "decoded_start_line_1based": 735,
+        "structured_summary_sha256": "42dfcc6c8c2c94c65b5c9e813fbc115a2d22869e22b9632694113979e14e9a47",
+        "epoch": 50,
+        "role": "MASTER",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.594      0.271      0.262      0.136      0.612      0.269      0.259      0.108",
+          "Burn         32         81      0.182     0.0123      0.015     0.0035      0.363     0.0247      0.019    0.00315",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37      0.701      0.405      0.367      0.163      0.652      0.378      0.341      0.113",
+          "Material missing         29         32      0.921      0.375      0.387      0.208      0.918      0.375      0.387      0.194",
+          "Tears         10         10      0.616        0.4      0.355      0.218      0.616        0.4      0.355      0.187",
+          "Tip curl          3          3          1      0.667      0.665      0.333          1      0.667      0.665      0.233",
+          "corrosion         34        109      0.735     0.0367      0.046     0.0251      0.734     0.0367      0.046     0.0224"
+        ]
+      }
+    },
+    "validation_050_EMA_STANDARD.json": {
+      "box_map50": 0.328,
+      "mask_map50": 0.313,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.0593,
+          "mask_ap50": 0.0488
+        },
+        "1": {
+          "box_ap50": 0.0324,
+          "mask_ap50": 0.00429
+        },
+        "2": {
+          "box_ap50": 0.483,
+          "mask_ap50": 0.47
+        },
+        "3": {
+          "box_ap50": 0.434,
+          "mask_ap50": 0.434
+        },
+        "4": {
+          "box_ap50": 0.449,
+          "mask_ap50": 0.421
+        },
+        "5": {
+          "box_ap50": 0.665,
+          "mask_ap50": 0.665
+        },
+        "6": {
+          "box_ap50": 0.175,
+          "mask_ap50": 0.151
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 31,
+        "decoded_start_line_1based": 757,
+        "structured_summary_sha256": "2c1cc51e318b02199212b6eb7ccf591c74eca063e799439d06109ebb2291c81f",
+        "epoch": 50,
+        "role": "EMA",
+        "mode": "STANDARD",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.541      0.271      0.328      0.157      0.551       0.27      0.313      0.117",
+          "Burn         32         81      0.185     0.0123     0.0593      0.017       0.36     0.0247     0.0488     0.0106",
+          "Crack         21         24          0          0     0.0324    0.00836          0          0    0.00429    0.00124",
+          "Dent         34         37      0.675      0.405      0.483      0.199      0.619      0.378       0.47      0.145",
+          "Material missing         29         32      0.923      0.373      0.434      0.225       0.87      0.375      0.434      0.204",
+          "Tears         10         10      0.555        0.4      0.449      0.243      0.543        0.4      0.421      0.217",
+          "Tip curl          3          3      0.775      0.667      0.665      0.333      0.764      0.667      0.665      0.184",
+          "corrosion         34        109      0.677     0.0387      0.175     0.0736      0.699      0.043      0.151      0.058"
+        ]
+      }
+    },
+    "validation_050_EMA_FIXED.json": {
+      "box_map50": 0.261,
+      "mask_map50": 0.261,
+      "per_class": {
+        "0": {
+          "box_ap50": 0.015,
+          "mask_ap50": 0.02
+        },
+        "1": {
+          "box_ap50": 0.0,
+          "mask_ap50": 0.0
+        },
+        "2": {
+          "box_ap50": 0.364,
+          "mask_ap50": 0.355
+        },
+        "3": {
+          "box_ap50": 0.394,
+          "mask_ap50": 0.394
+        },
+        "4": {
+          "box_ap50": 0.337,
+          "mask_ap50": 0.337
+        },
+        "5": {
+          "box_ap50": 0.665,
+          "mask_ap50": 0.665
+        },
+        "6": {
+          "box_ap50": 0.0543,
+          "mask_ap50": 0.0543
+        }
+      },
+      "provenance": {
+        "console_file": "worker_j1_55894b4efc734914858f46ce6073296e.log",
+        "console_sha256": "2410ce6cf8d188211641c34ae1e1a290880951e3190bac7d592b05f87ec09e33",
+        "pass_ordinal_in_log_1based": 32,
+        "decoded_start_line_1based": 780,
+        "structured_summary_sha256": "7669acdf08ffdb16266b02baab5654c31c10aacdb2bf54300db99b33cb0e2d48",
+        "epoch": 50,
+        "role": "EMA",
+        "mode": "FIXED",
+        "display_significant_digits": 3,
+        "matched_overall_metrics": [
+          "box_precision",
+          "box_recall",
+          "box_map",
+          "mask_precision",
+          "mask_recall",
+          "mask_map"
+        ],
+        "matched_per_class": [
+          "class",
+          "support",
+          "box_ap50_95",
+          "mask_ap50_95"
+        ],
+        "printed_metric_rows": [
+          "all        154        296      0.565      0.272      0.261      0.134      0.582       0.27      0.261        0.1",
+          "Burn         32         81       0.18     0.0123      0.015      0.003      0.357     0.0247       0.02    0.00363",
+          "Crack         21         24          0          0          0          0          0          0          0          0",
+          "Dent         34         37      0.663      0.405      0.364       0.16      0.616      0.378      0.355      0.113",
+          "Material missing         29         32       0.87      0.375      0.394       0.21      0.853      0.375      0.394       0.19",
+          "Tears         10         10      0.543        0.4      0.337      0.207      0.539        0.4      0.337      0.183",
+          "Tip curl          3          3          1      0.667      0.665      0.333          1      0.667      0.665      0.183",
+          "corrosion         34        109      0.699      0.043     0.0543     0.0287      0.706     0.0443     0.0543      0.027"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "binding": {
+    "checkpoint_sha256": "2cdb371fad207602c2962ccbc5de7af3577848c532279064f5a71a4c3d4bc8df",
+    "epoch": 30,
+    "evaluation_state_sha256": "92dd419a7f5e3bc69b743b094b8a6f31e9c9a11140b780052ac077fb5503eb2c",
+    "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+    "mode": "STANDARD",
+    "role": "EMA",
+    "step": 630
+  },
+  "evaluation": {
+    "box_map": 0.06435907273498871,
+    "box_precision": 0.4371472574266294,
+    "box_recall": 0.20474197985665876,
+    "configuration": {
+      "agnostic_nms": false,
+      "augment": false,
+      "batch": 32,
+      "cache": false,
+      "compile": false,
+      "conf": 0.001,
+      "data": "/root/autodl-tmp/exp15_jd_val_seed42_20261115/evaluation/val_only.yaml",
+      "device": "0",
+      "fixed_conf": 0.25,
+      "imgsz": 640,
+      "iou": 0.7,
+      "mask_ratio": 4,
+      "matching_iou": 0.5,
+      "max_det": 300,
+      "overlap_mask": true,
+      "plots": false,
+      "precision": "FP32",
+      "quantize": null,
+      "save_json": false,
+      "save_txt": false,
+      "single_cls": false,
+      "size_thresholds": [
+        0.0020196759259259256,
+        0.007364969135802469,
+        0.029209280303030303
+      ],
+      "split": "val",
+      "task": "segment",
+      "workers": 2
+    },
+    "fixed_counts": {
+      "overall": {
+        "box_fn": 244,
+        "box_fp": 153,
+        "box_tp": 52,
+        "detections": 205,
+        "gt": 296,
+        "mask_fn": 245,
+        "mask_fp": 154,
+        "mask_tp": 51
+      },
+      "per_class": [
+        {
+          "box_fn": 81,
+          "box_fp": 0,
+          "box_tp": 0,
+          "class": "Burn",
+          "detections": 0,
+          "gt": 81,
+          "id": 0,
+          "mask_fn": 81,
+          "mask_fp": 0,
+          "mask_tp": 0
+        },
+        {
+          "box_fn": 24,
+          "box_fp": 2,
+          "box_tp": 0,
+          "class": "Crack",
+          "detections": 2,
+          "gt": 24,
+          "id": 1,
+          "mask_fn": 24,
+          "mask_fp": 2,
+          "mask_tp": 0
+        },
+        {
+          "box_fn": 24,
+          "box_fp": 9,
+          "box_tp": 13,
+          "class": "Dent",
+          "detections": 22,
+          "gt": 37,
+          "id": 2,
+          "mask_fn": 25,
+          "mask_fp": 10,
+          "mask_tp": 12
+        },
+        {
+          "box_fn": 18,
+          "box_fp": 60,
+          "box_tp": 14,
+          "class": "Material missing",
+          "detections": 74,
+          "gt": 32,
+          "id": 3,
+          "mask_fn": 18,
+          "mask_fp": 60,
+          "mask_tp": 14
+        },
+        {
+          "box_fn": 9,
+          "box_fp": 5,
+          "box_tp": 1,
+          "class": "Tears",
+          "detections": 6,
+          "gt": 10,
+          "id": 4,
+          "mask_fn": 9,
+          "mask_fp": 5,
+          "mask_tp": 1
+        },
+        {
+          "box_fn": 2,
+          "box_fp": 0,
+          "box_tp": 1,
+          "class": "Tip curl",
+          "detections": 1,
+          "gt": 3,
+          "id": 5,
+          "mask_fn": 2,
+          "mask_fp": 0,
+          "mask_tp": 1
+        },
+        {
+          "box_fn": 86,
+          "box_fp": 77,
+          "box_tp": 23,
+          "class": "corrosion",
+          "detections": 100,
+          "gt": 109,
+          "id": 6,
+          "mask_fn": 86,
+          "mask_fp": 77,
+          "mask_tp": 23
+        }
+      ]
+    },
+    "images": 154,
+    "instances": 296,
+    "macro7_mask_map": 0.05641416816323036,
+    "mask_map": 0.05641416816323035,
+    "mask_precision": 0.43042974980618576,
+    "mask_recall": 0.2008809759956549,
+    "per_class": [
+      {
+        "box_ap50_95": 0.006604074052957233,
+        "class": "Burn",
+        "id": 0,
+        "mask_ap50_95": 0.0006615403511910276,
+        "support": 81
+      },
+      {
+        "box_ap50_95": 0.011156020272795657,
+        "class": "Crack",
+        "id": 1,
+        "mask_ap50_95": 0.00031591856498343937,
+        "support": 24
+      },
+      {
+        "box_ap50_95": 0.126816174362861,
+        "class": "Dent",
+        "id": 2,
+        "mask_ap50_95": 0.09227426143505048,
+        "support": 37
+      },
+      {
+        "box_ap50_95": 0.06736567778411448,
+        "class": "Material missing",
+        "id": 3,
+        "mask_ap50_95": 0.07405558487775729,
+        "support": 32
+      },
+      {
+        "box_ap50_95": 0.01902951126662465,
+        "class": "Tears",
+        "id": 4,
+        "mask_ap50_95": 0.016765812371514675,
+        "support": 10
+      },
+      {
+        "box_ap50_95": 0.15927467811158805,
+        "class": "Tip curl",
+        "id": 5,
+        "mask_ap50_95": 0.14600000000000005,
+        "support": 3
+      },
+      {
+        "box_ap50_95": 0.06026737329397995,
+        "class": "corrosion",
+        "id": 6,
+        "mask_ap50_95": 0.06482605954211554,
+        "support": 109
+      }
+    ],
+    "schema": "EXP18_VAL_METRICS_V1",
+    "size_recall": {
+      "overall": {
+        "large": {
+          "gt": 55,
+          "mask_fn": 54,
+          "mask_recall": 0.01818181818181818,
+          "mask_tp": 1
+        },
+        "medium": {
+          "gt": 62,
+          "mask_fn": 46,
+          "mask_recall": 0.25806451612903225,
+          "mask_tp": 16
+        },
+        "small": {
+          "gt": 76,
+          "mask_fn": 49,
+          "mask_recall": 0.35526315789473684,
+          "mask_tp": 27
+        },
+        "tiny": {
+          "gt": 103,
+          "mask_fn": 96,
+          "mask_recall": 0.06796116504854369,
+          "mask_tp": 7
+        }
+      },
+      "per_class": {
+        "Burn": {
+          "large": {
+            "gt": 33,
+            "mask_fn": 33,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          },
+          "medium": {
+            "gt": 15,
+            "mask_fn": 15,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          },
+          "small": {
+            "gt": 2,
+            "mask_fn": 2,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          },
+          "tiny": {
+            "gt": 31,
+            "mask_fn": 31,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          }
+        },
+        "Crack": {
+          "large": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          },
+          "medium": {
+            "gt": 8,
+            "mask_fn": 8,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          },
+          "small": {
+            "gt": 11,
+            "mask_fn": 11,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          },
+          "tiny": {
+            "gt": 5,
+            "mask_fn": 5,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          }
+        },
+        "Dent": {
+          "large": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          },
+          "medium": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          },
+          "small": {
+            "gt": 11,
+            "mask_fn": 3,
+            "mask_recall": 0.7272727272727273,
+            "mask_tp": 8
+          },
+          "tiny": {
+            "gt": 26,
+            "mask_fn": 22,
+            "mask_recall": 0.15384615384615385,
+            "mask_tp": 4
+          }
+        },
+        "Material missing": {
+          "large": {
+            "gt": 3,
+            "mask_fn": 2,
+            "mask_recall": 0.3333333333333333,
+            "mask_tp": 1
+          },
+          "medium": {
+            "gt": 17,
+            "mask_fn": 4,
+            "mask_recall": 0.7647058823529411,
+            "mask_tp": 13
+          },
+          "small": {
+            "gt": 9,
+            "mask_fn": 9,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          },
+          "tiny": {
+            "gt": 3,
+            "mask_fn": 3,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          }
+        },
+        "Tears": {
+          "large": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          },
+          "medium": {
+            "gt": 3,
+            "mask_fn": 2,
+            "mask_recall": 0.3333333333333333,
+            "mask_tp": 1
+          },
+          "small": {
+            "gt": 5,
+            "mask_fn": 5,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          },
+          "tiny": {
+            "gt": 2,
+            "mask_fn": 2,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          }
+        },
+        "Tip curl": {
+          "large": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          },
+          "medium": {
+            "gt": 1,
+            "mask_fn": 1,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          },
+          "small": {
+            "gt": 2,
+            "mask_fn": 1,
+            "mask_recall": 0.5,
+            "mask_tp": 1
+          },
+          "tiny": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          }
+        },
+        "corrosion": {
+          "large": {
+            "gt": 19,
+            "mask_fn": 19,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          },
+          "medium": {
+            "gt": 18,
+            "mask_fn": 16,
+            "mask_recall": 0.1111111111111111,
+            "mask_tp": 2
+          },
+          "small": {
+            "gt": 36,
+            "mask_fn": 18,
+            "mask_recall": 0.5,
+            "mask_tp": 18
+          },
+          "tiny": {
+            "gt": 36,
+            "mask_fn": 33,
+            "mask_recall": 0.08333333333333333,
+            "mask_tp": 3
+          }
+        }
+      }
+    }
+  }
+}

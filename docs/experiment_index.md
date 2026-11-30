@@ -1,5 +1,7 @@
 # Experiment index
 
+- **J1-H200 与 PCSS E5–E50 对照审计（2026-11-30）** — 120 个既有 VAL、四模式曲线和七类 AP。鉴别 Pilot-A 终点落后与 Pilot-AN 的 AP 口径差异。[对照交接](pcss_v04/PCSS_V04_J1_EARLY_AUDIT_HANDOFF_20261130.md)
+
 - **PCSS v0.4 两臂 Pilot 50 Epoch（2026-11-30）** — Pilot-A → Pilot-AN 串行验收，2,100 次更新，80 个 VAL Pass，TEST 为 0。E50 主口径 AN 的 Mask/Box AP50–95 分别高 4.66/6.31 个百分点。[双臂交接](pcss_v04/PCSS_V04_PILOT_HANDOFF_20261130.md)
 
 - **PCSS v0.4 Lambda 专项审计（2026-11-30）** — 四个真实 TRAIN Batch32、三状态、Burn 条件及 Proto.cv2 激活方向。混合目标优先候选 λ=24，Burn 局部压力保守候选 λ=16。正式值和两臂 Pilot 待审。[专项交接](pcss_v04/PCSS_V04_LAMBDA_AUDIT_HANDOFF_20261130.md)

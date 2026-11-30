@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-V04-J1-H200-EARLY-AUDIT-20261130 — 只读三臂主任务对照
+
+复用 J1-H200 与 PCSS 既有 TRAIN 指纹和 E5–E50 的四种 VAL。J1 AP50 从控制台按原评价顺序和精度提取。E50 A 的同轮总体指标下降，AN 的 Standard AP50–95 改善与 AP50 下降并存。Tip curl 类别对宏平均的影响单独量化。保持原实验与 λ，等待后续审计和决定。[对照交接](pcss_v04/PCSS_V04_J1_EARLY_AUDIT_HANDOFF_20261130.md)
+
 ## PCSS-V04-PILOT-SEED42-20261130 — 两臂串行 50 Epoch 已验收
 
 按用户授权 λ=24，H200 学习率前 50 轮，先完成并验收 A 再从独立 Fresh COCO 启动 AN。验收兼容修正原生 FP32 摘要的字段格式，保留原始停止回执，额外更新与 VAL 均为 0。两臂训练输入逐步一致，共 2,100 次更新、80 个 VAL Pass，AMP Skip 和 TEST 为 0。AN 的同轮 E50 Mask 与 Box 均更高；Best Mask 与类别结果保留差异。停止等待下一步决策。[结果与交接](pcss_v04/PCSS_V04_PILOT_HANDOFF_20261130.md)

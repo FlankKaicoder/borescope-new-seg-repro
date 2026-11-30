@@ -1,5 +1,9 @@
 # Project state
 
+## J1-H200 与 PCSS E5–E50 对照审计完成（2026-11-30）
+
+三臂共 120 份既有 VAL，训练输入与 H200 前 1,050 步对齐。J1 AP50 从与结构化回执匹配的控制台恢复，保留显示精度。相对同轮 J1，Pilot-A 在 E50 四模式的全部 AP 指标落后。AN 的 Standard AP50–95 提升，AP50 与 Fixed 口径有各自边界。同轮差与长期稳定性分别留档。训练、新 VAL、TEST 和续训均为 0。[审计报告与交接](pcss_v04/PCSS_V04_J1_EARLY_AUDIT_HANDOFF_20261130.md)
+
 ## PCSS v0.4 两臂 50 Epoch Pilot 验收通过（2026-11-30）
 
 按 Pilot-A → Pilot-AN 串行完成，两臂独立 Fresh COCO、各 1,050 次更新和 40 个正式 VAL Pass。共 102 份完整检查点、AMP Skip 和 TEST 均为 0。E50 MASTER Standard 的 Mask AP50–95 为 9.54% → 14.20%，Box AP50–95 为 10.72% → 17.03%。A 在 E45 的最高 Mask 指标高于 AN 的 E50，结论限本轮单种子和当前 VAL。200 Epoch 正式训练保持待审。[结果与交接](pcss_v04/PCSS_V04_PILOT_HANDOFF_20261130.md)

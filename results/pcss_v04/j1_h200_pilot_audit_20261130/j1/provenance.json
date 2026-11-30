@@ -1,0 +1,2367 @@
+{
+  "audit_calls": {
+    "TEST": 0,
+    "VAL": 0,
+    "checkpoint_tensor_loads": 0,
+    "models": 0,
+    "training": 0
+  },
+  "journal": {
+    "chain_prefix": {
+      "bytes": 16406032,
+      "rows": 8982,
+      "sha256": "2ba1eb8c4331a4a94dcdcd50519e5adc77bc2183a7fc063f3098903775aa6090"
+    },
+    "complete_effective_updates": 4200,
+    "complete_val_passes": 160,
+    "file_sha256": "2e803e74aeeb6f114a30414ef415ad230f8171f13207f2b7ba33613666ff4fe6"
+  },
+  "schema": "PCSS_V04_J1_H200_E5_E50_SOURCE_V1",
+  "source_bindings": {
+    "approval_sha256": "1177e57cb7952ed8b29deed02e1663a0f1fc8be151366d00635d1a91571f857e",
+    "arm_id": "j1",
+    "code_sha256": "134b5beedd06e7cf3b1555d62c571a0bb01901467ed68fb488d26990c55a7e41",
+    "data_sha256": "fe6a36601c6c8d90cfddfc19ab58335552c18653b66f3535e84c97b4c222dc22",
+    "evaluator_sha256": "08a26f6b5a818ec1fdf08e37d03a41f3ec04f247fec774a646f51eb677fac0ff",
+    "execution_id": "fb8e98a4df34480b911d5c3eedb1fdb7",
+    "matching_sha256": "6990019e328aa3834be68818cdfa9bbc84c6393427d4dfb586db27f8e7e6f78a",
+    "protocol_sha256": "1422de10185d00589310574bb78f1c961092be99779ce91ac7f23bdb1c6b81d5",
+    "replay_summary_sha256": "205249b6f54fa34b8c20c1f6eac70faf30c01772d71c2edb639977c8fd9f266b"
+  },
+  "source_identity": {
+    "arm_id": "j1",
+    "execution_id": "fb8e98a4df34480b911d5c3eedb1fdb7"
+  },
+  "source_owner_sha256": "0b537caff5cdef70343fdf5e373d293a9e1da3e98ff12f7d0000fa6d27ffc735",
+  "source_root": "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_h200_seed42/j1",
+  "training": {
+    "abandoned_replay_count": 30,
+    "abandoned_replay_steps": [
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240
+    ],
+    "accepted_updates": 1050,
+    "batch_size_counts": {
+      "28": 50,
+      "32": 1000
+    },
+    "first_lr": [
+      0.0,
+      0.0,
+      0.1
+    ],
+    "frozen_normal_replay_projection_sha256": "6626be22a55becae7917644d6c5aa2f6a737611fe2569660f2e889f9f86fb1f1",
+    "frozen_replay_summary_sha256": "205249b6f54fa34b8c20c1f6eac70faf30c01772d71c2edb639977c8fd9f266b",
+    "last_lr": [
+      0.0075745,
+      0.0075745,
+      0.0075745
+    ],
+    "projection_fields": [
+      "step",
+      "epoch",
+      "batch_index",
+      "images",
+      "native_batch_sha256",
+      "matching_sha256",
+      "trace_sha256",
+      "lr"
+    ],
+    "projection_sha256": "d7909dad97bca1addd4c660eb4fc76d78c0efe4c9fe9c7be55cd8c5af8394080",
+    "steps_with_checked_source_order": 1050
+  },
+  "validation": {
+    "class_support": [
+      [
+        0,
+        "Burn",
+        81
+      ],
+      [
+        1,
+        "Crack",
+        24
+      ],
+      [
+        2,
+        "Dent",
+        37
+      ],
+      [
+        3,
+        "Material missing",
+        32
+      ],
+      [
+        4,
+        "Tears",
+        10
+      ],
+      [
+        5,
+        "Tip curl",
+        3
+      ],
+      [
+        6,
+        "corrosion",
+        109
+      ]
+    ],
+    "configurations": {
+      "FIXED": {
+        "agnostic_nms": false,
+        "augment": false,
+        "batch": 32,
+        "cache": false,
+        "compile": false,
+        "conf": 0.25,
+        "data": "/root/autodl-tmp/exp15_jd_val_seed42_20261115/evaluation/val_only.yaml",
+        "device": "0",
+        "fixed_conf": 0.25,
+        "imgsz": 640,
+        "iou": 0.7,
+        "mask_ratio": 4,
+        "matching_iou": 0.5,
+        "max_det": 300,
+        "overlap_mask": true,
+        "plots": false,
+        "precision": "FP32",
+        "quantize": null,
+        "save_json": false,
+        "save_txt": false,
+        "single_cls": false,
+        "size_thresholds": [
+          0.0020196759259259256,
+          0.007364969135802469,
+          0.029209280303030303
+        ],
+        "split": "val",
+        "task": "segment",
+        "workers": 2
+      },
+      "STANDARD": {
+        "agnostic_nms": false,
+        "augment": false,
+        "batch": 32,
+        "cache": false,
+        "compile": false,
+        "conf": 0.001,
+        "data": "/root/autodl-tmp/exp15_jd_val_seed42_20261115/evaluation/val_only.yaml",
+        "device": "0",
+        "fixed_conf": 0.25,
+        "imgsz": 640,
+        "iou": 0.7,
+        "mask_ratio": 4,
+        "matching_iou": 0.5,
+        "max_det": 300,
+        "overlap_mask": true,
+        "plots": false,
+        "precision": "FP32",
+        "quantize": null,
+        "save_json": false,
+        "save_txt": false,
+        "single_cls": false,
+        "size_thresholds": [
+          0.0020196759259259256,
+          0.007364969135802469,
+          0.029209280303030303
+        ],
+        "split": "val",
+        "task": "segment",
+        "workers": 2
+      }
+    },
+    "passes": 40,
+    "receipts": [
+      {
+        "artifact": {
+          "bytes": 9292,
+          "file": "validation_005_MASTER_STANDARD.json",
+          "sha256": "8842db69e1219cdf2a17e351ed9f3204a749f8f91cc8a15b4107b9efa1df027b"
+        },
+        "binding": {
+          "checkpoint_sha256": "117ff77a63b5ded1b2f434a273c89bf8d5077f3683672d6027c78dfefad5bd89",
+          "epoch": 5,
+          "evaluation_state_sha256": "797c25811349d7dc6e077e1125820deafec0e28dd4dc8662657c4a6005821b69",
+          "evaluator_sha256": "08a26f6b5a818ec1fdf08e37d03a41f3ec04f247fec774a646f51eb677fac0ff",
+          "mode": "STANDARD",
+          "role": "MASTER",
+          "step": 105
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000105_r0.pt",
+          "global_update": 105,
+          "owner_id": "a602084c618041dcb3c4d1c64aea2e4a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "117ff77a63b5ded1b2f434a273c89bf8d5077f3683672d6027c78dfefad5bd89",
+          "state_sha256": "b6924adfe01cbf8c01beb3a906d620099d3b504959713bd954c8f5d9ce4a5da9"
+        },
+        "checkpoint_generation": "0a98f4f25d2040b8acb6bdf87b9f5899",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 5,
+        "evaluator_checkout_commit": "d9db5c7615b894000776d27e0f6690e7033ac3a7",
+        "job": "MASTER_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 212,
+            "sha256": "42b59c23bc3060465c8c8c24fe9eb4de7d2c165ada63d23bd695c5717ec5e0f9"
+          },
+          "retire_commit": {
+            "sequence": 719,
+            "sha256": "2b2ed41941f49cef3a08e28cc7ee347361b55fb6e4a4409d74763c6fc247c133"
+          },
+          "validation_begin": {
+            "sequence": 214,
+            "sha256": "70d3fd0bf856e28fc8e2d250717292956c2632887ad833dbf8e979c22a3c37c3"
+          },
+          "validation_commit": {
+            "sequence": 215,
+            "sha256": "42914f561e1723ffaee67c58dd7c47502a20fd4cf5a8c07385eda2a235d09010"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9288,
+          "file": "validation_005_MASTER_FIXED.json",
+          "sha256": "6ae7b1d0407dce82d02b3a72a2cde162239b1abea0c47ff272a55ff53d1b0157"
+        },
+        "binding": {
+          "checkpoint_sha256": "117ff77a63b5ded1b2f434a273c89bf8d5077f3683672d6027c78dfefad5bd89",
+          "epoch": 5,
+          "evaluation_state_sha256": "797c25811349d7dc6e077e1125820deafec0e28dd4dc8662657c4a6005821b69",
+          "evaluator_sha256": "08a26f6b5a818ec1fdf08e37d03a41f3ec04f247fec774a646f51eb677fac0ff",
+          "mode": "FIXED",
+          "role": "MASTER",
+          "step": 105
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000105_r0.pt",
+          "global_update": 105,
+          "owner_id": "a602084c618041dcb3c4d1c64aea2e4a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "117ff77a63b5ded1b2f434a273c89bf8d5077f3683672d6027c78dfefad5bd89",
+          "state_sha256": "b6924adfe01cbf8c01beb3a906d620099d3b504959713bd954c8f5d9ce4a5da9"
+        },
+        "checkpoint_generation": "0a98f4f25d2040b8acb6bdf87b9f5899",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 5,
+        "evaluator_checkout_commit": "d9db5c7615b894000776d27e0f6690e7033ac3a7",
+        "job": "MASTER_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 212,
+            "sha256": "42b59c23bc3060465c8c8c24fe9eb4de7d2c165ada63d23bd695c5717ec5e0f9"
+          },
+          "retire_commit": {
+            "sequence": 719,
+            "sha256": "2b2ed41941f49cef3a08e28cc7ee347361b55fb6e4a4409d74763c6fc247c133"
+          },
+          "validation_begin": {
+            "sequence": 216,
+            "sha256": "22cac96194b5890ca2894539762749186418c0763cf27f63a9a7c020b55720f1"
+          },
+          "validation_commit": {
+            "sequence": 217,
+            "sha256": "99087b5ea7680a5d41c7caff6ef100bb24384544e7c75e591333cfcdea34be22"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9289,
+          "file": "validation_005_EMA_STANDARD.json",
+          "sha256": "75b995184a423663f6a0640551df15cb22e9f745880aa8eeda4e54cc212c71dc"
+        },
+        "binding": {
+          "checkpoint_sha256": "117ff77a63b5ded1b2f434a273c89bf8d5077f3683672d6027c78dfefad5bd89",
+          "epoch": 5,
+          "evaluation_state_sha256": "e2d75a431db103b0186726fd6ea3b9dbde1f9c919da0e45d5ccd02a364b7cf74",
+          "evaluator_sha256": "08a26f6b5a818ec1fdf08e37d03a41f3ec04f247fec774a646f51eb677fac0ff",
+          "mode": "STANDARD",
+          "role": "EMA",
+          "step": 105
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000105_r0.pt",
+          "global_update": 105,
+          "owner_id": "a602084c618041dcb3c4d1c64aea2e4a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "117ff77a63b5ded1b2f434a273c89bf8d5077f3683672d6027c78dfefad5bd89",
+          "state_sha256": "b6924adfe01cbf8c01beb3a906d620099d3b504959713bd954c8f5d9ce4a5da9"
+        },
+        "checkpoint_generation": "0a98f4f25d2040b8acb6bdf87b9f5899",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 5,
+        "evaluator_checkout_commit": "d9db5c7615b894000776d27e0f6690e7033ac3a7",
+        "job": "EMA_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 212,
+            "sha256": "42b59c23bc3060465c8c8c24fe9eb4de7d2c165ada63d23bd695c5717ec5e0f9"
+          },
+          "retire_commit": {
+            "sequence": 719,
+            "sha256": "2b2ed41941f49cef3a08e28cc7ee347361b55fb6e4a4409d74763c6fc247c133"
+          },
+          "validation_begin": {
+            "sequence": 218,
+            "sha256": "0e4d92a8ca5a34ce124c263621ba0c2a1f89c1f17cb52b5b82faae980b6df9e9"
+          },
+          "validation_commit": {
+            "sequence": 219,
+            "sha256": "bb48682291f4004c4ecd5fb14818200706d711020c846f1da8076fb476eab7d2"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9285,
+          "file": "validation_005_EMA_FIXED.json",
+          "sha256": "6780f428935d3548533c69b488cd1d83cb4d75731c8a68d1c772798593c8441c"
+        },
+        "binding": {
+          "checkpoint_sha256": "117ff77a63b5ded1b2f434a273c89bf8d5077f3683672d6027c78dfefad5bd89",
+          "epoch": 5,
+          "evaluation_state_sha256": "e2d75a431db103b0186726fd6ea3b9dbde1f9c919da0e45d5ccd02a364b7cf74",
+          "evaluator_sha256": "08a26f6b5a818ec1fdf08e37d03a41f3ec04f247fec774a646f51eb677fac0ff",
+          "mode": "FIXED",
+          "role": "EMA",
+          "step": 105
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000105_r0.pt",
+          "global_update": 105,
+          "owner_id": "a602084c618041dcb3c4d1c64aea2e4a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "117ff77a63b5ded1b2f434a273c89bf8d5077f3683672d6027c78dfefad5bd89",
+          "state_sha256": "b6924adfe01cbf8c01beb3a906d620099d3b504959713bd954c8f5d9ce4a5da9"
+        },
+        "checkpoint_generation": "0a98f4f25d2040b8acb6bdf87b9f5899",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 5,
+        "evaluator_checkout_commit": "d9db5c7615b894000776d27e0f6690e7033ac3a7",
+        "job": "EMA_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 212,
+            "sha256": "42b59c23bc3060465c8c8c24fe9eb4de7d2c165ada63d23bd695c5717ec5e0f9"
+          },
+          "retire_commit": {
+            "sequence": 719,
+            "sha256": "2b2ed41941f49cef3a08e28cc7ee347361b55fb6e4a4409d74763c6fc247c133"
+          },
+          "validation_begin": {
+            "sequence": 220,
+            "sha256": "079468536383423eaed568b56858d25d34c364700c2bfe94f9e740b526748887"
+          },
+          "validation_commit": {
+            "sequence": 221,
+            "sha256": "01a8e27c1a77a00c1866c1082d9d2d2704ff1327ce0a0994ede89761557463cb"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9693,
+          "file": "validation_010_MASTER_STANDARD.json",
+          "sha256": "69e34aba9f41e9c5f3eb6930a79a560de77c10151a0f87df74691a84b5a910a5"
+        },
+        "binding": {
+          "checkpoint_sha256": "002edc223296f56732fe2254c0e4ad16acd859fba2290fffc3a572dab587f960",
+          "epoch": 10,
+          "evaluation_state_sha256": "bd598ce5fb2ca357fa66696fb509b01aa36894a9303640cc24d4a602489cd0a5",
+          "evaluator_sha256": "08a26f6b5a818ec1fdf08e37d03a41f3ec04f247fec774a646f51eb677fac0ff",
+          "mode": "STANDARD",
+          "role": "MASTER",
+          "step": 210
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000210_r0.pt",
+          "global_update": 210,
+          "owner_id": "8fc3c22229d443bc863e56799b0c108d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "002edc223296f56732fe2254c0e4ad16acd859fba2290fffc3a572dab587f960",
+          "state_sha256": "68dbb68392c6d701ba4262d5e755097099e7e44840d4dd3f097857490d34002a"
+        },
+        "checkpoint_generation": "415b828b62874a05b0b315ca4d902ba6",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 10,
+        "evaluator_checkout_commit": "d9db5c7615b894000776d27e0f6690e7033ac3a7",
+        "job": "MASTER_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 433,
+            "sha256": "5821b18f53754e84c5a79f1b3fb67a6002c4793ea4a957667ff9c3ae967f7466"
+          },
+          "retire_commit": {
+            "sequence": 942,
+            "sha256": "29689f3a22240c8b03c45c354407cd4dc9b28ac2a7272405d6609c1d57257f65"
+          },
+          "validation_begin": {
+            "sequence": 435,
+            "sha256": "642e2ab6abcf43b69d1ed98a4814f410a3c7bc9fa2df2c1ce7592d86d5ab41e9"
+          },
+          "validation_commit": {
+            "sequence": 436,
+            "sha256": "0bc89a21767a790937c012a503a9d8977d8749852ee45b093f5fa659cae1dcd5"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9606,
+          "file": "validation_010_MASTER_FIXED.json",
+          "sha256": "aadd32d296e4bed160f39c75bff76f8bddeb00080e5a3826f468781ab285dc1c"
+        },
+        "binding": {
+          "checkpoint_sha256": "002edc223296f56732fe2254c0e4ad16acd859fba2290fffc3a572dab587f960",
+          "epoch": 10,
+          "evaluation_state_sha256": "bd598ce5fb2ca357fa66696fb509b01aa36894a9303640cc24d4a602489cd0a5",
+          "evaluator_sha256": "08a26f6b5a818ec1fdf08e37d03a41f3ec04f247fec774a646f51eb677fac0ff",
+          "mode": "FIXED",
+          "role": "MASTER",
+          "step": 210
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000210_r0.pt",
+          "global_update": 210,
+          "owner_id": "8fc3c22229d443bc863e56799b0c108d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "002edc223296f56732fe2254c0e4ad16acd859fba2290fffc3a572dab587f960",
+          "state_sha256": "68dbb68392c6d701ba4262d5e755097099e7e44840d4dd3f097857490d34002a"
+        },
+        "checkpoint_generation": "415b828b62874a05b0b315ca4d902ba6",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 10,
+        "evaluator_checkout_commit": "d9db5c7615b894000776d27e0f6690e7033ac3a7",
+        "job": "MASTER_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 433,
+            "sha256": "5821b18f53754e84c5a79f1b3fb67a6002c4793ea4a957667ff9c3ae967f7466"
+          },
+          "retire_commit": {
+            "sequence": 942,
+            "sha256": "29689f3a22240c8b03c45c354407cd4dc9b28ac2a7272405d6609c1d57257f65"
+          },
+          "validation_begin": {
+            "sequence": 437,
+            "sha256": "a42071b8084ad051e8292486de4413feb182a77e6d0a8d51993d98bb548972a1"
+          },
+          "validation_commit": {
+            "sequence": 438,
+            "sha256": "7c56ac21bb86d948e5709efe28b37ea400c0752f77a98feb1a17843d23f10025"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9692,
+          "file": "validation_010_EMA_STANDARD.json",
+          "sha256": "9709298bf18b57c4eebe33ac86edd5037663a9fc0ac802d85ed37a0126e3468e"
+        },
+        "binding": {
+          "checkpoint_sha256": "002edc223296f56732fe2254c0e4ad16acd859fba2290fffc3a572dab587f960",
+          "epoch": 10,
+          "evaluation_state_sha256": "17fe034f5a49b622103ef041c9120c9a56e94fde0aef9a6a4248680cba91c113",
+          "evaluator_sha256": "08a26f6b5a818ec1fdf08e37d03a41f3ec04f247fec774a646f51eb677fac0ff",
+          "mode": "STANDARD",
+          "role": "EMA",
+          "step": 210
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000210_r0.pt",
+          "global_update": 210,
+          "owner_id": "8fc3c22229d443bc863e56799b0c108d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "002edc223296f56732fe2254c0e4ad16acd859fba2290fffc3a572dab587f960",
+          "state_sha256": "68dbb68392c6d701ba4262d5e755097099e7e44840d4dd3f097857490d34002a"
+        },
+        "checkpoint_generation": "415b828b62874a05b0b315ca4d902ba6",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 10,
+        "evaluator_checkout_commit": "d9db5c7615b894000776d27e0f6690e7033ac3a7",
+        "job": "EMA_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 433,
+            "sha256": "5821b18f53754e84c5a79f1b3fb67a6002c4793ea4a957667ff9c3ae967f7466"
+          },
+          "retire_commit": {
+            "sequence": 942,
+            "sha256": "29689f3a22240c8b03c45c354407cd4dc9b28ac2a7272405d6609c1d57257f65"
+          },
+          "validation_begin": {
+            "sequence": 439,
+            "sha256": "00047880e0b95f1ef49146439d9835be59514dcfd493ea0a396d1574dfdd5f2c"
+          },
+          "validation_commit": {
+            "sequence": 440,
+            "sha256": "7276635dfc0a6385a18327c46cc45c29ea25252318528262c3d1059b9a3110dd"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9601,
+          "file": "validation_010_EMA_FIXED.json",
+          "sha256": "4bef39717066c0bdf10e7d0576466ef7218f8d8734beb5db8e69c7c10c5b31f5"
+        },
+        "binding": {
+          "checkpoint_sha256": "002edc223296f56732fe2254c0e4ad16acd859fba2290fffc3a572dab587f960",
+          "epoch": 10,
+          "evaluation_state_sha256": "17fe034f5a49b622103ef041c9120c9a56e94fde0aef9a6a4248680cba91c113",
+          "evaluator_sha256": "08a26f6b5a818ec1fdf08e37d03a41f3ec04f247fec774a646f51eb677fac0ff",
+          "mode": "FIXED",
+          "role": "EMA",
+          "step": 210
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000210_r0.pt",
+          "global_update": 210,
+          "owner_id": "8fc3c22229d443bc863e56799b0c108d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "002edc223296f56732fe2254c0e4ad16acd859fba2290fffc3a572dab587f960",
+          "state_sha256": "68dbb68392c6d701ba4262d5e755097099e7e44840d4dd3f097857490d34002a"
+        },
+        "checkpoint_generation": "415b828b62874a05b0b315ca4d902ba6",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 10,
+        "evaluator_checkout_commit": "d9db5c7615b894000776d27e0f6690e7033ac3a7",
+        "job": "EMA_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 433,
+            "sha256": "5821b18f53754e84c5a79f1b3fb67a6002c4793ea4a957667ff9c3ae967f7466"
+          },
+          "retire_commit": {
+            "sequence": 942,
+            "sha256": "29689f3a22240c8b03c45c354407cd4dc9b28ac2a7272405d6609c1d57257f65"
+          },
+          "validation_begin": {
+            "sequence": 441,
+            "sha256": "458ed5310b46d7d3f5650266db5ee266602ed9c4480118cf32b935b05649ffbc"
+          },
+          "validation_commit": {
+            "sequence": 442,
+            "sha256": "ab94f1c2e6c56783cea038f735c1a6a706e75ff37a080e6f0f6f68aca354429e"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9792,
+          "file": "validation_015_MASTER_STANDARD.json",
+          "sha256": "8ceba8c2235ed667c8e242aebe064aeb8391fce9b172d4b3d19673e855d9c381"
+        },
+        "binding": {
+          "checkpoint_sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+          "epoch": 15,
+          "evaluation_state_sha256": "81a35dc5ddbff8a8129acc7c4f606d88e10a441339a511143195fb283726e561",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "MASTER",
+          "step": 315
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000315_r0.pt",
+          "global_update": 315,
+          "owner_id": "816835afe81d488f945ce7d8cef0a38b",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+          "state_sha256": "f12973bb2221b16ce99bcd49fe2edf4b2514c7824eb49c0454fd592ed57884ce"
+        },
+        "checkpoint_generation": "70752e323c594599ba7c1b22f1b39c93",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 15,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 717,
+            "sha256": "afdcd0d34e6a7ec2c90e2953ad152b6ce2f1737fbe11ec0789a834fcf16be830"
+          },
+          "retire_commit": {
+            "sequence": 1165,
+            "sha256": "9e037884f227387a0dcdce405f71671e580427d4192726f29820aacb69eb07b1"
+          },
+          "validation_begin": {
+            "sequence": 721,
+            "sha256": "5994c02cf0e2e843c322dc89097ae37f6e52cd74e7ccc47d95614c61fb34e277"
+          },
+          "validation_commit": {
+            "sequence": 722,
+            "sha256": "bc320addca171873678d8bacc9fcf813f434164ec7ea2adaa83d4ca3431bf103"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9719,
+          "file": "validation_015_MASTER_FIXED.json",
+          "sha256": "d5b35a05b74e7a112d3e713fd961d7fd002bfa136150a451e4fdd4c5502e6dcf"
+        },
+        "binding": {
+          "checkpoint_sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+          "epoch": 15,
+          "evaluation_state_sha256": "81a35dc5ddbff8a8129acc7c4f606d88e10a441339a511143195fb283726e561",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "MASTER",
+          "step": 315
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000315_r0.pt",
+          "global_update": 315,
+          "owner_id": "816835afe81d488f945ce7d8cef0a38b",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+          "state_sha256": "f12973bb2221b16ce99bcd49fe2edf4b2514c7824eb49c0454fd592ed57884ce"
+        },
+        "checkpoint_generation": "70752e323c594599ba7c1b22f1b39c93",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 15,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 717,
+            "sha256": "afdcd0d34e6a7ec2c90e2953ad152b6ce2f1737fbe11ec0789a834fcf16be830"
+          },
+          "retire_commit": {
+            "sequence": 1165,
+            "sha256": "9e037884f227387a0dcdce405f71671e580427d4192726f29820aacb69eb07b1"
+          },
+          "validation_begin": {
+            "sequence": 723,
+            "sha256": "f68e0054bc1f26e1f251c31bba5997e574f35d9d86e964a7b535d1a85b8b10f5"
+          },
+          "validation_commit": {
+            "sequence": 724,
+            "sha256": "ab222209493ec8051a48fc0d0eaf1c679b2f263cfc8d4faadaab4812bdc7bf1a"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9792,
+          "file": "validation_015_EMA_STANDARD.json",
+          "sha256": "28caafc0d0d4243af2d58df02aa80988d1923a9e61d0d029cf563c74ed5b5d95"
+        },
+        "binding": {
+          "checkpoint_sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+          "epoch": 15,
+          "evaluation_state_sha256": "1adc98a87deed992538ce432d7735ac8dec953e72f4a4f0bb00ab3ef37157155",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "EMA",
+          "step": 315
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000315_r0.pt",
+          "global_update": 315,
+          "owner_id": "816835afe81d488f945ce7d8cef0a38b",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+          "state_sha256": "f12973bb2221b16ce99bcd49fe2edf4b2514c7824eb49c0454fd592ed57884ce"
+        },
+        "checkpoint_generation": "70752e323c594599ba7c1b22f1b39c93",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 15,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 717,
+            "sha256": "afdcd0d34e6a7ec2c90e2953ad152b6ce2f1737fbe11ec0789a834fcf16be830"
+          },
+          "retire_commit": {
+            "sequence": 1165,
+            "sha256": "9e037884f227387a0dcdce405f71671e580427d4192726f29820aacb69eb07b1"
+          },
+          "validation_begin": {
+            "sequence": 725,
+            "sha256": "9e65bd9eb8f29673fc9f8f15b80bed792e93a137af6b621b212e4e2dd555b1ab"
+          },
+          "validation_commit": {
+            "sequence": 726,
+            "sha256": "267290bfc12a9d4d7f1cf78f2a083552b155f1566c18cb914f0ea964b6e5052a"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9706,
+          "file": "validation_015_EMA_FIXED.json",
+          "sha256": "03dffc2bb62ba4c70dd275279143e2263c39e2ca421782ebed089bd67b412c52"
+        },
+        "binding": {
+          "checkpoint_sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+          "epoch": 15,
+          "evaluation_state_sha256": "1adc98a87deed992538ce432d7735ac8dec953e72f4a4f0bb00ab3ef37157155",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "EMA",
+          "step": 315
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000315_r0.pt",
+          "global_update": 315,
+          "owner_id": "816835afe81d488f945ce7d8cef0a38b",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "0d4bf28a37d273dbdb1b3928fd91da79d9f14f95d683dda564534c10ebb16c42",
+          "state_sha256": "f12973bb2221b16ce99bcd49fe2edf4b2514c7824eb49c0454fd592ed57884ce"
+        },
+        "checkpoint_generation": "70752e323c594599ba7c1b22f1b39c93",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 15,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 717,
+            "sha256": "afdcd0d34e6a7ec2c90e2953ad152b6ce2f1737fbe11ec0789a834fcf16be830"
+          },
+          "retire_commit": {
+            "sequence": 1165,
+            "sha256": "9e037884f227387a0dcdce405f71671e580427d4192726f29820aacb69eb07b1"
+          },
+          "validation_begin": {
+            "sequence": 727,
+            "sha256": "ce2717ce9db7ea4fe73631659e9f65d82c46d38507911669a1fd10751c9f9fd0"
+          },
+          "validation_commit": {
+            "sequence": 728,
+            "sha256": "4852361cbdfc74951088d84ad1b0ca2181141ae5462fa2c11e1940fd81f42951"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9718,
+          "file": "validation_020_MASTER_STANDARD.json",
+          "sha256": "38ee68053863889c30392b9212940f2fd6c32733df4709586de1e625168d409a"
+        },
+        "binding": {
+          "checkpoint_sha256": "eaab8c3f590e0110b4d8416a892b494f988ce4dcaed8d309b4489653a9e70534",
+          "epoch": 20,
+          "evaluation_state_sha256": "582be3af49ae44a1f439f8a53a62af00d727fad113b7b96e310e0ba8601fb344",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "MASTER",
+          "step": 420
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000420_r0.pt",
+          "global_update": 420,
+          "owner_id": "7db665aa0c9546d4b2ad2be73e0b150a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "eaab8c3f590e0110b4d8416a892b494f988ce4dcaed8d309b4489653a9e70534",
+          "state_sha256": "a58acb07edcce80d23072bcedd2824b53f3913b0df7028135cb9ab0b58756a88"
+        },
+        "checkpoint_generation": "641dd3a90e87471ca3cba990d44a875d",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 20,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 940,
+            "sha256": "5d31e471b07b4e3ec96b1cee5a1c44c4664d5aadcdf6934835bcb9fad4aef4f3"
+          },
+          "retire_commit": {
+            "sequence": 1388,
+            "sha256": "0ead659c7e5b598934e503d11919f48bf427332d31687869c911516228dd4ab4"
+          },
+          "validation_begin": {
+            "sequence": 944,
+            "sha256": "7cabdfd5063f1cc6a2930482aebfcbb8b923a41cb7d0e5c2186181c4dc95b871"
+          },
+          "validation_commit": {
+            "sequence": 945,
+            "sha256": "0fa00f5ff072c4a93ae5eacd80591726c5e91a398c8ca27bad8439e0877c617a"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9625,
+          "file": "validation_020_MASTER_FIXED.json",
+          "sha256": "15290e5e2797f1a91b5d2057f4733cbe193a5775f19156a1045f95cec96bfa50"
+        },
+        "binding": {
+          "checkpoint_sha256": "eaab8c3f590e0110b4d8416a892b494f988ce4dcaed8d309b4489653a9e70534",
+          "epoch": 20,
+          "evaluation_state_sha256": "582be3af49ae44a1f439f8a53a62af00d727fad113b7b96e310e0ba8601fb344",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "MASTER",
+          "step": 420
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000420_r0.pt",
+          "global_update": 420,
+          "owner_id": "7db665aa0c9546d4b2ad2be73e0b150a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "eaab8c3f590e0110b4d8416a892b494f988ce4dcaed8d309b4489653a9e70534",
+          "state_sha256": "a58acb07edcce80d23072bcedd2824b53f3913b0df7028135cb9ab0b58756a88"
+        },
+        "checkpoint_generation": "641dd3a90e87471ca3cba990d44a875d",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 20,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 940,
+            "sha256": "5d31e471b07b4e3ec96b1cee5a1c44c4664d5aadcdf6934835bcb9fad4aef4f3"
+          },
+          "retire_commit": {
+            "sequence": 1388,
+            "sha256": "0ead659c7e5b598934e503d11919f48bf427332d31687869c911516228dd4ab4"
+          },
+          "validation_begin": {
+            "sequence": 946,
+            "sha256": "240768f1b301101d1f51fd5cd2e76bc2acdb55a22fbbffc0fbfeed28fe017e63"
+          },
+          "validation_commit": {
+            "sequence": 947,
+            "sha256": "934bd44fc910bf7c87f4871e8f27ba114cf4a2914f4633b509817c3d01c4fc7b"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9687,
+          "file": "validation_020_EMA_STANDARD.json",
+          "sha256": "e682fc032c1f7c4d5f0f92fbe80209d94bf9302757527f122738854107f80536"
+        },
+        "binding": {
+          "checkpoint_sha256": "eaab8c3f590e0110b4d8416a892b494f988ce4dcaed8d309b4489653a9e70534",
+          "epoch": 20,
+          "evaluation_state_sha256": "c961af57adf073ae9ceeea13ff1283307a65f7c8d212894128a38c43ebf94ac7",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "EMA",
+          "step": 420
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000420_r0.pt",
+          "global_update": 420,
+          "owner_id": "7db665aa0c9546d4b2ad2be73e0b150a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "eaab8c3f590e0110b4d8416a892b494f988ce4dcaed8d309b4489653a9e70534",
+          "state_sha256": "a58acb07edcce80d23072bcedd2824b53f3913b0df7028135cb9ab0b58756a88"
+        },
+        "checkpoint_generation": "641dd3a90e87471ca3cba990d44a875d",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 20,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 940,
+            "sha256": "5d31e471b07b4e3ec96b1cee5a1c44c4664d5aadcdf6934835bcb9fad4aef4f3"
+          },
+          "retire_commit": {
+            "sequence": 1388,
+            "sha256": "0ead659c7e5b598934e503d11919f48bf427332d31687869c911516228dd4ab4"
+          },
+          "validation_begin": {
+            "sequence": 948,
+            "sha256": "489e676c433e246e5a78cd4b43455371da7b710d9e863828b8ed24cf06fe4c84"
+          },
+          "validation_commit": {
+            "sequence": 949,
+            "sha256": "c67ec6312066bbce30fb86ae700a0c264ea84c6f5492b7175e7d5f11bee9dbcc"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9583,
+          "file": "validation_020_EMA_FIXED.json",
+          "sha256": "d53546d157731be7728a02382584c76696286fcb1146b9dcd038a12ddde20401"
+        },
+        "binding": {
+          "checkpoint_sha256": "eaab8c3f590e0110b4d8416a892b494f988ce4dcaed8d309b4489653a9e70534",
+          "epoch": 20,
+          "evaluation_state_sha256": "c961af57adf073ae9ceeea13ff1283307a65f7c8d212894128a38c43ebf94ac7",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "EMA",
+          "step": 420
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000420_r0.pt",
+          "global_update": 420,
+          "owner_id": "7db665aa0c9546d4b2ad2be73e0b150a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "eaab8c3f590e0110b4d8416a892b494f988ce4dcaed8d309b4489653a9e70534",
+          "state_sha256": "a58acb07edcce80d23072bcedd2824b53f3913b0df7028135cb9ab0b58756a88"
+        },
+        "checkpoint_generation": "641dd3a90e87471ca3cba990d44a875d",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 20,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 940,
+            "sha256": "5d31e471b07b4e3ec96b1cee5a1c44c4664d5aadcdf6934835bcb9fad4aef4f3"
+          },
+          "retire_commit": {
+            "sequence": 1388,
+            "sha256": "0ead659c7e5b598934e503d11919f48bf427332d31687869c911516228dd4ab4"
+          },
+          "validation_begin": {
+            "sequence": 950,
+            "sha256": "1ae4fa914109132ddf870e21df8a94064add150055542b53a5ec8c080975a825"
+          },
+          "validation_commit": {
+            "sequence": 951,
+            "sha256": "75631e44d6fb0a90f31871c42f705558dccddc0b8f339764573e27e14a346ad9"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9716,
+          "file": "validation_025_MASTER_STANDARD.json",
+          "sha256": "094e0f4e42ed948e711f8d1e64b0c968e13606ae7f0f4239fe5c7d9513d60b5d"
+        },
+        "binding": {
+          "checkpoint_sha256": "17a83bc8da7b95e3b9a8bb4ec685bbc10f764b081e8c1a59d9259c7ea4cd8424",
+          "epoch": 25,
+          "evaluation_state_sha256": "5a1b710164de52ea4a2c73705f3cf4d1f9687fb4646a2d072cea6487ca7b939f",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "MASTER",
+          "step": 525
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000525_r0.pt",
+          "global_update": 525,
+          "owner_id": "31676c89f64344159fd5f9bdd5dcef3d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "17a83bc8da7b95e3b9a8bb4ec685bbc10f764b081e8c1a59d9259c7ea4cd8424",
+          "state_sha256": "00ecdf893be16dd7065b726b73593f0a64c327bc2652988c3ba632135ccfc84a"
+        },
+        "checkpoint_generation": "4207b8978ca249f697f87dd6f4d48ee4",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 25,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1163,
+            "sha256": "b1a2f041744ca26a9e7bbb67a00010e14c2bcd76e7f1201fa09d71f90df5d2d7"
+          },
+          "retire_commit": {
+            "sequence": 1611,
+            "sha256": "d8fa36e2e1ad817722ea46ee8239325d53990f6054cf39a558c97ec1b0c99f21"
+          },
+          "validation_begin": {
+            "sequence": 1167,
+            "sha256": "e681f252e46fdfc7506c5ddc0222646dc072bb4ad3252695a5fb4d606a717862"
+          },
+          "validation_commit": {
+            "sequence": 1168,
+            "sha256": "2c3f08ab8027a6cc9ea07c74d45d9075777acef6a8fc5d799548949228378178"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9606,
+          "file": "validation_025_MASTER_FIXED.json",
+          "sha256": "f6f9ba01ecaffd6d33236c9fd49c1d48c9747ad29d8eab0053aab7032e50b50a"
+        },
+        "binding": {
+          "checkpoint_sha256": "17a83bc8da7b95e3b9a8bb4ec685bbc10f764b081e8c1a59d9259c7ea4cd8424",
+          "epoch": 25,
+          "evaluation_state_sha256": "5a1b710164de52ea4a2c73705f3cf4d1f9687fb4646a2d072cea6487ca7b939f",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "MASTER",
+          "step": 525
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000525_r0.pt",
+          "global_update": 525,
+          "owner_id": "31676c89f64344159fd5f9bdd5dcef3d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "17a83bc8da7b95e3b9a8bb4ec685bbc10f764b081e8c1a59d9259c7ea4cd8424",
+          "state_sha256": "00ecdf893be16dd7065b726b73593f0a64c327bc2652988c3ba632135ccfc84a"
+        },
+        "checkpoint_generation": "4207b8978ca249f697f87dd6f4d48ee4",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 25,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1163,
+            "sha256": "b1a2f041744ca26a9e7bbb67a00010e14c2bcd76e7f1201fa09d71f90df5d2d7"
+          },
+          "retire_commit": {
+            "sequence": 1611,
+            "sha256": "d8fa36e2e1ad817722ea46ee8239325d53990f6054cf39a558c97ec1b0c99f21"
+          },
+          "validation_begin": {
+            "sequence": 1169,
+            "sha256": "d7877dff883e5ad95d7dd89b97e747443e18e9ef3fbbc7a2c16c8ddc09dcf5f9"
+          },
+          "validation_commit": {
+            "sequence": 1170,
+            "sha256": "811c5670eb388c934ad9384b3f63d8037443f4bf2e2a533e0e0ae66191cf1eed"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9711,
+          "file": "validation_025_EMA_STANDARD.json",
+          "sha256": "6f89a96a98fd2caaba47b066ed33559f17471870ecac7cdce4447be414ebef87"
+        },
+        "binding": {
+          "checkpoint_sha256": "17a83bc8da7b95e3b9a8bb4ec685bbc10f764b081e8c1a59d9259c7ea4cd8424",
+          "epoch": 25,
+          "evaluation_state_sha256": "40a84637abab63b86511343e903b5264ca284a0b3fd458874a192b2f3b655ce7",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "EMA",
+          "step": 525
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000525_r0.pt",
+          "global_update": 525,
+          "owner_id": "31676c89f64344159fd5f9bdd5dcef3d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "17a83bc8da7b95e3b9a8bb4ec685bbc10f764b081e8c1a59d9259c7ea4cd8424",
+          "state_sha256": "00ecdf893be16dd7065b726b73593f0a64c327bc2652988c3ba632135ccfc84a"
+        },
+        "checkpoint_generation": "4207b8978ca249f697f87dd6f4d48ee4",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 25,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1163,
+            "sha256": "b1a2f041744ca26a9e7bbb67a00010e14c2bcd76e7f1201fa09d71f90df5d2d7"
+          },
+          "retire_commit": {
+            "sequence": 1611,
+            "sha256": "d8fa36e2e1ad817722ea46ee8239325d53990f6054cf39a558c97ec1b0c99f21"
+          },
+          "validation_begin": {
+            "sequence": 1171,
+            "sha256": "4d63f6f939b4b40a52e7351d086077466268ecd081c4181c86afbb81f200b55d"
+          },
+          "validation_commit": {
+            "sequence": 1172,
+            "sha256": "a4e1a8121d1cf11811a8b5d6a10f1d11d350f4823e9e545fc02efd0c4e50d926"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9594,
+          "file": "validation_025_EMA_FIXED.json",
+          "sha256": "e1bd40f8b1428831f74c3bf162a4d93c4c26c5c17dff58f9f9db829839c5e5ee"
+        },
+        "binding": {
+          "checkpoint_sha256": "17a83bc8da7b95e3b9a8bb4ec685bbc10f764b081e8c1a59d9259c7ea4cd8424",
+          "epoch": 25,
+          "evaluation_state_sha256": "40a84637abab63b86511343e903b5264ca284a0b3fd458874a192b2f3b655ce7",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "EMA",
+          "step": 525
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000525_r0.pt",
+          "global_update": 525,
+          "owner_id": "31676c89f64344159fd5f9bdd5dcef3d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "17a83bc8da7b95e3b9a8bb4ec685bbc10f764b081e8c1a59d9259c7ea4cd8424",
+          "state_sha256": "00ecdf893be16dd7065b726b73593f0a64c327bc2652988c3ba632135ccfc84a"
+        },
+        "checkpoint_generation": "4207b8978ca249f697f87dd6f4d48ee4",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 25,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1163,
+            "sha256": "b1a2f041744ca26a9e7bbb67a00010e14c2bcd76e7f1201fa09d71f90df5d2d7"
+          },
+          "retire_commit": {
+            "sequence": 1611,
+            "sha256": "d8fa36e2e1ad817722ea46ee8239325d53990f6054cf39a558c97ec1b0c99f21"
+          },
+          "validation_begin": {
+            "sequence": 1173,
+            "sha256": "5e0fa70341c0c0fadc0bd3efa0b3d6e81f0a1dfc03e216919b1b5a0a1e07e131"
+          },
+          "validation_commit": {
+            "sequence": 1174,
+            "sha256": "9eb4f75ac29f55f0b69da4ce537c452c39962af8635f12c2a9fcb36ebfbbe2dc"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9758,
+          "file": "validation_030_MASTER_STANDARD.json",
+          "sha256": "f16ab245a2bf0426dd4879bb88f302e9b8707f6d45957c73202c13747197f742"
+        },
+        "binding": {
+          "checkpoint_sha256": "2cdb371fad207602c2962ccbc5de7af3577848c532279064f5a71a4c3d4bc8df",
+          "epoch": 30,
+          "evaluation_state_sha256": "bf903a244badcde0e62e4ffd6b0f8b97c04216771e84203b907db6f97c53022b",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "MASTER",
+          "step": 630
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000630_r0.pt",
+          "global_update": 630,
+          "owner_id": "6a81169eb2ea482e8695a6344e52df5d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "2cdb371fad207602c2962ccbc5de7af3577848c532279064f5a71a4c3d4bc8df",
+          "state_sha256": "d5f83216a3cb858f253719488ebcd9b324f3b1bf942688af56320f29ebdda23a"
+        },
+        "checkpoint_generation": "a4238f8e03d14b89b992af735a77934c",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 30,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1386,
+            "sha256": "d4f9119760d7bd7cfac9b9a9dba0ff822e1710f9c82cea312b08a4fd39633b38"
+          },
+          "retire_commit": {
+            "sequence": 1834,
+            "sha256": "9f8eb865c220cbf6b85f2854b02022e7f30eb58c376c2d09af83075465615007"
+          },
+          "validation_begin": {
+            "sequence": 1390,
+            "sha256": "93966a1f53fee78c5f3c8e0f224ee11b0cc2b10ccfb492cdaeb38ccc1da1eb03"
+          },
+          "validation_commit": {
+            "sequence": 1391,
+            "sha256": "7ae3898239b966f0c29c9936b9031beec1f28643d9ca34ac7fc1ac5c15a7e557"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9654,
+          "file": "validation_030_MASTER_FIXED.json",
+          "sha256": "e6bdd208bd124ac5762d620f5f29103bb8f6b957e74f7539e8ef0574e4d3cc7c"
+        },
+        "binding": {
+          "checkpoint_sha256": "2cdb371fad207602c2962ccbc5de7af3577848c532279064f5a71a4c3d4bc8df",
+          "epoch": 30,
+          "evaluation_state_sha256": "bf903a244badcde0e62e4ffd6b0f8b97c04216771e84203b907db6f97c53022b",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "MASTER",
+          "step": 630
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000630_r0.pt",
+          "global_update": 630,
+          "owner_id": "6a81169eb2ea482e8695a6344e52df5d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "2cdb371fad207602c2962ccbc5de7af3577848c532279064f5a71a4c3d4bc8df",
+          "state_sha256": "d5f83216a3cb858f253719488ebcd9b324f3b1bf942688af56320f29ebdda23a"
+        },
+        "checkpoint_generation": "a4238f8e03d14b89b992af735a77934c",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 30,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1386,
+            "sha256": "d4f9119760d7bd7cfac9b9a9dba0ff822e1710f9c82cea312b08a4fd39633b38"
+          },
+          "retire_commit": {
+            "sequence": 1834,
+            "sha256": "9f8eb865c220cbf6b85f2854b02022e7f30eb58c376c2d09af83075465615007"
+          },
+          "validation_begin": {
+            "sequence": 1392,
+            "sha256": "1eb0aa253ddff0f9b50e459032bc5d93ac1cacbbb1e41a2ef56013087d40ab04"
+          },
+          "validation_commit": {
+            "sequence": 1393,
+            "sha256": "f15b7a9996aa3e79d3d8954590ad39e07603dbd9cae3793a965da91500a650c3"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9767,
+          "file": "validation_030_EMA_STANDARD.json",
+          "sha256": "b39b09bd368db31171a3e687f9d196180f3d8b0896c904c4409da666d08f36d5"
+        },
+        "binding": {
+          "checkpoint_sha256": "2cdb371fad207602c2962ccbc5de7af3577848c532279064f5a71a4c3d4bc8df",
+          "epoch": 30,
+          "evaluation_state_sha256": "92dd419a7f5e3bc69b743b094b8a6f31e9c9a11140b780052ac077fb5503eb2c",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "EMA",
+          "step": 630
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000630_r0.pt",
+          "global_update": 630,
+          "owner_id": "6a81169eb2ea482e8695a6344e52df5d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "2cdb371fad207602c2962ccbc5de7af3577848c532279064f5a71a4c3d4bc8df",
+          "state_sha256": "d5f83216a3cb858f253719488ebcd9b324f3b1bf942688af56320f29ebdda23a"
+        },
+        "checkpoint_generation": "a4238f8e03d14b89b992af735a77934c",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 30,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1386,
+            "sha256": "d4f9119760d7bd7cfac9b9a9dba0ff822e1710f9c82cea312b08a4fd39633b38"
+          },
+          "retire_commit": {
+            "sequence": 1834,
+            "sha256": "9f8eb865c220cbf6b85f2854b02022e7f30eb58c376c2d09af83075465615007"
+          },
+          "validation_begin": {
+            "sequence": 1394,
+            "sha256": "5b8eafa8c4c1538e7710556500e7a587c0fea972bec285396ece7455727df04b"
+          },
+          "validation_commit": {
+            "sequence": 1395,
+            "sha256": "08b0d9982a5a2b38a3caa65d26f2ed294115de03002862dfcf95da16040d4c8e"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9654,
+          "file": "validation_030_EMA_FIXED.json",
+          "sha256": "40b6ebcfa9d37c6fb458064e30773a59ed1c51a877a7984c43073c365e766727"
+        },
+        "binding": {
+          "checkpoint_sha256": "2cdb371fad207602c2962ccbc5de7af3577848c532279064f5a71a4c3d4bc8df",
+          "epoch": 30,
+          "evaluation_state_sha256": "92dd419a7f5e3bc69b743b094b8a6f31e9c9a11140b780052ac077fb5503eb2c",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "EMA",
+          "step": 630
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000630_r0.pt",
+          "global_update": 630,
+          "owner_id": "6a81169eb2ea482e8695a6344e52df5d",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "2cdb371fad207602c2962ccbc5de7af3577848c532279064f5a71a4c3d4bc8df",
+          "state_sha256": "d5f83216a3cb858f253719488ebcd9b324f3b1bf942688af56320f29ebdda23a"
+        },
+        "checkpoint_generation": "a4238f8e03d14b89b992af735a77934c",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 30,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1386,
+            "sha256": "d4f9119760d7bd7cfac9b9a9dba0ff822e1710f9c82cea312b08a4fd39633b38"
+          },
+          "retire_commit": {
+            "sequence": 1834,
+            "sha256": "9f8eb865c220cbf6b85f2854b02022e7f30eb58c376c2d09af83075465615007"
+          },
+          "validation_begin": {
+            "sequence": 1396,
+            "sha256": "ce105bd4fe056b1f254fbd31f3a9fb3e96b924bbfb18994a738ff2368b3ba1e1"
+          },
+          "validation_commit": {
+            "sequence": 1397,
+            "sha256": "33a166a47a0e79af2b0b18fcc2530a89812468dfbea307a840a3e1b578d58059"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9766,
+          "file": "validation_035_MASTER_STANDARD.json",
+          "sha256": "7389877596132770ece1891276ea3282f43a4e8cfd926977e2e25a889b8f329d"
+        },
+        "binding": {
+          "checkpoint_sha256": "81357b7b4e8460967c06a40462ab0819de79fe7d5467aca171cfc315e9e30181",
+          "epoch": 35,
+          "evaluation_state_sha256": "ce9a618248e5fdb834d0c38fb7e7e7e5dbd8067d22914737cd3ca2da513f1c63",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "MASTER",
+          "step": 735
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000735_r0.pt",
+          "global_update": 735,
+          "owner_id": "ce4a8b76f34046aba3caa4bfca2530b9",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "81357b7b4e8460967c06a40462ab0819de79fe7d5467aca171cfc315e9e30181",
+          "state_sha256": "199a6d1eb600922244c97cd27b652cd985e9d40aff059f79b90af276281a1fa7"
+        },
+        "checkpoint_generation": "c8c1ac51ddab49b2b87bb57ad1cd9f35",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 35,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1609,
+            "sha256": "9efb05b692befb9ad6d6e474ae7d0ee4ebc429bcc712349a8aa06f06511cac09"
+          },
+          "retire_commit": {
+            "sequence": 2057,
+            "sha256": "c6aff48734b523ea01e733b24da23396d5bef8995b494a01728e1231f82077c6"
+          },
+          "validation_begin": {
+            "sequence": 1613,
+            "sha256": "c1c9e586963c190fc16ae8243d5fdacfb772524ffd788362412b82078ef070a9"
+          },
+          "validation_commit": {
+            "sequence": 1614,
+            "sha256": "c504de683665e4d207f33dceb7da48e296186a0bc55df11fa1bfd9fb88a678d6"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9653,
+          "file": "validation_035_MASTER_FIXED.json",
+          "sha256": "386b6b91d1a9219788b50fed03efe24959c1f27f43fcdf0641c5542cf0f024ff"
+        },
+        "binding": {
+          "checkpoint_sha256": "81357b7b4e8460967c06a40462ab0819de79fe7d5467aca171cfc315e9e30181",
+          "epoch": 35,
+          "evaluation_state_sha256": "ce9a618248e5fdb834d0c38fb7e7e7e5dbd8067d22914737cd3ca2da513f1c63",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "MASTER",
+          "step": 735
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000735_r0.pt",
+          "global_update": 735,
+          "owner_id": "ce4a8b76f34046aba3caa4bfca2530b9",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "81357b7b4e8460967c06a40462ab0819de79fe7d5467aca171cfc315e9e30181",
+          "state_sha256": "199a6d1eb600922244c97cd27b652cd985e9d40aff059f79b90af276281a1fa7"
+        },
+        "checkpoint_generation": "c8c1ac51ddab49b2b87bb57ad1cd9f35",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 35,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1609,
+            "sha256": "9efb05b692befb9ad6d6e474ae7d0ee4ebc429bcc712349a8aa06f06511cac09"
+          },
+          "retire_commit": {
+            "sequence": 2057,
+            "sha256": "c6aff48734b523ea01e733b24da23396d5bef8995b494a01728e1231f82077c6"
+          },
+          "validation_begin": {
+            "sequence": 1615,
+            "sha256": "261348e0a8de0ece4bd78f2b99040927f4bd586cbc77535f17a53880804502a3"
+          },
+          "validation_commit": {
+            "sequence": 1616,
+            "sha256": "fb1e3ae82ff81b4f48f5c5dd8946f8b77c69dac89a2c94eec1272c47d0c05f30"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9764,
+          "file": "validation_035_EMA_STANDARD.json",
+          "sha256": "26f0559ad1782d6ad1636e3150017db99f67ff7e66f2534e0c1743ddc0173838"
+        },
+        "binding": {
+          "checkpoint_sha256": "81357b7b4e8460967c06a40462ab0819de79fe7d5467aca171cfc315e9e30181",
+          "epoch": 35,
+          "evaluation_state_sha256": "e53070601a4c0f5b70a56dbf4c97910273a387d6ed948a6f71d8252f0497b64d",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "EMA",
+          "step": 735
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000735_r0.pt",
+          "global_update": 735,
+          "owner_id": "ce4a8b76f34046aba3caa4bfca2530b9",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "81357b7b4e8460967c06a40462ab0819de79fe7d5467aca171cfc315e9e30181",
+          "state_sha256": "199a6d1eb600922244c97cd27b652cd985e9d40aff059f79b90af276281a1fa7"
+        },
+        "checkpoint_generation": "c8c1ac51ddab49b2b87bb57ad1cd9f35",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 35,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1609,
+            "sha256": "9efb05b692befb9ad6d6e474ae7d0ee4ebc429bcc712349a8aa06f06511cac09"
+          },
+          "retire_commit": {
+            "sequence": 2057,
+            "sha256": "c6aff48734b523ea01e733b24da23396d5bef8995b494a01728e1231f82077c6"
+          },
+          "validation_begin": {
+            "sequence": 1617,
+            "sha256": "15435b2f8d276d0ea94dcbaaaa7c471ff53648a048c587401eaadd779bb33e8a"
+          },
+          "validation_commit": {
+            "sequence": 1618,
+            "sha256": "2c52ebed1b1cc84f7979d9a8d193f9a676fe75150fa8d4362425d3f9c67582d4"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9644,
+          "file": "validation_035_EMA_FIXED.json",
+          "sha256": "a0ada7cf4f16f4a0cdaa861e67b1a67c1967ae8a85e28a7768d91ceb8b9ef924"
+        },
+        "binding": {
+          "checkpoint_sha256": "81357b7b4e8460967c06a40462ab0819de79fe7d5467aca171cfc315e9e30181",
+          "epoch": 35,
+          "evaluation_state_sha256": "e53070601a4c0f5b70a56dbf4c97910273a387d6ed948a6f71d8252f0497b64d",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "EMA",
+          "step": 735
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000735_r0.pt",
+          "global_update": 735,
+          "owner_id": "ce4a8b76f34046aba3caa4bfca2530b9",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "81357b7b4e8460967c06a40462ab0819de79fe7d5467aca171cfc315e9e30181",
+          "state_sha256": "199a6d1eb600922244c97cd27b652cd985e9d40aff059f79b90af276281a1fa7"
+        },
+        "checkpoint_generation": "c8c1ac51ddab49b2b87bb57ad1cd9f35",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 35,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1609,
+            "sha256": "9efb05b692befb9ad6d6e474ae7d0ee4ebc429bcc712349a8aa06f06511cac09"
+          },
+          "retire_commit": {
+            "sequence": 2057,
+            "sha256": "c6aff48734b523ea01e733b24da23396d5bef8995b494a01728e1231f82077c6"
+          },
+          "validation_begin": {
+            "sequence": 1619,
+            "sha256": "d0b251f9fcdfed8335efa62c6db5093db55da4022efe418ba0f3f26e04aa2229"
+          },
+          "validation_commit": {
+            "sequence": 1620,
+            "sha256": "1c31c06134326fd4c1794475f4b8fd3cf834518a47ac99295e04916e63ffe426"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9684,
+          "file": "validation_040_MASTER_STANDARD.json",
+          "sha256": "cd4bd7f152289dbf0ce36faf46a86794f67f167ba8b0069d7dfa21b8eb49061a"
+        },
+        "binding": {
+          "checkpoint_sha256": "28c2e4517f0cb0691d92fbd828ff0c535c10b1115f15e2520f128c1d6a9247d3",
+          "epoch": 40,
+          "evaluation_state_sha256": "51604e4b14fc7d08c1556ad0dfdd17de1212fd4f4280d31e59d2648071836c45",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "MASTER",
+          "step": 840
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000840_r0.pt",
+          "global_update": 840,
+          "owner_id": "c46e1b09e45f45eeb05a3f2b0c12ba2a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "28c2e4517f0cb0691d92fbd828ff0c535c10b1115f15e2520f128c1d6a9247d3",
+          "state_sha256": "6db0e06151e181a174628a097646ed5c9df84ab3c5b4df17feeea09eaba4a66c"
+        },
+        "checkpoint_generation": "234f319e9fb54119ac1d87404c873e92",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 40,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1832,
+            "sha256": "7d574d72cea08391e04e3182843a6312e67c39beca9ba0efc9341bb5ddb82909"
+          },
+          "retire_commit": {
+            "sequence": 2280,
+            "sha256": "c9b5084b39aeeb02e26f405bafbf42b2cf074446d06ee91af796a6703407bb4c"
+          },
+          "validation_begin": {
+            "sequence": 1836,
+            "sha256": "73872764d13c9ffa7002063b685e5805a36d6e5acd5c033b25c38d59bb124bff"
+          },
+          "validation_commit": {
+            "sequence": 1837,
+            "sha256": "2a627bd259d9d8f97cd51b5c2ccb879e09df9c8116d7b4cfa2f55f15fd86b0e7"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9584,
+          "file": "validation_040_MASTER_FIXED.json",
+          "sha256": "bb8cf3c94110e4ad6a9497cfa168f8eec125c104f7fc51955c70e57a639eee7a"
+        },
+        "binding": {
+          "checkpoint_sha256": "28c2e4517f0cb0691d92fbd828ff0c535c10b1115f15e2520f128c1d6a9247d3",
+          "epoch": 40,
+          "evaluation_state_sha256": "51604e4b14fc7d08c1556ad0dfdd17de1212fd4f4280d31e59d2648071836c45",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "MASTER",
+          "step": 840
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000840_r0.pt",
+          "global_update": 840,
+          "owner_id": "c46e1b09e45f45eeb05a3f2b0c12ba2a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "28c2e4517f0cb0691d92fbd828ff0c535c10b1115f15e2520f128c1d6a9247d3",
+          "state_sha256": "6db0e06151e181a174628a097646ed5c9df84ab3c5b4df17feeea09eaba4a66c"
+        },
+        "checkpoint_generation": "234f319e9fb54119ac1d87404c873e92",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 40,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1832,
+            "sha256": "7d574d72cea08391e04e3182843a6312e67c39beca9ba0efc9341bb5ddb82909"
+          },
+          "retire_commit": {
+            "sequence": 2280,
+            "sha256": "c9b5084b39aeeb02e26f405bafbf42b2cf074446d06ee91af796a6703407bb4c"
+          },
+          "validation_begin": {
+            "sequence": 1838,
+            "sha256": "7ad4489380f3f468c326d249b6a163ebd4ca8ce415afe6ac246854f24ac72705"
+          },
+          "validation_commit": {
+            "sequence": 1839,
+            "sha256": "33a3bfd54a8551f4953dbe660447e4fc500e28b758a22eeb45640470b252cc35"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9680,
+          "file": "validation_040_EMA_STANDARD.json",
+          "sha256": "cbb664d5012d2d52d3b84ca5722eca9599cad2e23845a2c285ca893e218b767b"
+        },
+        "binding": {
+          "checkpoint_sha256": "28c2e4517f0cb0691d92fbd828ff0c535c10b1115f15e2520f128c1d6a9247d3",
+          "epoch": 40,
+          "evaluation_state_sha256": "c71b30990a6e2a470226f11e2d72b06417032897084c6637dcf0863cda658f7f",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "EMA",
+          "step": 840
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000840_r0.pt",
+          "global_update": 840,
+          "owner_id": "c46e1b09e45f45eeb05a3f2b0c12ba2a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "28c2e4517f0cb0691d92fbd828ff0c535c10b1115f15e2520f128c1d6a9247d3",
+          "state_sha256": "6db0e06151e181a174628a097646ed5c9df84ab3c5b4df17feeea09eaba4a66c"
+        },
+        "checkpoint_generation": "234f319e9fb54119ac1d87404c873e92",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 40,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1832,
+            "sha256": "7d574d72cea08391e04e3182843a6312e67c39beca9ba0efc9341bb5ddb82909"
+          },
+          "retire_commit": {
+            "sequence": 2280,
+            "sha256": "c9b5084b39aeeb02e26f405bafbf42b2cf074446d06ee91af796a6703407bb4c"
+          },
+          "validation_begin": {
+            "sequence": 1840,
+            "sha256": "ecaffb1aaf55b458ebc080298e834e77878ac88687fe1b3a59522ce24aff08a1"
+          },
+          "validation_commit": {
+            "sequence": 1841,
+            "sha256": "2eeae2f88410e2b187e356c71b161261aa7d8a5693aa4ba1c834492dd96bd272"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9576,
+          "file": "validation_040_EMA_FIXED.json",
+          "sha256": "0a1a4926c4e7c35c92cb8ea68d65e81055b60d19f67ac8270011a23766b07095"
+        },
+        "binding": {
+          "checkpoint_sha256": "28c2e4517f0cb0691d92fbd828ff0c535c10b1115f15e2520f128c1d6a9247d3",
+          "epoch": 40,
+          "evaluation_state_sha256": "c71b30990a6e2a470226f11e2d72b06417032897084c6637dcf0863cda658f7f",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "EMA",
+          "step": 840
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000840_r0.pt",
+          "global_update": 840,
+          "owner_id": "c46e1b09e45f45eeb05a3f2b0c12ba2a",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "28c2e4517f0cb0691d92fbd828ff0c535c10b1115f15e2520f128c1d6a9247d3",
+          "state_sha256": "6db0e06151e181a174628a097646ed5c9df84ab3c5b4df17feeea09eaba4a66c"
+        },
+        "checkpoint_generation": "234f319e9fb54119ac1d87404c873e92",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 40,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 1832,
+            "sha256": "7d574d72cea08391e04e3182843a6312e67c39beca9ba0efc9341bb5ddb82909"
+          },
+          "retire_commit": {
+            "sequence": 2280,
+            "sha256": "c9b5084b39aeeb02e26f405bafbf42b2cf074446d06ee91af796a6703407bb4c"
+          },
+          "validation_begin": {
+            "sequence": 1842,
+            "sha256": "261cedbc94d9724d01a32b08f744d596707e55901f67db8e30d2cc03b8a117b5"
+          },
+          "validation_commit": {
+            "sequence": 1843,
+            "sha256": "cc3d3df0f78c91d6eab0e8df0756cca6265ff64c16f0f3316823b43f26452418"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9739,
+          "file": "validation_045_MASTER_STANDARD.json",
+          "sha256": "1b20baa095c56da86682be3503e282c9a48d38c62473ddb7f30753c68ca07936"
+        },
+        "binding": {
+          "checkpoint_sha256": "d34e248eb8d545a263c8c28639a4c7c3f541a96a2ae7abd04085c30693bc9dba",
+          "epoch": 45,
+          "evaluation_state_sha256": "f07766f65fc352a89a9f11739c523bb79cf92f9d7ee918c789a9d15469275461",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "MASTER",
+          "step": 945
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000945_r0.pt",
+          "global_update": 945,
+          "owner_id": "04867fa1d2604537be93eebb3e2b441b",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "d34e248eb8d545a263c8c28639a4c7c3f541a96a2ae7abd04085c30693bc9dba",
+          "state_sha256": "31ac658bcec780d64425f2a6781736a5aa220efd101cf803e062a74e770f2c59"
+        },
+        "checkpoint_generation": "042c0b43ffbd400d869dffcbea7ab7f8",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 45,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 2055,
+            "sha256": "18b0ac36e1a5d0b043ba5505d21d8d65620c2e3436d157cccb1ad989f98f5453"
+          },
+          "retire_commit": {
+            "sequence": 2503,
+            "sha256": "e27ae95401fed56d553526b26901f02a59f93f16bdb389272331d94e04a29b20"
+          },
+          "validation_begin": {
+            "sequence": 2059,
+            "sha256": "fcbe0d6c3492ec0e892a41ce514fac162c36a1a2825a01598994f56042d6dd71"
+          },
+          "validation_commit": {
+            "sequence": 2060,
+            "sha256": "69db94c096558ef96ac99aebf91ab8d9735aa209f0f5cc017c591bbba1807cf7"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9625,
+          "file": "validation_045_MASTER_FIXED.json",
+          "sha256": "495571750f2eac89bb3ba5178d4d3e9269f2213f0799be3bf2422400df3e0932"
+        },
+        "binding": {
+          "checkpoint_sha256": "d34e248eb8d545a263c8c28639a4c7c3f541a96a2ae7abd04085c30693bc9dba",
+          "epoch": 45,
+          "evaluation_state_sha256": "f07766f65fc352a89a9f11739c523bb79cf92f9d7ee918c789a9d15469275461",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "MASTER",
+          "step": 945
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000945_r0.pt",
+          "global_update": 945,
+          "owner_id": "04867fa1d2604537be93eebb3e2b441b",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "d34e248eb8d545a263c8c28639a4c7c3f541a96a2ae7abd04085c30693bc9dba",
+          "state_sha256": "31ac658bcec780d64425f2a6781736a5aa220efd101cf803e062a74e770f2c59"
+        },
+        "checkpoint_generation": "042c0b43ffbd400d869dffcbea7ab7f8",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 45,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 2055,
+            "sha256": "18b0ac36e1a5d0b043ba5505d21d8d65620c2e3436d157cccb1ad989f98f5453"
+          },
+          "retire_commit": {
+            "sequence": 2503,
+            "sha256": "e27ae95401fed56d553526b26901f02a59f93f16bdb389272331d94e04a29b20"
+          },
+          "validation_begin": {
+            "sequence": 2061,
+            "sha256": "44ee657da2680830e4b5b8f073c55f937b2e02021f3a3bc655580f598e168d6b"
+          },
+          "validation_commit": {
+            "sequence": 2062,
+            "sha256": "863c501390f1062a62eeaced7045151d9fb9176097f791f83140fb2b05a5c3eb"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9728,
+          "file": "validation_045_EMA_STANDARD.json",
+          "sha256": "9755a0295e63c25c4d50027e80026b17007d2b62ff748c0fce76242da60abc57"
+        },
+        "binding": {
+          "checkpoint_sha256": "d34e248eb8d545a263c8c28639a4c7c3f541a96a2ae7abd04085c30693bc9dba",
+          "epoch": 45,
+          "evaluation_state_sha256": "8d5515c372afb5453ab620b0e2ba50f5229a51056c71fa990360663db53b6c81",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "EMA",
+          "step": 945
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000945_r0.pt",
+          "global_update": 945,
+          "owner_id": "04867fa1d2604537be93eebb3e2b441b",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "d34e248eb8d545a263c8c28639a4c7c3f541a96a2ae7abd04085c30693bc9dba",
+          "state_sha256": "31ac658bcec780d64425f2a6781736a5aa220efd101cf803e062a74e770f2c59"
+        },
+        "checkpoint_generation": "042c0b43ffbd400d869dffcbea7ab7f8",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 45,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 2055,
+            "sha256": "18b0ac36e1a5d0b043ba5505d21d8d65620c2e3436d157cccb1ad989f98f5453"
+          },
+          "retire_commit": {
+            "sequence": 2503,
+            "sha256": "e27ae95401fed56d553526b26901f02a59f93f16bdb389272331d94e04a29b20"
+          },
+          "validation_begin": {
+            "sequence": 2063,
+            "sha256": "80f9c7273fdd5d94ae59a2472dfddbb934f46ba964dbb56420d44e064458adc9"
+          },
+          "validation_commit": {
+            "sequence": 2064,
+            "sha256": "93072d44dd91c1744e2b4b02c86eab89a4a828f34abe56f130f4bd503cfb0b79"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9605,
+          "file": "validation_045_EMA_FIXED.json",
+          "sha256": "745f3340b38d2a86234cd04e3e64e28f66299f5a3d85b49d1620e0f3bff677bd"
+        },
+        "binding": {
+          "checkpoint_sha256": "d34e248eb8d545a263c8c28639a4c7c3f541a96a2ae7abd04085c30693bc9dba",
+          "epoch": 45,
+          "evaluation_state_sha256": "8d5515c372afb5453ab620b0e2ba50f5229a51056c71fa990360663db53b6c81",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "EMA",
+          "step": 945
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_000945_r0.pt",
+          "global_update": 945,
+          "owner_id": "04867fa1d2604537be93eebb3e2b441b",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "d34e248eb8d545a263c8c28639a4c7c3f541a96a2ae7abd04085c30693bc9dba",
+          "state_sha256": "31ac658bcec780d64425f2a6781736a5aa220efd101cf803e062a74e770f2c59"
+        },
+        "checkpoint_generation": "042c0b43ffbd400d869dffcbea7ab7f8",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 45,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 2055,
+            "sha256": "18b0ac36e1a5d0b043ba5505d21d8d65620c2e3436d157cccb1ad989f98f5453"
+          },
+          "retire_commit": {
+            "sequence": 2503,
+            "sha256": "e27ae95401fed56d553526b26901f02a59f93f16bdb389272331d94e04a29b20"
+          },
+          "validation_begin": {
+            "sequence": 2065,
+            "sha256": "2905674380d4af2d499e1cee65e6d085ad84a27c0ca1bfcb51fb3d2aaa7c8b7d"
+          },
+          "validation_commit": {
+            "sequence": 2066,
+            "sha256": "199a7f2326522b86d9206deb6a7849b6999bf222fc794ab279796ed01e8c762d"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9732,
+          "file": "validation_050_MASTER_STANDARD.json",
+          "sha256": "cc397ee4a05d15b87bb7e3e1e408778f22abf3ecd06904bfc6d083b683b5f0ef"
+        },
+        "binding": {
+          "checkpoint_sha256": "09587ddb27a4bad8163f31e242436a5f52786b59135b4ac682911d38759b1c70",
+          "epoch": 50,
+          "evaluation_state_sha256": "067ca0744d1b0f3203380a709470590b836d54a402aa64df2dbcf245510e70c2",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "MASTER",
+          "step": 1050
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_001050_r0.pt",
+          "global_update": 1050,
+          "owner_id": "49134c66836d4b8b9f9e928c5613df7f",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "09587ddb27a4bad8163f31e242436a5f52786b59135b4ac682911d38759b1c70",
+          "state_sha256": "5c30c46c054746cd0a84c5f06e1813e5f16a831fd55dba6849d7b0aac5879dbe"
+        },
+        "checkpoint_generation": "d1ea900a8f404ebe9400f4c33f7bb213",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 50,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 2278,
+            "sha256": "d7d73057a40aa6974aad664b350f84dae0988bebd31a62a099aac26998293664"
+          },
+          "retire_commit": {
+            "sequence": 2726,
+            "sha256": "b478848b8d26f23fa062120dc7f7080fcea656d823ad75b43c15e9c865e59569"
+          },
+          "validation_begin": {
+            "sequence": 2282,
+            "sha256": "73923a51268473a32b8da3ed6d72903a245d7a3570a53f6a312544bbc1081940"
+          },
+          "validation_commit": {
+            "sequence": 2283,
+            "sha256": "fa85e0d51a9ef68985fffa3dc1de87c686d9db642c14f7f8d1981a173a604878"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9643,
+          "file": "validation_050_MASTER_FIXED.json",
+          "sha256": "42dfcc6c8c2c94c65b5c9e813fbc115a2d22869e22b9632694113979e14e9a47"
+        },
+        "binding": {
+          "checkpoint_sha256": "09587ddb27a4bad8163f31e242436a5f52786b59135b4ac682911d38759b1c70",
+          "epoch": 50,
+          "evaluation_state_sha256": "067ca0744d1b0f3203380a709470590b836d54a402aa64df2dbcf245510e70c2",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "MASTER",
+          "step": 1050
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_001050_r0.pt",
+          "global_update": 1050,
+          "owner_id": "49134c66836d4b8b9f9e928c5613df7f",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "09587ddb27a4bad8163f31e242436a5f52786b59135b4ac682911d38759b1c70",
+          "state_sha256": "5c30c46c054746cd0a84c5f06e1813e5f16a831fd55dba6849d7b0aac5879dbe"
+        },
+        "checkpoint_generation": "d1ea900a8f404ebe9400f4c33f7bb213",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 50,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "MASTER_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 2278,
+            "sha256": "d7d73057a40aa6974aad664b350f84dae0988bebd31a62a099aac26998293664"
+          },
+          "retire_commit": {
+            "sequence": 2726,
+            "sha256": "b478848b8d26f23fa062120dc7f7080fcea656d823ad75b43c15e9c865e59569"
+          },
+          "validation_begin": {
+            "sequence": 2284,
+            "sha256": "82386f28ae5f0b9764f4ce13b9af087ef56a79045fbf89837dc37c4cc5cf5190"
+          },
+          "validation_commit": {
+            "sequence": 2285,
+            "sha256": "cc03e2dd6e149317295dc9a6a5b2c9152be972e931bd928c514a540faff8edd5"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9725,
+          "file": "validation_050_EMA_STANDARD.json",
+          "sha256": "2c1cc51e318b02199212b6eb7ccf591c74eca063e799439d06109ebb2291c81f"
+        },
+        "binding": {
+          "checkpoint_sha256": "09587ddb27a4bad8163f31e242436a5f52786b59135b4ac682911d38759b1c70",
+          "epoch": 50,
+          "evaluation_state_sha256": "ee26af8e9981a572c81252a1c53c46c92e0742d68e4bd06ab2124daf088f48e9",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "STANDARD",
+          "role": "EMA",
+          "step": 1050
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_001050_r0.pt",
+          "global_update": 1050,
+          "owner_id": "49134c66836d4b8b9f9e928c5613df7f",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "09587ddb27a4bad8163f31e242436a5f52786b59135b4ac682911d38759b1c70",
+          "state_sha256": "5c30c46c054746cd0a84c5f06e1813e5f16a831fd55dba6849d7b0aac5879dbe"
+        },
+        "checkpoint_generation": "d1ea900a8f404ebe9400f4c33f7bb213",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 50,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_STANDARD",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 2278,
+            "sha256": "d7d73057a40aa6974aad664b350f84dae0988bebd31a62a099aac26998293664"
+          },
+          "retire_commit": {
+            "sequence": 2726,
+            "sha256": "b478848b8d26f23fa062120dc7f7080fcea656d823ad75b43c15e9c865e59569"
+          },
+          "validation_begin": {
+            "sequence": 2286,
+            "sha256": "902d657f1f8b40c3a9ad33193e6773188892f26cbec683c94293db95547a4f95"
+          },
+          "validation_commit": {
+            "sequence": 2287,
+            "sha256": "e50ee0225083e2e54ef3e6e273bf187af088107d43576d0f432ad967aec62244"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      },
+      {
+        "artifact": {
+          "bytes": 9636,
+          "file": "validation_050_EMA_FIXED.json",
+          "sha256": "7669acdf08ffdb16266b02baab5654c31c10aacdb2bf54300db99b33cb0e2d48"
+        },
+        "binding": {
+          "checkpoint_sha256": "09587ddb27a4bad8163f31e242436a5f52786b59135b4ac682911d38759b1c70",
+          "epoch": 50,
+          "evaluation_state_sha256": "ee26af8e9981a572c81252a1c53c46c92e0742d68e4bd06ab2124daf088f48e9",
+          "evaluator_sha256": "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d",
+          "mode": "FIXED",
+          "role": "EMA",
+          "step": 1050
+        },
+        "checkpoint": {
+          "artifact_kind": "native_full",
+          "bindings_sha256": "2d0eb07f147c846ae8e1a4b6e00fe77d50f88c6206041b2461afadde5e745886",
+          "bytes": 46660536,
+          "file": "update_001050_r0.pt",
+          "global_update": 1050,
+          "owner_id": "49134c66836d4b8b9f9e928c5613df7f",
+          "revision": 0,
+          "schema": "EXP18_FULL_RECOVERY_V1",
+          "sha256": "09587ddb27a4bad8163f31e242436a5f52786b59135b4ac682911d38759b1c70",
+          "state_sha256": "5c30c46c054746cd0a84c5f06e1813e5f16a831fd55dba6849d7b0aac5879dbe"
+        },
+        "checkpoint_generation": "d1ea900a8f404ebe9400f4c33f7bb213",
+        "checkpoint_kind": "rolling",
+        "checkpoint_payload_present": false,
+        "epoch": 50,
+        "evaluator_checkout_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+        "job": "EMA_FIXED",
+        "journal_events": {
+          "checkpoint_commit": {
+            "sequence": 2278,
+            "sha256": "d7d73057a40aa6974aad664b350f84dae0988bebd31a62a099aac26998293664"
+          },
+          "retire_commit": {
+            "sequence": 2726,
+            "sha256": "b478848b8d26f23fa062120dc7f7080fcea656d823ad75b43c15e9c865e59569"
+          },
+          "validation_begin": {
+            "sequence": 2288,
+            "sha256": "fa2075fd464e56e130c4acb2388a1b0fa15cfa18f0377512eaff9975175b4549"
+          },
+          "validation_commit": {
+            "sequence": 2289,
+            "sha256": "7dcdc6db7d60af5302a155b78625b300a8182f7bcedda2ded1245dd80fb18835"
+          }
+        },
+        "wrapper_has_aggregate_ap50": false,
+        "wrapper_has_per_class_ap50": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "audit_calls": {
+    "TEST": 0,
+    "VAL": 0,
+    "checkpoint_tensor_loads": 0,
+    "models": 0,
+    "training": 0
+  },
+  "formal_protocol_sha256": "8327fff8f91b606d3b9ec0c3255c3738a407ede6a77a4bf7cc3098f2f9e6695e",
+  "fresh_initialization": {
+    "J1_projection_sha256": "83664f93724017b43a2861826141fc41074a0ae58729d170829f787395d1fc6e",
+    "coco_sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152",
+    "native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886"
+  },
+  "j1_source_provenance_sha256": "c8081cf84ae548bdca5b86deb47a35c08e84a315735ed86ab1cc2d61c5730ee2",
+  "pilot_arms": {
+    "pilot_a": {
+      "effective_updates": 1050,
+      "frozen_normal_replay_projection_sha256": "6626be22a55becae7917644d6c5aa2f6a737611fe2569660f2e889f9f86fb1f1",
+      "projection_sha256": "d7909dad97bca1addd4c660eb4fc76d78c0efe4c9fe9c7be55cd8c5af8394080",
+      "steps_sha256": "c768e3cb27ff20f217047de956ca2b256d7da5433f27f9e94a3e1e4e3cf87fc0",
+      "val_configuration_matches": 40,
+      "val_evaluator_sha256": [
+        "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c"
+      ]
+    },
+    "pilot_an": {
+      "effective_updates": 1050,
+      "frozen_normal_replay_projection_sha256": "6626be22a55becae7917644d6c5aa2f6a737611fe2569660f2e889f9f86fb1f1",
+      "projection_sha256": "d7909dad97bca1addd4c660eb4fc76d78c0efe4c9fe9c7be55cd8c5af8394080",
+      "steps_sha256": "b41eabe4c4c2898b60d1a923a625e1e011a943e9fa68c0ebb2a127b86ab9adbb",
+      "val_configuration_matches": 40,
+      "val_evaluator_sha256": [
+        "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c"
+      ]
+    }
+  },
+  "schema": "PCSS_V04_J1_PILOT_INPUT_AND_VAL_PROTOCOL_PARITY_V1",
+  "selected_training_projection_fields": [
+    "step",
+    "epoch",
+    "batch_index",
+    "images",
+    "native_batch_sha256",
+    "matching_sha256",
+    "trace_sha256",
+    "lr"
+  ],
+  "status": "PASS",
+  "val_files_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467",
+  "verified_copied_j1_val_summary_files": 40
+}
