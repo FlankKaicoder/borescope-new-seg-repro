@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-V04-H200-CONTINUATION-SEED42-20261130 — A E200 PASS，AN E171 HOLD
+
+用户授权从各自 E50 完整恢复，冻结 λ=24 及 H200 调度。隔离恢复通过，先验收 A 再启动 AN。AN E55 的数据传输故障由短 IPC 路径修复，从完整 E55 状态完成待提交评价，重放训练更新为 0。AN 在 E171 的 Update3572 出现前向 YOLO 非有限，保留完整 E170 checkpoint 和 Update3571 账本并停止。A E200 的七类 Mask AP50–95 小幅升，Mask AP50 与 Box AP50–95 降，六类敏感性转负。AN 的 E170 局部优势与数值 HOLD 均如实保留。 [终态报告与交接](pcss_v04/PCSS_V04_H200_CONTINUATION_HANDOFF_20261130.md)
+
 ## PCSS-V04-J1-H200-EARLY-AUDIT-20261130 — 只读三臂主任务对照
 
 复用 J1-H200 与 PCSS 既有 TRAIN 指纹和 E5–E50 的四种 VAL。J1 AP50 从控制台按原评价顺序和精度提取。E50 A 的同轮总体指标下降，AN 的 Standard AP50–95 改善与 AP50 下降并存。Tip curl 类别对宏平均的影响单独量化。保持原实验与 λ，等待后续审计和决定。[对照交接](pcss_v04/PCSS_V04_J1_EARLY_AUDIT_HANDOFF_20261130.md)

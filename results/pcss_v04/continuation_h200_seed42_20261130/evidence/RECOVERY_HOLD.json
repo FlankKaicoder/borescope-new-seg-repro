@@ -1,0 +1,5 @@
+{
+  "arm": "pilot_an",
+  "at": "2026-11-30T21:12:45.188101+08:00",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/pcssc_h200_control_20261130/recovery_code/tools/pcss_v04/continuation_e55_recover.py\", line 225, in main\n    run_remaining(root, options.recovery_commit)\n  File \"/root/autodl-tmp/pcssc_h200_control_20261130/recovery_code/tools/pcss_v04/continuation_e55_recover.py\", line 176, in run_remaining\n    row = run.pilot_run.train_step(adapter, adapted, step, ARM, selected, previous[step])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/pilot_run.py\", line 301, in train_step\n    finite_loss(forward)\n  File \"/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/integration_cuda.py\", line 223, in finite_loss\n    require(bool(torch.isfinite(result[name]).all()), \"Nonfinite J1 \" + name)\n  File \"/root/autodl-tmp/borescope-exp18-formal-41e09fe/tools/exp18/data.py\", line 47, in require\n    raise ValueError(message)\nValueError: Nonfinite J1 yolo\n"
+}

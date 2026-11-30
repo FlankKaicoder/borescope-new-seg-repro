@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS v0.4 H200 续训终态（2026-11-30）
+
+两臂按各自 E50 精确恢复，Update1051 LR 与 J1-H200 一致。Pilot-A E200 验收通过，新增 3,150 次更新和 120 个正式 VAL。Pilot-AN 完成 E170、96 个正式 VAL，E171 的 Update3571 已落盘，Update3572 在原生 YOLO 前向报非有限并 HOLD。最后完整恢复状态为 E170/3570。三臂同轮比较截至 E170，E200 只有 J1 与 A 的实测。TEST 访问为 0。等待科研审计。 [续训交接](pcss_v04/PCSS_V04_H200_CONTINUATION_HANDOFF_20261130.md)
+
 ## J1-H200 与 PCSS E5–E50 对照审计完成（2026-11-30）
 
 三臂共 120 份既有 VAL，训练输入与 H200 前 1,050 步对齐。J1 AP50 从与结构化回执匹配的控制台恢复，保留显示精度。相对同轮 J1，Pilot-A 在 E50 四模式的全部 AP 指标落后。AN 的 Standard AP50–95 提升，AP50 与 Fixed 口径有各自边界。同轮差与长期稳定性分别留档。训练、新 VAL、TEST 和续训均为 0。[审计报告与交接](pcss_v04/PCSS_V04_J1_EARLY_AUDIT_HANDOFF_20261130.md)

@@ -1,0 +1,119 @@
+{
+  "TEST": 0,
+  "amp_skip_on_failed_update": false,
+  "amp_skips_committed": 0,
+  "arm": "pilot_an",
+  "at": "2026-11-30T21:12:45.188101+08:00",
+  "committed_updates_since_e50": 2521,
+  "complete_new_epochs": 120,
+  "completed_val": 96,
+  "cross_arm_inputs_verified": 2521,
+  "epochs_sha256": "966d0c42520e8838fd85edd08c93beab9d895f46b55dd017269de7bcf85dee07",
+  "evaluator_identity": {
+    "evaluator_sha256": "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c",
+    "val_files_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467"
+  },
+  "failed_batch": {
+    "accumulate": 1,
+    "batch_index": 1,
+    "betas": [
+      0.937,
+      0.999
+    ],
+    "epoch": 171,
+    "images": 32,
+    "lr": [
+      0.0015850000000000003,
+      0.0015850000000000003,
+      0.0015850000000000003
+    ],
+    "matched_pairs": 5,
+    "matching_sha256": "bb6ebf84a3d09d3a7f1641d1d90f04a235a430f6ce6300b46f0d43bda40e4e4b",
+    "n_replay_sha256": "e45421fbe9ce131a54934a929c5e1dd2dda52751e2f3b10d48ad1e5f20153cd5",
+    "native_batch_sha256": "465dc40f6671f9b04319b51a98917849e3049340faf7542b31cf150d7a144c21",
+    "ordered_sources_sha256": "7b5b2cb6145124708454dbc684415b453844015dfa9b06fe230fd73b71d6b8c1",
+    "step": 3572,
+    "trace_sha256": "5df5d4919fc96bd8677017594b2b2e113d86a5f8e798797ac031e17766c8fc49",
+    "weight_decay": [
+      0.0005,
+      0.0,
+      0.0
+    ]
+  },
+  "failed_update": 3572,
+  "failed_update_entered_backward_or_optimizer": false,
+  "failed_update_position_source": "next ordered update after sealed 3571",
+  "last_checkpoint": {
+    "bytes": 46933540,
+    "epoch": 170,
+    "file": "checkpoints/E170.pt",
+    "role_state_sha256": {
+      "EMA": "6a42022b7db51cbed552d0e69b23eeb20abf345c4df0d74488382a84601b5c74",
+      "MASTER": "25bd98c2df772a156198f04bdee089a22ab747235e3846fab3478929c4e65a76"
+    },
+    "sha256": "b63f4df43353e6528d98f74751ce934d1e820a4520671fbae265db7e1c8043a7",
+    "step": 3570
+  },
+  "last_checkpoint_decoder_updates": 3319,
+  "last_checkpoint_ema_updates": 3570,
+  "last_checkpoint_epoch": 170,
+  "last_checkpoint_grad_scaler": {
+    "_growth_tracker": 1570,
+    "backoff_factor": 0.5,
+    "growth_factor": 2.0,
+    "growth_interval": 2000,
+    "scale": 2.0
+  },
+  "last_checkpoint_step": 3570,
+  "last_executed_step_sha256": "60cee03b5172eb5487ebe349dc23fff15d63d2bfdca9dde9e1ed0151b0b5b010",
+  "last_executed_update": 3571,
+  "last_fully_checkpointed_step_sha256": "d1d8455e6ee7b8400c91302110b7402708486a337147de58b7be1d5e7b5a1174",
+  "n_bn_unchanged_steps": 2345,
+  "nan_or_inf_type_not_logged": true,
+  "new_updates_in_full_epochs": 2520,
+  "nonfinite_component": "yolo",
+  "prior_a_acceptance_sha256": "6616ab877d1b700470653367d3a1fe21c24b573bd98d987a2f5c4c8e834a5c98",
+  "recovery_hold_sha256": "d72403f047252e7842ecad8d1bd62ee72dbe9a76596213119e3ab0bcf60caf49",
+  "schema": "PCSS_V04_H200_CONTINUATION_STOP_V1",
+  "selected_class_exposures_total_through_3571": [
+    1469,
+    2526,
+    4564,
+    4023,
+    1844,
+    4596
+  ],
+  "status": "HOLD_NONFINITE_YOLO",
+  "steps_sha256": "8ba9d9dc22a1bbcce544f9856fba90b5328b9b81d2eacf0837a83e3fbde18d72",
+  "training_totals_after_e50": {
+    "active_rois": 13379,
+    "active_steps": 2345,
+    "class_exposures": [
+      1039,
+      1768,
+      3164,
+      2853,
+      1287,
+      3268
+    ],
+    "clipped_steps": 2521,
+    "empty_steps": 176,
+    "loss": 299.60490203821104,
+    "normal_images": 12222,
+    "pcss_ce": 0.39952306786181907,
+    "pcss_dice": 0.2708928914070543,
+    "pcss_loss": 0.67041595876276,
+    "pcss_loss_on_active_steps": 0.7207328921283231,
+    "peak_allocated_bytes": 7075609088,
+    "peak_reserved_bytes": 7514095616,
+    "postclip_joint_max": 10.000001907348633,
+    "postclip_joint_mean": 10.000000022319233,
+    "preclip_joint_max": 644.5880737304688,
+    "preclip_joint_mean": 116.60775041712603,
+    "steps": 2521,
+    "sum_step_seconds": 812.5405692122877,
+    "supcon_loss": 2.4922580158649006,
+    "yolo_loss": 263.57685471942904
+  },
+  "worker_recovery_log_sha256": "522ce33c784823dff4f899ad4b85016fcf3b147726dc3ebcbb61d01268606f10"
+}

@@ -1,0 +1,181 @@
+{
+  "at": "2026-11-30T18:44:01.429154+08:00",
+  "commit": "98aee1140773e097ce2a1dd4181f08c4c89fa671",
+  "incident": {
+    "classification": "VAL_DATALOADER_AF_UNIX_PREFETCH_TRANSPORT",
+    "epoch": 55,
+    "failed_prefetch_sends": 8,
+    "initial_workers": 2,
+    "job": "MASTER_STANDARD",
+    "original_socket_path_bytes": 108,
+    "original_val_results": 0,
+    "prefetch_factor": 4,
+    "processed_validation_batches": 0,
+    "source_sha256": {
+      "HOLD.json": "751c5b4dd9e231b9a6368654eed47f0b94e368a822fce2d8fa7f87101c713ffd",
+      "pilot_an/val/begin_055_MASTER_STANDARD.json": "6dd49b0f6412029fcb7edc6c52cc8b601d9769c20aaa6d714a9706f719b4b058",
+      "worker_pilot_an.log": "6bbbf00899c11f1081110ca7aac76fd86abca1f6fe271427aa36a7fd792bc323"
+    },
+    "step": 1155
+  },
+  "new_socket_path_bytes": 98,
+  "next_training_epoch": 56,
+  "next_training_step": 1156,
+  "replayed_optimizer_updates": 0,
+  "restoration": {
+    "BN_buffers_per_role": 270,
+    "arm": "pilot_an",
+    "bindings": {
+      "approval_sha256": "adce4d749bc004c3dd8c7b97c85a29760b48ee20d824ef5c707580754ced9ed4",
+      "arm_id": "pilot_an",
+      "code_commit": "77799bb518e3cce4b9cebd4101dc033aea49ad3c",
+      "config_sha256": "f47515248ed64f01a6c7059e61a4f6fb9692e4132e1ef79e942b32aa5926a9f8",
+      "execution_id": "43588c1f9e8d413f8473d48c21550676",
+      "source_sha256": "fdee17ba090f992c82d0338e019b05f2041f9ed8d9f8cf666e4ef422e58735b1"
+    },
+    "checkpoint": {
+      "bytes": 46933540,
+      "epoch": 55,
+      "file": "checkpoints/E055.pt",
+      "role_state_sha256": {
+        "EMA": "2c9348649baa87459ddceea3fe604b373f5430b56efcc7b7b654458db5d25336",
+        "MASTER": "0b379aa6e6b7abdcede43ef88a11e5329d7cb45c3fae729bcecbb08fbf57812b"
+      },
+      "sha256": "f5c3e5708f08a27496d91f11c7768b657f6393a97ede2d3b073a7269437bebbc",
+      "step": 1155
+    },
+    "checkpoint_path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E055.pt",
+    "checkpoint_payload_sha256": "10b87d4ef123e68bc8ff0d56ed423e7382dfec2072d0a5afd03372cd1eebbbab",
+    "continuation_root": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130",
+    "current_lr": [
+      0.007327,
+      0.007327,
+      0.007327
+    ],
+    "current_scheduler_epoch_index": 54,
+    "decoder_updates": 1070,
+    "discarded_train_updates": 0,
+    "ema_updates": 1155,
+    "expected_hashes": {
+      "CONFIG.json": "adce4d749bc004c3dd8c7b97c85a29760b48ee20d824ef5c707580754ced9ed4",
+      "pilot_an/START.json": "b46918249c2b57f93c8819ae4732a15d513d149c0c2298fc3561a84740b665b8",
+      "pilot_an/checkpoints/E055.pt": "f5c3e5708f08a27496d91f11c7768b657f6393a97ede2d3b073a7269437bebbc",
+      "pilot_an/checkpoints/E055.receipt.json": "d6e48da9ed640a87387c0abd965fb81c1e452345a8c3e73ba1bf33446b520a2a",
+      "pilot_an/epochs.jsonl": "689e74eb6d7780c1a85bc06af00ef24331ce6c3e6b2bf974b26c77a012f112cb",
+      "pilot_an/steps.jsonl": "369316c7b3446192f7251e82ff9436d31c919c1bacb3a86307a621f03809c8c7"
+    },
+    "initialization": {
+      "coco_sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152",
+      "initial_decoder_sha256": "c3960257500ac87103702fd9b2a9bc042e691779008832f4d6d81643eb6d24fb",
+      "initial_native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+      "initial_projection_sha256": "83664f93724017b43a2861826141fc41074a0ae58729d170829f787395d1fc6e"
+    },
+    "journal": {
+      "committed_epochs": 54,
+      "completed_training_steps": 1155,
+      "epochs_sha256": "689e74eb6d7780c1a85bc06af00ef24331ce6c3e6b2bf974b26c77a012f112cb",
+      "first_preserved_step": 1051,
+      "last_epoch_sha256": "961279e57343de56b9c1741a98f387cc29cad79d37a02b4a7a88233831a24bc2",
+      "last_step_replay": {
+        "matching_sha256": "ef25087e0ae349e3ac5f8de38bdbba9f05c8c5cc95b937051d21413c89dd188b",
+        "n_replay_sha256": "a309122aff63dc364f03f0c3419b8eda1c30ae0c92eddd9f13447187d6c0a45b",
+        "native_batch_sha256": "53a575435c7f332ff8cb3590216e5306500b3d493c38fdcce4eb89b9ce81da89",
+        "roi_target_sha256": "ef9563d720971513f470c7a26aa66492ffc2f9d2c9666effa56d05e6d1e67b49",
+        "trace_sha256": "1795fdbb62526bf18cbf00b939e65361b12824d3d4b633cb7469ac4347a0487d"
+      },
+      "last_step_sha256": "927232ae980572fccf8ce1631270518428dd627eaf06e26588461875c2d87680",
+      "steps_sha256": "369316c7b3446192f7251e82ff9436d31c919c1bacb3a86307a621f03809c8c7"
+    },
+    "next_cursor": {
+      "batch_index": 0,
+      "epoch": 56,
+      "epoch_index": 55,
+      "epoch_seed": 1758236214550997282,
+      "frozen_replay_summary_sha256": "205249b6f54fa34b8c20c1f6eac70faf30c01772d71c2edb639977c8fd9f266b",
+      "schedule": {
+        "accumulate": 1,
+        "batch_index": 0,
+        "betas": [
+          0.937,
+          0.999
+        ],
+        "epoch": 56,
+        "images": 32,
+        "lr": [
+          0.0072775,
+          0.0072775,
+          0.0072775
+        ],
+        "step": 1156,
+        "weight_decay": [
+          0.0005,
+          0.0,
+          0.0
+        ]
+      },
+      "step": 1156
+    },
+    "optimizer_parameter_order_sha256": "0c037a1ae27e58142537796dcc72ccb35f2e3d48f9541445bf4054b9b29e5ce6",
+    "optimizer_parameter_tensors": 298,
+    "optimizer_update_clocks_sha256": "d7c0400ce2ca838da7047f1074720f92104ae1cce4ad1f37a3eaa44aa3ace0ab",
+    "original_e50_checkpoint": {
+      "bytes": 46932644,
+      "epoch": 50,
+      "file": "checkpoints/E050.pt",
+      "role_state_sha256": {
+        "EMA": "c6a869d47eecac92e65d3c1455e42773f65ba0d34435a32a92d46cec2fcc1a9a",
+        "MASTER": "3a9a68e314a118879a70ffe656e961dd4919b7bc1e1535f3aa1880cc9bd29b3a"
+      },
+      "sha256": "0a31bc9430237d6379e5eca78286d1ff51c1a53ab75c211a37939ed94c813d6b",
+      "step": 1050
+    },
+    "pending_val": {
+      "begin_file": "val/begin_055_MASTER_STANDARD.json",
+      "begin_sha256": "6dd49b0f6412029fcb7edc6c52cc8b601d9769c20aaa6d714a9706f719b4b058",
+      "completed_jobs": 0,
+      "epoch": 55,
+      "job": "MASTER_STANDARD"
+    },
+    "prior_acceptance_sha256": "6616ab877d1b700470653367d3a1fe21c24b573bd98d987a2f5c4c8e834a5c98",
+    "replayed_train_updates": 0,
+    "restored_state_hashes": {
+      "AdamW": "fb49add37690ddad487fc16f1342fa6403667850ae518cb0776baf2a85ac511a",
+      "EMA": "a2a7074f9fad0240204d3aad85425ec11c619b31fb84e41d12f27268fb7fb271",
+      "EMA_BN": "228a2190b210bbae3fcbc7ef59b8f032813aba683821aeb17b7476cb3a677e9e",
+      "EMA_model": "2c9348649baa87459ddceea3fe604b373f5430b56efcc7b7b654458db5d25336",
+      "GradScaler": "eb72d7dd6f7b47380c9932ab5edb2225514befda2d42d72e4c92a52f66d137b1",
+      "LambdaLR": "d77d3e64b211817d38b953b44e6d34aef94ccd9509e3e9e9357e325637f551eb",
+      "MASTER": "0b379aa6e6b7abdcede43ef88a11e5329d7cb45c3fae729bcecbb08fbf57812b",
+      "MASTER_BN": "428f9044b718d941b4a4e82225c003c46c1b0af9c8fdf78dddd3781429036afb",
+      "RNG": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+      "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63"
+    },
+    "sampler_source": "exact accepted epoch-end cursor and sealed H200 replay, no persistent TRAIN workers",
+    "selected_exposures_since_e50": [
+      50,
+      75,
+      106,
+      126,
+      49,
+      123
+    ],
+    "state_hashes": {
+      "AdamW": "fb49add37690ddad487fc16f1342fa6403667850ae518cb0776baf2a85ac511a",
+      "EMA": "a2a7074f9fad0240204d3aad85425ec11c619b31fb84e41d12f27268fb7fb271",
+      "EMA_BN": "228a2190b210bbae3fcbc7ef59b8f032813aba683821aeb17b7476cb3a677e9e",
+      "EMA_model": "2c9348649baa87459ddceea3fe604b373f5430b56efcc7b7b654458db5d25336",
+      "GradScaler": "eb72d7dd6f7b47380c9932ab5edb2225514befda2d42d72e4c92a52f66d137b1",
+      "LambdaLR": "d77d3e64b211817d38b953b44e6d34aef94ccd9509e3e9e9357e325637f551eb",
+      "MASTER": "0b379aa6e6b7abdcede43ef88a11e5329d7cb45c3fae729bcecbb08fbf57812b",
+      "MASTER_BN": "428f9044b718d941b4a4e82225c003c46c1b0af9c8fdf78dddd3781429036afb",
+      "RNG": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+      "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63"
+    },
+    "status": "EXACT_E55_RESTORE_PASS"
+  },
+  "source_files_sha256": {
+    "continuation_e55_recover.py": "4cb7d2e8621f129a1e9011211fd27d4cdde83ef8014e1cf5a176c4a80915d61f",
+    "continuation_e55_restore.py": "723126cbaf8a040f28177a22bde8f6a6aa9b49ed52794466a5db8f684a9f2e48"
+  },
+  "status": "EXACT_E55_RECOVERY_PASS"
+}

@@ -1,0 +1,424 @@
+{
+  "ap50_source_counts": {
+    "j1_h200": {
+      "box_map50": {
+        "native_console_3sigfigs": 136
+      },
+      "mask_map50": {
+        "native_console_3sigfigs": 136
+      }
+    },
+    "pilot_a": {
+      "box_map50": {
+        "structured_full_precision": 136
+      },
+      "mask_map50": {
+        "structured_full_precision": 136
+      }
+    },
+    "pilot_an": {
+      "box_map50": {
+        "structured_full_precision": 136
+      },
+      "mask_map50": {
+        "structured_full_precision": 136
+      }
+    }
+  },
+  "audit_calls": {
+    "TEST": 0,
+    "VAL": 0,
+    "models": 0,
+    "training": 0
+  },
+  "common_last_epoch": 170,
+  "evaluated_epochs": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    145,
+    150,
+    155,
+    160,
+    165,
+    170
+  ],
+  "evaluator_sha256": {
+    "j1_h200": [
+      "08a26f6b5a818ec1fdf08e37d03a41f3ec04f247fec774a646f51eb677fac0ff",
+      "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d"
+    ],
+    "pilot_a": [
+      "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c"
+    ],
+    "pilot_an": [
+      "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c"
+    ]
+  },
+  "full_h200_arms": [
+    "j1_h200",
+    "pilot_a"
+  ],
+  "historical_j1_sources": [
+    {
+      "console_ap50_sha256": "80045ab85c8627e3133483f75f325e78e72c507b32c52a8bd5212f6588199ef0",
+      "receipt_index_sha256": "4c0335236ce507e860383b12b3ce662b67e2d7ed40e04423a2673c4086ceb249"
+    }
+  ],
+  "j1_and_a_h200": {
+    "ap50_source_counts": {
+      "j1_h200": {
+        "box_map50": {
+          "native_console_3sigfigs": 160
+        },
+        "mask_map50": {
+          "native_console_3sigfigs": 160
+        }
+      },
+      "pilot_a": {
+        "box_map50": {
+          "structured_full_precision": 160
+        },
+        "mask_map50": {
+          "structured_full_precision": 160
+        }
+      }
+    },
+    "audit_calls": {
+      "TEST": 0,
+      "VAL": 0,
+      "models": 0,
+      "training": 0
+    },
+    "evaluated_epochs": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120,
+      125,
+      130,
+      135,
+      140,
+      145,
+      150,
+      155,
+      160,
+      165,
+      170,
+      175,
+      180,
+      185,
+      190,
+      195,
+      200
+    ],
+    "evaluator_sha256": {
+      "j1_h200": [
+        "08a26f6b5a818ec1fdf08e37d03a41f3ec04f247fec774a646f51eb677fac0ff",
+        "d56ef3d5dd1a8a769f7dbaf0597577f75223901cc58b7ec42e64acae7e356e8d"
+      ],
+      "pilot_a": [
+        "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c"
+      ]
+    },
+    "historical_j1_sources": [
+      {
+        "console_ap50_sha256": "80045ab85c8627e3133483f75f325e78e72c507b32c52a8bd5212f6588199ef0",
+        "receipt_index_sha256": "4c0335236ce507e860383b12b3ce662b67e2d7ed40e04423a2673c4086ceb249"
+      }
+    ],
+    "overall_rows": 320,
+    "per_class_rows": 2240,
+    "val_class_support": {
+      "Burn": 81,
+      "Crack": 24,
+      "Dent": 37,
+      "Material missing": 32,
+      "Tears": 10,
+      "Tip curl": 3,
+      "corrosion": 109
+    },
+    "val_files_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467"
+  },
+  "j1_and_a_train_sources": {
+    "j1_h200": {
+      "steps_sha256": "be42b4c2085dda3a4f2db8ece23d1d952492bfd63d78a88d40549fece1b7a4a7"
+    },
+    "parity": {
+      "j1_normal_scope": "frozen replay reference for PCSS; J1 itself does not execute N",
+      "pcss_fields": [
+        "step",
+        "roi_target_sha256",
+        "selected_class_exposures",
+        "class_exposures"
+      ],
+      "pcss_projection_sha256": "8a08fb80bb9a906b579a48c8b272f9b1585f9281bf437634a921f1b134e2b4fa",
+      "shared_fields": [
+        "step",
+        "epoch",
+        "batch_index",
+        "images",
+        "lr",
+        "native_batch_sha256",
+        "matching_sha256",
+        "trace_sha256",
+        "n_replay_sha256"
+      ],
+      "shared_projection_sha256": "2fb4c2fca5654490f5ecbb2244c1799af69e8b8949fb3e72ee31436e731c82a6",
+      "steps_between_pcss_arms": 0,
+      "steps_vs_j1": 4200
+    },
+    "pilot_a": [
+      {
+        "accepted_sha256": "67e297bb42c6eb08ee5512a1a0ba4eb7d209b4cd7c0103ec9c0d97335794e49c",
+        "done_sha256": "4e0a1a00acdb8741b6c9be66c976294290cebf3c777933a86bdddd2efa4210ed",
+        "steps_sha256": "c768e3cb27ff20f217047de956ca2b256d7da5433f27f9e94a3e1e4e3cf87fc0"
+      },
+      {
+        "accepted_sha256": "6616ab877d1b700470653367d3a1fe21c24b573bd98d987a2f5c4c8e834a5c98",
+        "done_sha256": "833657e1a743f97d598439279ee10aeffbe4bc80200c8d0a881a13068732a32e",
+        "steps_sha256": "b251ae98e43a33216ce9ba7ab6e2198d07a8e99e3464d2f418f14648a6acef2a"
+      }
+    ]
+  },
+  "overall_rows": 408,
+  "per_class_rows": 2856,
+  "pilot_an_failed_update": 3572,
+  "pilot_an_last_executed_update": 3571,
+  "pilot_an_status": "HOLD_NONFINITE_YOLO",
+  "train_sources": {
+    "j1_h200": {
+      "steps_sha256": "be42b4c2085dda3a4f2db8ece23d1d952492bfd63d78a88d40549fece1b7a4a7"
+    },
+    "parity": {
+      "j1_normal_scope": "frozen replay reference for PCSS; J1 itself does not execute N",
+      "pcss_fields": [
+        "step",
+        "roi_target_sha256",
+        "selected_class_exposures",
+        "class_exposures"
+      ],
+      "pcss_projection_sha256": "44cf96264a5818db2b680c7dda1b52487c2094da570145135aa526a62df68e2b",
+      "shared_fields": [
+        "step",
+        "epoch",
+        "batch_index",
+        "images",
+        "lr",
+        "native_batch_sha256",
+        "matching_sha256",
+        "trace_sha256",
+        "n_replay_sha256"
+      ],
+      "shared_projection_sha256": "557e39ac701c46bd2812e162fdd4284a2cb1ce4306a2a4644800f82e519eba92",
+      "steps_between_pcss_arms": 3570,
+      "steps_vs_j1": 3570
+    },
+    "pilot_a": [
+      {
+        "accepted_sha256": "67e297bb42c6eb08ee5512a1a0ba4eb7d209b4cd7c0103ec9c0d97335794e49c",
+        "done_sha256": "4e0a1a00acdb8741b6c9be66c976294290cebf3c777933a86bdddd2efa4210ed",
+        "steps_sha256": "c768e3cb27ff20f217047de956ca2b256d7da5433f27f9e94a3e1e4e3cf87fc0"
+      },
+      {
+        "accepted_sha256": "6616ab877d1b700470653367d3a1fe21c24b573bd98d987a2f5c4c8e834a5c98",
+        "done_sha256": "833657e1a743f97d598439279ee10aeffbe4bc80200c8d0a881a13068732a32e",
+        "steps_sha256": "b251ae98e43a33216ce9ba7ab6e2198d07a8e99e3464d2f418f14648a6acef2a"
+      }
+    ],
+    "pilot_an": [
+      {
+        "accepted_sha256": "686b9b413248965c39b38d16f3ea29f8208e58f57fb54dcf04f3c80d7290936e",
+        "done_sha256": "87b6e4f15848d6dc778af3a207a49c7671424c0b500cae346e5e31c3d1f2f980",
+        "steps_sha256": "b41eabe4c4c2898b60d1a923a625e1e011a943e9fa68c0ebb2a127b86ab9adbb"
+      },
+      {
+        "partial_e171_updates_excluded_from_epoch_means": 1,
+        "receipt": {
+          "TEST": 0,
+          "amp_skip_on_failed_update": false,
+          "amp_skips_committed": 0,
+          "arm": "pilot_an",
+          "at": "2026-11-30T21:12:45.188101+08:00",
+          "committed_updates_since_e50": 2521,
+          "complete_new_epochs": 120,
+          "completed_val": 96,
+          "cross_arm_inputs_verified": 2521,
+          "epochs_sha256": "966d0c42520e8838fd85edd08c93beab9d895f46b55dd017269de7bcf85dee07",
+          "evaluator_identity": {
+            "evaluator_sha256": "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c",
+            "val_files_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467"
+          },
+          "failed_batch": {
+            "accumulate": 1,
+            "batch_index": 1,
+            "betas": [
+              0.937,
+              0.999
+            ],
+            "epoch": 171,
+            "images": 32,
+            "lr": [
+              0.0015850000000000003,
+              0.0015850000000000003,
+              0.0015850000000000003
+            ],
+            "matched_pairs": 5,
+            "matching_sha256": "bb6ebf84a3d09d3a7f1641d1d90f04a235a430f6ce6300b46f0d43bda40e4e4b",
+            "n_replay_sha256": "e45421fbe9ce131a54934a929c5e1dd2dda52751e2f3b10d48ad1e5f20153cd5",
+            "native_batch_sha256": "465dc40f6671f9b04319b51a98917849e3049340faf7542b31cf150d7a144c21",
+            "ordered_sources_sha256": "7b5b2cb6145124708454dbc684415b453844015dfa9b06fe230fd73b71d6b8c1",
+            "step": 3572,
+            "trace_sha256": "5df5d4919fc96bd8677017594b2b2e113d86a5f8e798797ac031e17766c8fc49",
+            "weight_decay": [
+              0.0005,
+              0.0,
+              0.0
+            ]
+          },
+          "failed_update": 3572,
+          "failed_update_entered_backward_or_optimizer": false,
+          "failed_update_position_source": "next ordered update after sealed 3571",
+          "last_checkpoint": {
+            "bytes": 46933540,
+            "epoch": 170,
+            "file": "checkpoints/E170.pt",
+            "role_state_sha256": {
+              "EMA": "6a42022b7db51cbed552d0e69b23eeb20abf345c4df0d74488382a84601b5c74",
+              "MASTER": "25bd98c2df772a156198f04bdee089a22ab747235e3846fab3478929c4e65a76"
+            },
+            "sha256": "b63f4df43353e6528d98f74751ce934d1e820a4520671fbae265db7e1c8043a7",
+            "step": 3570
+          },
+          "last_checkpoint_decoder_updates": 3319,
+          "last_checkpoint_ema_updates": 3570,
+          "last_checkpoint_epoch": 170,
+          "last_checkpoint_grad_scaler": {
+            "_growth_tracker": 1570,
+            "backoff_factor": 0.5,
+            "growth_factor": 2.0,
+            "growth_interval": 2000,
+            "scale": 2.0
+          },
+          "last_checkpoint_step": 3570,
+          "last_executed_step_sha256": "60cee03b5172eb5487ebe349dc23fff15d63d2bfdca9dde9e1ed0151b0b5b010",
+          "last_executed_update": 3571,
+          "last_fully_checkpointed_step_sha256": "d1d8455e6ee7b8400c91302110b7402708486a337147de58b7be1d5e7b5a1174",
+          "n_bn_unchanged_steps": 2345,
+          "nan_or_inf_type_not_logged": true,
+          "new_updates_in_full_epochs": 2520,
+          "nonfinite_component": "yolo",
+          "prior_a_acceptance_sha256": "6616ab877d1b700470653367d3a1fe21c24b573bd98d987a2f5c4c8e834a5c98",
+          "recovery_hold_sha256": "d72403f047252e7842ecad8d1bd62ee72dbe9a76596213119e3ab0bcf60caf49",
+          "schema": "PCSS_V04_H200_CONTINUATION_STOP_V1",
+          "selected_class_exposures_total_through_3571": [
+            1469,
+            2526,
+            4564,
+            4023,
+            1844,
+            4596
+          ],
+          "status": "HOLD_NONFINITE_YOLO",
+          "steps_sha256": "8ba9d9dc22a1bbcce544f9856fba90b5328b9b81d2eacf0837a83e3fbde18d72",
+          "training_totals_after_e50": {
+            "active_rois": 13379,
+            "active_steps": 2345,
+            "class_exposures": [
+              1039,
+              1768,
+              3164,
+              2853,
+              1287,
+              3268
+            ],
+            "clipped_steps": 2521,
+            "empty_steps": 176,
+            "loss": 299.60490203821104,
+            "normal_images": 12222,
+            "pcss_ce": 0.39952306786181907,
+            "pcss_dice": 0.2708928914070543,
+            "pcss_loss": 0.67041595876276,
+            "pcss_loss_on_active_steps": 0.7207328921283231,
+            "peak_allocated_bytes": 7075609088,
+            "peak_reserved_bytes": 7514095616,
+            "postclip_joint_max": 10.000001907348633,
+            "postclip_joint_mean": 10.000000022319233,
+            "preclip_joint_max": 644.5880737304688,
+            "preclip_joint_mean": 116.60775041712603,
+            "steps": 2521,
+            "sum_step_seconds": 812.5405692122877,
+            "supcon_loss": 2.4922580158649006,
+            "yolo_loss": 263.57685471942904
+          },
+          "worker_recovery_log_sha256": "522ce33c784823dff4f899ad4b85016fcf3b147726dc3ebcbb61d01268606f10"
+        },
+        "receipt_sha256": "99470bad4c9401953e4562758f881cb9257225726fb0b81e965011e7e7310efb"
+      }
+    ]
+  },
+  "units": {
+    "ap_and_precision_recall": "fraction_0_to_1",
+    "class_sensitivity": "nonweighted_mean_of_existing_class_AP; no reevaluation",
+    "fixed_counts": "confidence_at_least_0.25_and_match_IoU_at_least_0.50",
+    "missing": "blank_with_unrecorded_AP50_source_when_applicable",
+    "paired_count_difference": "count",
+    "paired_proportion_difference": "percentage_points",
+    "relative_difference": "percent_undefined_at_zero"
+  },
+  "val_class_support": {
+    "Burn": 81,
+    "Crack": 24,
+    "Dent": 37,
+    "Material missing": 32,
+    "Tears": 10,
+    "Tip curl": 3,
+    "corrosion": 109
+  },
+  "val_files_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467"
+}

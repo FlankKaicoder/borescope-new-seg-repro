@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS v0.4 H200 续训终态（2026-11-30）** — Pilot-A E200 验收通过，Pilot-AN 在 E171/3572 数值 HOLD，最后完整检查点 E170。三臂 E170 与 J1/A E200 归档，216 个新 VAL，TEST 为 0。 [续训交接](pcss_v04/PCSS_V04_H200_CONTINUATION_HANDOFF_20261130.md)
+
 - **J1-H200 与 PCSS E5–E50 对照审计（2026-11-30）** — 120 个既有 VAL、四模式曲线和七类 AP。鉴别 Pilot-A 终点落后与 Pilot-AN 的 AP 口径差异。[对照交接](pcss_v04/PCSS_V04_J1_EARLY_AUDIT_HANDOFF_20261130.md)
 
 - **PCSS v0.4 两臂 Pilot 50 Epoch（2026-11-30）** — Pilot-A → Pilot-AN 串行验收，2,100 次更新，80 个 VAL Pass，TEST 为 0。E50 主口径 AN 的 Mask/Box AP50–95 分别高 4.66/6.31 个百分点。[双臂交接](pcss_v04/PCSS_V04_PILOT_HANDOFF_20261130.md)

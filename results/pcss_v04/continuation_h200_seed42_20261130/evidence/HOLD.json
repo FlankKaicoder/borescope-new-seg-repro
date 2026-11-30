@@ -1,0 +1,5 @@
+{
+  "arm": "pilot_an",
+  "at": "2026-11-30T18:40:31.033942+08:00",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/pcssc_h200_control_20261130/code/tools/pcss_v04/continuation_run.py\", line 348, in supervise\n    require(result.returncode == 0, f'{arm} worker failed. See {log}')\n  File \"/root/autodl-tmp/borescope-exp18-formal-41e09fe/tools/exp18/common.py\", line 12, in require\n    raise ValueError(message)\nValueError: pilot_an worker failed. See /root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/worker_pilot_an.log\n"
+}
