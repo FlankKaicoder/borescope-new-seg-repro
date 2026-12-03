@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS Pilot-AN Update3571 快照搜索（2026-12-03）
+
+通过 borescope7 完成服务器只读回查。正式目录、临时目录、备份和保留归档内未发现可验证的 Update3571 后状态。E170/3570 实物检查点和末条 3571 账本均匹配原 SHA256。无模型执行、重建、VAL 或 TEST。AN 维持 HOLD。 [搜索交接](pcss_v04/PCSS_V04_AN_UPDATE3571_SNAPSHOT_SEARCH_HANDOFF_20261203.md)
+
 ## PCSS v0.4 Pilot-AN E171 只读取证（2026-12-03）
 
 已核验 E171/3572 的原始异常、E170 完整 checkpoint 回执、3571 步账本以及同批 J1/Pilot-A 的有限 YOLO 记录。已知第一个被报告的非有限读数为 A 路 YOLO 汇总标量。首个异常层未定位，原因是封存证据缺少 3571 更新后张量，且当前远端会话未建立。本轮模型执行、更新、VAL、TEST 和 FP32 扫描均为 0，AN 维持 HOLD。 [只读取证交接](pcss_v04/PCSS_V04_AN_E171_FORENSICS_HANDOFF_20261203.md)

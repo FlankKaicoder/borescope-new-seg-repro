@@ -1,0 +1,1481 @@
+{
+  "archived_headers_only": [
+    {
+      "matching_member_names": [
+        "tools/pcss_v04/core.py"
+      ],
+      "path": "/root/autodl-tmp/pcss_v04_pilot_control_20261130/pilot-8b90519ff7f0fc7281bc71ffb21eab8c614fd97d.tar",
+      "regular_members": 18,
+      "sha256": "a8a00d85e4e2db97e2fe1e64e490de58f33ad3416f67e0b49c92726d93d3c92c",
+      "test_named_members_excluded": false
+    },
+    {
+      "matching_member_names": [],
+      "path": "/root/autodl-tmp/pcss_v04_pilot_control_20261130/pilot_e50_evidence.tar.gz",
+      "regular_members": 604,
+      "sha256": "bb02e6ec631ece5dbc2feaa4039e28e13c7530ebecf600b935a862160fc25b31",
+      "test_named_members_excluded": false
+    },
+    {
+      "matching_member_names": [],
+      "path": "/root/autodl-tmp/pcss_v04_pilot_control_20261130/repair-27d8e4398aa84f3faaea3d0cc70797c7c2626d2f.tar",
+      "regular_members": 2,
+      "sha256": "8cd9debade92c909ff6bf3a8dcf368f479125b6ba7cce4d8aaf32fd88afa1c1b",
+      "test_named_members_excluded": false
+    },
+    {
+      "matching_member_names": [],
+      "path": "/root/autodl-tmp/pcssc_h200_control_20261130/code.tar",
+      "regular_members": 4,
+      "sha256": "9f814bc0c83317a51657df6f0346d2ac2358d7a1b0a1f9bf15ee788c6af6a91b",
+      "test_named_members_excluded": false
+    },
+    {
+      "matching_member_names": [
+        "pilot_a/checkpoints/E171.receipt.json"
+      ],
+      "path": "/root/autodl-tmp/pcssc_h200_control_20261130/pilot_a_e200_evidence.tar.gz",
+      "regular_members": 881,
+      "sha256": "3e2aa7857e106fba4cf4b0e87843421e55d7a04d15991f88d958019c68f042bb",
+      "test_named_members_excluded": false
+    },
+    {
+      "matching_member_names": [
+        "pilot_an/HOLD_E171_RECEIPT.json"
+      ],
+      "path": "/root/autodl-tmp/pcssc_h200_control_20261130/pilot_an_hold_e171_evidence.tar.gz",
+      "regular_members": 708,
+      "sha256": "b4c44c839450ce0c329887edb726c2237727be24822ee104bb00cc10c9ac996c",
+      "test_named_members_excluded": false
+    },
+    {
+      "matching_member_names": [],
+      "path": "/root/autodl-tmp/pcssc_h200_control_20261130/recovery.tar",
+      "regular_members": 2,
+      "sha256": "7c5f18917c178fd057b8b5ec30bc9223fb5a822d48aadf35a532337e5152f7e6",
+      "test_named_members_excluded": false
+    }
+  ],
+  "core_pattern": "|/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -- %E",
+  "e171_input_packets": [
+    {
+      "bytes": 5308,
+      "mtime_ns": 1796044363689861861,
+      "mtime_utc": "2026-11-30T13:12:43.689862+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/epoch_cache/000120_b81775f50de14939abe5b7356e888e49/manifest.json",
+      "sha256": "ae30afe92c4887f44cb91daf1f7b7c134ca7c7e53c1c3e4ac6376bb34ab831db"
+    },
+    {
+      "bytes": 19976,
+      "mtime_ns": 1796044359557932776,
+      "mtime_utc": "2026-11-30T13:12:39.557933+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/epoch_cache/000120_b81775f50de14939abe5b7356e888e49/train_identity.json",
+      "sha256": "86b1ed88e3ffde70510f0a3cc496af4f00b555982e875bd76c0725b78fac9905"
+    },
+    {
+      "bytes": 54780429,
+      "mtime_ns": 1796044325962549460,
+      "mtime_utc": "2026-11-30T13:12:05.962549+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/epoch_cache/000120_b81775f50de14939abe5b7356e888e49/batch_000.packet",
+      "sha256": "4026573269f4f30c50cbd43b2051351ba792e7608836fa46463b785ad1929093"
+    },
+    {
+      "bytes": 69752781,
+      "mtime_ns": 1796044327470520218,
+      "mtime_utc": "2026-11-30T13:12:07.470520+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/epoch_cache/000120_b81775f50de14939abe5b7356e888e49/batch_001.packet",
+      "sha256": "f41e84de086afc70896c3f573c28b48c5c4c22706bca19337856dcad026cb867"
+    }
+  ],
+  "errors": [],
+  "exact_paths": {
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E171.pt": false,
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E171.receipt.json": false,
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/Update3571.pt": false,
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/update_003571.pt": false,
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/update_003571_r0.pt": false,
+    "/root/backup": false,
+    "/root/backups": false
+  },
+  "metadata_hits": [
+    {
+      "bytes": 13426,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "1970-01-01T00:00:00+00:00",
+      "path": "/root/autodl-tmp/pcss-v04-smoke-20261129.b9uNAIYb/tools/pcss_v04/core.py",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T07:28:17.740866+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E055.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T07:34:36.656940+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E060.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T07:40:55.819206+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E065.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T07:47:20.212846+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E070.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T07:53:42.517672+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E075.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T07:59:58.947964+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E080.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T08:06:22.181693+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E085.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T08:12:37.721256+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E090.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T08:18:55.812632+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E095.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T08:25:20.126590+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E100.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T08:31:36.852020+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E105.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T08:37:45.469308+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E110.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T08:43:59.082802+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E115.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T08:50:13.323645+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E120.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T08:56:28.051317+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E125.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T09:02:43.340942+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E130.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T09:08:56.305617+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E135.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T09:15:15.169634+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E140.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T09:21:27.431401+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E145.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T09:27:38.321132+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E150.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T09:33:56.760792+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E155.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T09:40:14.346722+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E160.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T09:46:34.241781+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E165.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T09:52:49.235227+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E170.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 359,
+      "explicit_step_or_epoch_name": true,
+      "mtime_utc": "2026-11-30T09:54:19.270374+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E171.receipt.json",
+      "state_or_dump_extension": false
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T09:59:09.196778+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E175.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T10:05:32.619569+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E180.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T10:11:47.717652+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E185.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T10:18:03.030658+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E190.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T10:24:23.899232+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E195.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T10:30:42.009714+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E200.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 92,
+      "explicit_step_or_epoch_name": true,
+      "mtime_utc": "2026-11-30T07:34:19.975576+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/epoch_cache/_commits/000009_7b39d03572eb4a7cbf6bc3d1bd75dcf6.json",
+      "state_or_dump_extension": false
+    },
+    {
+      "bytes": 4097,
+      "explicit_step_or_epoch_name": true,
+      "mtime_utc": "2026-11-30T13:14:55.720106+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/HOLD_E171_RECEIPT.json",
+      "state_or_dump_extension": false
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T10:38:25.073647+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E055.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T10:51:00.309283+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E060.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T10:57:24.375672+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E065.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T11:03:50.386599+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E070.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T11:10:20.022878+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E075.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T11:16:43.095373+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E080.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T11:23:10.866309+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E085.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T11:29:32.812419+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E090.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T11:35:54.044783+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E095.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T11:42:24.414950+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E100.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T11:48:46.381209+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E105.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T11:55:01.550213+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E110.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T12:01:22.519619+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E115.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T12:07:46.692801+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E120.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T12:14:10.132758+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E125.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T12:20:32.617629+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E130.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T12:26:48.855666+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E135.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T12:33:15.748387+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E140.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T12:39:34.316920+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E145.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T12:45:54.051795+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E150.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T12:52:19.690125+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E155.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T12:58:44.084798+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E160.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T13:05:09.526335+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E165.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46933540,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T13:11:30.999271+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E170.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 13426,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:21:19.334377+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_integration_20261130/code/tools/pcss_v04/core.py",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 555421622,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:54:32.892045+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/e50_2060.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 333250910,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:54:18.080367+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/e50_2064.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 333250910,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:54:27.547359+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/e50_355.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 333250910,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:54:22.727210+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/e50_932.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 555421622,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:54:11.665863+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/e5_2060.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 333250910,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:53:57.192420+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/e5_2064.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 333250910,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:54:06.639668+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/e5_355.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 333250910,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:54:01.838028+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/e5_932.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 555421622,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:53:50.822171+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/fresh_2060.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 333250910,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:53:35.028309+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/fresh_2064.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 333250910,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:53:45.364197+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/fresh_355.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 333250910,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T16:53:40.106246+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_lambda_audit_20261130/gpu_01/gradients/fresh_932.npz",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 13696,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:20:13+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/core.py",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 23590818,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:18:46.615947+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_control_20261130/preflight_run/checkpoints/E000.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 23591266,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:21:16.787220+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E000.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:23:07.084651+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E001.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:24:10.412557+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E002.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:25:20.714793+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E003.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:26:30.214846+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E004.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:27:41.918260+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E005.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:29:08.463316+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E006.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:30:21.830960+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E007.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:31:31.009180+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E008.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:32:44.135002+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E009.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:33:58.315224+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E010.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:35:28.526456+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E011.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:36:39.203047+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E012.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:37:50.486455+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E013.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:39:01.785774+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E014.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:40:13.489777+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E015.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:41:40.728916+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E016.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:42:52.631563+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E017.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:44:03.151496+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E018.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:45:14.915317+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E019.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:46:23.592528+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E020.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:47:53.282034+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E021.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:49:04.442854+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E022.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:50:15.031052+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E023.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:51:25.033566+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E024.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:52:35.665638+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E025.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:54:01.954949+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E026.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:55:12.071604+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E027.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:56:23.770217+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E028.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:57:33.660878+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E029.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T17:58:43.856803+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E030.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:00:07.685328+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E031.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:01:14.908499+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E032.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:02:26.170484+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E033.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:03:37.870425+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E034.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:04:52.860410+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E035.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:06:17.898105+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E036.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:07:28.152473+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E037.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:08:38.871279+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E038.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:09:48.603304+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E039.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:11:02.766820+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E040.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:12:27.487948+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E041.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:13:37.410805+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E042.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:14:50.190982+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E043.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:16:01.606537+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E044.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:17:12.493740+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E045.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:18:40.399121+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E046.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:19:49.791727+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E047.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:21:01.620676+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E048.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:22:10.917630+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E049.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:23:22.483196+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E050.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 23591266,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:24:07.872712+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E000.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:26:16.101300+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E001.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:27:21.632669+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E002.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:28:33.644398+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E003.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:29:45.036684+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E004.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:30:58.479779+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E005.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:32:26.981643+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E006.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:33:41.623927+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E007.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:34:51.797968+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E008.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:36:06.670641+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E009.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:37:21.850156+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E010.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:38:51.151085+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E011.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:40:02.564043+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E012.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:41:14.408123+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E013.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:42:26.848306+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E014.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:43:40.322856+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E015.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:45:08.594872+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E016.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:46:22.459683+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E017.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:47:34.144237+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E018.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:48:47.388980+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E019.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:49:57.497877+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E020.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:51:28.239238+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E021.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:52:40.476439+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E022.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:53:51.397694+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E023.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:55:02.947018+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E024.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:56:14.660388+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E025.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:57:42.030101+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E026.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T18:58:52.483508+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E027.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:00:05.752989+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E028.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:01:16.208808+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E029.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:02:27.238736+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E030.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:03:53.138178+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E031.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:05:01.307825+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E032.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:06:14.058289+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E033.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:07:26.311474+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E034.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:08:42.269638+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E035.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:10:08.602514+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E036.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:11:19.930226+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E037.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:12:32.208571+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E038.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:13:43.161600+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E039.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:14:58.074220+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E040.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:16:23.511205+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E041.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:17:34.250139+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E042.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:18:48.041012+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E043.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:20:00.407483+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E044.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:21:12.517731+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E045.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:22:41.105205+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E046.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:23:51.507027+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E047.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:25:04.148954+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E048.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:26:13.666569+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E049.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-29T19:27:25.952362+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E050.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 2172198,
+      "explicit_step_or_epoch_name": true,
+      "mtime_utc": "2026-11-30T13:15:17.151906+00:00",
+      "path": "/root/autodl-tmp/pcssc_h200_control_20261130/pilot_an_hold_e171_evidence.tar.gz",
+      "state_or_dump_extension": false
+    },
+    {
+      "bytes": 7919,
+      "explicit_step_or_epoch_name": true,
+      "mtime_utc": "2026-11-30T13:14:39.088277+00:00",
+      "path": "/root/autodl-tmp/pcssc_h200_control_20261130/repair_check/tools/pcss_v04/continuation_e171_audit.py",
+      "state_or_dump_extension": false
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T07:18:14.888378+00:00",
+      "path": "/tmp/pcssc_smoke01/pilot_a/E050.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T07:19:08.410570+00:00",
+      "path": "/tmp/pcssc_smoke01/pilot_an/E050.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T07:20:31.591776+00:00",
+      "path": "/tmp/pcssc_smoke_h200_20261130/pilot_a/E050.pt",
+      "state_or_dump_extension": true
+    },
+    {
+      "bytes": 46932644,
+      "explicit_step_or_epoch_name": false,
+      "mtime_utc": "2026-11-30T07:21:24.993450+00:00",
+      "path": "/tmp/pcssc_smoke_h200_20261130/pilot_an/E050.pt",
+      "state_or_dump_extension": true
+    }
+  ],
+  "mtime_window_utc": [
+    "2026-11-30T13:06:30.999271+00:00",
+    "2026-11-30T13:17:45.185837+00:00"
+  ],
+  "observed_at_utc": "2026-12-03T08:19:13.209083+00:00",
+  "official_receipts": {
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/RECOVERY_HOLD.json": {
+      "bytes": 1146,
+      "mtime_ns": 1796044365185836444,
+      "mtime_utc": "2026-11-30T13:12:45.185837+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/RECOVERY_HOLD.json",
+      "sha256": "d72403f047252e7842ecad8d1bd62ee72dbe9a76596213119e3ab0bcf60caf49"
+    },
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/HOLD_E171_RECEIPT.json": {
+      "bytes": 4097,
+      "mtime_ns": 1796044495720106272,
+      "mtime_utc": "2026-11-30T13:14:55.720106+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/HOLD_E171_RECEIPT.json",
+      "sha256": "99470bad4c9401953e4562758f881cb9257225726fb0b81e965011e7e7310efb"
+    },
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E170.pt": {
+      "bytes": 46933540,
+      "mtime_ns": 1796044290999270840,
+      "mtime_utc": "2026-11-30T13:11:30.999271+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E170.pt",
+      "sha256": "b63f4df43353e6528d98f74751ce934d1e820a4520671fbae265db7e1c8043a7"
+    },
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E170.receipt.json": {
+      "bytes": 359,
+      "mtime_ns": 1796044291751254438,
+      "mtime_utc": "2026-11-30T13:11:31.751254+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E170.receipt.json",
+      "sha256": "0770ab836e58a766a684b98c095694931be01b4ff324a746f18bbb42b6cfed34"
+    },
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/epochs.jsonl": {
+      "bytes": 61236,
+      "mtime_ns": 1796044308102907465,
+      "mtime_utc": "2026-11-30T13:11:48.102907+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/epochs.jsonl",
+      "sha256": "966d0c42520e8838fd85edd08c93beab9d895f46b55dd017269de7bcf85dee07"
+    },
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/steps.jsonl": {
+      "bytes": 3566418,
+      "mtime_ns": 1796044364485848323,
+      "mtime_utc": "2026-11-30T13:12:44.485848+00:00",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/steps.jsonl",
+      "sha256": "8ba9d9dc22a1bbcce544f9856fba90b5328b9b81d2eacf0837a83e3fbde18d72"
+    },
+    "/root/autodl-tmp/pcssc_h200_control_20261130/worker_pilot_an_recovery.log": {
+      "bytes": 347434,
+      "mtime_ns": 1796044365189836377,
+      "mtime_utc": "2026-11-30T13:12:45.189836+00:00",
+      "path": "/root/autodl-tmp/pcssc_h200_control_20261130/worker_pilot_an_recovery.log",
+      "sha256": "522ce33c784823dff4f899ad4b85016fcf3b147726dc3ebcbb61d01268606f10"
+    }
+  },
+  "schema": "PCSS_AN_3571_REMOTE_READ_ONLY_INVENTORY_V1",
+  "scope_counts": [
+    {
+      "directories": 16447,
+      "protected_paths_pruned_without_access": 6316,
+      "regular_files": 62896,
+      "root": "/root/autodl-tmp",
+      "symlinks_ignored": 759
+    },
+    {
+      "directories": 468,
+      "protected_paths_pruned_without_access": 13,
+      "regular_files": 423,
+      "root": "/tmp"
+    },
+    {
+      "directories": 1,
+      "root": "/var/tmp"
+    },
+    {
+      "directories": 1,
+      "root": "/var/lib/systemd/coredump"
+    }
+  ],
+  "scope_roots": [
+    {
+      "path": "/root/autodl-tmp",
+      "status": "scanned"
+    },
+    {
+      "path": "/tmp",
+      "status": "scanned"
+    },
+    {
+      "path": "/var/tmp",
+      "status": "scanned"
+    },
+    {
+      "path": "/var/crash",
+      "status": "missing_or_symlink"
+    },
+    {
+      "path": "/var/lib/systemd/coredump",
+      "status": "scanned"
+    },
+    {
+      "path": "/run/systemd/coredump",
+      "status": "missing_or_symlink"
+    },
+    {
+      "path": "/root/.cache/apport",
+      "status": "missing_or_symlink"
+    }
+  ],
+  "skipped_archives": [],
+  "symlink_candidates_not_followed": []
+}

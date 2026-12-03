@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-V04-AN-UPDATE3571-SNAPSHOT-SEARCH-20261203 — 所查范围无可验真快照
+
+已连接 borescope7，核验 E170 实物、3571 末条步账本与数值 HOLD。正式及临时目录、备份和本地归档的候选均可排除。账本证明 3571 已更新，未发现该步完整状态。停止，保持原 HOLD，等待单独授权。 [交接](pcss_v04/PCSS_V04_AN_UPDATE3571_SNAPSHOT_SEARCH_HANDOFF_20261203.md)
+
 ## PCSS-V04-AN-E171-FORENSICS-20261203 — 档案核验完成，根因定位 HOLD
 
 依据原日志和代码确认 Update3572 在反传前于 A 路 YOLO 汇总损失报非有限。J1/Pilot-A 的同一封存批次有限，当前步 N/PCSS 输出晚于该标量。Update3571 更新已落盘至账本，完整可恢复状态止于 3570。未获得可验证的 3571 张量状态，未运行重放或更改参数。保留原数值 HOLD，等待审计。 [证据与交接](pcss_v04/PCSS_V04_AN_E171_FORENSICS_HANDOFF_20261203.md)

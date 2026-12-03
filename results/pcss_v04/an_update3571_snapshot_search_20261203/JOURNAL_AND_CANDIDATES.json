@@ -1,0 +1,163 @@
+{
+  "a_cache_marker": {
+    "manifest_sha256": "ab03a4b2a551ab5804cf340646a65eb4555608038ef0eed6457830b839eee412"
+  },
+  "a_e171_sidecar": {
+    "bytes": 46933540,
+    "epoch": 171,
+    "file": "checkpoints/E171.pt",
+    "role_state_sha256": {
+      "EMA": "eef7e01be7895a534ea19dd786f7b8b1d948568456bccadf8f75c02877684ef9",
+      "MASTER": "b40f83a852a631f40fbff5f10e217d52f6df585d43c171068e0137e65c8df87f"
+    },
+    "sha256": "812f75714fef60068e1762f2a1a350248801ead7838643ff54f815cac8867954",
+    "step": 3591
+  },
+  "additional_sha256": {
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E171.receipt.json": "5e56df1dd6963a6289783cca27ab45a5b69b971e6744b64f8fcb4e5f983d0264",
+    "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/epoch_cache/_commits/000009_7b39d03572eb4a7cbf6bc3d1bd75dcf6.json": "98e6714b76efa09272a2b137c86d7dc63fc5335782e533f3cd1b2a50ee7d7cfd",
+    "/root/autodl-tmp/pcssc_h200_control_20261130/repair_check/tools/pcss_v04/continuation_e171_audit.py": "94c4b893794c1d356ef022abb6d8d67c82be51072a67acd41699d8b3323a4946",
+    "/tmp/pcssc_smoke01/pilot_an/E050.pt": "0a31bc9430237d6379e5eca78286d1ff51c1a53ab75c211a37939ed94c813d6b",
+    "/tmp/pcssc_smoke_h200_20261130/pilot_an/E050.pt": "0a31bc9430237d6379e5eca78286d1ff51c1a53ab75c211a37939ed94c813d6b"
+  },
+  "confirmed_range": [
+    1051,
+    3571
+  ],
+  "expected_next_batch_in_e171": 1,
+  "failed_update": 3572,
+  "failed_update_time": "2026-11-30T21:12:45.188101+08:00",
+  "previous_completed_epoch": 170,
+  "previous_completed_update": 3570,
+  "step_row": {
+    "active_rois": 2,
+    "amp_skips": 0,
+    "batch_index": 0,
+    "class_exposures": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "decoder_updates": 3320,
+    "ema_updates": 3571,
+    "epoch": 171,
+    "images": 32,
+    "loss": 270.1192321777344,
+    "lr": [
+      0.0015850000000000003,
+      0.0015850000000000003,
+      0.0015850000000000003
+    ],
+    "matching_sha256": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+    "n_bn_unchanged": true,
+    "n_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+    "native_batch_sha256": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+    "normal_images": 2,
+    "pcss_ce": 0.2666074335575104,
+    "pcss_dice": 0.18385916948318481,
+    "pcss_loss": 0.4504666030406952,
+    "peak_allocated_bytes": 6949750272,
+    "peak_reserved_bytes": 7514095616,
+    "postclip": {
+      "backbone": 8.708718299865723,
+      "decoder": 3.959096908569336,
+      "joint": 10.0,
+      "native": 9.182893753051758,
+      "neck": 1.9328683614730835,
+      "neck16": 1.8001084327697754,
+      "proto_cv2": 0.6130862236022949
+    },
+    "preclip": {
+      "backbone": 167.07192993164062,
+      "decoder": 75.95307159423828,
+      "joint": 191.8444366455078,
+      "native": 176.16871643066406,
+      "neck": 37.08100509643555,
+      "neck16": 34.53407669067383,
+      "proto_cv2": 11.76171875
+    },
+    "roi_target_sha256": "200891c60655e0e3908ac3e86ff79b4e5451bb447362c61417ec0f6fdfa2f3fb",
+    "seconds": 0.331314479932189,
+    "selected_class_exposures": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "selected_rois": 2,
+    "step": 3571,
+    "supcon_loss": 3.074704647064209,
+    "trace_sha256": "6c105f81434d535383431f6036260bdd0b63916df630f909e915eb0f5a24d0cc",
+    "yolo_loss": 234.71041870117188
+  },
+  "step_row_sha256": "60cee03b5172eb5487ebe349dc23fff15d63d2bfdca9dde9e1ed0151b0b5b010",
+  "supplemental_backup_roots": {
+    "/backup": {
+      "status": "missing_or_symlink"
+    },
+    "/backups": {
+      "status": "missing_or_symlink"
+    },
+    "/mnt": {
+      "entries": 0,
+      "matched_names": [],
+      "status": "one_level_inventory"
+    },
+    "/root/.local/share/Trash/files": {
+      "status": "missing_or_symlink"
+    },
+    "/var/backups": {
+      "entries": 0,
+      "matched_names": [],
+      "status": "one_level_inventory"
+    }
+  },
+  "baseline_commit": "c1e0d995c107e7a03779b4aa270f89c47278c714",
+  "verdict": "NO_VERIFIABLE_POST_UPDATE3571_SNAPSHOT_IN_SEARCHED_SCOPES",
+  "ssh": {
+    "alias": "borescope7",
+    "strict_known_host_verification": true,
+    "status": "AUTHENTICATED",
+    "failed_attempts": 0,
+    "server_writes": 0,
+    "config_changes": 0
+  },
+  "local_independent_inventory": {
+    "named_roots_searched": 20,
+    "file_names_inspected": 2034,
+    "archive_member_tables_inspected": 7,
+    "three_sealed_metadata_archives": [
+      {
+        "name": "pilot_an_hold_e171_evidence.tar.gz",
+        "members": 708,
+        "sha256": "b4c44c839450ce0c329887edb726c2237727be24822ee104bb00cc10c9ac996c"
+      },
+      {
+        "name": "pilot_a_e200_evidence.tar.gz",
+        "members": 881,
+        "sha256": "3e2aa7857e106fba4cf4b0e87843421e55d7a04d15991f88d958019c68f042bb"
+      },
+      {
+        "name": "pilot_e50_evidence.tar.gz",
+        "members": 604,
+        "sha256": "bb02e6ec631ece5dbc2feaa4039e28e13c7530ebecf600b935a862160fc25b31"
+      }
+    ],
+    "found_candidate": false
+  },
+  "candidate_count": 0,
+  "executed": {
+    "checkpoint_tensor_loads": 0,
+    "forwards": 0,
+    "backwards": 0,
+    "optimizer_updates": 0,
+    "ema_updates": 0,
+    "val": 0,
+    "test_reads": 0
+  }
+}
