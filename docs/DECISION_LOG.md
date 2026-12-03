@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-V04-AN-E171-FORENSICS-20261203 — 档案核验完成，根因定位 HOLD
+
+依据原日志和代码确认 Update3572 在反传前于 A 路 YOLO 汇总损失报非有限。J1/Pilot-A 的同一封存批次有限，当前步 N/PCSS 输出晚于该标量。Update3571 更新已落盘至账本，完整可恢复状态止于 3570。未获得可验证的 3571 张量状态，未运行重放或更改参数。保留原数值 HOLD，等待审计。 [证据与交接](pcss_v04/PCSS_V04_AN_E171_FORENSICS_HANDOFF_20261203.md)
+
 ## PCSS-V04-H200-CONTINUATION-SEED42-20261130 — A E200 PASS，AN E171 HOLD
 
 用户授权从各自 E50 完整恢复，冻结 λ=24 及 H200 调度。隔离恢复通过，先验收 A 再启动 AN。AN E55 的数据传输故障由短 IPC 路径修复，从完整 E55 状态完成待提交评价，重放训练更新为 0。AN 在 E171 的 Update3572 出现前向 YOLO 非有限，保留完整 E170 checkpoint 和 Update3571 账本并停止。A E200 的七类 Mask AP50–95 小幅升，Mask AP50 与 Box AP50–95 降，六类敏感性转负。AN 的 E170 局部优势与数值 HOLD 均如实保留。 [终态报告与交接](pcss_v04/PCSS_V04_H200_CONTINUATION_HANDOFF_20261130.md)

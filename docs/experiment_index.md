@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS v0.4 Pilot-AN E171 数值取证（2026-12-03）** — 核验原生 YOLO 汇总损失的非有限报错及同批有限对照。实际首个算子待定位，原训练维持 HOLD。 [取证交接](pcss_v04/PCSS_V04_AN_E171_FORENSICS_HANDOFF_20261203.md)
+
 - **PCSS v0.4 H200 续训终态（2026-11-30）** — Pilot-A E200 验收通过，Pilot-AN 在 E171/3572 数值 HOLD，最后完整检查点 E170。三臂 E170 与 J1/A E200 归档，216 个新 VAL，TEST 为 0。 [续训交接](pcss_v04/PCSS_V04_H200_CONTINUATION_HANDOFF_20261130.md)
 
 - **J1-H200 与 PCSS E5–E50 对照审计（2026-11-30）** — 120 个既有 VAL、四模式曲线和七类 AP。鉴别 Pilot-A 终点落后与 Pilot-AN 的 AP 口径差异。[对照交接](pcss_v04/PCSS_V04_J1_EARLY_AUDIT_HANDOFF_20261130.md)

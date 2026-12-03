@@ -1,0 +1,510 @@
+{
+  "an_recent_successes": {
+    "inclusive_steps": [
+      3550,
+      3571
+    ],
+    "joint_gradient_strictly_higher_than_3571": 126,
+    "logged_continuation_steps": 2521,
+    "preclip_joint_gradient": {
+      "max": 191.8444366455078,
+      "median": 107.68920135498047,
+      "min": 66.64686584472656
+    },
+    "yolo_loss": {
+      "max": 237.6269073486328,
+      "median": 217.4013671875,
+      "min": 171.78314208984375
+    }
+  },
+  "an_step_3571_row_digest": "60cee03b5172eb5487ebe349dc23fff15d63d2bfdca9dde9e1ed0151b0b5b010",
+  "archives": {
+    "pilot_a_e200_evidence.tar.gz": "3e2aa7857e106fba4cf4b0e87843421e55d7a04d15991f88d958019c68f042bb",
+    "pilot_an_hold_e171_evidence.tar.gz": "b4c44c839450ce0c329887edb726c2237727be24822ee104bb00cc10c9ac996c"
+  },
+  "failure_detection": {
+    "first_producing_layer": null,
+    "first_recorded_nonfinite_tensor": "A native YOLO sum",
+    "nan_or_inf": null,
+    "raw_traceback": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/pcssc_h200_control_20261130/recovery_code/tools/pcss_v04/continuation_e55_recover.py\", line 225, in main\n    run_remaining(root, options.recovery_commit)\n  File \"/root/autodl-tmp/pcssc_h200_control_20261130/recovery_code/tools/pcss_v04/continuation_e55_recover.py\", line 176, in run_remaining\n    row = run.pilot_run.train_step(adapter, adapted, step, ARM, selected, previous[step])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/pilot_run.py\", line 301, in train_step\n    finite_loss(forward)\n  File \"/root/autodl-tmp/pcss_v04_pilot_control_20261130/code/tools/pcss_v04/integration_cuda.py\", line 223, in finite_loss\n    require(bool(torch.isfinite(result[name]).all()), \"Nonfinite J1 \" + name)\n  File \"/root/autodl-tmp/borescope-exp18-formal-41e09fe/tools/exp18/data.py\", line 47, in require\n    raise ValueError(message)\nValueError: Nonfinite J1 yolo\n",
+    "step": 3572,
+    "time": "2026-11-30T21:12:45.188101+08:00"
+  },
+  "last_checkpoint": {
+    "bytes": 46933540,
+    "epoch": 170,
+    "file": "checkpoints/E170.pt",
+    "role_state_sha256": {
+      "EMA": "6a42022b7db51cbed552d0e69b23eeb20abf345c4df0d74488382a84601b5c74",
+      "MASTER": "25bd98c2df772a156198f04bdee089a22ab747235e3846fab3478929c4e65a76"
+    },
+    "sha256": "b63f4df43353e6528d98f74751ce934d1e820a4520671fbae265db7e1c8043a7",
+    "step": 3570
+  },
+  "last_checkpoint_counters": {
+    "decoder": 3319,
+    "ema": 3570
+  },
+  "last_checkpoint_grad_scaler": {
+    "_growth_tracker": 1570,
+    "backoff_factor": 0.5,
+    "growth_factor": 2.0,
+    "growth_interval": 2000,
+    "scale": 2.0
+  },
+  "listed_an_checkpoint_files": [
+    "E055.pt",
+    "E060.pt",
+    "E065.pt",
+    "E070.pt",
+    "E075.pt",
+    "E080.pt",
+    "E085.pt",
+    "E090.pt",
+    "E095.pt",
+    "E100.pt",
+    "E105.pt",
+    "E110.pt",
+    "E115.pt",
+    "E120.pt",
+    "E125.pt",
+    "E130.pt",
+    "E135.pt",
+    "E140.pt",
+    "E145.pt",
+    "E150.pt",
+    "E155.pt",
+    "E160.pt",
+    "E165.pt",
+    "E170.pt"
+  ],
+  "local_an_archive_tensor_members": [],
+  "new_activity": {
+    "TEST": 0,
+    "VAL": 0,
+    "backward": 0,
+    "ema_updates": 0,
+    "forward": 0,
+    "fp32_scan": 0,
+    "optimizer_updates": 0,
+    "tensor_loads": 0
+  },
+  "schema": "PCSS_V04_AN_E171_READ_ONLY_FORENSICS_V1",
+  "source_manifest_sha256": "422b8d30ae4e59d701e5f5f8069391e551f91d08ef0d0e2a54fd7e7aae209303",
+  "source_revisions": {
+    "tools/pcss_v04/continuation_e55_recover.py": {
+      "commit": "98aee1140773e097ce2a1dd4181f08c4c89fa671",
+      "sha256": "2d7e58e5343a56e630152b045c77494ddde6f81b7d8297929ea4b002bf8605d5"
+    },
+    "tools/pcss_v04/core.py": {
+      "commit": "8b90519ff7f0fc7281bc71ffb21eab8c614fd97d",
+      "sha256": "310a1811c85ba55f02098fdb3a6c6f285966792631a926233eb27335e85c1f0e"
+    },
+    "tools/pcss_v04/integration_cuda.py": {
+      "commit": "8b90519ff7f0fc7281bc71ffb21eab8c614fd97d",
+      "sha256": "edfa579a83402c20918111cd2bad6ce6e2224aedb402342c9259e8256990c7de"
+    },
+    "tools/pcss_v04/pilot_run.py": {
+      "commit": "8b90519ff7f0fc7281bc71ffb21eab8c614fd97d",
+      "sha256": "1f02f73565b386e15a2a3519a0d04db40a98840121addebe32cef97e426eda70"
+    },
+    "tools/pcss_v04/train_model.py": {
+      "commit": "8b90519ff7f0fc7281bc71ffb21eab8c614fd97d",
+      "sha256": "3a514bb9a0671a23bdf889ea4183b77fcb10b5c7f0da5ec1bf2c503b4a00903e"
+    }
+  },
+  "sources": {
+    "a_steps_sha256": "b251ae98e43a33216ce9ba7ab6e2198d07a8e99e3464d2f418f14648a6acef2a",
+    "an_epochs_sha256": "966d0c42520e8838fd85edd08c93beab9d895f46b55dd017269de7bcf85dee07",
+    "an_steps_sha256": "8ba9d9dc22a1bbcce544f9856fba90b5328b9b81d2eacf0837a83e3fbde18d72",
+    "checkpoint_receipt_sha256": "0770ab836e58a766a684b98c095694931be01b4ff324a746f18bbb42b6cfed34",
+    "e171_packet_manifest_sha256": "ae30afe92c4887f44cb91daf1f7b7c134ca7c7e53c1c3e4ac6376bb34ab831db",
+    "e171_train_identity_sha256": "86b1ed88e3ffde70510f0a3cc496af4f00b555982e875bd76c0725b78fac9905",
+    "frozen_e171_reference_sha256": "cc964d88274131368156a7010dd9dd6abd2531685c70e8dd943d7afe4c57c378",
+    "frozen_h200_summary_sha256": "205249b6f54fa34b8c20c1f6eac70faf30c01772d71c2edb639977c8fd9f266b",
+    "hold_receipt_sha256": "99470bad4c9401953e4562758f881cb9257225726fb0b81e965011e7e7310efb",
+    "j1_journal_sha256": "2e803e74aeeb6f114a30414ef415ad230f8171f13207f2b7ba33613666ff4fe6",
+    "j1_projected_steps_sha256": "be42b4c2085dda3a4f2db8ece23d1d952492bfd63d78a88d40549fece1b7a4a7",
+    "j1_provenance_sha256": "4c0335236ce507e860383b12b3ce662b67e2d7ed40e04423a2673c4086ceb249",
+    "terminal_traceback_sha256": "d72403f047252e7842ecad8d1bd62ee72dbe9a76596213119e3ab0bcf60caf49",
+    "worker_log_sha256": "522ce33c784823dff4f899ad4b85016fcf3b147726dc3ebcbb61d01268606f10"
+  },
+  "status": "AGGREGATE_NONFINITE_CONFIRMED_ORIGIN_UNRESOLVED",
+  "subject_updates": {
+    "3571": {
+      "j1_h200": {
+        "actual_j1_n_replay_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "amp_skips": 0,
+        "batch_index": 0,
+        "clip_coefficient": 0.10929504774107662,
+        "epoch": 171,
+        "gradient_norm": 91.49545288085938,
+        "images": 32,
+        "joint_gradient_domains_preclip": {
+          "backbone": 76.30097198486328,
+          "detection": 35.92354965209961,
+          "neck": 34.99932861328125,
+          "region_projection": 5.841773509979248
+        },
+        "journal_event": {
+          "sequence": 7642,
+          "sha256": "3926cb7db98d1f043d285d6d6dcc6eef680e0e47f76f3e028159df48a746c125"
+        },
+        "journal_replay_sha256": "6191a7862aeebcfd626ea398ef49225805632c5287864ad637bc4c2e5b0b2c9f",
+        "loss": 260.04595947265625,
+        "lr": [
+          0.0015850000000000003,
+          0.0015850000000000003,
+          0.0015850000000000003
+        ],
+        "matching_sha256": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+        "n_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+        "native_batch_sha256": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+        "ordered_sources_sha256": "0acecfbdc4d5ae9ccda547c475bdc0bf65d2591d684203704ab26c5e5f186d6a",
+        "step": 3571,
+        "supcon_loss": 2.514739513397217,
+        "trace_sha256": "6c105f81434d535383431f6036260bdd0b63916df630f909e915eb0f5a24d0cc",
+        "yolo_loss": 239.92803955078125
+      },
+      "packet_input_evidence": {
+        "content_sha256": "e0937e35ce3a25a1ff99b0b2472fd9b9e10d963f94205f4ba887cef1f336921a",
+        "frozen_exposure_by_class": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        },
+        "matching_sha256": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+        "native": {
+          "augmented_targets": 43,
+          "augmented_tensors_sha256": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+          "epoch": 171,
+          "images": 32,
+          "ordered_sources_sha256": "0acecfbdc4d5ae9ccda547c475bdc0bf65d2591d684203704ab26c5e5f186d6a",
+          "raw_targets": 43,
+          "step": 3571
+        },
+        "normal_images": 2,
+        "normal_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+        "trace_sha256": "5d897a285d188fbd60dc7b66b4574583ddd528cd223d711e14b370403fd63161"
+      },
+      "packet_receipt": {
+        "bytes": 54780429,
+        "content_sha256": "e0937e35ce3a25a1ff99b0b2472fd9b9e10d963f94205f4ba887cef1f336921a",
+        "file": "batch_000.packet",
+        "sha256": "4026573269f4f30c50cbd43b2051351ba792e7608836fa46463b785ad1929093"
+      },
+      "pilot_a": {
+        "active_rois": 2,
+        "amp_skips": 0,
+        "batch_index": 0,
+        "class_exposures": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "decoder_updates": 3320,
+        "ema_updates": 3571,
+        "epoch": 171,
+        "images": 32,
+        "loss": 274.0101623535156,
+        "lr": [
+          0.0015850000000000003,
+          0.0015850000000000003,
+          0.0015850000000000003
+        ],
+        "matching_sha256": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+        "n_bn_unchanged": null,
+        "n_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+        "native_batch_sha256": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+        "normal_images": 0,
+        "pcss_ce": 0.28108203411102295,
+        "pcss_dice": 0.18681809306144714,
+        "pcss_loss": 0.4679001271724701,
+        "peak_allocated_bytes": 6978209792,
+        "peak_reserved_bytes": 7539261440,
+        "postclip": {
+          "backbone": 9.174539566040039,
+          "decoder": 1.9710693359375,
+          "joint": 9.999999046325684,
+          "native": 9.80381965637207,
+          "neck": 2.402488946914673,
+          "neck16": 2.344456434249878,
+          "proto_cv2": 0.9196686148643494
+        },
+        "preclip": {
+          "backbone": 169.79669189453125,
+          "decoder": 36.47932815551758,
+          "joint": 185.07379150390625,
+          "native": 181.4429931640625,
+          "neck": 44.46377182006836,
+          "neck16": 43.38974380493164,
+          "proto_cv2": 17.02065658569336
+        },
+        "roi_target_sha256": "200891c60655e0e3908ac3e86ff79b4e5451bb447362c61417ec0f6fdfa2f3fb",
+        "seconds": 0.2979611102491617,
+        "selected_class_exposures": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "selected_rois": 2,
+        "step": 3571,
+        "supcon_loss": 2.4432287216186523,
+        "trace_sha256": "6c105f81434d535383431f6036260bdd0b63916df630f909e915eb0f5a24d0cc",
+        "yolo_loss": 243.23472595214844
+      },
+      "pilot_an_committed": {
+        "active_rois": 2,
+        "amp_skips": 0,
+        "batch_index": 0,
+        "class_exposures": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "decoder_updates": 3320,
+        "ema_updates": 3571,
+        "epoch": 171,
+        "images": 32,
+        "loss": 270.1192321777344,
+        "lr": [
+          0.0015850000000000003,
+          0.0015850000000000003,
+          0.0015850000000000003
+        ],
+        "matching_sha256": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+        "n_bn_unchanged": true,
+        "n_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+        "native_batch_sha256": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+        "normal_images": 2,
+        "pcss_ce": 0.2666074335575104,
+        "pcss_dice": 0.18385916948318481,
+        "pcss_loss": 0.4504666030406952,
+        "peak_allocated_bytes": 6949750272,
+        "peak_reserved_bytes": 7514095616,
+        "postclip": {
+          "backbone": 8.708718299865723,
+          "decoder": 3.959096908569336,
+          "joint": 10.0,
+          "native": 9.182893753051758,
+          "neck": 1.9328683614730835,
+          "neck16": 1.8001084327697754,
+          "proto_cv2": 0.6130862236022949
+        },
+        "preclip": {
+          "backbone": 167.07192993164062,
+          "decoder": 75.95307159423828,
+          "joint": 191.8444366455078,
+          "native": 176.16871643066406,
+          "neck": 37.08100509643555,
+          "neck16": 34.53407669067383,
+          "proto_cv2": 11.76171875
+        },
+        "roi_target_sha256": "200891c60655e0e3908ac3e86ff79b4e5451bb447362c61417ec0f6fdfa2f3fb",
+        "seconds": 0.331314479932189,
+        "selected_class_exposures": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "selected_rois": 2,
+        "step": 3571,
+        "supcon_loss": 3.074704647064209,
+        "trace_sha256": "6c105f81434d535383431f6036260bdd0b63916df630f909e915eb0f5a24d0cc",
+        "yolo_loss": 234.71041870117188
+      },
+      "schedule": {
+        "accumulate": 1,
+        "batch_index": 0,
+        "betas": [
+          0.937,
+          0.999
+        ],
+        "epoch": 171,
+        "images": 32,
+        "lr": [
+          0.0015850000000000003,
+          0.0015850000000000003,
+          0.0015850000000000003
+        ],
+        "step": 3571,
+        "weight_decay": [
+          0.0005,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "3572": {
+      "j1_h200": {
+        "actual_j1_n_replay_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "amp_skips": 0,
+        "batch_index": 1,
+        "clip_coefficient": 0.11979327035654443,
+        "epoch": 171,
+        "gradient_norm": 83.47714233398438,
+        "images": 32,
+        "joint_gradient_domains_preclip": {
+          "backbone": 71.03291320800781,
+          "detection": 31.46636199951172,
+          "neck": 30.34735107421875,
+          "region_projection": 3.4155688285827637
+        },
+        "journal_event": {
+          "sequence": 7644,
+          "sha256": "90748eed4bf074e5dcfd77f437dcc0d1da1408aadf40ed3092ee90af8425a4de"
+        },
+        "journal_replay_sha256": "ce49122ead7ae9d1289a4aae01080f29a900de51930b70ebdb0455d22cec220f",
+        "loss": 189.53855895996094,
+        "lr": [
+          0.0015850000000000003,
+          0.0015850000000000003,
+          0.0015850000000000003
+        ],
+        "matching_sha256": "bb6ebf84a3d09d3a7f1641d1d90f04a235a430f6ce6300b46f0d43bda40e4e4b",
+        "n_replay_sha256": "e45421fbe9ce131a54934a929c5e1dd2dda52751e2f3b10d48ad1e5f20153cd5",
+        "native_batch_sha256": "465dc40f6671f9b04319b51a98917849e3049340faf7542b31cf150d7a144c21",
+        "ordered_sources_sha256": "7b5b2cb6145124708454dbc684415b453844015dfa9b06fe230fd73b71d6b8c1",
+        "step": 3572,
+        "supcon_loss": 1.6450947523117065,
+        "trace_sha256": "5df5d4919fc96bd8677017594b2b2e113d86a5f8e798797ac031e17766c8fc49",
+        "yolo_loss": 176.3778076171875
+      },
+      "packet_input_evidence": {
+        "content_sha256": "b10ddd78db9b2c77943d1d3e6c524dc7546862cde20cf79926484f0f7325587f",
+        "frozen_exposure_by_class": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 3,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        },
+        "matching_sha256": "bb6ebf84a3d09d3a7f1641d1d90f04a235a430f6ce6300b46f0d43bda40e4e4b",
+        "native": {
+          "augmented_targets": 53,
+          "augmented_tensors_sha256": "465dc40f6671f9b04319b51a98917849e3049340faf7542b31cf150d7a144c21",
+          "epoch": 171,
+          "images": 32,
+          "ordered_sources_sha256": "7b5b2cb6145124708454dbc684415b453844015dfa9b06fe230fd73b71d6b8c1",
+          "raw_targets": 55,
+          "step": 3572
+        },
+        "normal_images": 5,
+        "normal_replay_sha256": "e45421fbe9ce131a54934a929c5e1dd2dda52751e2f3b10d48ad1e5f20153cd5",
+        "trace_sha256": "1d35af44ba1cecd0b610c8a4ac2fe8e3453b45a042b03a7669a54f981bd615d8"
+      },
+      "packet_receipt": {
+        "bytes": 69752781,
+        "content_sha256": "b10ddd78db9b2c77943d1d3e6c524dc7546862cde20cf79926484f0f7325587f",
+        "file": "batch_001.packet",
+        "sha256": "f41e84de086afc70896c3f573c28b48c5c4c22706bca19337856dcad026cb867"
+      },
+      "pilot_a": {
+        "active_rois": 5,
+        "amp_skips": 0,
+        "batch_index": 1,
+        "class_exposures": [
+          0,
+          0,
+          2,
+          3,
+          0,
+          0
+        ],
+        "decoder_updates": 3321,
+        "ema_updates": 3572,
+        "epoch": 171,
+        "images": 32,
+        "loss": 197.48834228515625,
+        "lr": [
+          0.0015850000000000003,
+          0.0015850000000000003,
+          0.0015850000000000003
+        ],
+        "matching_sha256": "bb6ebf84a3d09d3a7f1641d1d90f04a235a430f6ce6300b46f0d43bda40e4e4b",
+        "n_bn_unchanged": null,
+        "n_replay_sha256": "e45421fbe9ce131a54934a929c5e1dd2dda52751e2f3b10d48ad1e5f20153cd5",
+        "native_batch_sha256": "465dc40f6671f9b04319b51a98917849e3049340faf7542b31cf150d7a144c21",
+        "normal_images": 0,
+        "pcss_ce": 0.12575681507587433,
+        "pcss_dice": 0.0795697346329689,
+        "pcss_loss": 0.20532655715942383,
+        "peak_allocated_bytes": 7010879488,
+        "peak_reserved_bytes": 7539261440,
+        "postclip": {
+          "backbone": 8.769458770751953,
+          "decoder": 0.37985193729400635,
+          "joint": 10.000001907348633,
+          "native": 9.99278450012207,
+          "neck": 3.2985522747039795,
+          "neck16": 3.221928596496582,
+          "proto_cv2": 0.5867810845375061
+        },
+        "preclip": {
+          "backbone": 84.38992309570312,
+          "decoder": 3.6553773880004883,
+          "joint": 96.23162078857422,
+          "native": 96.16217803955078,
+          "neck": 31.742502212524414,
+          "neck16": 31.005142211914062,
+          "proto_cv2": 5.646689414978027
+        },
+        "roi_target_sha256": "e99bf16eb9de5f2780b18a6ef3a9a2f7e7592e96ca367e21db1e53aa4ca52ba0",
+        "seconds": 0.24278093129396439,
+        "selected_class_exposures": [
+          0,
+          0,
+          2,
+          3,
+          0,
+          0
+        ],
+        "selected_rois": 5,
+        "step": 3572,
+        "supcon_loss": 1.6928247213363647,
+        "trace_sha256": "5df5d4919fc96bd8677017594b2b2e113d86a5f8e798797ac031e17766c8fc49",
+        "yolo_loss": 179.0178985595703
+      },
+      "pilot_an_committed": null,
+      "schedule": {
+        "accumulate": 1,
+        "batch_index": 1,
+        "betas": [
+          0.937,
+          0.999
+        ],
+        "epoch": 171,
+        "images": 32,
+        "lr": [
+          0.0015850000000000003,
+          0.0015850000000000003,
+          0.0015850000000000003
+        ],
+        "step": 3572,
+        "weight_decay": [
+          0.0005,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS v0.4 Pilot-AN E171 只读取证（2026-12-03）
+
+已核验 E171/3572 的原始异常、E170 完整 checkpoint 回执、3571 步账本以及同批 J1/Pilot-A 的有限 YOLO 记录。已知第一个被报告的非有限读数为 A 路 YOLO 汇总标量。首个异常层未定位，原因是封存证据缺少 3571 更新后张量，且当前远端会话未建立。本轮模型执行、更新、VAL、TEST 和 FP32 扫描均为 0，AN 维持 HOLD。 [只读取证交接](pcss_v04/PCSS_V04_AN_E171_FORENSICS_HANDOFF_20261203.md)
+
 ## PCSS v0.4 H200 续训终态（2026-11-30）
 
 两臂按各自 E50 精确恢复，Update1051 LR 与 J1-H200 一致。Pilot-A E200 验收通过，新增 3,150 次更新和 120 个正式 VAL。Pilot-AN 完成 E170、96 个正式 VAL，E171 的 Update3571 已落盘，Update3572 在原生 YOLO 前向报非有限并 HOLD。最后完整恢复状态为 E170/3570。三臂同轮比较截至 E170，E200 只有 J1 与 A 的实测。TEST 访问为 0。等待科研审计。 [续训交接](pcss_v04/PCSS_V04_H200_CONTINUATION_HANDOFF_20261130.md)
