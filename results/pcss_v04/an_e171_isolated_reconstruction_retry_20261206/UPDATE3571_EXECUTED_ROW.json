@@ -1,0 +1,66 @@
+{
+  "step": 3571,
+  "epoch": 171,
+  "batch_index": 0,
+  "images": 32,
+  "lr": [
+    0.0015850000000000003,
+    0.0015850000000000003,
+    0.0015850000000000003
+  ],
+  "native_batch_sha256": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+  "matching_sha256": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+  "roi_target_sha256": "200891c60655e0e3908ac3e86ff79b4e5451bb447362c61417ec0f6fdfa2f3fb",
+  "n_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+  "trace_sha256": "6c105f81434d535383431f6036260bdd0b63916df630f909e915eb0f5a24d0cc",
+  "class_exposures": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+  ],
+  "selected_rois": 2,
+  "selected_class_exposures": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+  ],
+  "active_rois": 2,
+  "normal_images": 2,
+  "n_bn_unchanged": true,
+  "loss": 270.1192321777344,
+  "yolo_loss": 234.71041870117188,
+  "supcon_loss": 3.074704647064209,
+  "pcss_loss": 0.4504666030406952,
+  "pcss_ce": 0.2666074335575104,
+  "pcss_dice": 0.18385916948318481,
+  "amp_skips": 0,
+  "ema_updates": 3571,
+  "decoder_updates": 3320,
+  "preclip": {
+    "joint": 191.8444366455078,
+    "native": 176.16871643066406,
+    "backbone": 167.07192993164062,
+    "neck": 37.08100509643555,
+    "neck16": 34.53407669067383,
+    "proto_cv2": 11.76171875,
+    "decoder": 75.95307159423828
+  },
+  "postclip": {
+    "joint": 10.0,
+    "native": 9.182893753051758,
+    "backbone": 8.708718299865723,
+    "neck": 1.9328683614730835,
+    "neck16": 1.8001084327697754,
+    "proto_cv2": 0.6130862236022949,
+    "decoder": 3.959096908569336
+  },
+  "peak_allocated_bytes": 5830410240,
+  "peak_reserved_bytes": 6306136064,
+  "seconds": 40.512893276289105
+}

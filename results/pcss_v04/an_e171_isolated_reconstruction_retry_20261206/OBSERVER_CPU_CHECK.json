@@ -1,0 +1,54 @@
+{
+  "status": "PASS_OBSERVER_SYNTHETIC_CPU",
+  "finite_values_unchanged": true,
+  "supcon_mask_sentinel_verified": true,
+  "original_roi_call_boundary": true,
+  "first_overflow_and_early_stop_verified": {
+    "detection_boundary": "ATEN_OUTPUT",
+    "observed_event_sequence": 4,
+    "operation_index": 2,
+    "module": null,
+    "operator": "aten.mul.Tensor",
+    "module_path": [],
+    "python_sites": [],
+    "scope": "FORWARD_OTHER",
+    "inputs": [
+      {
+        "path": "input[0][0]",
+        "dtype": "torch.float16",
+        "shape": [
+          2
+        ],
+        "device": "cpu",
+        "numel": 2,
+        "nan_count": 0,
+        "positive_inf_count": 0,
+        "negative_inf_count": 0,
+        "finite_count": 2,
+        "finite_min": 1.0,
+        "finite_max": 65504.0,
+        "status": "FINITE"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "output",
+        "dtype": "torch.float16",
+        "shape": [
+          2
+        ],
+        "device": "cpu",
+        "numel": 2,
+        "nan_count": 0,
+        "positive_inf_count": 1,
+        "negative_inf_count": 0,
+        "finite_count": 1,
+        "finite_min": 2.0,
+        "finite_max": 2.0,
+        "status": "NONFINITE"
+      }
+    ],
+    "nonfinite_scalar_operands": []
+  },
+  "cuda_initialized": false
+}

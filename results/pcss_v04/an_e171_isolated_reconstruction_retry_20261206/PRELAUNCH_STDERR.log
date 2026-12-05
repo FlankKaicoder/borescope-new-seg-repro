@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/pcss171r_19vsndRM/src/run_isolated_e171.py", line 406, in <module>
+    final=main()
+          ^^^^^^
+  File "/root/autodl-tmp/pcss171r_19vsndRM/src/run_isolated_e171.py", line 220, in main
+    from tools.pcss_v04.integration_cuda import move
+  File "/root/autodl-tmp/pcss171r_19vsndRM/run/modules/legacy/tools/pcss_v04/integration_cuda.py", line 15, in <module>
+    import ultralytics
+ModuleNotFoundError: No module named 'ultralytics'
+
