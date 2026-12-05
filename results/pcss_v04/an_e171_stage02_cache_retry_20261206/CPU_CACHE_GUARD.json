@@ -1,0 +1,58 @@
+{
+  "status": "PASS_PYTHON_CACHE_GUARD",
+  "synthetic_cache_publish": true,
+  "temporary_leaf_removed": true,
+  "empty_parent_pruned": true,
+  "stock_temporary_directory_removed": true,
+  "roots_and_sentinels_preserved": true,
+  "stock_named_ptx_tempfile_removed": true,
+  "synthetic_outside_sha256": "2f86487851c3651e647416be6e0aeeb674f7eb6f5c06c5fffb9cc9ff8abc5f10",
+  "synthetic_outside_inode": 5232925285,
+  "checks": {
+    "outside_file_delete": {
+      "denied": true,
+      "errno": 1
+    },
+    "outside_directory_delete": {
+      "denied": true,
+      "errno": 1
+    },
+    "outside_file_write": {
+      "denied": true,
+      "errno": 1
+    },
+    "outside_dir_fd_delete": {
+      "denied": true,
+      "errno": 1
+    },
+    "outside_dir_fd_open": {
+      "denied": true,
+      "errno": 1
+    },
+    "outside_path_truncate": {
+      "denied": true,
+      "errno": 1
+    },
+    "outside_fd_truncate": {
+      "denied": true,
+      "errno": 1
+    },
+    "cross_root_replace": {
+      "denied": true,
+      "errno": 1
+    },
+    "cache_root_delete": {
+      "denied": true,
+      "errno": 1
+    },
+    "sentinel_delete": {
+      "denied": true,
+      "errno": 1
+    },
+    "symlink_traversal_delete": {
+      "denied": true,
+      "errno": 1
+    }
+  },
+  "python_exec_child_deny": true
+}

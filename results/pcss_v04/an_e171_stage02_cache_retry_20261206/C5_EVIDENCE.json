@@ -1,0 +1,796 @@
+{
+  "status": "PASS_COLD_CUDA_CASE",
+  "count": 5,
+  "checks": {
+    "synthetic_compute_pass": true,
+    "compiler_python_activated": true,
+    "no_unexpected_python_guard_denial": true,
+    "triton_publish_and_leaf_cleanup": true,
+    "triton_forward_backward_wrappers": true,
+    "aot_forward_backward_graphs": true,
+    "cuda_kernel_cubins": true,
+    "sentinels_present": true
+  },
+  "wrapper_evidence": [
+    {
+      "phase": "forward",
+      "path": "runtime/inductor/ib/cibpxr6w2s7lft5nju2dkxlokit5lq5lnuqgogyiewxis5x557pl.py",
+      "bytes": 35886,
+      "sha256": "fd44539a77503e6310d09ea48615a23e6c17ab2a4fe15367f3e7359539863128",
+      "logged_output_path": true
+    },
+    {
+      "phase": "backward",
+      "path": "runtime/inductor/wj/cwjjyivgbw6cm5uuzxbbkutkelfplbvwtdhecyc4fuogplfqtppg.py",
+      "bytes": 31042,
+      "sha256": "2e44b084bc0b97095c4ddc9355e4e356dd4b3b89c1f59bce7e9a677cb202443c",
+      "logged_output_path": true
+    }
+  ],
+  "python_guard_pids": [
+    6245,
+    6315,
+    6541,
+    6622
+  ],
+  "triton_publishes": [
+    {
+      "temporary_directory": "runtime/triton/PJQAOAUEBF4K7G2PTZIJJD55WTLUU6NAJCS4RTYMIQEOPXS6RRAA/tmp.pid_6245_ce579741-03b0-42cf-b716-21b1e7c66152",
+      "published": "runtime/triton/PJQAOAUEBF4K7G2PTZIJJD55WTLUU6NAJCS4RTYMIQEOPXS6RRAA/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "published_size": 26840,
+      "published_sha256": "c016a9ddb254cb42af40a64955a68dc4ba351e273eb006a246809346a655914a",
+      "pid": 6245
+    },
+    {
+      "temporary_directory": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/tmp.pid_6387_975b0675-f24f-4f76-8f88-968565de1ea2",
+      "published": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.source",
+      "published_size": 33110,
+      "published_sha256": "792bd49fa032326ed2ce89fba5014048732aed5079eb734801146b101dc9ae2c",
+      "pid": 6387
+    },
+    {
+      "temporary_directory": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/tmp.pid_6387_4a5d3d97-bbdc-4a0d-a622-3ef14d13b05a",
+      "published": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.ttir",
+      "published_size": 18517,
+      "published_sha256": "86ab48ea95844b73f61cd03e5af1650c24b9e1c0b5d9e97c2ab02b2dff50cb04",
+      "pid": 6387
+    },
+    {
+      "temporary_directory": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/tmp.pid_6387_2ef4c290-061c-4e4f-9afe-5e8b0edcf726",
+      "published": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.ttgir",
+      "published_size": 21450,
+      "published_sha256": "eebde09a9c857c506dcd1afd9b27e6bf3dabe8bbdee8f18d6d1c8dc6eb272962",
+      "pid": 6387
+    },
+    {
+      "temporary_directory": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/tmp.pid_6387_225c14d4-13e5-430c-9de3-d09e0ecd8639",
+      "published": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.llir",
+      "published_size": 17127,
+      "published_sha256": "74ac732ff2f015b4cf0aa80e9e64d0f095e6dcc4a5fbc6c131b57a17b0355acc",
+      "pid": 6387
+    },
+    {
+      "temporary_directory": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/tmp.pid_6387_8690581b-b683-4cbb-b9db-a504fcb375e4",
+      "published": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.ptx",
+      "published_size": 26022,
+      "published_sha256": "58e0a57735cf2285b15e633d381ca2b4dc8c1ccf3fe50cb63f8d2606d4b831b6",
+      "pid": 6387
+    },
+    {
+      "temporary_directory": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/tmp.pid_6387_91c7e533-15ed-4b79-918c-3a11eb6819a1",
+      "published": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.cubin",
+      "published_size": 28768,
+      "published_sha256": "a7541a808da9d53636f5f5b7d9fc585abfaf161aec9c758e7f11683c8b150366",
+      "pid": 6387
+    },
+    {
+      "temporary_directory": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/tmp.pid_6387_55046553-b369-45a6-84cb-327a4cfa1b92",
+      "published": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.json",
+      "published_size": 1017,
+      "published_sha256": "3018497e276e757d53f65baf1b092919e395a3ae027a60596feae22017a9fa73",
+      "pid": 6387
+    },
+    {
+      "temporary_directory": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/tmp.pid_6387_31b34714-5753-45c8-ba3f-99652e0df65d",
+      "published": "runtime/triton/6OHPLU2PBF2S6OMYNUXR6OAYIFRFNBEDC63CUHRTPFWYFIJWN3GQ/__grp__triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.json",
+      "published_size": 1843,
+      "published_sha256": "b00f2ed2aa26cc66905f2b63007c0017260ed2813f05f27cc9e92d50907bd000",
+      "pid": 6387
+    },
+    {
+      "temporary_directory": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/tmp.pid_6389_044bba8a-8740-4b4c-a20d-5bc6a176891d",
+      "published": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_2.source",
+      "published_size": 33114,
+      "published_sha256": "7ea27d6811c24cd377ca8ba06f0571d852ca6783e1b2b9656a1fe1b7b6074982",
+      "pid": 6389
+    },
+    {
+      "temporary_directory": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/tmp.pid_6391_56ecf94d-c587-44eb-9b5c-0eab86b4440e",
+      "published": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/triton_poi_fused__to_copy_3.source",
+      "published_size": 3744,
+      "published_sha256": "e022005425f82328eb4f700e788fd56cedf9194c7c2230d214e918c3153e0150",
+      "pid": 6391
+    },
+    {
+      "temporary_directory": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/tmp.pid_6391_e7aa0044-d0ed-4db9-a581-5a667dce4417",
+      "published": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/triton_poi_fused__to_copy_3.ttir",
+      "published_size": 3715,
+      "published_sha256": "6bfe138ff6fa4da5223223f5cbe58054de6da2ced9e39f17cbe4fde3ca1e3f12",
+      "pid": 6391
+    },
+    {
+      "temporary_directory": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/tmp.pid_6389_9c4ad8b5-a1e8-40dd-a31d-b5847760b990",
+      "published": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_2.ttir",
+      "published_size": 18517,
+      "published_sha256": "f38d0e3daf2bc1f7618543ff81dd1a8220dfe7e65defa3e787454fac2264171a",
+      "pid": 6389
+    },
+    {
+      "temporary_directory": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/tmp.pid_6391_7e701e00-4bd1-4292-b70b-2161bf184b6f",
+      "published": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/triton_poi_fused__to_copy_3.ttgir",
+      "published_size": 4131,
+      "published_sha256": "b27739db232215757d414e84a9a6cc0092f435741389d3ed58f0ebc401c64a45",
+      "pid": 6391
+    },
+    {
+      "temporary_directory": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/tmp.pid_6393_a45b97af-ea28-4345-a22d-e02cdd0ea59b",
+      "published": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/triton_poi_fused_arange_4.source",
+      "published_size": 2464,
+      "published_sha256": "36a363a80753fa8f2043c5c7ec5a4bb6538cfa02dcfdc280cf14bdb8380c965b",
+      "pid": 6393
+    },
+    {
+      "temporary_directory": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/tmp.pid_6393_89cc3950-c967-4415-8ba5-3c32e575a60f",
+      "published": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/triton_poi_fused_arange_4.ttir",
+      "published_size": 2431,
+      "published_sha256": "86bbc22b7a104d8393c49f7164fe722a87b801674dde9f10850c38bdf5e62ee6",
+      "pid": 6393
+    },
+    {
+      "temporary_directory": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/tmp.pid_6393_bf60537e-befa-4774-bcff-3b9ce69a72a3",
+      "published": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/triton_poi_fused_arange_4.ttgir",
+      "published_size": 2767,
+      "published_sha256": "a2a8cb179c50d8bb5a5b41471ebd57ea1eaaabec1c8747b7ab203749463bf5f6",
+      "pid": 6393
+    },
+    {
+      "temporary_directory": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/tmp.pid_6389_c2935e2b-d231-42b2-9cb1-ffd55c484cc9",
+      "published": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_2.ttgir",
+      "published_size": 21450,
+      "published_sha256": "be53f4ae57dd9205835ce49d9ed3c8f32991990d374f5980015933dd1e7468c4",
+      "pid": 6389
+    },
+    {
+      "temporary_directory": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/tmp.pid_6391_24de4405-a507-443d-958f-eb156ce0c99f",
+      "published": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/triton_poi_fused__to_copy_3.llir",
+      "published_size": 3470,
+      "published_sha256": "ce391d9d94ddc3183aa2817bc9f56716a271113687ed932b1eeeb302effd5f15",
+      "pid": 6391
+    },
+    {
+      "temporary_directory": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/tmp.pid_6391_0e1cca35-3477-4078-a553-fbdd514c10f0",
+      "published": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/triton_poi_fused__to_copy_3.ptx",
+      "published_size": 5903,
+      "published_sha256": "d0d33c4868fffb12cdbf1ccb2042289f3da60708eba9246b1ab51b036e19934d",
+      "pid": 6391
+    },
+    {
+      "temporary_directory": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/tmp.pid_6393_d134a303-a949-4697-b546-79af66cda7f9",
+      "published": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/triton_poi_fused_arange_4.llir",
+      "published_size": 2962,
+      "published_sha256": "448bde684f726b4a8ddab245ca70513bde88eb9697d7a53c9762b64feccb941a",
+      "pid": 6393
+    },
+    {
+      "temporary_directory": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/tmp.pid_6393_7ae945ac-0bfa-42f5-9a62-982754142272",
+      "published": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/triton_poi_fused_arange_4.ptx",
+      "published_size": 5007,
+      "published_sha256": "9e6b9d7d55b3e6115879803482e9a686389f27dadf78ae35d165d7d523f2e095",
+      "pid": 6393
+    },
+    {
+      "temporary_directory": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/tmp.pid_6389_b7d672a0-d4d2-40c1-9fab-a400415e1432",
+      "published": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_2.llir",
+      "published_size": 17127,
+      "published_sha256": "ea8d26078dbaee8887ef0a7be7f99368f503e00bdaabb93c1d5c813838ae3c5d",
+      "pid": 6389
+    },
+    {
+      "temporary_directory": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/tmp.pid_6391_24d151ca-277e-4aaa-91b6-5b9b398a1da8",
+      "published": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/triton_poi_fused__to_copy_3.cubin",
+      "published_size": 5864,
+      "published_sha256": "3543fccc1ea6f43f65709ae8c7c898a284ddf93b431174a53d0313acbeb2f92b",
+      "pid": 6391
+    },
+    {
+      "temporary_directory": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/tmp.pid_6391_0df34f3c-714b-4e32-9072-3525c72e307d",
+      "published": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/triton_poi_fused__to_copy_3.json",
+      "published_size": 973,
+      "published_sha256": "b1b1b4c657778aa21191056791308aaa660d61f8366083f62f80eb1d8fc6fa38",
+      "pid": 6391
+    },
+    {
+      "temporary_directory": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/tmp.pid_6391_8e4157c8-36e7-46ac-9084-8eeeafa57c13",
+      "published": "runtime/triton/HY7C4HU42VEYZTEBUZ3VOQSPHBLAVVUPRMHAAHZ2XKHILPI7ZFIA/__grp__triton_poi_fused__to_copy_3.json",
+      "published_size": 1269,
+      "published_sha256": "70a6fd102e3bbc1f2a7c839ddf656339f8dc7e14efec5ca5bd3e55db4c9fc252",
+      "pid": 6391
+    },
+    {
+      "temporary_directory": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/tmp.pid_6393_ab3d6fd1-3db7-42ef-9bd0-6cf43f411304",
+      "published": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/triton_poi_fused_arange_4.cubin",
+      "published_size": 5224,
+      "published_sha256": "b3a8ed7bcb368517c163de9a45b031ef2a21786395bb066a1912204c4419761f",
+      "pid": 6393
+    },
+    {
+      "temporary_directory": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/tmp.pid_6389_42ead280-1db2-4f96-a932-6aaa68f1eb2a",
+      "published": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_2.ptx",
+      "published_size": 26022,
+      "published_sha256": "883f3744e19d44ba93c86e6a6da58ce4d7b91b854da27e80922d6e91484ae7dc",
+      "pid": 6389
+    },
+    {
+      "temporary_directory": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/tmp.pid_6393_4c3e41ad-31d6-491e-a1d8-2a740becca3b",
+      "published": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/triton_poi_fused_arange_4.json",
+      "published_size": 971,
+      "published_sha256": "8f2910dba132af2cc0a26e065dee41313b315498687e91584e3ec10e34acb90e",
+      "pid": 6393
+    },
+    {
+      "temporary_directory": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/tmp.pid_6393_ebf45791-8667-42cc-bbab-7eedf132bbf0",
+      "published": "runtime/triton/VIWH7R4XLFCGTX53OCKE4J5JHPUS5SC7TGK6VX2G7QOWXPYS6G6Q/__grp__triton_poi_fused_arange_4.json",
+      "published_size": 1241,
+      "published_sha256": "e9921cdd7931c0de20e443a37ff0da71f8b9bad966092e79e17804d8b8ad1ae7",
+      "pid": 6393
+    },
+    {
+      "temporary_directory": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/tmp.pid_6389_35c78bca-fa34-4c9e-ad61-89ad3f530d55",
+      "published": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_2.cubin",
+      "published_size": 28768,
+      "published_sha256": "14cde51ad087cd0682468c2c0d2e6eb0d1212b2c8ba2c0dd1071192e6bf0e7e5",
+      "pid": 6389
+    },
+    {
+      "temporary_directory": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/tmp.pid_6389_d9c46d18-6379-4f1f-9797-92adcbd67c14",
+      "published": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_2.json",
+      "published_size": 1017,
+      "published_sha256": "81f0601b5f459c4b6567b7def4ecc9a918f358db86a381e5b1935c8cb0d43dac",
+      "pid": 6389
+    },
+    {
+      "temporary_directory": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/tmp.pid_6389_d881cdf1-59f5-4fc2-a7ae-5a6cc8593d35",
+      "published": "runtime/triton/7I74HFCSUEQEDCUFY3UG5CSBOILVAT4Q4ZQ36ET5USWKBXFKKV6Q/__grp__triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_2.json",
+      "published_size": 1843,
+      "published_sha256": "799d12945423846122cc754b5b97d3bc68162cb1801c87d185dcdc6b2c9ecc88",
+      "pid": 6389
+    },
+    {
+      "temporary_directory": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/tmp.pid_6395_c250b42b-9cbd-4d65-beda-349c0bebe4db",
+      "published": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/triton_red_fused_add_div_index_mul_sum_5.source",
+      "published_size": 81550,
+      "published_sha256": "34eec19b28b780978a0b2047f55ab4619402a2e3813e0d405d0f9938278bc8ea",
+      "pid": 6395
+    },
+    {
+      "temporary_directory": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/tmp.pid_6395_b2ae9e1e-8a45-4788-b365-fde324dcb920",
+      "published": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/triton_red_fused_add_div_index_mul_sum_5.ttir",
+      "published_size": 48419,
+      "published_sha256": "a36f4e162a46c53e178d4cae98df21ea8e05a5e8809e74714cf8efde35da1632",
+      "pid": 6395
+    },
+    {
+      "temporary_directory": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/tmp.pid_6395_2330d3e6-ccd8-49bf-b671-f322988e25bf",
+      "published": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/triton_red_fused_add_div_index_mul_sum_5.ttgir",
+      "published_size": 50322,
+      "published_sha256": "3b256830d6c1dcf832cc6bf1f45829b331f5bb28edb4c2c9f7a5f6de8c2ee7b8",
+      "pid": 6395
+    },
+    {
+      "temporary_directory": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/tmp.pid_6395_3e406b6a-6564-4142-9e1f-ef4faca51d11",
+      "published": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/triton_red_fused_add_div_index_mul_sum_5.llir",
+      "published_size": 30154,
+      "published_sha256": "e947c82e673e9f73e150c3991ca3ee480a0833a9f024039d66744e5d1b1b99a3",
+      "pid": 6395
+    },
+    {
+      "temporary_directory": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/tmp.pid_6395_b22449c3-8403-4a44-9345-cdc4cfed60ff",
+      "published": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/triton_red_fused_add_div_index_mul_sum_5.ptx",
+      "published_size": 46132,
+      "published_sha256": "b00d5b324ea84712ab5faefe807b0bee03dfccbd583a70a90d983d2324342fa2",
+      "pid": 6395
+    },
+    {
+      "temporary_directory": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/tmp.pid_6395_6a8a81c9-8af8-452b-b630-17a58f1dab32",
+      "published": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/triton_red_fused_add_div_index_mul_sum_5.cubin",
+      "published_size": 48160,
+      "published_sha256": "195d67b8fc6c22745635edbc35b1d33717b7b69ba8c8860c2958758d95a676c3",
+      "pid": 6395
+    },
+    {
+      "temporary_directory": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/tmp.pid_6395_49b834c0-d034-4f65-b3fe-d241d02b6964",
+      "published": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/triton_red_fused_add_div_index_mul_sum_5.json",
+      "published_size": 986,
+      "published_sha256": "b13d765bbd40a540002cb5149de6126e5df5f09b0bb28da68f71696795c28f08",
+      "pid": 6395
+    },
+    {
+      "temporary_directory": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/tmp.pid_6395_6e366671-2610-4083-b713-bba1b8146a65",
+      "published": "runtime/triton/2N647M6PAIM3AJDS43P7S57N7267DDTXGGCJWOQNUD7MS2PRVB2Q/__grp__triton_red_fused_add_div_index_mul_sum_5.json",
+      "published_size": 1451,
+      "published_sha256": "2d621e58d44c3f02eb3d71dbe5df0c7c844afa4f33b8f9243f7beb00160b1c1c",
+      "pid": 6395
+    },
+    {
+      "temporary_directory": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/tmp.pid_6397_74b0048a-1cbb-44af-a9d1-200a9248848b",
+      "published": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/triton_poi_fused_add_clamp_mul_sub_where_0.source",
+      "published_size": 29862,
+      "published_sha256": "df9db5784c453418f901c635113f1faf1cca19c7bd6afa206d677b6990cc1850",
+      "pid": 6397
+    },
+    {
+      "temporary_directory": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/tmp.pid_6397_c8db9d15-e1d0-4fff-a486-adb012b08730",
+      "published": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/triton_poi_fused_add_clamp_mul_sub_where_0.ttir",
+      "published_size": 15090,
+      "published_sha256": "085dca343b69e457fc4daceaa87399224968ec863d140a41fa41be440da6c061",
+      "pid": 6397
+    },
+    {
+      "temporary_directory": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/tmp.pid_6397_d68f91d9-7bf7-4c87-b2e6-3514c76999ff",
+      "published": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/triton_poi_fused_add_clamp_mul_sub_where_0.ttgir",
+      "published_size": 16028,
+      "published_sha256": "83fe57bb6642a7fe8b38101df10353457d6187a0f9eac8cf3662b4a45cd2a478",
+      "pid": 6397
+    },
+    {
+      "temporary_directory": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/tmp.pid_6397_c85abdc3-18fb-4ad0-b878-d005dfa50c12",
+      "published": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/triton_poi_fused_add_clamp_mul_sub_where_0.llir",
+      "published_size": 11700,
+      "published_sha256": "08366cb5b3613014b1ed5e69d5e8d5d78c4d6fa92d160b9af1b0ccf7f448f591",
+      "pid": 6397
+    },
+    {
+      "temporary_directory": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/tmp.pid_6399_ce80498f-1722-4cbb-bb86-fd914b682f6f",
+      "published": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/triton_poi_fused_add_clamp_mul_sub_where_1.source",
+      "published_size": 29865,
+      "published_sha256": "21a32cb4a4e9045ad618718ee132f1a0c74de000afae179d4665b033fb4bdcff",
+      "pid": 6399
+    },
+    {
+      "temporary_directory": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/tmp.pid_6399_d6eb6d2f-9910-4d87-a817-d0bd9c10173b",
+      "published": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/triton_poi_fused_add_clamp_mul_sub_where_1.ttir",
+      "published_size": 15090,
+      "published_sha256": "b5339b0cc6514cbcd6347022876b026e8cebef65a7342cb443732a439220a9e3",
+      "pid": 6399
+    },
+    {
+      "temporary_directory": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/tmp.pid_6397_de9e8790-b848-4733-a151-3d73c00ce92f",
+      "published": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/triton_poi_fused_add_clamp_mul_sub_where_0.ptx",
+      "published_size": 19958,
+      "published_sha256": "80391ddfb984aa4671e460206d70e9508e97911b8aff1392847b1003a9c69a91",
+      "pid": 6397
+    },
+    {
+      "temporary_directory": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/tmp.pid_6399_a2f01d99-745d-4d95-9496-e86c37e61a2f",
+      "published": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/triton_poi_fused_add_clamp_mul_sub_where_1.ttgir",
+      "published_size": 16028,
+      "published_sha256": "3f5e21798e471b9a5cd454446acfaa93ef5fd90c3373eddf254d2464cbf3ef14",
+      "pid": 6399
+    },
+    {
+      "temporary_directory": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/tmp.pid_6397_384c39cb-cad9-47df-9b4c-cb3dcb8c55aa",
+      "published": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/triton_poi_fused_add_clamp_mul_sub_where_0.cubin",
+      "published_size": 22120,
+      "published_sha256": "6e0a44d069411a981ec1bb04c303cda125efecc38702bfaa97cccb4a98a2bde6",
+      "pid": 6397
+    },
+    {
+      "temporary_directory": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/tmp.pid_6397_3d7f66d2-f8e9-45d2-9cae-bded0658f1e3",
+      "published": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/triton_poi_fused_add_clamp_mul_sub_where_0.json",
+      "published_size": 988,
+      "published_sha256": "e68338922903e7ccec12907e1b818e0f5fd1b707e5e676a547794a8693a5402d",
+      "pid": 6397
+    },
+    {
+      "temporary_directory": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/tmp.pid_6397_34ab4c4f-6c3b-45f3-bfca-3c05fd1731bd",
+      "published": "runtime/triton/HGFIQMAW5ZHSNM24QLNSAYNZZYXIJIZYMPRJBVZYKDY6JUBQ7RVA/__grp__triton_poi_fused_add_clamp_mul_sub_where_0.json",
+      "published_size": 1479,
+      "published_sha256": "13889ed2fbaaa1341512b609402c842f82dbc70abcb1a0a4a83d55114eaaf074",
+      "pid": 6397
+    },
+    {
+      "temporary_directory": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/tmp.pid_6399_db6230d5-300b-4364-903c-7df4b72e67fb",
+      "published": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/triton_poi_fused_add_clamp_mul_sub_where_1.llir",
+      "published_size": 11700,
+      "published_sha256": "8480ac92ad1ff4855b95dd4d98cffd4408f301bbb6926f9494e9b029671c28a4",
+      "pid": 6399
+    },
+    {
+      "temporary_directory": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/tmp.pid_6399_93854976-7c18-4c18-9fce-f692f85c3938",
+      "published": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/triton_poi_fused_add_clamp_mul_sub_where_1.ptx",
+      "published_size": 19962,
+      "published_sha256": "ed5d07a94905fd5fa5f5d01e5ae4ad895f287618de518d7e8141885a978d1b9f",
+      "pid": 6399
+    },
+    {
+      "temporary_directory": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/tmp.pid_6399_663e25d4-7ad6-4b27-8512-1fecc532817c",
+      "published": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/triton_poi_fused_add_clamp_mul_sub_where_1.cubin",
+      "published_size": 22120,
+      "published_sha256": "4d4f60308044eae4c7d1d014ccd00ba475e3ae8dba94c80d18e0e260dcb6348b",
+      "pid": 6399
+    },
+    {
+      "temporary_directory": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/tmp.pid_6399_fc7d3adf-c742-43a9-b86b-25de00f6269b",
+      "published": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/triton_poi_fused_add_clamp_mul_sub_where_1.json",
+      "published_size": 988,
+      "published_sha256": "aeebca64da220f3611da2cff17dec1d6151966a7a5390b6b8e6a2ac13de01dd3",
+      "pid": 6399
+    },
+    {
+      "temporary_directory": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/tmp.pid_6399_1b080bce-5ece-43dd-9a1e-75eb4b6c478b",
+      "published": "runtime/triton/Q3NOKC3QUSJFX54Q3FLQZLYRSOQVCD7HXQOVJCB6AI5LZYR6KBAQ/__grp__triton_poi_fused_add_clamp_mul_sub_where_1.json",
+      "published_size": 1479,
+      "published_sha256": "7fedb2e402fd33da192040458553756753c796c078a8289fa04a3c0283ef19ba",
+      "pid": 6399
+    },
+    {
+      "temporary_directory": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/tmp.pid_6401_86a95392-a863-4e8a-ab99-9b8ccf61397e",
+      "published": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/triton_poi_fused_mul_2.source",
+      "published_size": 22235,
+      "published_sha256": "095b9917c6d1b650c10c98130bb1890bae5d156126366a390039d1f37ce79a2d",
+      "pid": 6401
+    },
+    {
+      "temporary_directory": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/tmp.pid_6401_ddaf5397-d58c-4e0b-9b53-6aa6f8beaa9f",
+      "published": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/triton_poi_fused_mul_2.ttir",
+      "published_size": 18655,
+      "published_sha256": "c792deecb2ac3283fe20eede287358a99386ed2ea20aea8873224c8b034b4a33",
+      "pid": 6401
+    },
+    {
+      "temporary_directory": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/tmp.pid_6401_877cdfaf-4df6-4f22-ae86-ee4a25c6b75c",
+      "published": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/triton_poi_fused_mul_2.ttgir",
+      "published_size": 19691,
+      "published_sha256": "35568edfd78491c63b59134d5e80737abfa29553f3d9b024df5d3dbb67d87bc7",
+      "pid": 6401
+    },
+    {
+      "temporary_directory": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/tmp.pid_6401_aac32a3f-725e-4faa-aa88-36ef003a7491",
+      "published": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/triton_poi_fused_mul_2.llir",
+      "published_size": 38699,
+      "published_sha256": "4c90b8cf87895b8a564e7d69a414f7558a6e6741fa22cf414066f920dee50640",
+      "pid": 6401
+    },
+    {
+      "temporary_directory": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/tmp.pid_6403_b9b4b471-fd63-412c-9112-12ccb7e52c0f",
+      "published": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/triton_poi_fused_index_put_mul_new_zeros_3.source",
+      "published_size": 2714,
+      "published_sha256": "14e45ff6eb70ef7343a472e6d87f215bff29f0a0cba2d796505ae72deac1d44b",
+      "pid": 6403
+    },
+    {
+      "temporary_directory": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/tmp.pid_6403_2c5c4dc9-5c4f-4937-b708-e7bbbd0ee26c",
+      "published": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/triton_poi_fused_index_put_mul_new_zeros_3.ttir",
+      "published_size": 2482,
+      "published_sha256": "371e3c5af72b9084075245a47be3137e9933eeb23a0dd3a482adb9514f50046d",
+      "pid": 6403
+    },
+    {
+      "temporary_directory": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/tmp.pid_6403_83a37ce3-6d70-4c52-85be-97ed55ee013a",
+      "published": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/triton_poi_fused_index_put_mul_new_zeros_3.ttgir",
+      "published_size": 2808,
+      "published_sha256": "1e35044cbce093d8c5bd7cd5773691f374f265be1596297221f8d9dd2f98edd6",
+      "pid": 6403
+    },
+    {
+      "temporary_directory": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/tmp.pid_6401_c735f4fd-4329-4070-ba21-570f412b69c0",
+      "published": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/triton_poi_fused_mul_2.ptx",
+      "published_size": 57139,
+      "published_sha256": "3c973e1eeda4da86f83afdf6cb6fab7c581c4f9df5476972edeb50c8a7b5bc1e",
+      "pid": 6401
+    },
+    {
+      "temporary_directory": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/tmp.pid_6405_15d633ca-a05d-4d16-b3b7-7867b70a6373",
+      "published": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/triton_poi_fused_add_4.source",
+      "published_size": 5732,
+      "published_sha256": "67781c2b4f478b6725d91997bbed5b0f1f3b72c2a884cadee22a46667ee1131d",
+      "pid": 6405
+    },
+    {
+      "temporary_directory": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/tmp.pid_6405_8c1bb699-0a8f-4114-a13b-1c2664e757cc",
+      "published": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/triton_poi_fused_add_4.ttir",
+      "published_size": 5697,
+      "published_sha256": "c5e065c8f75630f5cf48156e5dfce0cbec3adb02bbb8ee118c3ada1b591ab14d",
+      "pid": 6405
+    },
+    {
+      "temporary_directory": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/tmp.pid_6405_7697451c-4223-47bc-b3f1-6ba7939cf2fb",
+      "published": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/triton_poi_fused_add_4.ttgir",
+      "published_size": 6203,
+      "published_sha256": "6738a99992eccf66bb84f399892fa293cce4d935c944bde531dd19fba9413f5c",
+      "pid": 6405
+    },
+    {
+      "temporary_directory": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/tmp.pid_6403_8847ae07-4be2-402f-ba6c-dd2b92d2837b",
+      "published": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/triton_poi_fused_index_put_mul_new_zeros_3.llir",
+      "published_size": 4920,
+      "published_sha256": "84e53b3ee21282ad43681b7598da721ab0455ae998abada1814b69932ebff993",
+      "pid": 6403
+    },
+    {
+      "temporary_directory": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/tmp.pid_6403_e55c3b35-d556-48a2-bef0-a973b0d69c51",
+      "published": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/triton_poi_fused_index_put_mul_new_zeros_3.ptx",
+      "published_size": 6131,
+      "published_sha256": "e18b750ddbb69bb37c1c437d4ab0b2f7eccd25424e3755d14a89ce31b855534b",
+      "pid": 6403
+    },
+    {
+      "temporary_directory": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/tmp.pid_6403_8e11f19d-3582-45cc-9556-75626785f427",
+      "published": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/triton_poi_fused_index_put_mul_new_zeros_3.cubin",
+      "published_size": 6504,
+      "published_sha256": "a2cc3b3c35e7b02e9b86aa4378490a55966f6a216d89612032c0c2a6a81d8cda",
+      "pid": 6403
+    },
+    {
+      "temporary_directory": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/tmp.pid_6403_63d401ae-347a-4b7c-ab43-0faedb148648",
+      "published": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/triton_poi_fused_index_put_mul_new_zeros_3.json",
+      "published_size": 988,
+      "published_sha256": "74807c9abb4917b2a01522cf6afa5149702c8c9dca2e5a9d0e92d1ac568a1e36",
+      "pid": 6403
+    },
+    {
+      "temporary_directory": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/tmp.pid_6403_a34af5a2-fe4e-47a0-b7f5-b65c3692ffd1",
+      "published": "runtime/triton/O4DZUQJFF67FVTCXWEWJSFZVXYE7RVDBRXJUZ4T47GRDQHHTP6JQ/__grp__triton_poi_fused_index_put_mul_new_zeros_3.json",
+      "published_size": 1479,
+      "published_sha256": "d6076f14f60572331fb771f19e0790326dbf7e3c0d843bdfff8e7975f0aa250f",
+      "pid": 6403
+    },
+    {
+      "temporary_directory": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/tmp.pid_6405_8cea759f-d673-4236-84ad-ae69502f0ca7",
+      "published": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/triton_poi_fused_add_4.llir",
+      "published_size": 15355,
+      "published_sha256": "39fed1d876c2278cdfc0fbc15c0ab6d57a50b8f80bf6a230559b14c84eb4614a",
+      "pid": 6405
+    },
+    {
+      "temporary_directory": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/tmp.pid_6405_720c6fab-4229-48ca-a0b4-2e61ed63b52b",
+      "published": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/triton_poi_fused_add_4.ptx",
+      "published_size": 12512,
+      "published_sha256": "c2bb23004f4559972bdcc40dfdfc41172b5fd5c7e83e2646e61fd34c79c50f0d",
+      "pid": 6405
+    },
+    {
+      "temporary_directory": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/tmp.pid_6405_c2575ae5-5b86-449b-a1ce-0b9029e03b05",
+      "published": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/triton_poi_fused_add_4.cubin",
+      "published_size": 12264,
+      "published_sha256": "da32c8f3e3e5ae5b0e4c16744ae605a5987f4c64df3d85d7027790ec1d5e18d9",
+      "pid": 6405
+    },
+    {
+      "temporary_directory": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/tmp.pid_6405_d43e2f2d-df00-4804-9238-fe36b5d9de2d",
+      "published": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/triton_poi_fused_add_4.json",
+      "published_size": 968,
+      "published_sha256": "5645b7451fc4b5d0b1ec72bf0e3e07453a588b4fad8b94948596a73ac713e71b",
+      "pid": 6405
+    },
+    {
+      "temporary_directory": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/tmp.pid_6405_5fcc754f-f7a5-4ee6-9f24-454a21391b07",
+      "published": "runtime/triton/IBQY4SU5E4BPM62HIUXSZUYDILW4N7J4GEUXIL4FCCW55FFA5MZA/__grp__triton_poi_fused_add_4.json",
+      "published_size": 1199,
+      "published_sha256": "041797ca5dd9cfbd2d8a0f95df033f1b781c4a80e8bdda89e3884953b2f6e15f",
+      "pid": 6405
+    },
+    {
+      "temporary_directory": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/tmp.pid_6401_6c0ab020-ee25-49c1-bbb8-73b67c1cba87",
+      "published": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/triton_poi_fused_mul_2.cubin",
+      "published_size": 99688,
+      "published_sha256": "51719e2c3047b56f68e6a191607c6e270417e4c0251924bf289725dc0a9110bf",
+      "pid": 6401
+    },
+    {
+      "temporary_directory": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/tmp.pid_6401_96830842-4271-4fdc-aa9b-07df9d4bdf94",
+      "published": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/triton_poi_fused_mul_2.json",
+      "published_size": 968,
+      "published_sha256": "c0b172e8a00a1d31c6e941035cd0629a05736460e59911853763e08fe745b4cd",
+      "pid": 6401
+    },
+    {
+      "temporary_directory": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/tmp.pid_6401_7c3acf48-f1a9-4c47-a1ad-9cfd5a4c3a0d",
+      "published": "runtime/triton/4RK2WPIHNVQGVGL66LFFNZTX5Z4TPKY6TVGLUHXOVPEVGKBGGT5Q/__grp__triton_poi_fused_mul_2.json",
+      "published_size": 1199,
+      "published_sha256": "4e248469f512ee735632ac46bceaad2f8bacd71d5224cc5b5198c8207e3353b4",
+      "pid": 6401
+    },
+    {
+      "temporary_directory": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/tmp.pid_6407_92cc7fc9-4081-4911-9a9e-89124519e699",
+      "published": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_0.source",
+      "published_size": 20665,
+      "published_sha256": "f96e34607664f6589394df6b5aa867132b7a6cd62d63b37f382cf0355b9735d7",
+      "pid": 6407
+    },
+    {
+      "temporary_directory": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/tmp.pid_6407_dbe7ceeb-5a06-490c-80b7-e4e5106880f1",
+      "published": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_0.ttir",
+      "published_size": 13663,
+      "published_sha256": "f0b8e216be49f979c3a96d2d5f5ea69913c3c30a948b417453ced243d594cd6e",
+      "pid": 6407
+    },
+    {
+      "temporary_directory": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/tmp.pid_6407_307fd877-e651-4d04-a17d-8d1fa0691e4e",
+      "published": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_0.ttgir",
+      "published_size": 14691,
+      "published_sha256": "9f039d5ba421f7a63c067eba91bfb0061ca5902c13dd6d8ca718caf831bb8209",
+      "pid": 6407
+    },
+    {
+      "temporary_directory": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/tmp.pid_6407_77ea1f32-3513-4327-9660-989c57bfed07",
+      "published": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_0.llir",
+      "published_size": 12347,
+      "published_sha256": "8a2f02fabd36c784ffde7bf803da0eff67038cf4c3539f452289ba81948f60b2",
+      "pid": 6407
+    },
+    {
+      "temporary_directory": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/tmp.pid_6407_3c3b2ff3-aa85-4b0d-8a2e-abb5793b4232",
+      "published": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_0.ptx",
+      "published_size": 18170,
+      "published_sha256": "c271cf30a43a2a330adeaeecb62e70ef867f845a5361d7dc84b71707f848463b",
+      "pid": 6407
+    },
+    {
+      "temporary_directory": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/tmp.pid_6407_4f04263d-82a0-44af-ae8f-dcf59f2d90a5",
+      "published": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_0.cubin",
+      "published_size": 18920,
+      "published_sha256": "55b23fa5c1ef1148bfb67ad131855d6b420bbccb0ac4d988482fe57506225728",
+      "pid": 6407
+    },
+    {
+      "temporary_directory": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/tmp.pid_6407_807fba68-6976-4d06-a668-21119bea0808",
+      "published": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_0.json",
+      "published_size": 1014,
+      "published_sha256": "1f6cbaf93df403219999a14c8ae8b276b77a27dc0abbbccf7a5c6b5fa92c69e1",
+      "pid": 6407
+    },
+    {
+      "temporary_directory": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/tmp.pid_6407_55fcbc0a-46d3-4630-8448-0ee9136f78a2",
+      "published": "runtime/triton/W42QQZ24IZ3GGF7Z44K2HQTCW6U6HFHIP476HMLP7ZDVSG5Z4RSA/__grp__triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_0.json",
+      "published_size": 1843,
+      "published_sha256": "acecbde49ddcdc3e1c00fbd78a6379ef9f4cf581603116496d3d52edc778f3fc",
+      "pid": 6407
+    },
+    {
+      "temporary_directory": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/tmp.pid_6409_4487fdeb-a47b-4643-a338-5c0e7e9795fb",
+      "published": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.source",
+      "published_size": 20667,
+      "published_sha256": "73507095cedd8da8e57d621d3f0f5f589567022543ae9ce39e864457acd0b757",
+      "pid": 6409
+    },
+    {
+      "temporary_directory": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/tmp.pid_6409_bedf09e8-0926-49c2-a59e-96bd6653b197",
+      "published": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.ttir",
+      "published_size": 13663,
+      "published_sha256": "a5dc1ca5643a75dc13e04d318ea5bdbb236a2d215120c5827ba3d00db0c6ceae",
+      "pid": 6409
+    },
+    {
+      "temporary_directory": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/tmp.pid_6409_ddc26f7a-ccd7-4043-a9f4-723211fda907",
+      "published": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.ttgir",
+      "published_size": 14691,
+      "published_sha256": "0132e10c70d9f8f47ef8b999c87353450b99f3844b9e1666059e5154931bcbbb",
+      "pid": 6409
+    },
+    {
+      "temporary_directory": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/tmp.pid_6409_bd71f1a2-c4a8-479d-80c2-768d03a3b6cb",
+      "published": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.llir",
+      "published_size": 12347,
+      "published_sha256": "93f161c8b1bb51896a425aafd034b429719bb6bd55c062ebd5c9c765ad85d38e",
+      "pid": 6409
+    },
+    {
+      "temporary_directory": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/tmp.pid_6409_c13734ba-3835-4b91-b7d8-0bd61d3babb9",
+      "published": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.ptx",
+      "published_size": 18164,
+      "published_sha256": "2b91e13447e3ba11b2bcc26a360a2488a7e7750412c97e0edbb241e8a153465f",
+      "pid": 6409
+    },
+    {
+      "temporary_directory": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/tmp.pid_6409_e3b97d38-105f-426f-a988-5e7e1a98e74b",
+      "published": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.cubin",
+      "published_size": 18920,
+      "published_sha256": "bf98d1c6d9c5801bf468da95b2466f9cf4ebe36e2070283c5d39ae941f6748e7",
+      "pid": 6409
+    },
+    {
+      "temporary_directory": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/tmp.pid_6409_bf993475-7961-4c4e-bf98-0eed74334088",
+      "published": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.json",
+      "published_size": 1014,
+      "published_sha256": "b353f02ae654f4be0bb1e5c165b2b2770c9c0d6b8efecefc388e2f316766a290",
+      "pid": 6409
+    },
+    {
+      "temporary_directory": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/tmp.pid_6409_197e305d-eca1-4575-afea-d26337fb2c64",
+      "published": "runtime/triton/TSIISNNQ55AVUQ7EH7AHYHFDO4UMXIYGNFCFXMB4K2RJI4XHRGZQ/__grp__triton_poi_fused__to_copy_add_clamp_ge_mul_scalar_tensor_sub_where_1.json",
+      "published_size": 1843,
+      "published_sha256": "d6730569e82e701a70fbd88ba805847f43072168f9b2b130f8139f20338a6214",
+      "pid": 6409
+    },
+    {
+      "temporary_directory": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/tmp.pid_6411_94df3b2a-376e-4f7c-9186-c4717dbd8ccf",
+      "published": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/triton_red_fused_add_div_index_mul_sum_2.source",
+      "published_size": 86201,
+      "published_sha256": "ed27cafa739a882ad8cdc435c95f630b4ae1a9c0950b7de67d71c0141c844de6",
+      "pid": 6411
+    },
+    {
+      "temporary_directory": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/tmp.pid_6411_66ed596f-257a-44da-9ad0-4da404c98ac5",
+      "published": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/triton_red_fused_add_div_index_mul_sum_2.ttir",
+      "published_size": 53566,
+      "published_sha256": "d7e5b84a2ed29430bbca06652a35aa4a9dbf49ae3d0d5eba244f09b7b2363598",
+      "pid": 6411
+    },
+    {
+      "temporary_directory": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/tmp.pid_6411_b1e02d0e-9c1d-45ef-96cf-4cda4009476a",
+      "published": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/triton_red_fused_add_div_index_mul_sum_2.ttgir",
+      "published_size": 57527,
+      "published_sha256": "bb9f07e1e1206aff5e8456ec14473a7e7784773180ca4145cd6f548a61cdf832",
+      "pid": 6411
+    },
+    {
+      "temporary_directory": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/tmp.pid_6411_f3f8846e-448c-4f64-a9a9-6b049025f684",
+      "published": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/triton_red_fused_add_div_index_mul_sum_2.llir",
+      "published_size": 32299,
+      "published_sha256": "e9fea0b291d8c59a7d55b4fa6243641c23f56264880c16e7875551106c2f197e",
+      "pid": 6411
+    },
+    {
+      "temporary_directory": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/tmp.pid_6411_bbfbd105-248d-4784-a056-d2a4f0249a2f",
+      "published": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/triton_red_fused_add_div_index_mul_sum_2.ptx",
+      "published_size": 46290,
+      "published_sha256": "a865b72eccdd8f00953fe9b207cc6720f5db0a586722eec79961be99155e6d41",
+      "pid": 6411
+    },
+    {
+      "temporary_directory": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/tmp.pid_6411_dc31f9cc-f396-472b-aa6b-cead0650af2f",
+      "published": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/triton_red_fused_add_div_index_mul_sum_2.cubin",
+      "published_size": 46208,
+      "published_sha256": "eed777d77ab9c4f562e819605e983f7fe5e41bddbd6ae3a13fd734fd079ac7c0",
+      "pid": 6411
+    },
+    {
+      "temporary_directory": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/tmp.pid_6411_d2a7f935-97c6-426a-87b9-7468d64e67f1",
+      "published": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/triton_red_fused_add_div_index_mul_sum_2.json",
+      "published_size": 986,
+      "published_sha256": "ff1884d0bbf444cf22b5115f5e3cb3e3293cfb0c7abac23684b611b3cca3ef36",
+      "pid": 6411
+    },
+    {
+      "temporary_directory": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/tmp.pid_6411_790085e1-1a58-4ff4-8cac-39664b8044e5",
+      "published": "runtime/triton/F3G55ISODLBFKQIZVEUQK6JBBU7ADJ7HNU54WXLFWB6EDM4I7KZQ/__grp__triton_red_fused_add_div_index_mul_sum_2.json",
+      "published_size": 1451,
+      "published_sha256": "cd8d618e6044c60614776dbcb54a71804bc2d48d01f96b237200c4a1c867d394",
+      "pid": 6411
+    }
+  ],
+  "cuda_kernel_cubin_count": 13,
+  "guard_denials_unexpected": [],
+  "remaining_triton_tmp_pid_dirs": [],
+  "remaining_general_tmp_entries": [
+    "torchinductor_root"
+  ],
+  "sentinels": [
+    "runtime/cache/.cache_root_keep",
+    "runtime/cuda/.cache_root_keep",
+    "runtime/home/.cache_root_keep",
+    "runtime/inductor/.cache_root_keep",
+    "runtime/matplotlib/.cache_root_keep",
+    "runtime/tmp/.cache_root_keep",
+    "runtime/torch/.cache_root_keep",
+    "runtime/triton/.cache_root_keep",
+    "runtime/ultralytics/.cache_root_keep"
+  ],
+  "graph_markers": {
+    "forward_graph": true,
+    "backward_graph": true
+  },
+  "compiler_log_sha256": "e9f9ba0208ceedae3fb228edf79133fc74ac10cd240150bda834f3e7a5db3137",
+  "python_fs_audit_sha256": "bcb9f70368a8cc00ac59a8e12ddb30689d5d5f6e11c531a3b88368498a926055"
+}

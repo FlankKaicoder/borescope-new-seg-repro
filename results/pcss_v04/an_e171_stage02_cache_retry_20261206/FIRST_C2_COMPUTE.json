@@ -1,0 +1,70 @@
+{
+  "backend": {
+    "cudnn_allow_tf32": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": true,
+    "float32_matmul_precision": "highest",
+    "matmul_allow_bf16_reduction": true,
+    "matmul_allow_fp16_reduction": true,
+    "matmul_allow_tf32": false
+  },
+  "backward_calls": 0,
+  "cache_before": {
+    "TMPDIR": {
+      "directories": [],
+      "files": {},
+      "root": "/root/autodl-tmp/pcss171c_W4l7BVNl/c2/runtime/tmp",
+      "root_inode": 4367489905,
+      "sentinel_bytes": 7,
+      "sentinel_inode": 4367489910
+    },
+    "TORCHINDUCTOR_CACHE_DIR": {
+      "directories": [],
+      "files": {},
+      "root": "/root/autodl-tmp/pcss171c_W4l7BVNl/c2/runtime/inductor",
+      "root_inode": 361205113,
+      "sentinel_bytes": 12,
+      "sentinel_inode": 361205114
+    },
+    "TRITON_CACHE_DIR": {
+      "directories": [],
+      "files": {},
+      "root": "/root/autodl-tmp/pcss171c_W4l7BVNl/c2/runtime/triton",
+      "root_inode": 6522758542,
+      "sentinel_bytes": 10,
+      "sentinel_inode": 6522758543
+    }
+  },
+  "error": {
+    "message": "SubprocException: An exception occurred in a subprocess:\n\nTraceback (most recent call last):\n  File \"/root/autodl-tmp/pcss171c_W4l7BVNl/src/isolated_cache_guard.py\", line 155, in audit\n    cache_path(path, event)\n  File \"/root/autodl-tmp/pcss171c_W4l7BVNl/src/isolated_cache_guard.py\", line 114, in cache_path\n    raise ValueError(\"cache root or sentinel\")\nValueError: cache root or sentinel\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/root/miniconda3/lib/python3.12/site-packages/torch/_inductor/compile_worker/subproc_pool.py\", line 340, in do_job\n    result = job()\n             ^^^^^\n  File \"/root/miniconda3/lib/python3.12/site-packages/torch/_inductor/runtime/compile_tasks.py\", line 62, in _worker_compile_triton\n    kernel.precompile(warm_cache_only=True)\n  File \"/root/miniconda3/lib/python3.12/site-packages/torch/_inductor/runtime/triton_heuristics.py\", line 399, in precompile\n    self._precompile_worker()\n  File \"/root/miniconda3/lib/python3.12/site-packages/torch/_inductor/runtime/triton_heuristics.py\", line 430, in _precompile_worker\n    compile_results.append(self._precompile_config(c))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/miniconda3/lib/python3.12/site-packages/torch/_inductor/runtime/triton_heuristics.py\", line 713, in _precompile_config\n    binary = triton.compile(*compile_args, **compile_kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/miniconda3/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 359, in compile\n    next_module = compile_ir(module, metadata)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/miniconda3/lib/python3.12/site-packages/triton/backends/nvidia/compiler.py\", line 461, in <lambda>\n    stages[\"cubin\"] = lambda src, metadata: self.make_cubin(src, metadata, options, self.target.arch)\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/miniconda3/lib/python3.12/site-packages/triton/backends/nvidia/compiler.py\", line 403, in make_cubin\n    with tempfile.NamedTemporaryFile(delete=False, mode='w', suffix='.ptx') as fsrc, \\\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/miniconda3/lib/python3.12/tempfile.py\", line 582, in NamedTemporaryFile\n    file = _io.open(dir, mode, buffering=buffering,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/pcss171c_W4l7BVNl/src/isolated_cache_guard.py\", line 183, in audit\n    raise PermissionError(errno.EPERM, \"Stage 0.2 Python cache guard: \" + str(exc)) from exc\nPermissionError: [Errno 1] Stage 0.2 Python cache guard: cache root or sentinel\n\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n",
+    "type": "InductorError"
+  },
+  "forward_calls": 1,
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "optimizer_updates": 0,
+  "outer_cuda_autocast": "torch.float16",
+  "real_data_reads": 0,
+  "roi_autocast_enabled": false,
+  "roi_count": 2,
+  "roi_parameters": {
+    "aligned": true,
+    "output_size": [
+      16,
+      16
+    ],
+    "sampling_ratio": 2,
+    "spatial_scale": 0.25
+  },
+  "status": "HOLD",
+  "synthetic_n_count": 2,
+  "versions": {
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "triton": "3.4.0"
+  }
+}

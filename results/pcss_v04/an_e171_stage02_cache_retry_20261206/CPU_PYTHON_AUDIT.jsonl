@@ -1,0 +1,23 @@
+{"pid": 5601, "event": "guard.activate", "decision": "active", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture"], "reason": ""}
+{"pid": 5601, "event": "os.rename", "decision": "allow_attempt", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/triton/key/tmp.pid_fixture/compiled.so", "/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/triton/key/compiled.so", "-1", "-1"], "reason": ""}
+{"pid": 5601, "event": "os.rmdir", "decision": "allow_attempt", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/triton/key/tmp.pid_fixture", "-1"], "reason": ""}
+{"pid": 5601, "event": "os.rmdir", "decision": "allow_attempt", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/triton/key", "-1"], "reason": ""}
+{"pid": 5601, "event": "os.rmdir", "decision": "allow_attempt", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/triton/empty_parent/empty_child", "-1"], "reason": ""}
+{"pid": 5601, "event": "os.rmdir", "decision": "allow_attempt", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/triton/empty_parent", "-1"], "reason": ""}
+{"pid": 5601, "event": "os.rmdir", "decision": "deny", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/triton", "-1"], "reason": "cache root or sentinel"}
+{"pid": 5601, "event": "os.remove", "decision": "allow_attempt", "args": ["scratch", "6"], "reason": ""}
+{"pid": 5601, "event": "os.rmdir", "decision": "allow_attempt", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/tmp/tmpojz47nw_", "-1"], "reason": ""}
+{"pid": 5601, "event": "os.remove", "decision": "allow_attempt", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/tmp/tmpfyv1m8uk.ptx", "-1"], "reason": ""}
+{"pid": 5601, "event": "os.remove", "decision": "deny", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/dummy_outside_cache/synthetic.txt", "-1"], "reason": "path outside the case cache roots"}
+{"pid": 5601, "event": "os.rmdir", "decision": "deny", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/dummy_outside_cache", "-1"], "reason": "path outside the case cache roots"}
+{"pid": 5601, "event": "open", "decision": "deny", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/dummy_outside_cache/synthetic.txt", "w", "524865"], "reason": "path outside the case cache roots"}
+{"pid": 5601, "event": "os.remove", "decision": "deny", "args": ["synthetic.txt", "4"], "reason": "path outside the case cache roots"}
+{"pid": 5601, "event": "open", "decision": "deny", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/dummy_outside_cache/synthetic.txt", "None", "524801"], "reason": "path outside the case cache roots"}
+{"pid": 5601, "event": "os.truncate", "decision": "deny", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/dummy_outside_cache/synthetic.txt", "0"], "reason": "path outside the case cache roots"}
+{"pid": 5601, "event": "os.truncate", "decision": "deny", "args": ["3", "0"], "reason": "path outside the case cache roots"}
+{"pid": 5601, "event": "os.rename", "decision": "deny", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/triton/key/compiled.so", "/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/dummy_outside_cache/synthetic.txt", "-1", "-1"], "reason": "path outside the case cache roots"}
+{"pid": 5601, "event": "os.rmdir", "decision": "deny", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/triton", "-1"], "reason": "cache root or sentinel"}
+{"pid": 5601, "event": "os.remove", "decision": "deny", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/triton/.cache_root_keep", "-1"], "reason": "cache root or sentinel"}
+{"pid": 5601, "event": "os.remove", "decision": "deny", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/runtime/triton/synthetic_alias/synthetic.txt", "-1"], "reason": "symlink, hardlink or special file"}
+{"pid": 5602, "event": "guard.activate", "decision": "active", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture"], "reason": ""}
+{"pid": 5602, "event": "os.remove", "decision": "deny", "args": ["/root/autodl-tmp/pcss171c_rcgTNyWI/fixture/dummy_outside_cache/synthetic.txt", "-1"], "reason": "path outside the case cache roots"}
