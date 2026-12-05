@@ -1,0 +1,95 @@
+{
+  "source_checkpoint_sha256": "b63f4df43353e6528d98f74751ce934d1e820a4520671fbae265db7e1c8043a7",
+  "checkpoint_payload_sha256": "cdcffcfe962d074e8aeb1fdf8ac392cf7c46235dd5ffc14ce85973dccacda89f",
+  "bindings": {
+    "approval_sha256": "adce4d749bc004c3dd8c7b97c85a29760b48ee20d824ef5c707580754ced9ed4",
+    "arm_id": "pilot_an",
+    "code_commit": "77799bb518e3cce4b9cebd4101dc033aea49ad3c",
+    "config_sha256": "f47515248ed64f01a6c7059e61a4f6fb9692e4132e1ef79e942b32aa5926a9f8",
+    "execution_id": "43588c1f9e8d413f8473d48c21550676",
+    "source_sha256": "fdee17ba090f992c82d0338e019b05f2041f9ed8d9f8cf666e4ef422e58735b1"
+  },
+  "state_hashes": {
+    "MASTER": "25bd98c2df772a156198f04bdee089a22ab747235e3846fab3478929c4e65a76",
+    "EMA_model": "6a42022b7db51cbed552d0e69b23eeb20abf345c4df0d74488382a84601b5c74",
+    "EMA": "f345cc8522c620a17cd7c66e9731bedaa1ca7bb202117f960d2c8c8e7386667e",
+    "MASTER_BN": "a959fd18e7b04516de0fe98e451f6d998d8e4d4e9e0875fba26aafa62d6e9c50",
+    "EMA_BN": "857ef2ee3f6a5409d84cca4465d8f5e3b37d946de08b873b5fe7047cdca818aa",
+    "AdamW": "49cfb7b695e07e8b04de89abc2c85fedd91fa73306bcfbd33c0f2d222a551329",
+    "LambdaLR": "8a6e5034618ae4f53292e7b96b5198085fafd83e92968a8910e1d25b99db5bee",
+    "GradScaler": "42df73f6d1a9c8b30d1acd254eff37563be1fc484a2171df18d146677cb3e7a3",
+    "RNG": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+    "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63"
+  },
+  "initialization": {
+    "initial_native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+    "initial_projection_sha256": "83664f93724017b43a2861826141fc41074a0ae58729d170829f787395d1fc6e",
+    "initial_decoder_sha256": "c3960257500ac87103702fd9b2a9bc042e691779008832f4d6d81643eb6d24fb",
+    "coco_sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152"
+  },
+  "status": "EXACT_ORIGINAL_E170_RESTORE_PASS",
+  "restored_state_hashes": {
+    "MASTER": "25bd98c2df772a156198f04bdee089a22ab747235e3846fab3478929c4e65a76",
+    "EMA_model": "6a42022b7db51cbed552d0e69b23eeb20abf345c4df0d74488382a84601b5c74",
+    "EMA": "f345cc8522c620a17cd7c66e9731bedaa1ca7bb202117f960d2c8c8e7386667e",
+    "MASTER_BN": "a959fd18e7b04516de0fe98e451f6d998d8e4d4e9e0875fba26aafa62d6e9c50",
+    "EMA_BN": "857ef2ee3f6a5409d84cca4465d8f5e3b37d946de08b873b5fe7047cdca818aa",
+    "AdamW": "49cfb7b695e07e8b04de89abc2c85fedd91fa73306bcfbd33c0f2d222a551329",
+    "LambdaLR": "8a6e5034618ae4f53292e7b96b5198085fafd83e92968a8910e1d25b99db5bee",
+    "GradScaler": "42df73f6d1a9c8b30d1acd254eff37563be1fc484a2171df18d146677cb3e7a3",
+    "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63",
+    "RNG": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197"
+  },
+  "current_scheduler_epoch_index": 169,
+  "current_lr": [
+    0.0016345000000000005,
+    0.0016345000000000005,
+    0.0016345000000000005
+  ],
+  "ema_updates": 3570,
+  "decoder_updates": 3319,
+  "optimizer_parameter_order_sha256": "0c037a1ae27e58142537796dcc72ccb35f2e3d48f9541445bf4054b9b29e5ce6",
+  "optimizer_update_clocks_sha256": "ec85f74e9f2eef9c21068192a53f20f59dbc0350ad80fd248f477259202102d9",
+  "optimizer_parameter_tensors": 298,
+  "BN_buffers_per_role": 270,
+  "sampler_source": "exact accepted epoch-end cursor and sealed H200 replay, no persistent TRAIN workers",
+  "scaler": {
+    "scale": 2.0,
+    "growth_factor": 2.0,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "_growth_tracker": 1570
+  },
+  "scheduler": {
+    "base_lrs": [
+      0.01,
+      0.01,
+      0.01
+    ],
+    "last_epoch": 169,
+    "_step_count": 171,
+    "_is_initial": false,
+    "_get_lr_called_within_step": false,
+    "_last_lr": [
+      0.0016345000000000005,
+      0.0016345000000000005,
+      0.0016345000000000005
+    ],
+    "lr_lambdas": [
+      null,
+      null,
+      null
+    ]
+  },
+  "restored_backend": {
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "cudnn_allow_tf32": true,
+    "matmul_allow_tf32": false,
+    "matmul_allow_fp16_reduction": true,
+    "matmul_allow_bf16_reduction": true,
+    "float32_matmul_precision": "highest"
+  }
+}

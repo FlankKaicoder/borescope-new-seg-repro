@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS Pilot-AN E171 隔离重建（2026-12-06）** — E170 逐域恢复通过。Update3571 在前向编译缓存操作处中止，原数值异常的首个算子未定位。 [取证交接](pcss_v04/PCSS_V04_AN_E171_ISOLATED_RECONSTRUCTION_HANDOFF_20261206.md)
+
 - **PCSS Pilot-AN Update3571 只读快照搜索（2026-12-03）** — 服务端及本地归档的已查范围中未找到更新后完整状态。E170/3570 与 3571 账本 SHA256 核验通过。AN 维持 HOLD。 [搜索交接](pcss_v04/PCSS_V04_AN_UPDATE3571_SNAPSHOT_SEARCH_HANDOFF_20261203.md)
 
 - **PCSS v0.4 Pilot-AN E171 数值取证（2026-12-03）** — 核验原生 YOLO 汇总损失的非有限报错及同批有限对照。实际首个算子待定位，原训练维持 HOLD。 [取证交接](pcss_v04/PCSS_V04_AN_E171_FORENSICS_HANDOFF_20261203.md)

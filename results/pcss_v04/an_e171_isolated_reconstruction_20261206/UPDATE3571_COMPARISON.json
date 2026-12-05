@@ -1,0 +1,246 @@
+{
+  "status": "HOLD_UPDATE3571_PRE_BACKWARD_COMPILE_CACHE_GUARD",
+  "source_E170_checkpoint_sha256": "b63f4df43353e6528d98f74751ce934d1e820a4520671fbae265db7e1c8043a7",
+  "original_AN_steps_sha256": "8ba9d9dc22a1bbcce544f9856fba90b5328b9b81d2eacf0837a83e3fbde18d72",
+  "original_AN_3571_canonical_row_sha256": "60cee03b5172eb5487ebe349dc23fff15d63d2bfdca9dde9e1ed0151b0b5b010",
+  "complete_training_updates_executed": 0,
+  "original_train_step_invocations": 1,
+  "reconstructed_checkpoint_exists": false,
+  "comparison_rule": "Exact equality for available historical scientific and identity fields. Missing measurements remain null.",
+  "historic_row": {
+    "active_rois": 2,
+    "amp_skips": 0,
+    "batch_index": 0,
+    "class_exposures": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "decoder_updates": 3320,
+    "ema_updates": 3571,
+    "epoch": 171,
+    "images": 32,
+    "loss": 270.1192321777344,
+    "lr": [
+      0.0015850000000000003,
+      0.0015850000000000003,
+      0.0015850000000000003
+    ],
+    "matching_sha256": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+    "n_bn_unchanged": true,
+    "n_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+    "native_batch_sha256": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+    "normal_images": 2,
+    "pcss_ce": 0.2666074335575104,
+    "pcss_dice": 0.18385916948318481,
+    "pcss_loss": 0.4504666030406952,
+    "peak_allocated_bytes": 6949750272,
+    "peak_reserved_bytes": 7514095616,
+    "postclip": {
+      "backbone": 8.708718299865723,
+      "decoder": 3.959096908569336,
+      "joint": 10.0,
+      "native": 9.182893753051758,
+      "neck": 1.9328683614730835,
+      "neck16": 1.8001084327697754,
+      "proto_cv2": 0.6130862236022949
+    },
+    "preclip": {
+      "backbone": 167.07192993164062,
+      "decoder": 75.95307159423828,
+      "joint": 191.8444366455078,
+      "native": 176.16871643066406,
+      "neck": 37.08100509643555,
+      "neck16": 34.53407669067383,
+      "proto_cv2": 11.76171875
+    },
+    "roi_target_sha256": "200891c60655e0e3908ac3e86ff79b4e5451bb447362c61417ec0f6fdfa2f3fb",
+    "seconds": 0.331314479932189,
+    "selected_class_exposures": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "selected_rois": 2,
+    "step": 3571,
+    "supcon_loss": 3.074704647064209,
+    "trace_sha256": "6c105f81434d535383431f6036260bdd0b63916df630f909e915eb0f5a24d0cc",
+    "yolo_loss": 234.71041870117188
+  },
+  "metric_comparisons": [
+    {
+      "metric": "YOLO Loss",
+      "historical": 234.71041870117188,
+      "reconstructed": null,
+      "difference": null,
+      "status": "NOT_MEASURED_PRE_BACKWARD_HOLD"
+    },
+    {
+      "metric": "SupCon Loss",
+      "historical": 3.074704647064209,
+      "reconstructed": null,
+      "difference": null,
+      "status": "NOT_MEASURED_PRE_BACKWARD_HOLD"
+    },
+    {
+      "metric": "PCSS CE",
+      "historical": 0.2666074335575104,
+      "reconstructed": null,
+      "difference": null,
+      "status": "NOT_MEASURED_PRE_BACKWARD_HOLD"
+    },
+    {
+      "metric": "PCSS Dice",
+      "historical": 0.18385916948318481,
+      "reconstructed": null,
+      "difference": null,
+      "status": "NOT_MEASURED_PRE_BACKWARD_HOLD"
+    },
+    {
+      "metric": "PCSS Loss",
+      "historical": 0.4504666030406952,
+      "reconstructed": null,
+      "difference": null,
+      "status": "NOT_MEASURED_PRE_BACKWARD_HOLD"
+    },
+    {
+      "metric": "Total Loss",
+      "historical": 270.1192321777344,
+      "reconstructed": null,
+      "difference": null,
+      "status": "NOT_MEASURED_PRE_BACKWARD_HOLD"
+    },
+    {
+      "metric": "裁剪前联合梯度 L2",
+      "historical": 191.8444366455078,
+      "reconstructed": null,
+      "difference": null,
+      "status": "NOT_MEASURED_PRE_BACKWARD_HOLD"
+    },
+    {
+      "metric": "裁剪后联合梯度 L2",
+      "historical": 10.0,
+      "reconstructed": null,
+      "difference": null,
+      "status": "NOT_MEASURED_PRE_BACKWARD_HOLD"
+    },
+    {
+      "metric": "EMA updates",
+      "historical": 3571,
+      "reconstructed": null,
+      "difference": null,
+      "status": "NOT_MEASURED_PRE_BACKWARD_HOLD"
+    },
+    {
+      "metric": "Decoder updates",
+      "historical": 3320,
+      "reconstructed": null,
+      "difference": null,
+      "status": "NOT_MEASURED_PRE_BACKWARD_HOLD"
+    },
+    {
+      "metric": "AMP Skip",
+      "historical": 0,
+      "reconstructed": null,
+      "difference": null,
+      "status": "NOT_MEASURED_PRE_BACKWARD_HOLD"
+    },
+    {
+      "metric": "Learning Rate",
+      "historical": [
+        0.0015850000000000003,
+        0.0015850000000000003,
+        0.0015850000000000003
+      ],
+      "reconstructed": [
+        0.0015850000000000003,
+        0.0015850000000000003,
+        0.0015850000000000003
+      ],
+      "difference": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "status": "VERIFIED_AT_ORIGINAL_EPOCH_ENTRY_BEFORE_FORWARD"
+    }
+  ],
+  "input_comparisons": {
+    "native_batch_sha256": {
+      "historical": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+      "observed_pre_forward": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+      "match": true
+    },
+    "matching_sha256": {
+      "historical": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+      "observed_pre_forward": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+      "match": true
+    },
+    "roi_target_sha256": {
+      "historical": "200891c60655e0e3908ac3e86ff79b4e5451bb447362c61417ec0f6fdfa2f3fb",
+      "observed_pre_forward": "200891c60655e0e3908ac3e86ff79b4e5451bb447362c61417ec0f6fdfa2f3fb",
+      "match": true
+    },
+    "n_replay_sha256": {
+      "historical": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+      "observed_pre_forward": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+      "match": true
+    },
+    "trace_sha256": {
+      "historical": "6c105f81434d535383431f6036260bdd0b63916df630f909e915eb0f5a24d0cc",
+      "observed_pre_forward": "6c105f81434d535383431f6036260bdd0b63916df630f909e915eb0f5a24d0cc",
+      "match": true
+    }
+  },
+  "raw_packet_comparison": {
+    "sha256": "4026573269f4f30c50cbd43b2051351ba792e7608836fa46463b785ad1929093",
+    "content_sha256": "e0937e35ce3a25a1ff99b0b2472fd9b9e10d963f94205f4ba887cef1f336921a",
+    "native_batch_sha256": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+    "raw_packet_replay_trace_sha256": "5d897a285d188fbd60dc7b66b4574583ddd528cd223d711e14b370403fd63161",
+    "raw_packet_n_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+    "raw_packet_matching_sha256": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+    "frozen_e171_reference_sha256": "cc964d88274131368156a7010dd9dd6abd2531685c70e8dd943d7afe4c57c378"
+  },
+  "exact_E170_restore_domains": {
+    "MASTER": "25bd98c2df772a156198f04bdee089a22ab747235e3846fab3478929c4e65a76",
+    "EMA_model": "6a42022b7db51cbed552d0e69b23eeb20abf345c4df0d74488382a84601b5c74",
+    "EMA": "f345cc8522c620a17cd7c66e9731bedaa1ca7bb202117f960d2c8c8e7386667e",
+    "MASTER_BN": "a959fd18e7b04516de0fe98e451f6d998d8e4d4e9e0875fba26aafa62d6e9c50",
+    "EMA_BN": "857ef2ee3f6a5409d84cca4465d8f5e3b37d946de08b873b5fe7047cdca818aa",
+    "AdamW": "49cfb7b695e07e8b04de89abc2c85fedd91fa73306bcfbd33c0f2d222a551329",
+    "LambdaLR": "8a6e5034618ae4f53292e7b96b5198085fafd83e92968a8910e1d25b99db5bee",
+    "GradScaler": "42df73f6d1a9c8b30d1acd254eff37563be1fc484a2171df18d146677cb3e7a3",
+    "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63",
+    "RNG": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197"
+  },
+  "restored_scheduler_epoch_index": 169,
+  "entered_E171_lr": [
+    0.0015850000000000003,
+    0.0015850000000000003,
+    0.0015850000000000003
+  ],
+  "restore_scaler": {
+    "scale": 2.0,
+    "growth_factor": 2.0,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "_growth_tracker": 1570
+  },
+  "restore_EMA_updates": 3570,
+  "restore_Decoder_updates": 3319,
+  "BN": "E170 MASTER/EMA BN restored exactly, 270 each. Attempted forward reached the auxiliary ROIAlign stage; no post-update BN state was serialized.",
+  "training_mutations_after_restore": {
+    "backward": 0,
+    "AdamW": 0,
+    "GradScaler": 0,
+    "EMA": 0
+  },
+  "new_failure": "Triton cache put called os.removedirs; the isolated runner prohibit-deletion guard raised PermissionError in the ROIAlign compiler path.",
+  "stage2_gate": "NOT_MET"
+}

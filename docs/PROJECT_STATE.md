@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS Pilot-AN E171 隔离重建（2026-12-06）
+
+E170／3570 完整恢复和 Update3571 输入核验通过。一次隔离尝试在确定性 ROIAlign 的 Triton 临时缓存操作处中止，完整更新为 0，Update3572 前向为 0。未访问 VAL 或 TEST。原 Pilot-AN 继续 HOLD。 [取证交接](pcss_v04/PCSS_V04_AN_E171_ISOLATED_RECONSTRUCTION_HANDOFF_20261206.md)
+
 ## PCSS Pilot-AN Update3571 快照搜索（2026-12-03）
 
 通过 borescope7 完成服务器只读回查。正式目录、临时目录、备份和保留归档内未发现可验证的 Update3571 后状态。E170/3570 实物检查点和末条 3571 账本均匹配原 SHA256。无模型执行、重建、VAL 或 TEST。AN 维持 HOLD。 [搜索交接](pcss_v04/PCSS_V04_AN_UPDATE3571_SNAPSHOT_SEARCH_HANDOFF_20261203.md)

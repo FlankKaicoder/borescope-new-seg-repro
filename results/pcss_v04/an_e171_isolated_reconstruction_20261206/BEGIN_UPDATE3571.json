@@ -1,0 +1,56 @@
+{
+  "started_at": "2026-12-06T00:34:41.578891+08:00",
+  "one_original_train_step_authorized": true,
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "ultralytics": "8.4.117",
+    "cuda_build": "12.8",
+    "cudnn": 91002,
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "gpu_count": 1,
+    "gpu_memory_free_bytes": 12219580416,
+    "gpu_memory_total_bytes": 12491292672,
+    "historical_peak_reserved_bytes": 7514095616,
+    "disk_available_bytes": 12734230528
+  },
+  "input": {
+    "step": 3571,
+    "batch_index": 0,
+    "adapted_identity": {
+      "native_batch_sha256": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+      "matching_sha256": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+      "roi_target_sha256": "200891c60655e0e3908ac3e86ff79b4e5451bb447362c61417ec0f6fdfa2f3fb",
+      "n_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+      "trace_sha256": "6c105f81434d535383431f6036260bdd0b63916df630f909e915eb0f5a24d0cc"
+    },
+    "raw_packet_identity": {
+      "sha256": "4026573269f4f30c50cbd43b2051351ba792e7608836fa46463b785ad1929093",
+      "content_sha256": "e0937e35ce3a25a1ff99b0b2472fd9b9e10d963f94205f4ba887cef1f336921a",
+      "native_batch_sha256": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac",
+      "raw_packet_replay_trace_sha256": "5d897a285d188fbd60dc7b66b4574583ddd528cd223d711e14b370403fd63161",
+      "raw_packet_n_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+      "raw_packet_matching_sha256": "fed19258f237a49c5a870fa80a8bd5189758520afcbb6cd7ad85fa6e002071ae",
+      "frozen_e171_reference_sha256": "cc964d88274131368156a7010dd9dd6abd2531685c70e8dd943d7afe4c57c378"
+    },
+    "native": {
+      "step": 3571,
+      "epoch": 171,
+      "images": 32,
+      "raw_targets": 43,
+      "augmented_targets": 43,
+      "ordered_sources_sha256": "0acecfbdc4d5ae9ccda547c475bdc0bf65d2591d684203704ab26c5e5f186d6a",
+      "augmented_tensors_sha256": "205346edb8d3eea170d3fce8991b851ce797ef74d67a72c978e45e59f34bb4ac"
+    },
+    "selected_exposures": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  "original_ledger_row_sha256": "60cee03b5172eb5487ebe349dc23fff15d63d2bfdca9dde9e1ed0151b0b5b010"
+}
