@@ -1,0 +1,14 @@
+{
+  "status": "HOLD",
+  "attempted": 21,
+  "accepted": 21,
+  "last_accepted": 3612,
+  "epoch": 172,
+  "planned_step": 3612,
+  "phase": "CHECKPOINT",
+  "time": "2026-12-06T23:20:03.030325+08:00",
+  "error_type": "ValueError",
+  "error": "Current epoch receipt has not been committed to the continuation journal",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/pcss171r_HlU8u4YX/src/run_e200_repair.py\", line 301, in <module>\n    main()\n  File \"/root/autodl-tmp/pcss171r_HlU8u4YX/src/run_e200_repair.py\", line 265, in main\n    packets.release_committed(cursor, summary)\n  File \"/root/autodl-tmp/pcss171r_HlU8u4YX/run/modules/continuation/tools/pcss_v04/continuation_packets.py\", line 146, in release_committed\n    require(line.endswith(b\"\\n\") and json.loads(line) == epoch_receipt,\n  File \"/root/autodl-tmp/borescope-exp18-formal-41e09fe/tools/exp18/common.py\", line 12, in require\n    raise ValueError(message)\nValueError: Current epoch receipt has not been committed to the continuation journal\n",
+  "original_pilot_status": "HOLD"
+}

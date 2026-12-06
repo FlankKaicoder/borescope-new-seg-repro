@@ -1,0 +1,234 @@
+{
+  "TEST": 0,
+  "amp_skips": 0,
+  "best_repair_window": {
+    "EMA": {
+      "checkpoint": {
+        "bytes": 46933924,
+        "epoch": 195,
+        "file": "checkpoints/E195.pt",
+        "role_state_sha256": {
+          "EMA": "1802b7aa5a6dde561908942cd5a15f13afcc4b53b491a677c0ed8d5598ff2ea5",
+          "MASTER": "203036005305b8e083d8b8bea7cebc8d0a50ed03120a6c3b0f69772d25eb8759"
+        },
+        "sha256": "c2bac1f815c13f04515ac0b61541b7aa69ed734be542b52f8f444a2b848d936d",
+        "step": 4095
+      },
+      "epoch": 195,
+      "fitness": 0.6913791809626995,
+      "val_receipt": {
+        "bytes": 15967,
+        "file": "val/validation_195_EMA_STANDARD.json",
+        "sha256": "4f44bd9a979f1051432cca56c4354d58155a5d81396a00d3af7085d17a0a66c4"
+      }
+    },
+    "MASTER": {
+      "checkpoint": {
+        "bytes": 46933924,
+        "epoch": 195,
+        "file": "checkpoints/E195.pt",
+        "role_state_sha256": {
+          "EMA": "1802b7aa5a6dde561908942cd5a15f13afcc4b53b491a677c0ed8d5598ff2ea5",
+          "MASTER": "203036005305b8e083d8b8bea7cebc8d0a50ed03120a6c3b0f69772d25eb8759"
+        },
+        "sha256": "c2bac1f815c13f04515ac0b61541b7aa69ed734be542b52f8f444a2b848d936d",
+        "step": 4095
+      },
+      "epoch": 195,
+      "fitness": 0.6845683123875291,
+      "val_receipt": {
+        "bytes": 15993,
+        "file": "val/validation_195_MASTER_STANDARD.json",
+        "sha256": "39cfcb2852e2094e5dd186cf81f2595dc53b36403ee0ac2b94d1e4b71f70854d"
+      }
+    }
+  },
+  "bindings": {
+    "approval_sha256": "adce4d749bc004c3dd8c7b97c85a29760b48ee20d824ef5c707580754ced9ed4",
+    "arm_id": "pilot_an",
+    "code_commit": "77799bb518e3cce4b9cebd4101dc033aea49ad3c",
+    "config_sha256": "f47515248ed64f01a6c7059e61a4f6fb9692e4132e1ef79e942b32aa5926a9f8",
+    "execution_id": "dd1a520fd4694e588106b722f3aebdd1",
+    "input_bindings_sha256": "9fc2608afd3b9afe1723b9c65939371edae7c490c3adedd9f7f6f9da31f01a45",
+    "parent_execution_id": "43588c1f9e8d413f8473d48c21550676",
+    "repair_commit": "2918b834c9c15371d07384f3e8961f1a08f30ec0",
+    "repair_precision": "Proto.cv2 local FP32 A/N",
+    "source_e171_sha256": "cd1e111dac75b2494b31f2fe69b770a998a7b89719ef7c490f0f627dd832d7cd",
+    "source_sha256": "fdee17ba090f992c82d0338e019b05f2041f9ed8d9f8cf666e4ef422e58735b1"
+  },
+  "checkpoint": {
+    "bytes": 46933924,
+    "epoch": 200,
+    "file": "checkpoints/E200.pt",
+    "role_state_sha256": {
+      "EMA": "330288c9a8f8295fbe7474b56430b10023a80fc1c000450bd57a1332a0de1299",
+      "MASTER": "d07b1489d53afef30aa246dabc7925fe1a4226455bc8224786f600ec747271d5"
+    },
+    "sha256": "14fb0b5ca2b11d91c7c3c5426df4f04a8f6b71cd42a7f2c9841a77e03d7eff9e",
+    "step": 4200
+  },
+  "checkpoint_full_state": {
+    "cpu_roundtrip": "EXACT",
+    "decoder_updates": 3901,
+    "domains": {
+      "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63",
+      "class_names": "5887ad977c7d44446ed775e7d56a8a5ff5a8b0ffc2ee849acbb598202b87a2f7",
+      "ema": "1f5ad753a09fab2b663a3bc9471b5eb35fdbf60d2bb5fa9b4a5078db8a457a33",
+      "model_config": "caab6f982e6a700fb09a9ab29f8c7567f452ca61183737371395c3df3ce0cee5",
+      "optimizer": "6d2a3026220774fd0ca12c5ad21ac74847bc60af0d7a95ecc78d808b2caa8486",
+      "rng": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+      "scaler": "d7c1bfe986f7c9622b17f76e19f3d5e464bb78cde96d9405204104db03cd4e4e",
+      "scheduler": "61c8df4dbf31a24726aaca6837aaa94f1602fe7f61d73711ff30b6bdc1e2fef6",
+      "state": "d07b1489d53afef30aa246dabc7925fe1a4226455bc8224786f600ec747271d5"
+    },
+    "ema_updates": 4200,
+    "next_batch_index": 0,
+    "next_epoch": 201,
+    "next_step": 4201,
+    "optimizer_clock_counts": {
+      "3901": 4,
+      "4200": 294
+    },
+    "optimizer_parameter_order_sha256": "f382159b72300cfecef76b3eb1ce324139b9451c35c3d0f766eedb5bd01913a3",
+    "payload_sha256": "e3a0d22c02feda74dae28c23736158c55120b1b83743b40a1a35944eddcb400c",
+    "scaler": {
+      "_growth_tracker": 200,
+      "backoff_factor": 0.5,
+      "growth_factor": 2.0,
+      "growth_interval": 2000,
+      "scale": 4.0
+    },
+    "scheduler_last_epoch": 199
+  },
+  "effective_updates": 4200,
+  "engineering_restart_after_accepted_step": 3612,
+  "epochs_sha256": "3ac9bd76b4e219df46afa3b444822b3eb8865fb207b352acabe4fc236c5e535a",
+  "finished_at": "2026-12-06T23:58:35.597002+08:00",
+  "frozen_class_exposures": [
+    220,
+    421,
+    785,
+    708,
+    308,
+    856
+  ],
+  "guards": {
+    "cpu": {
+      "blocked_CUDA": 0,
+      "blocked_TEST": 0,
+      "blocked_delete": 0,
+      "blocked_load": 0,
+      "blocked_real_model": 0,
+      "blocked_write": 0,
+      "verified_CPU_loads": 0
+    },
+    "train": {
+      "blocked_CUDA": 0,
+      "blocked_TEST": 0,
+      "blocked_delete": 0,
+      "blocked_load": 0,
+      "blocked_real_model": 0,
+      "blocked_write": 0,
+      "verified_CPU_loads": 0
+    }
+  },
+  "last_val": {
+    "EMA_FIXED": {
+      "bytes": 15876,
+      "file": "val/validation_200_EMA_FIXED.json",
+      "sha256": "1c1115988a0e52cccca4a60c3abd50ffeb0aa687f894d5900373ee3e4c30e3a3"
+    },
+    "EMA_STANDARD": {
+      "bytes": 16034,
+      "file": "val/validation_200_EMA_STANDARD.json",
+      "sha256": "8ae1dceefd7613d4f649ada230c3a99b2797071a18409864fb175b233b3347b9"
+    },
+    "MASTER_FIXED": {
+      "bytes": 15750,
+      "file": "val/validation_200_MASTER_FIXED.json",
+      "sha256": "4fb996f335526ffb1a7c2f2738223a7c1156395a9c5d1aba2ffd060b78b07b23"
+    },
+    "MASTER_STANDARD": {
+      "bytes": 15959,
+      "file": "val/validation_200_MASTER_STANDARD.json",
+      "sha256": "2c3b488069f20fd6fccf5aeabc4f4ed31696cd34e91e3fa098237afa6fe39450"
+    }
+  },
+  "new_updates": 609,
+  "original_pilot_status": "HOLD",
+  "peak_reserved_bytes": 7006584832,
+  "resumed_at": "2026-12-06T23:21:11.392390+08:00",
+  "scheduled_checkpoints": {
+    "175": {
+      "bytes": 46933924,
+      "epoch": 175,
+      "file": "checkpoints/E175.pt",
+      "role_state_sha256": {
+        "EMA": "bc2084585f2c062367666de7f5c36a01d6b0b1da0c98160835adf1554d14f7ae",
+        "MASTER": "f39e1b590f6f97fc06176d3a8bbded1e557f107ffbe98ca650a052ee179d04a4"
+      },
+      "sha256": "b60ede407e28bd444df3b3140aa38e0416b1e9749ea72343672de96dd4cc6578",
+      "step": 3675
+    },
+    "180": {
+      "bytes": 46933924,
+      "epoch": 180,
+      "file": "checkpoints/E180.pt",
+      "role_state_sha256": {
+        "EMA": "32e4c98063fc2310cebe4cf8b26ed080df82ea6f23d4135a0a777163660f761b",
+        "MASTER": "31deaeeb0ac1f24c79b4b548592392850ef8964d0b3520c581b0af33f62e263a"
+      },
+      "sha256": "97c531325dd67b7579752177cecc232aec2a4bdff691f7de974dc7bbe003f396",
+      "step": 3780
+    },
+    "185": {
+      "bytes": 46933924,
+      "epoch": 185,
+      "file": "checkpoints/E185.pt",
+      "role_state_sha256": {
+        "EMA": "8cfd9f3d43c7c9eae7f13851433d84a6ee8017a534a0a5c76e316a0ee2ee831e",
+        "MASTER": "270085ed9d1af380ecea4d6125f07227f74284ac8389f2d2d190e8ee3b83e99b"
+      },
+      "sha256": "fed4483eb9216534465e4d3123348cf0c80d556544d8a6d40618e0a0507cfa8b",
+      "step": 3885
+    },
+    "190": {
+      "bytes": 46933924,
+      "epoch": 190,
+      "file": "checkpoints/E190.pt",
+      "role_state_sha256": {
+        "EMA": "2955e408021882bfe1bb11159e15c2f25bf3a01d39e51cde1ce21c3f6d37666e",
+        "MASTER": "70cff7a5433d2d841ddf1431a15155abf264c89d2164ff54cce59ee46890daa2"
+      },
+      "sha256": "df79a9c023d65539b44ae7c0c50b25f2afbe5a9f62a6f4ab55f667523b5bea29",
+      "step": 3990
+    },
+    "195": {
+      "bytes": 46933924,
+      "epoch": 195,
+      "file": "checkpoints/E195.pt",
+      "role_state_sha256": {
+        "EMA": "1802b7aa5a6dde561908942cd5a15f13afcc4b53b491a677c0ed8d5598ff2ea5",
+        "MASTER": "203036005305b8e083d8b8bea7cebc8d0a50ed03120a6c3b0f69772d25eb8759"
+      },
+      "sha256": "c2bac1f815c13f04515ac0b61541b7aa69ed734be542b52f8f444a2b848d936d",
+      "step": 4095
+    },
+    "200": {
+      "bytes": 46933924,
+      "epoch": 200,
+      "file": "checkpoints/E200.pt",
+      "role_state_sha256": {
+        "EMA": "330288c9a8f8295fbe7474b56430b10023a80fc1c000450bd57a1332a0de1299",
+        "MASTER": "d07b1489d53afef30aa246dabc7925fe1a4226455bc8224786f600ec747271d5"
+      },
+      "sha256": "14fb0b5ca2b11d91c7c3c5426df4f04a8f6b71cd42a7f2c9841a77e03d7eff9e",
+      "step": 4200
+    }
+  },
+  "seconds": 2244.204630954191,
+  "started_at": "2026-12-06T23:17:59.368126+08:00",
+  "status": "PASS_E200",
+  "steps_sha256": "f7fd600d61f84c19f00442bed04b3b082ef6bdb99365bb42132d344e854ebf8f",
+  "val_passes": 24
+}

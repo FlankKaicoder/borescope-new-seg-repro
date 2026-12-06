@@ -1,0 +1,65 @@
+{
+  "BN_buffers_per_role": 270,
+  "bindings": {
+    "approval_sha256": "adce4d749bc004c3dd8c7b97c85a29760b48ee20d824ef5c707580754ced9ed4",
+    "arm_id": "pilot_an",
+    "code_commit": "77799bb518e3cce4b9cebd4101dc033aea49ad3c",
+    "config_sha256": "f47515248ed64f01a6c7059e61a4f6fb9692e4132e1ef79e942b32aa5926a9f8",
+    "execution_id": "dd1a520fd4694e588106b722f3aebdd1",
+    "input_bindings_sha256": "9fc2608afd3b9afe1723b9c65939371edae7c490c3adedd9f7f6f9da31f01a45",
+    "parent_execution_id": "43588c1f9e8d413f8473d48c21550676",
+    "repair_commit": "2918b834c9c15371d07384f3e8961f1a08f30ec0",
+    "repair_precision": "Proto.cv2 local FP32 A/N",
+    "source_e171_sha256": "cd1e111dac75b2494b31f2fe69b770a998a7b89719ef7c490f0f627dd832d7cd",
+    "source_sha256": "fdee17ba090f992c82d0338e019b05f2041f9ed8d9f8cf666e4ef422e58735b1"
+  },
+  "checkpoint_payload_sha256": "734c60244f0bd93e36e5fc5a5d0ed7c24bee309728d22ee29f69421880b498db",
+  "current_lr": [
+    0.0015355000000000002,
+    0.0015355000000000002,
+    0.0015355000000000002
+  ],
+  "current_scheduler_epoch_index": 171,
+  "decoder_updates": 3358,
+  "ema_updates": 3612,
+  "initialization": {
+    "coco_sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152",
+    "initial_decoder_sha256": "c3960257500ac87103702fd9b2a9bc042e691779008832f4d6d81643eb6d24fb",
+    "initial_native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+    "initial_projection_sha256": "83664f93724017b43a2861826141fc41074a0ae58729d170829f787395d1fc6e"
+  },
+  "journal_serialization": "Decimal AdamW clock keys represented as strings in JSON",
+  "next_epoch": 173,
+  "next_step": 3613,
+  "optimizer_parameter_order_sha256": "0c037a1ae27e58142537796dcc72ccb35f2e3d48f9541445bf4054b9b29e5ce6",
+  "optimizer_parameter_tensors": 298,
+  "optimizer_update_clocks_sha256": "395e9a895d57ca1ccb554bc12697c0286d44aec24d051e96d4d4e76485c611c3",
+  "replayed_updates": 0,
+  "restored_state_hashes": {
+    "AdamW": "ffd432e75685735d0da9962e613a7316b0a8d6a57166287ada12e4ddc43802ba",
+    "EMA": "6bd7fa30fcf1719e69dd220622ec673c73467201d2e2f44c561e83ab12481576",
+    "EMA_BN": "b1845e8e2290a801f3eae98f08c0765da730df2a371eaae1564f7ca3f08ed793",
+    "EMA_model": "bf7df08ea91e5804a9709edf3fdbda822962e1987bfffae6cf17c102fce32630",
+    "GradScaler": "e8f2931331d4605711417b00e097e407b9133a52cc661858d891c231200c92c7",
+    "LambdaLR": "90e72fb4b2036a2c87794ea5195a38b385b073ee27b168f13b850a273bc8e6dd",
+    "MASTER": "33ea6d3e33f6521bc7c7c4ce708b6e4388a27e1e339960a479d0506630f89ba0",
+    "MASTER_BN": "7803a14d3e7603d75aa51c983a2afde3a155c3bb8419b4da7b20b2d6f2e8cc58",
+    "RNG": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+    "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63"
+  },
+  "sampler_source": "exact accepted epoch-end cursor and sealed H200 replay, no persistent TRAIN workers",
+  "source_checkpoint_sha256": "88a52c3e6bd768f388b29d6783b67eca3fe9c26664fcd3c9663af137a1c9162b",
+  "state_hashes": {
+    "AdamW": "ffd432e75685735d0da9962e613a7316b0a8d6a57166287ada12e4ddc43802ba",
+    "EMA": "6bd7fa30fcf1719e69dd220622ec673c73467201d2e2f44c561e83ab12481576",
+    "EMA_BN": "b1845e8e2290a801f3eae98f08c0765da730df2a371eaae1564f7ca3f08ed793",
+    "EMA_model": "bf7df08ea91e5804a9709edf3fdbda822962e1987bfffae6cf17c102fce32630",
+    "GradScaler": "e8f2931331d4605711417b00e097e407b9133a52cc661858d891c231200c92c7",
+    "LambdaLR": "90e72fb4b2036a2c87794ea5195a38b385b073ee27b168f13b850a273bc8e6dd",
+    "MASTER": "33ea6d3e33f6521bc7c7c4ce708b6e4388a27e1e339960a479d0506630f89ba0",
+    "MASTER_BN": "7803a14d3e7603d75aa51c983a2afde3a155c3bb8419b4da7b20b2d6f2e8cc58",
+    "RNG": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+    "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63"
+  },
+  "status": "EXACT_E172_ENGINEERING_RESUME_PASS"
+}

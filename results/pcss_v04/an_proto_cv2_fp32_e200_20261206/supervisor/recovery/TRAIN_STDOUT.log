@@ -1,0 +1,956 @@
+Overriding model.yaml nc=80 with nc=7
+Transferred 510/561 items from pretrained weights
+[34m[1moptimizer:[0m AdamW(lr=0.01, momentum=0.937) with parameter groups 90 weight(decay=0.0), 105 weight(decay=0.0005), 104 bias(decay=0.0)
+E172/3612 exact engineering resume verified; no step replay
+Update3613 ACCEPTED
+Update3614 ACCEPTED
+Update3615 ACCEPTED
+Update3616 ACCEPTED
+Update3617 ACCEPTED
+Update3618 ACCEPTED
+Update3619 ACCEPTED
+Update3620 ACCEPTED
+Update3621 ACCEPTED
+Update3622 ACCEPTED
+Update3623 ACCEPTED
+Update3624 ACCEPTED
+Update3625 ACCEPTED
+Update3626 ACCEPTED
+Update3627 ACCEPTED
+Update3628 ACCEPTED
+Update3629 ACCEPTED
+Update3630 ACCEPTED
+Update3631 ACCEPTED
+Update3632 ACCEPTED
+Update3633 ACCEPTED
+E173 COMMITTED Update3633, VAL 0
+Update3634 ACCEPTED
+Update3635 ACCEPTED
+Update3636 ACCEPTED
+Update3637 ACCEPTED
+Update3638 ACCEPTED
+Update3639 ACCEPTED
+Update3640 ACCEPTED
+Update3641 ACCEPTED
+Update3642 ACCEPTED
+Update3643 ACCEPTED
+Update3644 ACCEPTED
+Update3645 ACCEPTED
+Update3646 ACCEPTED
+Update3647 ACCEPTED
+Update3648 ACCEPTED
+Update3649 ACCEPTED
+Update3650 ACCEPTED
+Update3651 ACCEPTED
+Update3652 ACCEPTED
+Update3653 ACCEPTED
+Update3654 ACCEPTED
+E174 COMMITTED Update3654, VAL 0
+Update3655 ACCEPTED
+Update3656 ACCEPTED
+Update3657 ACCEPTED
+Update3658 ACCEPTED
+Update3659 ACCEPTED
+Update3660 ACCEPTED
+Update3661 ACCEPTED
+Update3662 ACCEPTED
+Update3663 ACCEPTED
+Update3664 ACCEPTED
+Update3665 ACCEPTED
+Update3666 ACCEPTED
+Update3667 ACCEPTED
+Update3668 ACCEPTED
+Update3669 ACCEPTED
+Update3670 ACCEPTED
+Update3671 ACCEPTED
+Update3672 ACCEPTED
+Update3673 ACCEPTED
+Update3674 ACCEPTED
+Update3675 ACCEPTED
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 402.4±448.7 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 31 images, 0 backgrounds, 0 corrupt: 20% ━━────────── 31/154 87.1it/s 0.1s<1.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 76 images, 0 backgrounds, 0 corrupt: 49% ━━━━━╸────── 76/154 189.6it/s 0.2s<0.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 126 images, 0 backgrounds, 0 corrupt: 81% ━━━━━━━━━╸── 126/154 280.2it/s 0.3s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 468.8it/s 0.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 3.2s/it 1.0s<12.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.6it/s 1.2s<1.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.5it/s 1.4s<0.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.2it/s 1.6s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.7it/s 1.8s
+                   all        154        296      0.698      0.545      0.626      0.357      0.669      0.527      0.598      0.309
+                  Burn         32         81      0.559      0.219      0.259      0.134      0.469      0.185      0.198     0.0841
+                 Crack         21         24      0.692      0.417      0.532      0.273      0.675      0.417       0.52       0.15
+                  Dent         34         37      0.795      0.838      0.922      0.412      0.744      0.787      0.856      0.352
+      Material missing         29         32      0.673      0.406      0.498      0.387      0.722      0.438      0.525      0.381
+                 Tears         10         10      0.928        0.9      0.945      0.602      0.897      0.873      0.915      0.536
+              Tip curl          3          3      0.771      0.667      0.863      0.509      0.769      0.667      0.863      0.499
+             corrosion         34        109      0.469      0.367      0.361      0.181      0.405      0.321      0.313      0.163
+Speed: 0.6ms preprocess, 2.5ms inference, 0.0ms loss, 1.1ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 426.6±508.5 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 28 images, 0 backgrounds, 0 corrupt: 18% ━━────────── 28/154 82.2it/s 0.1s<1.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 59 images, 0 backgrounds, 0 corrupt: 38% ━━━━╸─────── 59/154 137.5it/s 0.2s<0.7s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 79 images, 0 backgrounds, 0 corrupt: 51% ━━━━━━────── 79/154 154.3it/s 0.3s<0.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 110 images, 0 backgrounds, 0 corrupt: 71% ━━━━━━━━╸─── 110/154 188.3it/s 0.4s<0.2s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 287.3it/s 0.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.8s/it 0.8s<11.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.9it/s 1.0s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 3.0it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.6it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.2it/s 1.6s
+                   all        154        296      0.727      0.547      0.533       0.32      0.698      0.528      0.515      0.286
+                  Burn         32         81      0.558      0.222      0.196       0.11      0.462      0.185      0.164     0.0738
+                 Crack         21         24      0.665      0.417      0.433      0.226      0.657      0.417      0.433      0.132
+                  Dent         34         37      0.796      0.842      0.843      0.384      0.745       0.79      0.798       0.33
+      Material missing         29         32      0.669      0.406      0.405       0.36      0.719      0.438      0.428      0.355
+                 Tears         10         10      0.926        0.9      0.895       0.57      0.897      0.875      0.865      0.506
+              Tip curl          3          3          1      0.667      0.665      0.433          1      0.667      0.665      0.466
+             corrosion         34        109      0.472      0.377      0.294      0.152      0.404      0.324      0.253      0.141
+Speed: 0.6ms preprocess, 1.3ms inference, 0.0ms loss, 0.9ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 424.4±471.5 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 28 images, 0 backgrounds, 0 corrupt: 18% ━━────────── 28/154 75.9it/s 0.1s<1.7s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 64 images, 0 backgrounds, 0 corrupt: 41% ━━━━╸─────── 64/154 158.0it/s 0.2s<0.6s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 79 images, 0 backgrounds, 0 corrupt: 51% ━━━━━━────── 79/154 150.0it/s 0.3s<0.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 110 images, 0 backgrounds, 0 corrupt: 71% ━━━━━━━━╸─── 110/154 192.5it/s 0.4s<0.2s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 298.5it/s 0.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.9s/it 0.9s<11.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.6it/s 1.1s<1.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.5it/s 1.3s<0.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.2it/s 1.5s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.9it/s 1.7s
+                   all        154        296      0.665       0.56       0.63      0.362      0.644      0.555      0.614      0.322
+                  Burn         32         81      0.497      0.222      0.272      0.144      0.429      0.198       0.22     0.0876
+                 Crack         21         24      0.635        0.5      0.548      0.307      0.628      0.542      0.552      0.175
+                  Dent         34         37      0.736      0.838      0.893      0.415      0.708      0.811      0.862      0.372
+      Material missing         29         32      0.667      0.439      0.501       0.39      0.718      0.478      0.538      0.392
+                 Tears         10         10      0.936        0.9      0.978      0.626      0.897      0.869      0.948      0.564
+              Tip curl          3          3      0.777      0.667      0.863      0.468       0.77      0.667      0.863      0.509
+             corrosion         34        109       0.41      0.358      0.358      0.183      0.359      0.321      0.316      0.157
+Speed: 0.6ms preprocess, 1.3ms inference, 0.0ms loss, 1.1ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 443.8±520.8 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 33 images, 0 backgrounds, 0 corrupt: 21% ━━╸───────── 33/154 90.3it/s 0.1s<1.3s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 76 images, 0 backgrounds, 0 corrupt: 49% ━━━━━╸────── 76/154 167.2it/s 0.2s<0.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 110 images, 0 backgrounds, 0 corrupt: 71% ━━━━━━━━╸─── 110/154 184.0it/s 0.4s<0.2s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 341.6it/s 0.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.9s/it 0.9s<11.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.9it/s 1.0s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 3.0it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.7it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.2it/s 1.6s
+                   all        154        296      0.706      0.567      0.546      0.324      0.676      0.545      0.521      0.294
+                  Burn         32         81      0.486      0.222      0.201      0.117      0.429      0.198      0.175      0.075
+                 Crack         21         24      0.649       0.54       0.49      0.282      0.628      0.542       0.49      0.157
+                  Dent         34         37      0.733      0.838      0.822      0.385      0.708      0.811      0.801      0.352
+      Material missing         29         32       0.67      0.443      0.446       0.37      0.718      0.478      0.473      0.372
+                 Tears         10         10          1        0.9      0.895      0.556      0.889        0.8      0.773      0.497
+              Tip curl          3          3          1      0.667      0.665        0.4          1      0.667      0.665      0.466
+             corrosion         34        109      0.407      0.358      0.304      0.161      0.359      0.321      0.269       0.14
+Speed: 0.6ms preprocess, 1.3ms inference, 0.0ms loss, 0.8ms postprocess per image
+E175 COMMITTED Update3675, VAL 4
+Update3676 ACCEPTED
+Update3677 ACCEPTED
+Update3678 ACCEPTED
+Update3679 ACCEPTED
+Update3680 ACCEPTED
+Update3681 ACCEPTED
+Update3682 ACCEPTED
+Update3683 ACCEPTED
+Update3684 ACCEPTED
+Update3685 ACCEPTED
+Update3686 ACCEPTED
+Update3687 ACCEPTED
+Update3688 ACCEPTED
+Update3689 ACCEPTED
+Update3690 ACCEPTED
+Update3691 ACCEPTED
+Update3692 ACCEPTED
+Update3693 ACCEPTED
+Update3694 ACCEPTED
+Update3695 ACCEPTED
+Update3696 ACCEPTED
+E176 COMMITTED Update3696, VAL 0
+Update3697 ACCEPTED
+Update3698 ACCEPTED
+Update3699 ACCEPTED
+Update3700 ACCEPTED
+Update3701 ACCEPTED
+Update3702 ACCEPTED
+Update3703 ACCEPTED
+Update3704 ACCEPTED
+Update3705 ACCEPTED
+Update3706 ACCEPTED
+Update3707 ACCEPTED
+Update3708 ACCEPTED
+Update3709 ACCEPTED
+Update3710 ACCEPTED
+Update3711 ACCEPTED
+Update3712 ACCEPTED
+Update3713 ACCEPTED
+Update3714 ACCEPTED
+Update3715 ACCEPTED
+Update3716 ACCEPTED
+Update3717 ACCEPTED
+E177 COMMITTED Update3717, VAL 0
+Update3718 ACCEPTED
+Update3719 ACCEPTED
+Update3720 ACCEPTED
+Update3721 ACCEPTED
+Update3722 ACCEPTED
+Update3723 ACCEPTED
+Update3724 ACCEPTED
+Update3725 ACCEPTED
+Update3726 ACCEPTED
+Update3727 ACCEPTED
+Update3728 ACCEPTED
+Update3729 ACCEPTED
+Update3730 ACCEPTED
+Update3731 ACCEPTED
+Update3732 ACCEPTED
+Update3733 ACCEPTED
+Update3734 ACCEPTED
+Update3735 ACCEPTED
+Update3736 ACCEPTED
+Update3737 ACCEPTED
+Update3738 ACCEPTED
+E178 COMMITTED Update3738, VAL 0
+Update3739 ACCEPTED
+Update3740 ACCEPTED
+Update3741 ACCEPTED
+Update3742 ACCEPTED
+Update3743 ACCEPTED
+Update3744 ACCEPTED
+Update3745 ACCEPTED
+Update3746 ACCEPTED
+Update3747 ACCEPTED
+Update3748 ACCEPTED
+Update3749 ACCEPTED
+Update3750 ACCEPTED
+Update3751 ACCEPTED
+Update3752 ACCEPTED
+Update3753 ACCEPTED
+Update3754 ACCEPTED
+Update3755 ACCEPTED
+Update3756 ACCEPTED
+Update3757 ACCEPTED
+Update3758 ACCEPTED
+Update3759 ACCEPTED
+E179 COMMITTED Update3759, VAL 0
+Update3760 ACCEPTED
+Update3761 ACCEPTED
+Update3762 ACCEPTED
+Update3763 ACCEPTED
+Update3764 ACCEPTED
+Update3765 ACCEPTED
+Update3766 ACCEPTED
+Update3767 ACCEPTED
+Update3768 ACCEPTED
+Update3769 ACCEPTED
+Update3770 ACCEPTED
+Update3771 ACCEPTED
+Update3772 ACCEPTED
+Update3773 ACCEPTED
+Update3774 ACCEPTED
+Update3775 ACCEPTED
+Update3776 ACCEPTED
+Update3777 ACCEPTED
+Update3778 ACCEPTED
+Update3779 ACCEPTED
+Update3780 ACCEPTED
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 422.8±491.1 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 24 images, 0 backgrounds, 0 corrupt: 15% ━╸────────── 24/154 69.8it/s 0.1s<1.9s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 64 images, 0 backgrounds, 0 corrupt: 41% ━━━━╸─────── 64/154 167.6it/s 0.2s<0.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 103 images, 0 backgrounds, 0 corrupt: 66% ━━━━━━━━──── 103/154 224.6it/s 0.3s<0.2s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 137 images, 0 backgrounds, 0 corrupt: 88% ━━━━━━━━━━╸─ 137/154 256.8it/s 0.4s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 366.4it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 3.0s/it 0.9s<11.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.6it/s 1.1s<1.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.5it/s 1.3s<0.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.2it/s 1.5s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.9it/s 1.7s
+                   all        154        296      0.657      0.555      0.588      0.342      0.683      0.532      0.603      0.304
+                  Burn         32         81      0.481      0.259      0.274      0.142      0.478      0.222      0.224     0.0908
+                 Crack         21         24      0.596      0.491      0.513      0.249      0.725      0.458      0.494      0.131
+                  Dent         34         37      0.854      0.811      0.887      0.398      0.798       0.73      0.819      0.329
+      Material missing         29         32      0.572      0.406      0.476      0.373      0.645      0.438      0.528      0.372
+                 Tears         10         10      0.874        0.9      0.917      0.601      0.885        0.9      0.917      0.476
+              Tip curl          3          3      0.718      0.667      0.708      0.457       0.74      0.667      0.913      0.572
+             corrosion         34        109      0.501      0.349      0.344      0.173      0.512      0.308      0.323      0.159
+Speed: 0.6ms preprocess, 1.3ms inference, 0.0ms loss, 1.1ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 411.0±464.3 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 30 images, 0 backgrounds, 0 corrupt: 19% ━━────────── 30/154 89.2it/s 0.1s<1.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 76 images, 0 backgrounds, 0 corrupt: 49% ━━━━━╸────── 76/154 149.7it/s 0.3s<0.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 133 images, 0 backgrounds, 0 corrupt: 86% ━━━━━━━━━━── 133/154 234.4it/s 0.4s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 389.8it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.9s/it 0.9s<11.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.9it/s 1.0s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 3.0it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.7it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.2it/s 1.6s
+                   all        154        296      0.691      0.569      0.527      0.317      0.678      0.559      0.517      0.284
+                  Burn         32         81      0.457      0.259      0.224      0.125      0.391      0.222      0.196      0.082
+                 Crack         21         24      0.609      0.583      0.456      0.225      0.609      0.583       0.46      0.127
+                  Dent         34         37      0.857      0.811      0.795      0.364        0.8      0.757      0.738      0.307
+      Material missing         29         32      0.565      0.406      0.401      0.349      0.609      0.438      0.425      0.342
+                 Tears         10         10        0.9        0.9      0.875      0.575        0.9        0.9      0.875      0.463
+              Tip curl          3          3          1      0.667      0.665      0.433          1      0.667      0.665      0.532
+             corrosion         34        109      0.448      0.358      0.276      0.144      0.437      0.349      0.261      0.136
+Speed: 0.5ms preprocess, 1.3ms inference, 0.0ms loss, 0.8ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 434.1±511.2 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 27 images, 0 backgrounds, 0 corrupt: 17% ━━────────── 27/154 76.8it/s 0.1s<1.7s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 61 images, 0 backgrounds, 0 corrupt: 39% ━━━━╸─────── 61/154 143.1it/s 0.2s<0.7s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 110 images, 0 backgrounds, 0 corrupt: 71% ━━━━━━━━╸─── 110/154 193.7it/s 0.4s<0.2s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 349.7it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.9s/it 0.9s<11.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.6it/s 1.1s<1.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.5it/s 1.3s<0.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.2it/s 1.5s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.9it/s 1.7s
+                   all        154        296      0.681       0.54      0.586      0.346      0.667      0.533      0.564      0.294
+                  Burn         32         81      0.518      0.259      0.283      0.147      0.468      0.235      0.236     0.0953
+                 Crack         21         24       0.62      0.375      0.494      0.228      0.609      0.375      0.451      0.124
+                  Dent         34         37      0.869      0.811      0.902       0.41      0.811      0.757      0.812      0.325
+      Material missing         29         32      0.564      0.446      0.479      0.378      0.605       0.48      0.523      0.368
+                 Tears         10         10      0.898      0.884      0.918      0.604      0.898      0.885      0.918      0.492
+              Tip curl          3          3      0.798      0.667      0.686      0.481      0.797      0.667      0.686      0.486
+             corrosion         34        109      0.498      0.339       0.34      0.176      0.483       0.33      0.321      0.166
+Speed: 0.5ms preprocess, 1.3ms inference, 0.0ms loss, 1.1ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 446.3±514.1 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 31 images, 0 backgrounds, 0 corrupt: 20% ━━────────── 31/154 89.8it/s 0.1s<1.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 69 images, 0 backgrounds, 0 corrupt: 44% ━━━━━─────── 69/154 174.1it/s 0.2s<0.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 110 images, 0 backgrounds, 0 corrupt: 71% ━━━━━━━━╸─── 110/154 236.8it/s 0.3s<0.2s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 379.3it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.9s/it 0.9s<11.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.8it/s 1.1s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.8it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.6it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.1it/s 1.6s
+                   all        154        296       0.71       0.55      0.522      0.313      0.699      0.542      0.512      0.277
+                  Burn         32         81      0.514      0.259      0.223      0.127      0.465      0.235      0.199     0.0866
+                 Crack         21         24      0.627       0.42      0.381      0.171      0.627       0.42      0.381      0.105
+                  Dent         34         37      0.867      0.811      0.798      0.374       0.81      0.757      0.737      0.306
+      Material missing         29         32      0.574      0.463      0.437      0.366      0.613      0.494      0.464      0.351
+                 Tears         10         10      0.899       0.89      0.875      0.573      0.899       0.89      0.875      0.477
+              Tip curl          3          3          1      0.667      0.665      0.433          1      0.667      0.665      0.466
+             corrosion         34        109      0.491      0.339      0.275      0.149      0.478       0.33      0.263      0.145
+Speed: 0.6ms preprocess, 1.3ms inference, 0.0ms loss, 1.0ms postprocess per image
+E180 COMMITTED Update3780, VAL 4
+Update3781 ACCEPTED
+Update3782 ACCEPTED
+Update3783 ACCEPTED
+Update3784 ACCEPTED
+Update3785 ACCEPTED
+Update3786 ACCEPTED
+Update3787 ACCEPTED
+Update3788 ACCEPTED
+Update3789 ACCEPTED
+Update3790 ACCEPTED
+Update3791 ACCEPTED
+Update3792 ACCEPTED
+Update3793 ACCEPTED
+Update3794 ACCEPTED
+Update3795 ACCEPTED
+Update3796 ACCEPTED
+Update3797 ACCEPTED
+Update3798 ACCEPTED
+Update3799 ACCEPTED
+Update3800 ACCEPTED
+Update3801 ACCEPTED
+E181 COMMITTED Update3801, VAL 0
+Update3802 ACCEPTED
+Update3803 ACCEPTED
+Update3804 ACCEPTED
+Update3805 ACCEPTED
+Update3806 ACCEPTED
+Update3807 ACCEPTED
+Update3808 ACCEPTED
+Update3809 ACCEPTED
+Update3810 ACCEPTED
+Update3811 ACCEPTED
+Update3812 ACCEPTED
+Update3813 ACCEPTED
+Update3814 ACCEPTED
+Update3815 ACCEPTED
+Update3816 ACCEPTED
+Update3817 ACCEPTED
+Update3818 ACCEPTED
+Update3819 ACCEPTED
+Update3820 ACCEPTED
+Update3821 ACCEPTED
+Update3822 ACCEPTED
+E182 COMMITTED Update3822, VAL 0
+Update3823 ACCEPTED
+Update3824 ACCEPTED
+Update3825 ACCEPTED
+Update3826 ACCEPTED
+Update3827 ACCEPTED
+Update3828 ACCEPTED
+Update3829 ACCEPTED
+Update3830 ACCEPTED
+Update3831 ACCEPTED
+Update3832 ACCEPTED
+Update3833 ACCEPTED
+Update3834 ACCEPTED
+Update3835 ACCEPTED
+Update3836 ACCEPTED
+Update3837 ACCEPTED
+Update3838 ACCEPTED
+Update3839 ACCEPTED
+Update3840 ACCEPTED
+Update3841 ACCEPTED
+Update3842 ACCEPTED
+Update3843 ACCEPTED
+E183 COMMITTED Update3843, VAL 0
+Update3844 ACCEPTED
+Update3845 ACCEPTED
+Update3846 ACCEPTED
+Update3847 ACCEPTED
+Update3848 ACCEPTED
+Update3849 ACCEPTED
+Update3850 ACCEPTED
+Update3851 ACCEPTED
+Update3852 ACCEPTED
+Update3853 ACCEPTED
+Update3854 ACCEPTED
+Update3855 ACCEPTED
+Update3856 ACCEPTED
+Update3857 ACCEPTED
+Update3858 ACCEPTED
+Update3859 ACCEPTED
+Update3860 ACCEPTED
+Update3861 ACCEPTED
+Update3862 ACCEPTED
+Update3863 ACCEPTED
+Update3864 ACCEPTED
+E184 COMMITTED Update3864, VAL 0
+Update3865 ACCEPTED
+Update3866 ACCEPTED
+Update3867 ACCEPTED
+Update3868 ACCEPTED
+Update3869 ACCEPTED
+Update3870 ACCEPTED
+Update3871 ACCEPTED
+Update3872 ACCEPTED
+Update3873 ACCEPTED
+Update3874 ACCEPTED
+Update3875 ACCEPTED
+Update3876 ACCEPTED
+Update3877 ACCEPTED
+Update3878 ACCEPTED
+Update3879 ACCEPTED
+Update3880 ACCEPTED
+Update3881 ACCEPTED
+Update3882 ACCEPTED
+Update3883 ACCEPTED
+Update3884 ACCEPTED
+Update3885 ACCEPTED
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 427.6±505.8 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 26 images, 0 backgrounds, 0 corrupt: 16% ━━────────── 26/154 77.3it/s 0.1s<1.7s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 62 images, 0 backgrounds, 0 corrupt: 40% ━━━━╸─────── 62/154 159.0it/s 0.2s<0.6s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 94 images, 0 backgrounds, 0 corrupt: 61% ━━━━━━━───── 94/154 191.5it/s 0.3s<0.3s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 133 images, 0 backgrounds, 0 corrupt: 86% ━━━━━━━━━━── 133/154 225.3it/s 0.5s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 336.3it/s 0.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 3.0s/it 0.9s<11.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.6it/s 1.1s<1.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.5it/s 1.3s<0.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.1it/s 1.5s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.9it/s 1.7s
+                   all        154        296      0.752       0.56      0.606      0.349      0.745      0.556      0.595      0.304
+                  Burn         32         81      0.564      0.235      0.267      0.135      0.506       0.21      0.233     0.0994
+                 Crack         21         24      0.831        0.5      0.549        0.3      0.836        0.5      0.544      0.157
+                  Dent         34         37      0.814      0.827      0.893      0.404      0.787      0.798      0.856       0.35
+      Material missing         29         32      0.752      0.474       0.54      0.399      0.801      0.503      0.572      0.395
+                 Tears         10         10      0.944        0.9      0.945      0.637      0.945        0.9      0.945      0.509
+              Tip curl          3          3      0.821      0.667      0.705      0.393      0.822      0.667      0.691      0.452
+             corrosion         34        109      0.536      0.321      0.345      0.173      0.521      0.312      0.323      0.162
+Speed: 0.6ms preprocess, 1.3ms inference, 0.0ms loss, 1.1ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 408.9±459.0 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 28 images, 0 backgrounds, 0 corrupt: 18% ━━────────── 28/154 83.9it/s 0.1s<1.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 57 images, 0 backgrounds, 0 corrupt: 37% ━━━━──────── 57/154 135.8it/s 0.2s<0.7s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 76 images, 0 backgrounds, 0 corrupt: 49% ━━━━━╸────── 76/154 149.5it/s 0.3s<0.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 126 images, 0 backgrounds, 0 corrupt: 81% ━━━━━━━━━╸── 126/154 213.2it/s 0.5s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 309.6it/s 0.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.8s/it 0.8s<11.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.8it/s 1.0s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.9it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.6it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.2it/s 1.6s
+                   all        154        296       0.77      0.562      0.552      0.324      0.768      0.557      0.548      0.284
+                  Burn         32         81      0.538      0.235      0.219      0.115      0.501       0.21      0.188     0.0875
+                 Crack         21         24      0.812        0.5      0.489       0.27      0.821        0.5      0.489      0.142
+                  Dent         34         37      0.815      0.831      0.857      0.392      0.788      0.802      0.829      0.336
+      Material missing         29         32      0.755      0.481      0.469      0.375      0.803      0.509      0.507      0.377
+                 Tears         10         10      0.941        0.9      0.895      0.604      0.942        0.9      0.895      0.472
+              Tip curl          3          3          1      0.667      0.665      0.367          1      0.667      0.665      0.433
+             corrosion         34        109      0.533      0.321      0.268      0.143      0.519      0.312      0.264      0.142
+Speed: 0.6ms preprocess, 1.3ms inference, 0.0ms loss, 0.9ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 429.4±485.0 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 30 images, 0 backgrounds, 0 corrupt: 19% ━━────────── 30/154 89.1it/s 0.1s<1.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 64 images, 0 backgrounds, 0 corrupt: 41% ━━━━╸─────── 64/154 154.0it/s 0.2s<0.6s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 94 images, 0 backgrounds, 0 corrupt: 61% ━━━━━━━───── 94/154 171.8it/s 0.4s<0.3s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 350.9it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 3.0s/it 0.9s<11.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.6it/s 1.1s<1.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.5it/s 1.3s<0.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.2it/s 1.5s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.9it/s 1.7s
+                   all        154        296      0.713      0.572      0.636      0.371      0.751      0.545      0.615      0.313
+                  Burn         32         81      0.521      0.228      0.275      0.142      0.527      0.185      0.213     0.0934
+                 Crack         21         24      0.698      0.542      0.594       0.33      0.795      0.458      0.542      0.143
+                  Dent         34         37      0.795      0.841      0.898      0.393      0.807      0.791      0.858      0.353
+      Material missing         29         32       0.76      0.496      0.558      0.403      0.846      0.515      0.585      0.396
+                 Tears         10         10      0.916        0.9      0.978      0.662      0.936        0.9      0.978       0.51
+              Tip curl          3          3      0.802      0.667      0.806      0.496      0.826      0.667      0.806      0.528
+             corrosion         34        109      0.498       0.33      0.342      0.172      0.522        0.3       0.32      0.165
+Speed: 0.5ms preprocess, 1.3ms inference, 0.0ms loss, 1.1ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 440.4±515.0 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 28 images, 0 backgrounds, 0 corrupt: 18% ━━────────── 28/154 80.2it/s 0.1s<1.6s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 70 images, 0 backgrounds, 0 corrupt: 45% ━━━━━─────── 70/154 167.5it/s 0.2s<0.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 108 images, 0 backgrounds, 0 corrupt: 70% ━━━━━━━━──── 108/154 225.2it/s 0.3s<0.2s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 137 images, 0 backgrounds, 0 corrupt: 88% ━━━━━━━━━━╸─ 137/154 241.1it/s 0.4s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 359.9it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.9s/it 0.9s<11.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.8it/s 1.1s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.9it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.6it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.1it/s 1.6s
+                   all        154        296      0.752      0.574      0.558      0.331      0.718       0.58       0.55       0.29
+                  Burn         32         81      0.527      0.233      0.212      0.118       0.39      0.198      0.173      0.084
+                 Crack         21         24      0.693      0.542      0.533      0.298      0.619      0.542      0.492      0.129
+                  Dent         34         37      0.796      0.845      0.832      0.368      0.756      0.838      0.805      0.334
+      Material missing         29         32      0.757        0.5      0.501      0.381      0.826      0.594      0.563      0.382
+                 Tears         10         10          1        0.9      0.895      0.578          1        0.9      0.895      0.455
+              Tip curl          3          3          1      0.667      0.665      0.433          1      0.667      0.665      0.499
+             corrosion         34        109      0.493       0.33      0.268      0.141      0.438      0.321      0.255      0.143
+Speed: 0.7ms preprocess, 1.3ms inference, 0.0ms loss, 0.8ms postprocess per image
+E185 COMMITTED Update3885, VAL 4
+Update3886 ACCEPTED
+Update3887 ACCEPTED
+Update3888 ACCEPTED
+Update3889 ACCEPTED
+Update3890 ACCEPTED
+Update3891 ACCEPTED
+Update3892 ACCEPTED
+Update3893 ACCEPTED
+Update3894 ACCEPTED
+Update3895 ACCEPTED
+Update3896 ACCEPTED
+Update3897 ACCEPTED
+Update3898 ACCEPTED
+Update3899 ACCEPTED
+Update3900 ACCEPTED
+Update3901 ACCEPTED
+Update3902 ACCEPTED
+Update3903 ACCEPTED
+Update3904 ACCEPTED
+Update3905 ACCEPTED
+Update3906 ACCEPTED
+E186 COMMITTED Update3906, VAL 0
+Update3907 ACCEPTED
+Update3908 ACCEPTED
+Update3909 ACCEPTED
+Update3910 ACCEPTED
+Update3911 ACCEPTED
+Update3912 ACCEPTED
+Update3913 ACCEPTED
+Update3914 ACCEPTED
+Update3915 ACCEPTED
+Update3916 ACCEPTED
+Update3917 ACCEPTED
+Update3918 ACCEPTED
+Update3919 ACCEPTED
+Update3920 ACCEPTED
+Update3921 ACCEPTED
+Update3922 ACCEPTED
+Update3923 ACCEPTED
+Update3924 ACCEPTED
+Update3925 ACCEPTED
+Update3926 ACCEPTED
+Update3927 ACCEPTED
+E187 COMMITTED Update3927, VAL 0
+Update3928 ACCEPTED
+Update3929 ACCEPTED
+Update3930 ACCEPTED
+Update3931 ACCEPTED
+Update3932 ACCEPTED
+Update3933 ACCEPTED
+Update3934 ACCEPTED
+Update3935 ACCEPTED
+Update3936 ACCEPTED
+Update3937 ACCEPTED
+Update3938 ACCEPTED
+Update3939 ACCEPTED
+Update3940 ACCEPTED
+Update3941 ACCEPTED
+Update3942 ACCEPTED
+Update3943 ACCEPTED
+Update3944 ACCEPTED
+Update3945 ACCEPTED
+Update3946 ACCEPTED
+Update3947 ACCEPTED
+Update3948 ACCEPTED
+E188 COMMITTED Update3948, VAL 0
+Update3949 ACCEPTED
+Update3950 ACCEPTED
+Update3951 ACCEPTED
+Update3952 ACCEPTED
+Update3953 ACCEPTED
+Update3954 ACCEPTED
+Update3955 ACCEPTED
+Update3956 ACCEPTED
+Update3957 ACCEPTED
+Update3958 ACCEPTED
+Update3959 ACCEPTED
+Update3960 ACCEPTED
+Update3961 ACCEPTED
+Update3962 ACCEPTED
+Update3963 ACCEPTED
+Update3964 ACCEPTED
+Update3965 ACCEPTED
+Update3966 ACCEPTED
+Update3967 ACCEPTED
+Update3968 ACCEPTED
+Update3969 ACCEPTED
+E189 COMMITTED Update3969, VAL 0
+Update3970 ACCEPTED
+Update3971 ACCEPTED
+Update3972 ACCEPTED
+Update3973 ACCEPTED
+Update3974 ACCEPTED
+Update3975 ACCEPTED
+Update3976 ACCEPTED
+Update3977 ACCEPTED
+Update3978 ACCEPTED
+Update3979 ACCEPTED
+Update3980 ACCEPTED
+Update3981 ACCEPTED
+Update3982 ACCEPTED
+Update3983 ACCEPTED
+Update3984 ACCEPTED
+Update3985 ACCEPTED
+Update3986 ACCEPTED
+Update3987 ACCEPTED
+Update3988 ACCEPTED
+Update3989 ACCEPTED
+Update3990 ACCEPTED
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 441.9±527.3 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 28 images, 0 backgrounds, 0 corrupt: 18% ━━────────── 28/154 80.2it/s 0.1s<1.6s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 62 images, 0 backgrounds, 0 corrupt: 40% ━━━━╸─────── 62/154 157.0it/s 0.2s<0.6s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 94 images, 0 backgrounds, 0 corrupt: 61% ━━━━━━━───── 94/154 189.5it/s 0.3s<0.3s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 126 images, 0 backgrounds, 0 corrupt: 81% ━━━━━━━━━╸── 126/154 209.5it/s 0.5s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 306.5it/s 0.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 3.0s/it 0.9s<11.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.6it/s 1.1s<1.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.5it/s 1.3s<0.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.1it/s 1.5s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.9it/s 1.7s
+                   all        154        296      0.787      0.523      0.597      0.352      0.781      0.521      0.585      0.311
+                  Burn         32         81      0.682      0.212       0.28      0.139      0.598      0.185       0.23      0.103
+                 Crack         21         24      0.765      0.375      0.468      0.281      0.774      0.375      0.447      0.156
+                  Dent         34         37      0.906      0.784      0.914      0.412      0.906      0.782      0.873      0.374
+      Material missing         29         32      0.695      0.438      0.507      0.396      0.746      0.469      0.556      0.392
+                 Tears         10         10      0.987        0.9      0.972      0.606      0.988        0.9      0.972      0.493
+              Tip curl          3          3      0.876      0.667      0.708      0.464      0.878      0.667      0.708      0.511
+             corrosion         34        109      0.595      0.284      0.329      0.169      0.579      0.266      0.306      0.152
+Speed: 0.6ms preprocess, 1.3ms inference, 0.0ms loss, 1.1ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 432.3±503.2 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 31 images, 0 backgrounds, 0 corrupt: 20% ━━────────── 31/154 86.3it/s 0.1s<1.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 48 images, 0 backgrounds, 0 corrupt: 31% ━━━╸──────── 48/154 104.5it/s 0.2s<1.0s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 124 images, 0 backgrounds, 0 corrupt: 80% ━━━━━━━━━╸── 124/154 280.6it/s 0.3s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 386.1it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.8s/it 0.8s<11.1s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.9it/s 1.0s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 3.0it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.7it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.2it/s 1.5s
+                   all        154        296      0.802      0.523      0.523      0.315      0.796      0.522      0.516      0.289
+                  Burn         32         81      0.683      0.213      0.207      0.113      0.596      0.185      0.175     0.0886
+                 Crack         21         24      0.751      0.375      0.371      0.238      0.758      0.375      0.379      0.135
+                  Dent         34         37      0.904      0.784      0.842      0.387      0.905      0.784      0.797      0.345
+      Material missing         29         32      0.694      0.438      0.427      0.368      0.744      0.469      0.455      0.366
+                 Tears         10         10          1        0.9      0.895       0.56          1        0.9      0.895      0.456
+              Tip curl          3          3          1      0.667      0.665        0.4          1      0.667      0.665      0.499
+             corrosion         34        109      0.582      0.284      0.257      0.141       0.57      0.275      0.246      0.132
+Speed: 0.5ms preprocess, 1.3ms inference, 0.0ms loss, 0.8ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 431.0±496.0 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 31 images, 0 backgrounds, 0 corrupt: 20% ━━────────── 31/154 91.0it/s 0.1s<1.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 76 images, 0 backgrounds, 0 corrupt: 49% ━━━━━╸────── 76/154 176.3it/s 0.2s<0.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 133 images, 0 backgrounds, 0 corrupt: 86% ━━━━━━━━━━── 133/154 271.5it/s 0.3s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 451.7it/s 0.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.9s/it 0.9s<11.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.6it/s 1.1s<1.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.5it/s 1.3s<0.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.2it/s 1.5s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.9it/s 1.7s
+                   all        154        296       0.79      0.522      0.605      0.359      0.771      0.531      0.597      0.319
+                  Burn         32         81       0.68       0.21      0.286      0.139      0.612      0.194      0.232      0.104
+                 Crack         21         24      0.813      0.375      0.468      0.286      0.783      0.417      0.483       0.17
+                  Dent         34         37      0.901      0.784       0.91      0.435      0.892      0.784      0.859      0.374
+      Material missing         29         32      0.688      0.438      0.518      0.396      0.724      0.469      0.569      0.386
+                 Tears         10         10      0.979        0.9      0.972        0.6      0.967        0.9      0.972      0.509
+              Tip curl          3          3      0.875      0.667      0.755      0.487      0.857      0.667      0.755      0.533
+             corrosion         34        109      0.591      0.278      0.328      0.171      0.562      0.284      0.311      0.158
+Speed: 0.6ms preprocess, 1.3ms inference, 0.0ms loss, 1.1ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 457.4±525.3 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 27 images, 0 backgrounds, 0 corrupt: 17% ━━────────── 27/154 80.1it/s 0.1s<1.6s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 40 images, 0 backgrounds, 0 corrupt: 25% ━━━───────── 40/154 91.6it/s 0.2s<1.2s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 110 images, 0 backgrounds, 0 corrupt: 71% ━━━━━━━━╸─── 110/154 198.6it/s 0.4s<0.2s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 360.4it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.8s/it 0.8s<11.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.9it/s 1.0s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.9it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.6it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.2it/s 1.6s
+                   all        154        296      0.791      0.525      0.522      0.316      0.791      0.531      0.526      0.292
+                  Burn         32         81      0.689      0.219      0.212      0.114      0.613      0.196      0.178     0.0895
+                 Crack         21         24      0.703      0.375      0.369      0.239       0.77      0.417      0.424       0.15
+                  Dent         34         37      0.892      0.784      0.813      0.394      0.891      0.784      0.771      0.349
+      Material missing         29         32      0.676      0.438      0.447      0.368      0.722      0.469      0.505      0.364
+                 Tears         10         10          1        0.9      0.895      0.551          1        0.9      0.895      0.455
+              Tip curl          3          3          1      0.667      0.665        0.4          1      0.667      0.665      0.499
+             corrosion         34        109      0.575      0.294      0.256      0.143      0.542      0.284      0.247      0.137
+Speed: 0.5ms preprocess, 1.3ms inference, 0.0ms loss, 0.9ms postprocess per image
+E190 COMMITTED Update3990, VAL 4
+Update3991 ACCEPTED
+Update3992 ACCEPTED
+Update3993 ACCEPTED
+Update3994 ACCEPTED
+Update3995 ACCEPTED
+Update3996 ACCEPTED
+Update3997 ACCEPTED
+Update3998 ACCEPTED
+Update3999 ACCEPTED
+Update4000 ACCEPTED
+Update4001 ACCEPTED
+Update4002 ACCEPTED
+Update4003 ACCEPTED
+Update4004 ACCEPTED
+Update4005 ACCEPTED
+Update4006 ACCEPTED
+Update4007 ACCEPTED
+Update4008 ACCEPTED
+Update4009 ACCEPTED
+Update4010 ACCEPTED
+Update4011 ACCEPTED
+E191 COMMITTED Update4011, VAL 0
+Update4012 ACCEPTED
+Update4013 ACCEPTED
+Update4014 ACCEPTED
+Update4015 ACCEPTED
+Update4016 ACCEPTED
+Update4017 ACCEPTED
+Update4018 ACCEPTED
+Update4019 ACCEPTED
+Update4020 ACCEPTED
+Update4021 ACCEPTED
+Update4022 ACCEPTED
+Update4023 ACCEPTED
+Update4024 ACCEPTED
+Update4025 ACCEPTED
+Update4026 ACCEPTED
+Update4027 ACCEPTED
+Update4028 ACCEPTED
+Update4029 ACCEPTED
+Update4030 ACCEPTED
+Update4031 ACCEPTED
+Update4032 ACCEPTED
+E192 COMMITTED Update4032, VAL 0
+Update4033 ACCEPTED
+Update4034 ACCEPTED
+Update4035 ACCEPTED
+Update4036 ACCEPTED
+Update4037 ACCEPTED
+Update4038 ACCEPTED
+Update4039 ACCEPTED
+Update4040 ACCEPTED
+Update4041 ACCEPTED
+Update4042 ACCEPTED
+Update4043 ACCEPTED
+Update4044 ACCEPTED
+Update4045 ACCEPTED
+Update4046 ACCEPTED
+Update4047 ACCEPTED
+Update4048 ACCEPTED
+Update4049 ACCEPTED
+Update4050 ACCEPTED
+Update4051 ACCEPTED
+Update4052 ACCEPTED
+Update4053 ACCEPTED
+E193 COMMITTED Update4053, VAL 0
+Update4054 ACCEPTED
+Update4055 ACCEPTED
+Update4056 ACCEPTED
+Update4057 ACCEPTED
+Update4058 ACCEPTED
+Update4059 ACCEPTED
+Update4060 ACCEPTED
+Update4061 ACCEPTED
+Update4062 ACCEPTED
+Update4063 ACCEPTED
+Update4064 ACCEPTED
+Update4065 ACCEPTED
+Update4066 ACCEPTED
+Update4067 ACCEPTED
+Update4068 ACCEPTED
+Update4069 ACCEPTED
+Update4070 ACCEPTED
+Update4071 ACCEPTED
+Update4072 ACCEPTED
+Update4073 ACCEPTED
+Update4074 ACCEPTED
+E194 COMMITTED Update4074, VAL 0
+Update4075 ACCEPTED
+Update4076 ACCEPTED
+Update4077 ACCEPTED
+Update4078 ACCEPTED
+Update4079 ACCEPTED
+Update4080 ACCEPTED
+Update4081 ACCEPTED
+Update4082 ACCEPTED
+Update4083 ACCEPTED
+Update4084 ACCEPTED
+Update4085 ACCEPTED
+Update4086 ACCEPTED
+Update4087 ACCEPTED
+Update4088 ACCEPTED
+Update4089 ACCEPTED
+Update4090 ACCEPTED
+Update4091 ACCEPTED
+Update4092 ACCEPTED
+Update4093 ACCEPTED
+Update4094 ACCEPTED
+Update4095 ACCEPTED
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 441.0±534.4 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 26 images, 0 backgrounds, 0 corrupt: 16% ━━────────── 26/154 76.8it/s 0.1s<1.7s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 48 images, 0 backgrounds, 0 corrupt: 31% ━━━╸──────── 48/154 105.8it/s 0.2s<1.0s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 79 images, 0 backgrounds, 0 corrupt: 51% ━━━━━━────── 79/154 148.3it/s 0.4s<0.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 123 images, 0 backgrounds, 0 corrupt: 79% ━━━━━━━━━╸── 123/154 235.1it/s 0.5s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 283.7it/s 0.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 3.0s/it 0.9s<12.1s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.4it/s 1.2s<2.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.1it/s 1.4s<0.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 2.7it/s 1.7s<0.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.6it/s 1.9s
+                   all        154        296      0.765      0.539      0.615      0.359      0.798      0.523      0.605      0.325
+                  Burn         32         81      0.657      0.237      0.301      0.147      0.595      0.185      0.236     0.0936
+                 Crack         21         24      0.719      0.426       0.53      0.305      0.865      0.417      0.531      0.177
+                  Dent         34         37      0.882      0.807      0.905      0.412      0.889      0.784      0.861      0.371
+      Material missing         29         32       0.75      0.438      0.514      0.393      0.824      0.469      0.565      0.382
+                 Tears         10         10          1      0.896      0.978      0.635          1      0.865      0.978      0.527
+              Tip curl          3          3      0.808      0.667      0.747      0.452      0.835      0.667      0.747      0.574
+             corrosion         34        109      0.536      0.303      0.327       0.17      0.579      0.277      0.315      0.152
+Speed: 0.5ms preprocess, 1.3ms inference, 0.0ms loss, 1.4ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 440.8±523.2 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 31 images, 0 backgrounds, 0 corrupt: 20% ━━────────── 31/154 82.8it/s 0.1s<1.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 62 images, 0 backgrounds, 0 corrupt: 40% ━━━━╸─────── 62/154 138.9it/s 0.2s<0.7s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 94 images, 0 backgrounds, 0 corrupt: 61% ━━━━━━━───── 94/154 168.9it/s 0.4s<0.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 133 images, 0 backgrounds, 0 corrupt: 86% ━━━━━━━━━━── 133/154 207.4it/s 0.5s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 301.2it/s 0.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.9s/it 0.9s<11.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.9it/s 1.0s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.9it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.7it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.2it/s 1.6s
+                   all        154        296      0.792      0.548      0.538      0.317       0.82      0.524      0.528      0.296
+                  Burn         32         81      0.666      0.246      0.225      0.119      0.592      0.185      0.189     0.0828
+                 Crack         21         24      0.713      0.458      0.441      0.249      0.861      0.417      0.431      0.146
+                  Dent         34         37      0.884      0.823      0.838      0.379      0.888      0.784      0.792      0.349
+      Material missing         29         32      0.748      0.438      0.442      0.365      0.822      0.469      0.472      0.353
+                 Tears         10         10          1        0.9      0.895      0.563          1      0.867      0.895      0.476
+              Tip curl          3          3          1      0.667      0.665        0.4          1      0.667      0.665      0.532
+             corrosion         34        109      0.533      0.304      0.258      0.143      0.581       0.28      0.255      0.134
+Speed: 0.5ms preprocess, 1.3ms inference, 0.0ms loss, 0.8ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 433.5±508.6 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 30 images, 0 backgrounds, 0 corrupt: 19% ━━────────── 30/154 88.4it/s 0.1s<1.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 48 images, 0 backgrounds, 0 corrupt: 31% ━━━╸──────── 48/154 115.5it/s 0.2s<0.9s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 94 images, 0 backgrounds, 0 corrupt: 61% ━━━━━━━───── 94/154 168.9it/s 0.4s<0.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 339.1it/s 0.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.9s/it 0.9s<11.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.6it/s 1.1s<1.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.5it/s 1.3s<0.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.2it/s 1.5s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.9it/s 1.7s
+                   all        154        296      0.793      0.534       0.62      0.362      0.799      0.528      0.611      0.329
+                  Burn         32         81       0.66      0.216      0.299      0.148      0.607      0.185      0.235      0.094
+                 Crack         21         24      0.848      0.417      0.534        0.3      0.866      0.417      0.537       0.17
+                  Dent         34         37      0.909      0.807      0.904      0.411      0.908        0.8      0.882       0.37
+      Material missing         29         32      0.759      0.438      0.536      0.401      0.821      0.469      0.576      0.388
+                 Tears         10         10      0.998        0.9      0.978      0.646          1      0.884      0.978      0.551
+              Tip curl          3          3      0.801      0.667      0.764      0.463      0.815      0.667      0.764      0.582
+             corrosion         34        109      0.577      0.294      0.323      0.168      0.575      0.275      0.305      0.149
+Speed: 0.5ms preprocess, 1.3ms inference, 0.0ms loss, 1.1ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 449.8±535.1 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 27 images, 0 backgrounds, 0 corrupt: 17% ━━────────── 27/154 79.3it/s 0.1s<1.6s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 48 images, 0 backgrounds, 0 corrupt: 31% ━━━╸──────── 48/154 112.2it/s 0.2s<0.9s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 94 images, 0 backgrounds, 0 corrupt: 61% ━━━━━━━───── 94/154 179.8it/s 0.3s<0.3s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 126 images, 0 backgrounds, 0 corrupt: 81% ━━━━━━━━━╸── 126/154 195.2it/s 0.5s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 275.0it/s 0.6s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.8s/it 0.8s<11.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.9it/s 1.0s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 3.0it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.7it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.2it/s 1.5s
+                   all        154        296      0.795      0.541      0.534      0.316      0.818       0.53      0.527      0.299
+                  Burn         32         81      0.675       0.23      0.224       0.12      0.577      0.185      0.189     0.0823
+                 Crack         21         24      0.709      0.417      0.439      0.246      0.858      0.417       0.43      0.143
+                  Dent         34         37      0.884      0.825      0.836      0.378      0.908      0.803       0.81      0.346
+      Material missing         29         32      0.751      0.438      0.424      0.366      0.818      0.469      0.452      0.355
+                 Tears         10         10          1        0.9      0.895      0.563          1      0.893      0.895      0.501
+              Tip curl          3          3          1      0.667      0.665        0.4          1      0.667      0.665      0.532
+             corrosion         34        109      0.546      0.312      0.255      0.142      0.568      0.275      0.252      0.131
+Speed: 0.5ms preprocess, 1.3ms inference, 0.0ms loss, 0.8ms postprocess per image
+E195 COMMITTED Update4095, VAL 4
+Update4096 ACCEPTED
+Update4097 ACCEPTED
+Update4098 ACCEPTED
+Update4099 ACCEPTED
+Update4100 ACCEPTED
+Update4101 ACCEPTED
+Update4102 ACCEPTED
+Update4103 ACCEPTED
+Update4104 ACCEPTED
+Update4105 ACCEPTED
+Update4106 ACCEPTED
+Update4107 ACCEPTED
+Update4108 ACCEPTED
+Update4109 ACCEPTED
+Update4110 ACCEPTED
+Update4111 ACCEPTED
+Update4112 ACCEPTED
+Update4113 ACCEPTED
+Update4114 ACCEPTED
+Update4115 ACCEPTED
+Update4116 ACCEPTED
+E196 COMMITTED Update4116, VAL 0
+Update4117 ACCEPTED
+Update4118 ACCEPTED
+Update4119 ACCEPTED
+Update4120 ACCEPTED
+Update4121 ACCEPTED
+Update4122 ACCEPTED
+Update4123 ACCEPTED
+Update4124 ACCEPTED
+Update4125 ACCEPTED
+Update4126 ACCEPTED
+Update4127 ACCEPTED
+Update4128 ACCEPTED
+Update4129 ACCEPTED
+Update4130 ACCEPTED
+Update4131 ACCEPTED
+Update4132 ACCEPTED
+Update4133 ACCEPTED
+Update4134 ACCEPTED
+Update4135 ACCEPTED
+Update4136 ACCEPTED
+Update4137 ACCEPTED
+E197 COMMITTED Update4137, VAL 0
+Update4138 ACCEPTED
+Update4139 ACCEPTED
+Update4140 ACCEPTED
+Update4141 ACCEPTED
+Update4142 ACCEPTED
+Update4143 ACCEPTED
+Update4144 ACCEPTED
+Update4145 ACCEPTED
+Update4146 ACCEPTED
+Update4147 ACCEPTED
+Update4148 ACCEPTED
+Update4149 ACCEPTED
+Update4150 ACCEPTED
+Update4151 ACCEPTED
+Update4152 ACCEPTED
+Update4153 ACCEPTED
+Update4154 ACCEPTED
+Update4155 ACCEPTED
+Update4156 ACCEPTED
+Update4157 ACCEPTED
+Update4158 ACCEPTED
+E198 COMMITTED Update4158, VAL 0
+Update4159 ACCEPTED
+Update4160 ACCEPTED
+Update4161 ACCEPTED
+Update4162 ACCEPTED
+Update4163 ACCEPTED
+Update4164 ACCEPTED
+Update4165 ACCEPTED
+Update4166 ACCEPTED
+Update4167 ACCEPTED
+Update4168 ACCEPTED
+Update4169 ACCEPTED
+Update4170 ACCEPTED
+Update4171 ACCEPTED
+Update4172 ACCEPTED
+Update4173 ACCEPTED
+Update4174 ACCEPTED
+Update4175 ACCEPTED
+Update4176 ACCEPTED
+Update4177 ACCEPTED
+Update4178 ACCEPTED
+Update4179 ACCEPTED
+E199 COMMITTED Update4179, VAL 0
+Update4180 ACCEPTED
+Update4181 ACCEPTED
+Update4182 ACCEPTED
+Update4183 ACCEPTED
+Update4184 ACCEPTED
+Update4185 ACCEPTED
+Update4186 ACCEPTED
+Update4187 ACCEPTED
+Update4188 ACCEPTED
+Update4189 ACCEPTED
+Update4190 ACCEPTED
+Update4191 ACCEPTED
+Update4192 ACCEPTED
+Update4193 ACCEPTED
+Update4194 ACCEPTED
+Update4195 ACCEPTED
+Update4196 ACCEPTED
+Update4197 ACCEPTED
+Update4198 ACCEPTED
+Update4199 ACCEPTED
+Update4200 ACCEPTED
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 436.4±510.6 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 31 images, 0 backgrounds, 0 corrupt: 20% ━━────────── 31/154 92.8it/s 0.1s<1.3s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 40 images, 0 backgrounds, 0 corrupt: 25% ━━━───────── 40/154 89.6it/s 0.2s<1.3s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 110 images, 0 backgrounds, 0 corrupt: 71% ━━━━━━━━╸─── 110/154 222.9it/s 0.3s<0.2s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 392.8it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 3.1s/it 0.9s<12.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.6it/s 1.2s<1.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.5it/s 1.4s<0.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.1it/s 1.6s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.8it/s 1.8s
+                   all        154        296      0.709      0.555      0.619      0.358      0.686      0.538      0.601      0.325
+                  Burn         32         81      0.615      0.247      0.301      0.143      0.526       0.21      0.242     0.0962
+                 Crack         21         24      0.511      0.417      0.449      0.255       0.47      0.375      0.395      0.147
+                  Dent         34         37      0.887      0.849      0.924      0.434      0.859       0.82        0.9       0.37
+      Material missing         29         32      0.742      0.469      0.523      0.398      0.745      0.469      0.546      0.395
+                 Tears         10         10      0.983        0.9      0.978      0.648      0.986        0.9      0.978      0.515
+              Tip curl          3          3      0.728      0.667       0.83       0.46      0.731      0.667       0.83      0.599
+             corrosion         34        109      0.494      0.339      0.328      0.171      0.483      0.326      0.315      0.156
+Speed: 0.5ms preprocess, 1.3ms inference, 0.0ms loss, 1.1ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 76,988 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 450.8±527.8 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 32 images, 0 backgrounds, 0 corrupt: 20% ━━────────── 32/154 90.3it/s 0.1s<1.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 79 images, 0 backgrounds, 0 corrupt: 51% ━━━━━━────── 79/154 185.4it/s 0.2s<0.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 126 images, 0 backgrounds, 0 corrupt: 81% ━━━━━━━━━╸── 126/154 242.0it/s 0.3s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 439.7it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.9s/it 0.9s<11.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.9it/s 1.0s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.9it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.6it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.1it/s 1.6s
+                   all        154        296      0.724      0.576      0.531      0.309      0.689      0.564      0.513      0.292
+                  Burn         32         81      0.583      0.284      0.241      0.121      0.452      0.235      0.196     0.0827
+                 Crack         21         24      0.479        0.5      0.363      0.209      0.429        0.5      0.316      0.124
+                  Dent         34         37      0.865      0.865      0.844      0.396      0.838      0.838      0.816      0.342
+      Material missing         29         32      0.714      0.469      0.446       0.37      0.714      0.469      0.452      0.365
+                 Tears         10         10          1        0.9      0.895      0.558          1        0.9      0.895       0.46
+              Tip curl          3          3          1      0.667      0.665      0.366          1      0.667      0.665      0.532
+             corrosion         34        109      0.423      0.349      0.263      0.144      0.389      0.339      0.253      0.138
+Speed: 0.6ms preprocess, 1.3ms inference, 0.0ms loss, 0.9ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 449.4±524.2 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 27 images, 0 backgrounds, 0 corrupt: 17% ━━────────── 27/154 80.8it/s 0.1s<1.6s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 72 images, 0 backgrounds, 0 corrupt: 46% ━━━━━╸────── 72/154 191.3it/s 0.2s<0.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 121 images, 0 backgrounds, 0 corrupt: 78% ━━━━━━━━━─── 121/154 266.3it/s 0.3s<0.1s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 430.9it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 3.0s/it 0.9s<11.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.6it/s 1.1s<1.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.5it/s 1.3s<0.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.1it/s 1.5s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.9it/s 1.7s
+                   all        154        296      0.706      0.554      0.624      0.362      0.694      0.531      0.604      0.327
+                  Burn         32         81      0.614      0.247      0.304      0.143      0.536      0.198       0.24     0.0968
+                 Crack         21         24       0.53      0.417      0.453      0.256      0.527      0.375      0.412      0.147
+                  Dent         34         37      0.877      0.838      0.922      0.433      0.856      0.811      0.898      0.363
+      Material missing         29         32      0.742      0.469      0.543      0.404      0.755      0.469       0.55      0.402
+                 Tears         10         10      0.972        0.9      0.986      0.655      0.985        0.9      0.986      0.519
+              Tip curl          3          3      0.708      0.667       0.83      0.468      0.722      0.667       0.83      0.606
+             corrosion         34        109      0.497      0.339      0.329      0.173      0.474      0.297      0.312      0.157
+Speed: 0.5ms preprocess, 1.3ms inference, 0.0ms loss, 1.1ms postprocess per image
+Ultralytics 8.4.117 🚀 Python-3.12.3 torch-2.8.0+cu128 CUDA:0 (NVIDIA GeForce RTX 3080 Ti, 11913MiB)
+YOLO11n-seg summary (fused): 120 layers, 2,879,460 parameters, 0 gradients, 9.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 448.7±530.9 MB/s, size: 179.2 KB)
+[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 30 images, 0 backgrounds, 0 corrupt: 19% ━━────────── 30/154 89.5it/s 0.1s<1.4s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 71 images, 0 backgrounds, 0 corrupt: 46% ━━━━━╸────── 71/154 168.5it/s 0.2s<0.5s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 110 images, 0 backgrounds, 0 corrupt: 71% ━━━━━━━━╸─── 110/154 204.0it/s 0.4s<0.2s[K[34m[1mval: [0mScanning /root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/val_runtime/val_labels... 154 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 154/154 355.0it/s 0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 2.9s/it 0.9s<11.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 1.9it/s 1.1s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 2.9it/s 1.2s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 3.6it/s 1.4s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Mask(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.1it/s 1.6s
+                   all        154        296      0.679      0.559      0.532       0.31      0.639      0.564      0.514      0.292
+                  Burn         32         81      0.587      0.272      0.243       0.12      0.452      0.235      0.197     0.0833
+                 Crack         21         24      0.458      0.417      0.365      0.209      0.444        0.5      0.317      0.123
+                  Dent         34         37      0.863      0.838      0.844      0.396      0.838      0.838      0.816      0.338
+      Material missing         29         32      0.714      0.469      0.448      0.375      0.682      0.469      0.454      0.367
+                 Tears         10         10          1        0.9      0.895      0.558          1        0.9      0.895       0.46
+              Tip curl          3          3      0.681      0.667      0.665      0.366      0.667      0.667      0.665      0.532
+             corrosion         34        109       0.45      0.349      0.265      0.147      0.389      0.339      0.255       0.14
+Speed: 0.6ms preprocess, 1.3ms inference, 0.0ms loss, 0.9ms postprocess per image
+E200 COMMITTED Update4200, VAL 4

@@ -1,0 +1,198 @@
+{
+  "status": "PASS_E200",
+  "original_pilot_status": "HOLD",
+  "checks": {
+    "input_staging": true,
+    "supervisor_and_original_protection": true,
+    "driver_hold_record": true,
+    "driver_done_record": true,
+    "exact_e171_restore": true,
+    "step_journal_read": true,
+    "epoch_journal_read": true,
+    "authorized_update_sequence": true,
+    "E172": true,
+    "E173": true,
+    "E174": true,
+    "E175": true,
+    "E176": true,
+    "E177": true,
+    "E178": true,
+    "E179": true,
+    "E180": true,
+    "E181": true,
+    "E182": true,
+    "E183": true,
+    "E184": true,
+    "E185": true,
+    "E186": true,
+    "E187": true,
+    "E188": true,
+    "E189": true,
+    "E190": true,
+    "E191": true,
+    "E192": true,
+    "E193": true,
+    "E194": true,
+    "E195": true,
+    "E196": true,
+    "E197": true,
+    "E198": true,
+    "E199": true,
+    "E200": true,
+    "verified_e172_engineering_recovery": true,
+    "verified_e200_completion": true
+  },
+  "failures": [],
+  "verification_scope": "Local file bytes, native CPU round-trip evidence, and receipt cross-bindings",
+  "tensor_hashes_recomputed_locally": false,
+  "supervisor": {
+    "remote_root": "/root/autodl-tmp/pcss171r_HlU8u4YX",
+    "initial": {
+      "remote_originals_before_after": 85,
+      "source_files": 6,
+      "exit_code": 1,
+      "started_at": "2026-12-06T23:17:56+08:00",
+      "finished_at": "2026-12-06T23:20:14+08:00"
+    },
+    "recovery": {
+      "remote_originals_before_after": 85,
+      "source_files": 8,
+      "exit_code": 0,
+      "started_at": "2026-12-06T23:21:06+08:00",
+      "finished_at": "2026-12-06T23:58:47+08:00"
+    }
+  },
+  "driver_hold": {
+    "status": "HOLD",
+    "attempted": 21,
+    "accepted": 21,
+    "last_accepted": 3612,
+    "epoch": 172,
+    "planned_step": 3612,
+    "phase": "CHECKPOINT",
+    "time": "2026-12-06T23:20:03.030325+08:00",
+    "error_type": "ValueError",
+    "error": "Current epoch receipt has not been committed to the continuation journal",
+    "traceback": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/pcss171r_HlU8u4YX/src/run_e200_repair.py\", line 301, in <module>\n    main()\n  File \"/root/autodl-tmp/pcss171r_HlU8u4YX/src/run_e200_repair.py\", line 265, in main\n    packets.release_committed(cursor, summary)\n  File \"/root/autodl-tmp/pcss171r_HlU8u4YX/run/modules/continuation/tools/pcss_v04/continuation_packets.py\", line 146, in release_committed\n    require(line.endswith(b\"\\n\") and json.loads(line) == epoch_receipt,\n  File \"/root/autodl-tmp/borescope-exp18-formal-41e09fe/tools/exp18/common.py\", line 12, in require\n    raise ValueError(message)\nValueError: Current epoch receipt has not been committed to the continuation journal\n",
+    "original_pilot_status": "HOLD"
+  },
+  "observed": {
+    "accepted_update_rows": 609,
+    "committed_epoch_rows": 29,
+    "last_update_row": 4200,
+    "verified_val_epochs": [
+      175,
+      180,
+      185,
+      190,
+      195,
+      200
+    ],
+    "verified_committed_val_passes": 24
+  },
+  "engineering_recovery": {
+    "from_epoch": 172,
+    "from_update": 3612,
+    "next_update": 3613,
+    "replayed_updates": 0,
+    "checkpoint_sha256": "88a52c3e6bd768f388b29d6783b67eca3fe9c26664fcd3c9663af137a1c9162b",
+    "classification": "JSON key type mismatch in epoch cache retirement check"
+  },
+  "completed_run": {
+    "checkpoint": {
+      "bytes": 46933924,
+      "epoch": 200,
+      "file": "checkpoints/E200.pt",
+      "role_state_sha256": {
+        "EMA": "330288c9a8f8295fbe7474b56430b10023a80fc1c000450bd57a1332a0de1299",
+        "MASTER": "d07b1489d53afef30aa246dabc7925fe1a4226455bc8224786f600ec747271d5"
+      },
+      "sha256": "14fb0b5ca2b11d91c7c3c5426df4f04a8f6b71cd42a7f2c9841a77e03d7eff9e",
+      "step": 4200
+    },
+    "best_repair_window": {
+      "MASTER": {
+        "epoch": 195,
+        "fitness": 0.6845683123875291,
+        "checkpoint": {
+          "bytes": 46933924,
+          "epoch": 195,
+          "file": "checkpoints/E195.pt",
+          "role_state_sha256": {
+            "EMA": "1802b7aa5a6dde561908942cd5a15f13afcc4b53b491a677c0ed8d5598ff2ea5",
+            "MASTER": "203036005305b8e083d8b8bea7cebc8d0a50ed03120a6c3b0f69772d25eb8759"
+          },
+          "sha256": "c2bac1f815c13f04515ac0b61541b7aa69ed734be542b52f8f444a2b848d936d",
+          "step": 4095
+        },
+        "val_receipt": {
+          "bytes": 15993,
+          "file": "val/validation_195_MASTER_STANDARD.json",
+          "sha256": "39cfcb2852e2094e5dd186cf81f2595dc53b36403ee0ac2b94d1e4b71f70854d"
+        }
+      },
+      "EMA": {
+        "epoch": 195,
+        "fitness": 0.6913791809626995,
+        "checkpoint": {
+          "bytes": 46933924,
+          "epoch": 195,
+          "file": "checkpoints/E195.pt",
+          "role_state_sha256": {
+            "EMA": "1802b7aa5a6dde561908942cd5a15f13afcc4b53b491a677c0ed8d5598ff2ea5",
+            "MASTER": "203036005305b8e083d8b8bea7cebc8d0a50ed03120a6c3b0f69772d25eb8759"
+          },
+          "sha256": "c2bac1f815c13f04515ac0b61541b7aa69ed734be542b52f8f444a2b848d936d",
+          "step": 4095
+        },
+        "val_receipt": {
+          "bytes": 15967,
+          "file": "val/validation_195_EMA_STANDARD.json",
+          "sha256": "4f44bd9a979f1051432cca56c4354d58155a5d81396a00d3af7085d17a0a66c4"
+        }
+      }
+    },
+    "last_val": {
+      "EMA_FIXED": {
+        "bytes": 15876,
+        "file": "val/validation_200_EMA_FIXED.json",
+        "sha256": "1c1115988a0e52cccca4a60c3abd50ffeb0aa687f894d5900373ee3e4c30e3a3"
+      },
+      "EMA_STANDARD": {
+        "bytes": 16034,
+        "file": "val/validation_200_EMA_STANDARD.json",
+        "sha256": "8ae1dceefd7613d4f649ada230c3a99b2797071a18409864fb175b233b3347b9"
+      },
+      "MASTER_FIXED": {
+        "bytes": 15750,
+        "file": "val/validation_200_MASTER_FIXED.json",
+        "sha256": "4fb996f335526ffb1a7c2f2738223a7c1156395a9c5d1aba2ffd060b78b07b23"
+      },
+      "MASTER_STANDARD": {
+        "bytes": 15959,
+        "file": "val/validation_200_MASTER_STANDARD.json",
+        "sha256": "2c3b488069f20fd6fccf5aeabc4f4ed31696cd34e91e3fa098237afa6fe39450"
+      }
+    },
+    "new_updates": 609,
+    "effective_updates": 4200,
+    "val_passes": 24,
+    "amp_skips": 0,
+    "TEST": 0,
+    "frozen_class_exposures": [
+      220,
+      421,
+      785,
+      708,
+      308,
+      856
+    ],
+    "peak_reserved_bytes": 7006584832,
+    "seconds": 2244.204630954191
+  },
+  "manifests": {
+    "evidence_files": 388,
+    "checkpoint_payloads": 7,
+    "checkpoint_bytes": 328537468
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "after_freeze_release": {
+    "gc_unreachable": 0,
+    "malloc_trim_return": 1,
+    "malloc_trim_supported": true,
+    "rss_after_KiB": 678564,
+    "rss_before_KiB": 678564
+  },
+  "before_freeze_release": {
+    "gc_unreachable": 30,
+    "malloc_trim_return": 1,
+    "malloc_trim_supported": true,
+    "rss_after_KiB": 678564,
+    "rss_before_KiB": 679680
+  },
+  "gc_freeze_count": 376905,
+  "gc_freeze_count_before": 375,
+  "new_batch_cycles_still_collected": true,
+  "permanent_generation_retained_until_exit": true,
+  "preloaded_modules": [
+    {
+      "module": "scipy.optimize",
+      "version": null
+    },
+    {
+      "module": "tools.exp18.pairing",
+      "version": null
+    },
+    {
+      "module": "tools.exp18.geometry",
+      "version": null
+    },
+    {
+      "module": "tools.exp15.regions",
+      "version": null
+    },
+    {
+      "module": "tools.exp17.engineering.augmentation",
+      "version": null
+    },
+    {
+      "module": "torch.multiprocessing.reductions",
+      "version": null
+    },
+    {
+      "module": "multiprocessing.resource_sharer",
+      "version": null
+    },
+    {
+      "module": "multiprocessing.connection",
+      "version": null
+    }
+  ]
+}

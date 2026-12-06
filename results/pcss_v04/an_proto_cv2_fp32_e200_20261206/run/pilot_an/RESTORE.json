@@ -1,0 +1,61 @@
+{
+  "BN_buffers_per_role": 270,
+  "bindings": {
+    "approval_sha256": "adce4d749bc004c3dd8c7b97c85a29760b48ee20d824ef5c707580754ced9ed4",
+    "arm_id": "pilot_an",
+    "code_commit": "77799bb518e3cce4b9cebd4101dc033aea49ad3c",
+    "config_sha256": "f47515248ed64f01a6c7059e61a4f6fb9692e4132e1ef79e942b32aa5926a9f8",
+    "execution_id": "43588c1f9e8d413f8473d48c21550676",
+    "source_sha256": "fdee17ba090f992c82d0338e019b05f2041f9ed8d9f8cf666e4ef422e58735b1"
+  },
+  "checkpoint_payload_sha256": "922674917987306a98ebc22a7a98fd8a28e9f214494dfae0ca6ab9ab1e7996bf",
+  "current_lr": [
+    0.0015850000000000003,
+    0.0015850000000000003,
+    0.0015850000000000003
+  ],
+  "current_scheduler_epoch_index": 170,
+  "decoder_updates": 3340,
+  "ema_updates": 3591,
+  "epoch": 171,
+  "initialization": {
+    "coco_sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152",
+    "initial_decoder_sha256": "c3960257500ac87103702fd9b2a9bc042e691779008832f4d6d81643eb6d24fb",
+    "initial_native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+    "initial_projection_sha256": "83664f93724017b43a2861826141fc41074a0ae58729d170829f787395d1fc6e"
+  },
+  "next_batch_index": 0,
+  "next_epoch": 172,
+  "next_step": 3592,
+  "optimizer_parameter_order_sha256": "0c037a1ae27e58142537796dcc72ccb35f2e3d48f9541445bf4054b9b29e5ce6",
+  "optimizer_parameter_tensors": 298,
+  "optimizer_update_clocks_sha256": "1e51a5bf0d2da40c151fe09948d3e99f0b71d85b266d0192a359e47df2f1e256",
+  "restored_state_hashes": {
+    "AdamW": "9911350cc4ccd2c1aaf21186b951c10d935c76d9af29ee353def0a5a536c70d2",
+    "EMA": "3804db89712c0cb32f634a873a1593634481f8b7f7e3701d5f10d8d8078007f5",
+    "EMA_BN": "cb3545efaabf90756cda8f11fe19d6e334a5380bd992705600a5540a6697c3fc",
+    "EMA_model": "50b6a26a9898aa9edcf27b872eaea77c56b4c12f63f7152fd43646bdd0a22669",
+    "GradScaler": "25d5208913cf2d032329206b950f468619dfc39f067a6a09e0895c79f3c9f032",
+    "LambdaLR": "fe4ce3721f33339997b31adf587e8cffbc392c73149f6dad0b626f0c52298e37",
+    "MASTER": "ed962a3a8a5d99d04be4a39314ebda7e7db29a70b1d042487a7440d63b905ef8",
+    "MASTER_BN": "3c337da6a3972ebea86421cecb2bbb5c8c53722c6dd74ab468db5cd4f0fa7dbf",
+    "RNG": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+    "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63"
+  },
+  "sampler_source": "exact accepted epoch-end cursor and sealed H200 replay, no persistent TRAIN workers",
+  "source_checkpoint_sha256": "cd1e111dac75b2494b31f2fe69b770a998a7b89719ef7c490f0f627dd832d7cd",
+  "state_hashes": {
+    "AdamW": "9911350cc4ccd2c1aaf21186b951c10d935c76d9af29ee353def0a5a536c70d2",
+    "EMA": "3804db89712c0cb32f634a873a1593634481f8b7f7e3701d5f10d8d8078007f5",
+    "EMA_BN": "cb3545efaabf90756cda8f11fe19d6e334a5380bd992705600a5540a6697c3fc",
+    "EMA_model": "50b6a26a9898aa9edcf27b872eaea77c56b4c12f63f7152fd43646bdd0a22669",
+    "GradScaler": "25d5208913cf2d032329206b950f468619dfc39f067a6a09e0895c79f3c9f032",
+    "LambdaLR": "fe4ce3721f33339997b31adf587e8cffbc392c73149f6dad0b626f0c52298e37",
+    "MASTER": "ed962a3a8a5d99d04be4a39314ebda7e7db29a70b1d042487a7440d63b905ef8",
+    "MASTER_BN": "3c337da6a3972ebea86421cecb2bbb5c8c53722c6dd74ab468db5cd4f0fa7dbf",
+    "RNG": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+    "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63"
+  },
+  "status": "EXACT_E171_RESTORE_PASS",
+  "step": 3591
+}

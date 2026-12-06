@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/pcss171r_HlU8u4YX/src/run_e200_repair.py", line 301, in <module>
+    main()
+  File "/root/autodl-tmp/pcss171r_HlU8u4YX/src/run_e200_repair.py", line 265, in main
+    packets.release_committed(cursor, summary)
+  File "/root/autodl-tmp/pcss171r_HlU8u4YX/run/modules/continuation/tools/pcss_v04/continuation_packets.py", line 146, in release_committed
+    require(line.endswith(b"\n") and json.loads(line) == epoch_receipt,
+  File "/root/autodl-tmp/borescope-exp18-formal-41e09fe/tools/exp18/common.py", line 12, in require
+    raise ValueError(message)
+ValueError: Current epoch receipt has not been committed to the continuation journal

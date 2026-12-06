@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "work": "/root/autodl-tmp/pcss171r_HlU8u4YX/run",
+  "archived_code_sha256": {
+    "legacy": "a8a00d85e4e2db97e2fe1e64e490de58f33ad3416f67e0b49c92726d93d3c92c",
+    "continuation": "9f814bc0c83317a51657df6f0346d2ac2358d7a1b0a1f9bf15ee788c6af6a91b",
+    "recovery": "7c5f18917c178fd057b8b5ec30bc9223fb5a822d48aadf35a532337e5152f7e6"
+  },
+  "authentic_source_files": {
+    "legacy": {
+      "class_weights.py": "85d7d35a3b9f9df462591af8393bc274a86bd5eba69b6ab0eec520671bb17616",
+      "core.py": "ba3a14ea8a5c700d9c969c929e2831d29b0a6f5e97c756101a311d2c0ce3f007",
+      "geometry_audit.py": "f049664c3d65278ebeb132e0ee03a13275fc6bbfe9e4c7d2f86b1d99d4ca1e54",
+      "integration_cuda.py": "45cae7b3d310344ba7843d9794f2c5ee6bc69a654b3c625914739e893d174795",
+      "lambda_activation_support.py": "94074cc7201a1280e95899abadb17c32a493dfb86d480c560603d15bcf501a04",
+      "lambda_audit_analysis.py": "93f8fcc5f724381b76b27d328378825248ba705fdfed8758cb7fc04d5e306d3f",
+      "lambda_audit_cuda.py": "397d2e1ad8f80646f2b7b55812af46c0be6151a6b1eaa1e38e0c28616fd52822",
+      "lambda_burn_packet.py": "99fd8ce4e2b10ed664f56aab61050f94116900d237ba347978c8507fbdb31959",
+      "pilot_packets.py": "55a504cc1175a955cb28fa54736df4d5e77e9d364fa3cd0b5a94f6fd927d7859",
+      "pilot_report.py": "e3691cd0b9144776086386dc4aa7d36341179af4cfb5b01dae92f27fae5318bb",
+      "pilot_run.py": "0748801a5f58404f8901e84d13c473b10a54a814df1533f08362227e5f5c38a8",
+      "pilot_val.py": "6dbb6a613543a7725db839daf3ed256587a46fa9538d45e00ce641f76f75a7fe",
+      "smoke_cuda.py": "95b3a978751bceeca352065a57c37f12eb7182361623210d599e42914e291430",
+      "train_calibration.py": "86e79e86c252aeec43701e3a55cba9988bbaab4bb92e8a41bd190f4c68b81f60",
+      "train_geometry_check.py": "692f15f434639eaca5514914f9b5d0f6625a397c98b969826e35d7cc757361df",
+      "train_model.py": "eba6f996abb047a2257824ce047f8d4b9be7eeb5afbdbaaffd5ee66863e5c1fa",
+      "train_packets.py": "8e5299cc3ea75dadf01b060e9cac8784d3bf38c00acb3160114df933003199fc"
+    },
+    "continuation": {
+      "continuation_packets.py": "86ba317cb0ff6551b5348b5a52fc1d832e15576851021343e4068db1b40cfabb",
+      "continuation_report.py": "cdc11c831b1ec62beecada0a962e69901a1fb47071ccbca3c982b8e29287d742",
+      "continuation_restore.py": "a4086e464044d171ec5e63ec8e98c241e3d2eb62909319c3a32a6baa109a590b",
+      "continuation_run.py": "815b393652138ac72d9bd3c0e061f3d1b5d20e488e2b313ada955326221bda29"
+    },
+    "recovery": {
+      "continuation_e55_recover.py": "4cb7d2e8621f129a1e9011211fd27d4cdde83ef8014e1cf5a176c4a80915d61f",
+      "continuation_e55_restore.py": "723126cbaf8a040f28177a22bde8f6a6aa9b49ed52794466a5db8f684a9f2e48"
+    }
+  },
+  "validation_repair_module_sha256": "e949d1f31bf611cf2d1b44341be6de052362f9e0b86eb0440c4b2969540a793d",
+  "historical_native_git_head": "41e09feb84f53938ef4a15503167272c7c44e05f",
+  "immutable_readonly": {
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/summary.json": "205249b6f54fa34b8c20c1f6eac70faf30c01772d71c2edb639977c8fd9f266b",
+    "/root/autodl-tmp/borescope-new-seg-repro/weights/yolo11n-seg.pt": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152",
+    "/root/exp17_r5_gate_20261124_v5/runtime_config.json": "1d90672b5ae86d2d2c6a64bf7326bdfefe35ae473b86c6ef579ee66f67b9b763",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_171.c764dc501a5b4f69bb26227fa7a5c099.jsonl.gz": "b8576748e9e990c8214949321549fd3ddf461a6bb392b8dd66d9930e330fb035",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_172.5368d296b6074c8cb91edd178eed11b7.jsonl.gz": "ee5643522198521c623fb422a113719ce7d691c559bf3b9f55d29a90cfd08ed7",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_173.4c427006ac954697abf0105a21295a9c.jsonl.gz": "08d770109df29973b9a0e1556671aa3972b8b20ea48d7382a2c3a8c1d1aec568",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_174.0af019108f8a4802b06adb000ddeeb35.jsonl.gz": "7e93a1d42c3e486215ddcb4cd9edbf120d29b6a19f5cf7541e72761d2c0ee0a8",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_175.7307de931b3f4b9ba42f135d101d8a5d.jsonl.gz": "31bddb55307533c0348b626ea744ff2ccb9b910479dde37b0105e678d468af49",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_176.50d31694aac94521a669aba701191a3e.jsonl.gz": "88b4fbb720628184499c53bef7b68ef72e4ff28c1f55d581bdeac44192852715",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_177.5a7629cf4e1c4863a6d9e4bf00a89c85.jsonl.gz": "b66ac1df31f2b07adbf9bd4ac03f0e03027ec069087b1808dc8306865b811d55",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_178.6c92f2cc9d944c96a9199ad40472d7f9.jsonl.gz": "95c8411f2defa45c1302c405feaa51ac64a2769dbb93ee3d43486d12c5b7bfdc",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_179.5b712f1832a84f62a95546a59209c08c.jsonl.gz": "fd9befaea04a39d40e1df209f6e1e035fb19aefffa599b064c7c8f6574a13961",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_180.a17360f61b954df081c9cb7e987f7922.jsonl.gz": "b6cb36bb853c321905384878bcc2994374bafed4aad1871a83a8e63991ff6ec0",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_181.2683c4a21af64ee6befdd785c4af4cd1.jsonl.gz": "cad4fc5fbdfdb9c29ce78f36737e5b669bf6011591a97cb922e915e90c77ea13",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_182.f532519becbf4dd99192a41fef7467c7.jsonl.gz": "ae8f9dc1cfb28f56ac5de3ce00f07283389f8552ba7315000d52d1e9dba12306",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_183.2505df9872194c10ba0fcd4e69327829.jsonl.gz": "6363e391bc2314529bfe48db58235f62f34256cfb78fdff014bc2a234b0ceda2",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_184.e676ed22aa2b45458b3afd034a12160a.jsonl.gz": "bb895526f3d8a319121c13241de028d4262481429271bc6da2647497ab505058",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_185.d5d0eff20295466e9790668c6596dcd7.jsonl.gz": "63156531730574279408ab25c4a1b76f49dc9e46b61ca3a47751179b41c02587",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_186.77d6aad69d294a8f9d55fdf0797a00ad.jsonl.gz": "cb1313359c5a80d84c71767cf9ee9e4149c764072e9358298d9bb7ca5d802e74",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_187.e1452068a3664042b0c61d6ab94d93ab.jsonl.gz": "eb7add9998256a7ab06a6cc48ca20b2ce63fd5bcb47fbd59ccacd83d04a9a122",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_188.d3a5d5ed436548a6ba6eabafbe4fc3d1.jsonl.gz": "80c0a13b6f174166960cf8b79705aca50a25fd0c9e06fad7a9530b5bd753e9e8",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_189.f750eb3da49548f6aac02debf46e8c2e.jsonl.gz": "5febb55312d74ad0fa5a7c9ec830758b03c69182684e2de7e0b30a9213924070",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_190.3869ff6ded104549969b8cfadb6d7b76.jsonl.gz": "c2d8fd791fa69564209e99486642172b47ae4b1c6f97c8d526fdc0aeecc6b218",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_191.b89b0ae2ea224854af5532eb3cbb2aa1.jsonl.gz": "022a06ed960a748b4a18ea796d504cb2e9817b83d251dd2de20d6c535b4cbdc6",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_192.5dc5e1a9d36c423b9d43f8a4a13ad1c0.jsonl.gz": "09276c6d7973c097aa8da9018034367168cb4f3e2fe07c033e06b291ad749c97",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_193.6226b46b28ec4d94b7188adaaf6a15c5.jsonl.gz": "acabc1bac689922315c3f7dc80c45f4ba49ee7c2f355be7d9368cbbd32ee336d",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_194.b4ef6c8415774cbdba0d4ecc64d66565.jsonl.gz": "68593dc73d3b8445dad4b281c477e1d58f5dff0c96e2233a5f75cf7676630b92",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_195.a05e0548719d45eda4974506cf83caf0.jsonl.gz": "b8d7e38b66d2fcaea217834ed933c3070a7e3d72f1b08a5cc7b43607025caf0a",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_196.7583ec88415c4c9999877bc2f43f38b8.jsonl.gz": "484444fc1cdccca88c5ebe784c4c4d7b270664af1b9868403c634187b9464400",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_197.d14c10f34a804e17a90971136e67dbb7.jsonl.gz": "d93f3f5c16e50ee0514f47b597b51a5f8e3bc6c4d565a375c2ee035ec0cf18d9",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_198.4a2c9fa4d4164493944f54616a52d65e.jsonl.gz": "57cb657ba52c816f44c855e15107f33811d50b7bb8c2d0dcdb3b01436ceba332",
+    "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_inputs_h200_seed42/epochs/epoch_199.3f8f0dcd211645129d5709a83a58f155.jsonl.gz": "40e7f88291a9108a6f0c8a97a9d5291e2ae41eb820c505c44b3b10d389a0b10f"
+  },
+  "input_copies": {
+    "inputs/E171.pt": {
+      "source": "/root/autodl-tmp/pcss171r_UqIsme4Q/run/deliverables/checkpoints/E171.pt",
+      "sha256": "cd1e111dac75b2494b31f2fe69b770a998a7b89719ef7c490f0f627dd832d7cd"
+    },
+    "inputs/E171_RESUME_RECEIPT.json": {
+      "source": "/root/autodl-tmp/pcss171r_UqIsme4Q/run/deliverables/E171_RESUME_RECEIPT.json",
+      "sha256": "98ae32a091ebe304bfc7478161ccbf09567b14974efd464926302e0946d5db2e"
+    },
+    "inputs/a_steps.jsonl": {
+      "source": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/steps.jsonl",
+      "sha256": "b251ae98e43a33216ce9ba7ab6e2198d07a8e99e3464d2f418f14648a6acef2a"
+    },
+    "inputs/PILOT_A_ACCEPTED.json": {
+      "source": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/ACCEPTED.json",
+      "sha256": "6616ab877d1b700470653367d3a1fe21c24b573bd98d987a2f5c4c8e834a5c98"
+    },
+    "inputs/CONFIG.json": {
+      "source": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/CONFIG.json",
+      "sha256": "adce4d749bc004c3dd8c7b97c85a29760b48ee20d824ef5c707580754ced9ed4"
+    },
+    "inputs/START.json": {
+      "source": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/START.json",
+      "sha256": "b46918249c2b57f93c8819ae4732a15d513d149c0c2298fc3561a84740b665b8"
+    },
+    "inputs/HOLD_E171_RECEIPT.json": {
+      "source": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/HOLD_E171_RECEIPT.json",
+      "sha256": "99470bad4c9401953e4562758f881cb9257225726fb0b81e965011e7e7310efb"
+    },
+    "inputs/RECOVERY_HOLD.json": {
+      "source": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/RECOVERY_HOLD.json",
+      "sha256": "d72403f047252e7842ecad8d1bd62ee72dbe9a76596213119e3ab0bcf60caf49"
+    }
+  },
+  "experimental_actions": {
+    "model_forwards": 0,
+    "train_updates": 0,
+    "VAL": 0,
+    "TEST": 0
+  }
+}
