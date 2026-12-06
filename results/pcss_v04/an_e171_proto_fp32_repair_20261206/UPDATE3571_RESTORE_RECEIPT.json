@@ -1,0 +1,68 @@
+{
+  "source_checkpoint_sha256": "425b39568533a28819fe263b7c67ef19b19eefa06605c4a67fca55fd072f8f12",
+  "checkpoint_payload_sha256": "0af7ccb91231e5881e540880233a1c240be292d0e3a513fd133774327beda4a5",
+  "bindings": {
+    "approval_sha256": "adce4d749bc004c3dd8c7b97c85a29760b48ee20d824ef5c707580754ced9ed4",
+    "arm_id": "pilot_an",
+    "code_commit": "77799bb518e3cce4b9cebd4101dc033aea49ad3c",
+    "config_sha256": "f47515248ed64f01a6c7059e61a4f6fb9692e4132e1ef79e942b32aa5926a9f8",
+    "execution_id": "43588c1f9e8d413f8473d48c21550676",
+    "source_sha256": "fdee17ba090f992c82d0338e019b05f2041f9ed8d9f8cf666e4ef422e58735b1"
+  },
+  "initialization": {
+    "initial_native_sha256": "8e0479ecdae6dc60558ed44d5d62c01f8b61075514bc34c109295950603fc886",
+    "initial_projection_sha256": "83664f93724017b43a2861826141fc41074a0ae58729d170829f787395d1fc6e",
+    "initial_decoder_sha256": "c3960257500ac87103702fd9b2a9bc042e691779008832f4d6d81643eb6d24fb",
+    "coco_sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152"
+  },
+  "state_hashes": {
+    "MASTER": "08d7e9e221cd86ab8165b8fdd330cbc43a5427890f87f7915acbabcd4c81e142",
+    "EMA_model": "fa2003d38095962ec4782759896a24c630e01c9947691e214b46b3cf59e9c12d",
+    "EMA": "124824296d1a10f54f44cb100fb40a8859b259934cbd29b17ff6542960a4b868",
+    "MASTER_BN": "190c9d9bf46743595084374af56f8dd82a9457442ec619345765ae872eac7bf9",
+    "EMA_BN": "5f0857e87c036b0ac6a4d0ba89ab8dcbdf59e26e4c1b983b7fbccf2f98266a8e",
+    "AdamW": "2a29d1f73b371d4f04e19ca531701d6ddf87d2e69cd763bb53e099546305e8c2",
+    "LambdaLR": "fe4ce3721f33339997b31adf587e8cffbc392c73149f6dad0b626f0c52298e37",
+    "GradScaler": "933c257769893d64e8a267ac86392c051e691cd5e476a0c260ae53acfbcc12e3",
+    "RNG": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+    "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63"
+  },
+  "status": "EXACT_UPDATE3571_RESTORE_PASS",
+  "restored_state_hashes": {
+    "MASTER": "08d7e9e221cd86ab8165b8fdd330cbc43a5427890f87f7915acbabcd4c81e142",
+    "EMA_model": "fa2003d38095962ec4782759896a24c630e01c9947691e214b46b3cf59e9c12d",
+    "EMA": "124824296d1a10f54f44cb100fb40a8859b259934cbd29b17ff6542960a4b868",
+    "MASTER_BN": "190c9d9bf46743595084374af56f8dd82a9457442ec619345765ae872eac7bf9",
+    "EMA_BN": "5f0857e87c036b0ac6a4d0ba89ab8dcbdf59e26e4c1b983b7fbccf2f98266a8e",
+    "AdamW": "2a29d1f73b371d4f04e19ca531701d6ddf87d2e69cd763bb53e099546305e8c2",
+    "LambdaLR": "fe4ce3721f33339997b31adf587e8cffbc392c73149f6dad0b626f0c52298e37",
+    "GradScaler": "933c257769893d64e8a267ac86392c051e691cd5e476a0c260ae53acfbcc12e3",
+    "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63",
+    "RNG": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197"
+  },
+  "current_scheduler_epoch_index": 170,
+  "current_lr": [
+    0.0015850000000000003,
+    0.0015850000000000003,
+    0.0015850000000000003
+  ],
+  "ema_updates": 3571,
+  "decoder_updates": 3320,
+  "optimizer_parameter_order_sha256": "0c037a1ae27e58142537796dcc72ccb35f2e3d48f9541445bf4054b9b29e5ce6",
+  "optimizer_update_clocks_sha256": "2691605ca652e278e2907b4dc8473c2feac513a384600dd696825e0a43e3f6a5",
+  "optimizer_parameter_tensors": 298,
+  "BN_buffers_per_role": 270,
+  "sampler_source": "exact accepted epoch-end cursor and sealed H200 replay, no persistent TRAIN workers",
+  "source_cursor": {
+    "epoch": 171,
+    "stage_step": 3571,
+    "next_batch_index": 1,
+    "next_step": 3572,
+    "sealed_packet_manifest_sha256": "ae30afe92c4887f44cb91daf1f7b7c134ca7c7e53c1c3e4ac6376bb34ab831db",
+    "trace_sha256": "6c105f81434d535383431f6036260bdd0b63916df630f909e915eb0f5a24d0cc",
+    "n_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+    "roi_target_sha256": "200891c60655e0e3908ac3e86ff79b4e5451bb447362c61417ec0f6fdfa2f3fb"
+  },
+  "epoch_entry_calls": 0,
+  "scheduler_advance_calls": 0
+}

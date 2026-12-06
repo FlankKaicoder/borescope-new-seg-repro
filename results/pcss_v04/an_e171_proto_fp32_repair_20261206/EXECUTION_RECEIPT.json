@@ -1,0 +1,73 @@
+{
+  "status": "PASS_E171_REPAIR",
+  "attempted": [
+    3572,
+    3573,
+    3574,
+    3575,
+    3576,
+    3577,
+    3578,
+    3579,
+    3580,
+    3581,
+    3582,
+    3583,
+    3584,
+    3585,
+    3586,
+    3587,
+    3588,
+    3589,
+    3590,
+    3591
+  ],
+  "accepted": [
+    3572,
+    3573,
+    3574,
+    3575,
+    3576,
+    3577,
+    3578,
+    3579,
+    3580,
+    3581,
+    3582,
+    3583,
+    3584,
+    3585,
+    3586,
+    3587,
+    3588,
+    3589,
+    3590,
+    3591
+  ],
+  "checkpoint": {
+    "file": "checkpoints/E171.pt",
+    "bytes": 46933540,
+    "sha256": "cd1e111dac75b2494b31f2fe69b770a998a7b89719ef7c490f0f627dd832d7cd",
+    "epoch": 171,
+    "step": 3591,
+    "role_state_sha256": {
+      "MASTER": "ed962a3a8a5d99d04be4a39314ebda7e7db29a70b1d042487a7440d63b905ef8",
+      "EMA": "50b6a26a9898aa9edcf27b872eaea77c56b4c12f63f7152fd43646bdd0a22669"
+    }
+  },
+  "original_pilot_status": "HOLD",
+  "next_epoch_not_entered": 172,
+  "epoch_entry_calls": 0,
+  "scheduler_advance_calls": 0,
+  "VAL": 0,
+  "TEST": 0,
+  "guard_counters": {
+    "blocked_CUDA": 0,
+    "blocked_real_model": 0,
+    "blocked_load": 0,
+    "blocked_write": 0,
+    "blocked_TEST": 0,
+    "blocked_delete": 0,
+    "verified_CPU_loads": 0
+  }
+}

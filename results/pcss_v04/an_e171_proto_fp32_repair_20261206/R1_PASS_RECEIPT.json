@@ -1,0 +1,42 @@
+{
+  "checkpoint_sha256": "af7b9ff0f5e8f5da517b5548cfa44f4f9e4490332bfc3d8b6aef45cfe66d0fb5",
+  "bytes": 46934308,
+  "payload_sha256": "057253878df49abdb39ad8cc11bf4aaa33fa708f004152364520565071ef798d",
+  "cpu_roundtrip": "EXACT",
+  "MASTER": "e8d31525de6e56364124852fbd5d654dac49199d6b3c5bebebb314eaf092d03a",
+  "EMA": "77da0c85b2cc036af561e022020f01ad344effbb19a7a38035f0eb1ce9b08d6c",
+  "domains": {
+    "ema": "758e1055570361a7b64cca45d1737f8bc41b61cd10e64cc3387e0169a17fb315",
+    "optimizer": "313151bb9bbdcc68854e76431ed6a014249d16eb4c79c6c37b7fb6eae4e2989c",
+    "scheduler": "fe4ce3721f33339997b31adf587e8cffbc392c73149f6dad0b626f0c52298e37",
+    "scaler": "b926676786d704facd5b3b271abe647f798a54b49cc41fde096f920440a03b7d",
+    "rng": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+    "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63"
+  },
+  "optimizer_parameter_order_sha256": "f382159b72300cfecef76b3eb1ce324139b9451c35c3d0f766eedb5bd01913a3",
+  "optimizer_clock_counts": {
+    "3572": 294,
+    "3321": 4
+  },
+  "scaler": {
+    "scale": 2.0,
+    "growth_factor": 2.0,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "_growth_tracker": 1572
+  },
+  "scheduler_last_epoch": 170,
+  "ema_updates": 3572,
+  "decoder_updates": 3321,
+  "status": "PASS_R1",
+  "cursor": {
+    "epoch": 171,
+    "stage_step": 3572,
+    "next_batch_index": 2,
+    "next_step": 3573,
+    "sealed_packet_manifest_sha256": "ae30afe92c4887f44cb91daf1f7b7c134ca7c7e53c1c3e4ac6376bb34ab831db",
+    "trace_sha256": "5df5d4919fc96bd8677017594b2b2e113d86a5f8e798797ac031e17766c8fc49",
+    "n_replay_sha256": "e45421fbe9ce131a54934a929c5e1dd2dda52751e2f3b10d48ad1e5f20153cd5",
+    "roi_target_sha256": "e99bf16eb9de5f2780b18a6ef3a9a2f7e7592e96ca367e21db1e53aa4ca52ba0"
+  }
+}

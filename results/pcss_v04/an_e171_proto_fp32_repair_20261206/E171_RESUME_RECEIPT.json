@@ -1,0 +1,51 @@
+{
+  "checkpoint_sha256": "cd1e111dac75b2494b31f2fe69b770a998a7b89719ef7c490f0f627dd832d7cd",
+  "bytes": 46933540,
+  "payload_sha256": "922674917987306a98ebc22a7a98fd8a28e9f214494dfae0ca6ab9ab1e7996bf",
+  "cpu_roundtrip": "EXACT",
+  "MASTER": "ed962a3a8a5d99d04be4a39314ebda7e7db29a70b1d042487a7440d63b905ef8",
+  "EMA": "50b6a26a9898aa9edcf27b872eaea77c56b4c12f63f7152fd43646bdd0a22669",
+  "domains": {
+    "ema": "3804db89712c0cb32f634a873a1593634481f8b7f7e3701d5f10d8d8078007f5",
+    "optimizer": "9911350cc4ccd2c1aaf21186b951c10d935c76d9af29ee353def0a5a536c70d2",
+    "scheduler": "fe4ce3721f33339997b31adf587e8cffbc392c73149f6dad0b626f0c52298e37",
+    "scaler": "25d5208913cf2d032329206b950f468619dfc39f067a6a09e0895c79f3c9f032",
+    "rng": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+    "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63"
+  },
+  "optimizer_parameter_order_sha256": "f382159b72300cfecef76b3eb1ce324139b9451c35c3d0f766eedb5bd01913a3",
+  "optimizer_clock_counts": {
+    "3591": 294,
+    "3340": 4
+  },
+  "scaler": {
+    "scale": 2.0,
+    "growth_factor": 2.0,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "_growth_tracker": 1591
+  },
+  "scheduler_last_epoch": 170,
+  "ema_updates": 3591,
+  "decoder_updates": 3340,
+  "status": "PASS_E171_CHECKPOINT",
+  "native_receipt": {
+    "file": "checkpoints/E171.pt",
+    "bytes": 46933540,
+    "sha256": "cd1e111dac75b2494b31f2fe69b770a998a7b89719ef7c490f0f627dd832d7cd",
+    "epoch": 171,
+    "step": 3591,
+    "role_state_sha256": {
+      "MASTER": "ed962a3a8a5d99d04be4a39314ebda7e7db29a70b1d042487a7440d63b905ef8",
+      "EMA": "50b6a26a9898aa9edcf27b872eaea77c56b4c12f63f7152fd43646bdd0a22669"
+    }
+  },
+  "epoch": 171,
+  "step": 3591,
+  "next_epoch": 172,
+  "next_batch_index": 0,
+  "next_step": 3592,
+  "replay_manifest_sha256": "ae30afe92c4887f44cb91daf1f7b7c134ca7c7e53c1c3e4ac6376bb34ab831db",
+  "parameter_names_unchanged": true,
+  "required_continuation_precision": "Proto.cv2 local FP32 A/N"
+}

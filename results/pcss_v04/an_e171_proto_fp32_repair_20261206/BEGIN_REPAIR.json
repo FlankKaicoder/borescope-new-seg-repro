@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-06T23:00:32.036923+08:00",
+  "source_sha256": "425b39568533a28819fe263b7c67ef19b19eefa06605c4a67fca55fd072f8f12",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "ultralytics": "8.4.117",
+    "cuda_build": "12.8",
+    "cudnn": 91002,
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "gpu_count": 1,
+    "gpu_memory_free_bytes": 12219580416,
+    "gpu_memory_total_bytes": 12491292672,
+    "historical_peak_reserved_bytes": 7514095616,
+    "disk_available_bytes": 10351624192
+  },
+  "backend": {
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "cudnn_allow_tf32": true,
+    "matmul_allow_tf32": false,
+    "matmul_allow_fp16_reduction": true,
+    "matmul_allow_bf16_reduction": true,
+    "float32_matmul_precision": "highest"
+  },
+  "first_step": 3572,
+  "last_step": 3591,
+  "restored_cursor": {
+    "epoch": 171,
+    "stage_step": 3571,
+    "next_batch_index": 1,
+    "next_step": 3572,
+    "sealed_packet_manifest_sha256": "ae30afe92c4887f44cb91daf1f7b7c134ca7c7e53c1c3e4ac6376bb34ab831db",
+    "trace_sha256": "6c105f81434d535383431f6036260bdd0b63916df630f909e915eb0f5a24d0cc",
+    "n_replay_sha256": "bdeb95e19fec5e4091ee2cf4369b601ac37efdcaba05098150fe71b9ab728774",
+    "roi_target_sha256": "200891c60655e0e3908ac3e86ff79b4e5451bb447362c61417ec0f6fdfa2f3fb"
+  },
+  "epoch_entry_calls": 0,
+  "scheduler_advance_calls": 0
+}
