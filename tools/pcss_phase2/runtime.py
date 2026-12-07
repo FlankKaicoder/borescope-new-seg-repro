@@ -32,7 +32,7 @@ def initialize(arm, config):
     import ultralytics
     from ultralytics.utils.torch_utils import ModelEMA
 
-    from tools.exp18.checkpoint import state_hash
+    from tools.exp18.checkpoint import _tree, state_hash
     from tools.exp18.native_adapter import INITIAL_NATIVE, INITIAL_PROJECTION, _legacy_state_hash
     from tools.exp18.optimizer import HeadAwareEMA
     from tools.pcss_v04.integration_cuda import optimizer_for, weights_from_file
@@ -64,11 +64,11 @@ def initialize(arm, config):
     require(ids["initial_native_sha256"] == INITIAL_NATIVE and ids["initial_projection_sha256"] == INITIAL_PROJECTION,
             "Fresh COCO J1 native/projection state differs")
     if arm != "c0":
-        ids["initial_decoder_sha256"] = state_hash(model.pcss_decoder.state_dict())
+        ids["initial_decoder_sha256"] = state_hash(_tree(model.pcss_decoder.state_dict(), native=True))
         require(ids["initial_decoder_sha256"] == "c3960257500ac87103702fd9b2a9bc042e691779008832f4d6d81643eb6d24fb",
                 "Fresh shared Proto Decoder differs")
     if arm == "c3":
-        ids["initial_decoder_p3_sha256"] = state_hash(model.pcss_p3_decoder.state_dict())
+        ids["initial_decoder_p3_sha256"] = state_hash(_tree(model.pcss_p3_decoder.state_dict(), native=True))
         require(not ({id(p) for p in model.pcss_decoder.parameters()}
                      & {id(p) for p in model.pcss_p3_decoder.parameters()}), "C3 shares Decoder parameters")
 
