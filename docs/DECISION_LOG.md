@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-V04-PHASE2-SEED42-H200-20261207 · Phase 1 Gate PASS 与正式五臂授权
+
+用户转达 ChatGPT 对 `58d503a725cf0b18876b0268f60091bfad704877` 的独立科研审计 PASS，批准五臂 Seed42 H200。C3 冻结 P3+Proto.cv2 的 12+12，C4 冻结 Proto.cv2 当前批的梯度限幅与 ε=1e−12。所有臂从首步使用已验收局部 FP32。工程 Smoke 通过后串行执行。 [协议](pcss_phase2/PHASE2_PROTOCOL.md)
+
 ## PCSS-V04-PHASE1-MECHANISM-20261207 · 科研 Gate 待审
 
 同源 N 的空间选择性主要来自背景响应下降。A-only 读出表现有类别和层差异，历史 AP 不能只由单一 ROI 探针解释。Phase 1 提名 Neck P3 与 Proto.cv2 的两尺度组合和 Proto.cv2 梯度强度上限，四臂矩阵及原固定 PCSS 继续验证均待 ChatGPT 独立审计。J1-H200 E50 保留原回执及缺失标记，原 Pilot-AN 维持 HOLD。 [审计材料](pcss_phase1/PHASE1_RESULTS.md)

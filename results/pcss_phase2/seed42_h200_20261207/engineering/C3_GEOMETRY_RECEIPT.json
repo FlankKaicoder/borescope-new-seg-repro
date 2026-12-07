@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "active_rois": 12,
+      "adapter_seconds": 0.44114931765943766,
+      "cpu_rng_unchanged": true,
+      "cross_stride_support": {
+        "supervised_bins_fully_supported_in_both": 3059,
+        "supervised_bins_fully_supported_only_in_p3": 0,
+        "supervised_bins_fully_supported_only_in_proto": 0,
+        "supervised_bins_incomplete_in_both": 0
+      },
+      "elapsed_seconds": 0.2542620049789548,
+      "foreground_bins": 1102,
+      "input_boxes_a_sha256": "3562845310d02ae2348d7c7c095e965baa475b3bc093d8c6304a2914b23c6602",
+      "input_boxes_n_sha256": "24781abc9a6804f789cb376a6bf61b3231c1afe54cbb35398125b5f6547111ff",
+      "input_roi_target_sha256": "ee5c3597949a042cc305e425d70eefd16ac0fd9df53b3d737aa6e3ce8c53c14b",
+      "sealed_sha256": "073f42f56c179d869b95668c6f23fc391fcb4babc8573d0f7040d7337cc83a3b",
+      "sealed_step": 2064,
+      "selected_rois": 12,
+      "strides": {
+        "4": {
+          "foreground_bins_incompletely_supported": 0,
+          "mean_valid_interpolation_mass_on_supervised_bins": 1.0,
+          "nominal_roi_shorter_than_one_cell": 0,
+          "rois_with_incomplete_supervised_support": 0,
+          "supervised_bins_incompletely_supported": 0
+        },
+        "8": {
+          "foreground_bins_incompletely_supported": 0,
+          "mean_valid_interpolation_mass_on_supervised_bins": 1.0,
+          "nominal_roi_shorter_than_one_cell": 0,
+          "rois_with_incomplete_supervised_support": 0,
+          "supervised_bins_incompletely_supported": 0
+        }
+      },
+      "supervised_bins": 3059,
+      "targets_and_boxes_verified": true,
+      "targets_shared_and_unchanged": true
+    },
+    {
+      "active_rois": 18,
+      "adapter_seconds": 0.5404960103332996,
+      "cpu_rng_unchanged": true,
+      "cross_stride_support": {
+        "supervised_bins_fully_supported_in_both": 4559,
+        "supervised_bins_fully_supported_only_in_p3": 0,
+        "supervised_bins_fully_supported_only_in_proto": 16,
+        "supervised_bins_incomplete_in_both": 0
+      },
+      "elapsed_seconds": 0.3754252688959241,
+      "foreground_bins": 1502,
+      "input_boxes_a_sha256": "7219f4c767bcfd68e8eecdbb822d74d08734a2962af28709660a2cfdbc849be5",
+      "input_boxes_n_sha256": "51ef4dcf2766ac7f05481566df036d8b6b5aa24ad02e5307ae4f07d6f2e44952",
+      "input_roi_target_sha256": "9f2eca770e84eb3885f24490ef81d5a45167e64657f8a09ab614a340e4b71473",
+      "sealed_sha256": "e57b00080da959006fb0dc6a1e94e0f6ffa9a8611983b42a590c97992d510b9a",
+      "sealed_step": 355,
+      "selected_rois": 18,
+      "strides": {
+        "4": {
+          "foreground_bins_incompletely_supported": 0,
+          "mean_valid_interpolation_mass_on_supervised_bins": 1.0,
+          "nominal_roi_shorter_than_one_cell": 0,
+          "rois_with_incomplete_supervised_support": 0,
+          "supervised_bins_incompletely_supported": 0
+        },
+        "8": {
+          "foreground_bins_incompletely_supported": 0,
+          "mean_valid_interpolation_mass_on_supervised_bins": 0.9996389150619507,
+          "nominal_roi_shorter_than_one_cell": 0,
+          "rois_with_incomplete_supervised_support": 1,
+          "supervised_bins_incompletely_supported": 16
+        }
+      },
+      "supervised_bins": 4575,
+      "targets_and_boxes_verified": true,
+      "targets_shared_and_unchanged": true
+    },
+    {
+      "active_rois": 0,
+      "adapter_seconds": 0.17246249224990606,
+      "cpu_rng_unchanged": true,
+      "cross_stride_support": null,
+      "elapsed_seconds": 0.0007010968402028084,
+      "foreground_bins": 0,
+      "input_boxes_a_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_boxes_n_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_roi_target_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sealed_sha256": "841a3bfafefb1f3492439611004b156913738d7566c89d51b81159034dee7353",
+      "sealed_step": 2071,
+      "selected_rois": 0,
+      "strides": {},
+      "supervised_bins": 0,
+      "targets_and_boxes_verified": true,
+      "targets_shared_and_unchanged": true
+    }
+  ],
+  "cuda_initialized": false,
+  "model_updates": 0,
+  "multiscale_sha256": "afe52d682ce25c7d3cf2dd46a73dc3acbff81b6a21d67f23bc3acc4784c4cb41",
+  "test_access": 0,
+  "val_access": 0
+}

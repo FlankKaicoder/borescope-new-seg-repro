@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS Phase 2 五臂 Seed42 H200（2026-12-07）** — 五臂真实 TRAIN Smoke 通过，正式执行已开始。 [冻结协议](pcss_phase2/PHASE2_PROTOCOL.md) · [Smoke 回执](../results/pcss_phase2/seed42_h200_20261207/engineering/REAL_E1_SMOKE_SUMMARY.json)
+
 - **PCSS v0.4 Phase 1（2026-12-07）** — 完成多层同源响应、A-only 冻结探针、真实 TRAIN 梯度诊断。结果、候选和最小对照矩阵等待 ChatGPT 审计。 [协议](pcss_phase1/PHASE1_PROTOCOL.md) · [结果](pcss_phase1/PHASE1_RESULTS.md) · [交接](pcss_phase1/PHASE1_HANDOFF.md)
 
 - **PCSS Pilot-AN E171 隔离重建（2026-12-06）** — E170 逐域恢复通过。Update3571 在前向编译缓存操作处中止，原数值异常的首个算子未定位。 [取证交接](pcss_v04/PCSS_V04_AN_E171_ISOLATED_RECONSTRUCTION_HANDOFF_20261206.md)
