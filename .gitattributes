@@ -95,3 +95,10 @@
 # Preserve the end-of-file newlines in the executed gradient source.
 /tools/pcss_phase1/gradient.py -whitespace
 /tools/pcss_phase1/gradient_plot.py -whitespace
+
+# Preserve Phase 2 executed source, configuration and evidence bytes.
+/tools/pcss_phase2/** -text
+/configs/pcss_phase2/** -text
+/docs/pcss_phase2/** -text
+/results/pcss_phase2/** -text
+/tools/pcss_phase2/test_dynamic.py -whitespace
