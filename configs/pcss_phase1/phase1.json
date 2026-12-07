@@ -1,0 +1,89 @@
+{
+  "experiment_id": "PCSS-V04-PHASE1-MECHANISM-20261207",
+  "source_commit": "f8120a6be404ba37edafb6cfa82628b6c15003da",
+  "train_metadata": "/root/autodl-tmp/exp17_j2_engineering_20261122/data",
+  "train_root": "/root/autodl-tmp/exp14_a11_0_a10_6c899ab76fab/release/dataset",
+  "gradient_weights": "/root/autodl-tmp/pcss_v04_integration_20261130/weights.json",
+  "checkpoints": [
+    {
+      "model": "j1",
+      "epoch": 50,
+      "status": "missing",
+      "missing_reason": "Original EXP18 J1-H200 rolling E50/1050 PT retired; only the commit and validation receipts remain. The EXP15 step_1050 artifact has a different SHA256.",
+      "expected_sha256": "09587ddb27a4bad8163f31e242436a5f52786b59135b4ac682911d38759b1c70",
+      "expected_master_state_sha256": "067ca0744d1b0f3203380a709470590b836d54a402aa64df2dbcf245510e70c2"
+    },
+    {
+      "model": "j1",
+      "epoch": 100,
+      "status": "available",
+      "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_h200_seed42/j1/checkpoints/bac7ac367a99436eab6ba768a55da895/update_002100_r0.pt",
+      "sha256": "7ea37dbfa6ba54609960516bfc2d9d3992b49273390f02f85571452baee25a3e",
+      "master_state_sha256": "163c1a9bacb8c569007a04d8268bbb505b6f4e737deebdd7fe4798ab93a3fb2a",
+      "master_sha256": "163c1a9bacb8c569007a04d8268bbb505b6f4e737deebdd7fe4798ab93a3fb2a"
+    },
+    {
+      "model": "j1",
+      "epoch": 200,
+      "status": "available",
+      "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_h200_seed42/j1/checkpoints/5c802ff793ff43caa467da831af10290/update_004200_r0.pt",
+      "sha256": "8428ccdb401a52564289a7c10c4e6001c627795486bd82f4b6f21c66b98f3847",
+      "master_state_sha256": "9e743edc2568e31ab7b52bab03cc89719a3ba8501713530319705f3cec62caa1",
+      "master_sha256": "9e743edc2568e31ab7b52bab03cc89719a3ba8501713530319705f3cec62caa1"
+    },
+    {
+      "model": "pilot_a",
+      "epoch": 50,
+      "status": "available",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_a/checkpoints/E050.pt",
+      "sha256": "9688e1a2b8af4eb5e14a9c0bd2621c736b7fe87fc0eb12ca8446a3f0704029a3",
+      "master_state_sha256": "6d58262d34c6a04678131b0f049d2b461bdfd3de1752d0b5377efb02f155d9bd",
+      "master_sha256": "6d58262d34c6a04678131b0f049d2b461bdfd3de1752d0b5377efb02f155d9bd"
+    },
+    {
+      "model": "pilot_a",
+      "epoch": 100,
+      "status": "available",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E100.pt",
+      "sha256": "56d4fce4615dfde2cd7aa09aa565317fbfc74b76a912c6d56f90d5f641b5ebde",
+      "master_state_sha256": "1487895af4ecded79143b9a453c3a4993c34a8239a8339498c92cc6e5745081b",
+      "master_sha256": "1487895af4ecded79143b9a453c3a4993c34a8239a8339498c92cc6e5745081b"
+    },
+    {
+      "model": "pilot_a",
+      "epoch": 200,
+      "status": "available",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E200.pt",
+      "sha256": "717defc9714a2947a9cd83978128bef2ad00060270e6fc476da09a1ea653a533",
+      "master_state_sha256": "82c5a9c37d437f0fa0e8351c03d01d4a421c1e628e5b6d8265215f67fbb1ef87",
+      "master_sha256": "82c5a9c37d437f0fa0e8351c03d01d4a421c1e628e5b6d8265215f67fbb1ef87"
+    },
+    {
+      "model": "pilot_an",
+      "epoch": 50,
+      "status": "available",
+      "path": "/root/autodl-tmp/pcss_v04_pilot_seed42_20261130/pilot_an/checkpoints/E050.pt",
+      "sha256": "0a31bc9430237d6379e5eca78286d1ff51c1a53ab75c211a37939ed94c813d6b",
+      "master_state_sha256": "3a9a68e314a118879a70ffe656e961dd4919b7bc1e1535f3aa1880cc9bd29b3a",
+      "master_sha256": "3a9a68e314a118879a70ffe656e961dd4919b7bc1e1535f3aa1880cc9bd29b3a"
+    },
+    {
+      "model": "pilot_an",
+      "epoch": 100,
+      "status": "available",
+      "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_an/checkpoints/E100.pt",
+      "sha256": "b7a4be3adeb29e81a61325f88c294c09bf671d5d3ed4498a01c3ba3a80e5dac5",
+      "master_state_sha256": "6d8be0592adba7f05678129c19b1c06db889f5d2f7f53a7750de24f7f97a11e7",
+      "master_sha256": "6d8be0592adba7f05678129c19b1c06db889f5d2f7f53a7750de24f7f97a11e7"
+    },
+    {
+      "model": "pilot_an",
+      "epoch": 200,
+      "status": "available",
+      "path": "/root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/checkpoints/E200.pt",
+      "sha256": "14fb0b5ca2b11d91c7c3c5426df4f04a8f6b71cd42a7f2c9841a77e03d7eff9e",
+      "master_state_sha256": "d07b1489d53afef30aa246dabc7925fe1a4226455bc8224786f600ec747271d5",
+      "master_sha256": "d07b1489d53afef30aa246dabc7925fe1a4226455bc8224786f600ec747271d5"
+    }
+  ]
+}

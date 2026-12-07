@@ -86,3 +86,12 @@
 /results/exp18_gpu/3080ti_cold_restore_20261128/*.log -whitespace
 /configs/exp18/formal_h200/*.json -text
 /results/exp18_gpu/3080ti_cold_restore_20261128/FORMAL_RUNTIME_REPLAY.json -whitespace
+
+# Preserve Phase 1 diagnostic code and evidence bytes for SHA256 verification.
+/tools/pcss_phase1/** -text
+/configs/pcss_phase1/** -text
+/docs/pcss_phase1/** -text
+/results/pcss_phase1/** -text
+# Preserve the end-of-file newlines in the executed gradient source.
+/tools/pcss_phase1/gradient.py -whitespace
+/tools/pcss_phase1/gradient_plot.py -whitespace
