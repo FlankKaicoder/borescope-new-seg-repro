@@ -1,0 +1,252 @@
+{
+  "split": "train",
+  "polygons": 497,
+  "source_groups": 316,
+  "manifest_sha256": "fe6a36601c6c8d90cfddfc19ab58335552c18653b66f3535e84c97b4c222dc22",
+  "native_train_sha256": "289848daad87bbb8601251a88305d58dd48f41963f7d6adff0c4777603b14c4e",
+  "ledger_sha256": "fe8abca2add95db5280dec677c23f9dda0fa267f4ebbf1b3a62479bff1e72d66",
+  "assets_bytes_verified_before_and_after": 1204,
+  "output_rows": 17892,
+  "checkpoints": {
+    "j1": {
+      "status": "complete",
+      "layers": {
+        "p2": {
+          "path": "model.2",
+          "type": "C3k2",
+          "stride": 4,
+          "channels": 64,
+          "feature_hw": [
+            160,
+            160
+          ],
+          "upstream": [
+            1
+          ],
+          "downstream": [
+            3
+          ]
+        },
+        "p3": {
+          "path": "model.16",
+          "type": "C3k2",
+          "stride": 8,
+          "channels": 64,
+          "feature_hw": [
+            80,
+            80
+          ],
+          "upstream": [
+            15
+          ],
+          "downstream": [
+            17,
+            23
+          ],
+          "prototype_route": [
+            "model.23.proto.cv1",
+            "model.23.proto.upsample",
+            "model.23.proto.cv2"
+          ]
+        },
+        "proto_cv2": {
+          "path": "model.23.proto.cv2",
+          "type": "Conv",
+          "stride": 4,
+          "channels": 64,
+          "feature_hw": [
+            160,
+            160
+          ],
+          "upstream": [
+            "model.23.proto.upsample"
+          ],
+          "downstream": [
+            "model.23.proto.cv3"
+          ]
+        }
+      },
+      "image_paths": 668,
+      "before": {
+        "native_state_sha256": "b77237023c42584bca6868f50b114208f1a90be1e745a15a8e91b684ad2ac1d6",
+        "bn_buffer_sha256": "b18620aef3f6fabfff0cf95c1313c06adfbff06522d8f4a5ef348c05d0ea9699",
+        "bn_buffers": 270,
+        "master_state_sha256": "9e743edc2568e31ab7b52bab03cc89719a3ba8501713530319705f3cec62caa1",
+        "checkpoint_sha256": "8428ccdb401a52564289a7c10c4e6001c627795486bd82f4b6f21c66b98f3847"
+      },
+      "after": {
+        "native_state_sha256": "b77237023c42584bca6868f50b114208f1a90be1e745a15a8e91b684ad2ac1d6",
+        "bn_buffer_sha256": "b18620aef3f6fabfff0cf95c1313c06adfbff06522d8f4a5ef348c05d0ea9699",
+        "bn_buffers": 270
+      },
+      "unchanged": true
+    },
+    "pilot_a": {
+      "status": "complete",
+      "layers": {
+        "p2": {
+          "path": "model.2",
+          "type": "C3k2",
+          "stride": 4,
+          "channels": 64,
+          "feature_hw": [
+            160,
+            160
+          ],
+          "upstream": [
+            1
+          ],
+          "downstream": [
+            3
+          ]
+        },
+        "p3": {
+          "path": "model.16",
+          "type": "C3k2",
+          "stride": 8,
+          "channels": 64,
+          "feature_hw": [
+            80,
+            80
+          ],
+          "upstream": [
+            15
+          ],
+          "downstream": [
+            17,
+            23
+          ],
+          "prototype_route": [
+            "model.23.proto.cv1",
+            "model.23.proto.upsample",
+            "model.23.proto.cv2"
+          ]
+        },
+        "proto_cv2": {
+          "path": "model.23.proto.cv2",
+          "type": "Conv",
+          "stride": 4,
+          "channels": 64,
+          "feature_hw": [
+            160,
+            160
+          ],
+          "upstream": [
+            "model.23.proto.upsample"
+          ],
+          "downstream": [
+            "model.23.proto.cv3"
+          ]
+        }
+      },
+      "image_paths": 668,
+      "before": {
+        "native_state_sha256": "0d3081be85217a3975b9feeb5a8270c6d5595119b390db0cac3bb34d97350939",
+        "bn_buffer_sha256": "214d371a2208031093481d9b2c7141d084a92e5c60e0cf3d4eedc0d924c0df3e",
+        "bn_buffers": 270,
+        "master_state_sha256": "82c5a9c37d437f0fa0e8351c03d01d4a421c1e628e5b6d8265215f67fbb1ef87",
+        "checkpoint_sha256": "717defc9714a2947a9cd83978128bef2ad00060270e6fc476da09a1ea653a533"
+      },
+      "after": {
+        "native_state_sha256": "0d3081be85217a3975b9feeb5a8270c6d5595119b390db0cac3bb34d97350939",
+        "bn_buffer_sha256": "214d371a2208031093481d9b2c7141d084a92e5c60e0cf3d4eedc0d924c0df3e",
+        "bn_buffers": 270
+      },
+      "unchanged": true
+    },
+    "pilot_an": {
+      "status": "complete",
+      "layers": {
+        "p2": {
+          "path": "model.2",
+          "type": "C3k2",
+          "stride": 4,
+          "channels": 64,
+          "feature_hw": [
+            160,
+            160
+          ],
+          "upstream": [
+            1
+          ],
+          "downstream": [
+            3
+          ]
+        },
+        "p3": {
+          "path": "model.16",
+          "type": "C3k2",
+          "stride": 8,
+          "channels": 64,
+          "feature_hw": [
+            80,
+            80
+          ],
+          "upstream": [
+            15
+          ],
+          "downstream": [
+            17,
+            23
+          ],
+          "prototype_route": [
+            "model.23.proto.cv1",
+            "model.23.proto.upsample",
+            "model.23.proto.cv2"
+          ]
+        },
+        "proto_cv2": {
+          "path": "model.23.proto.cv2",
+          "type": "Conv",
+          "stride": 4,
+          "channels": 64,
+          "feature_hw": [
+            160,
+            160
+          ],
+          "upstream": [
+            "model.23.proto.upsample"
+          ],
+          "downstream": [
+            "model.23.proto.cv3"
+          ]
+        }
+      },
+      "image_paths": 668,
+      "before": {
+        "native_state_sha256": "c19060f705a6cc26a21087ba207fff339a8b32422c1bab66b9d88e7d64ee187f",
+        "bn_buffer_sha256": "de62a0068017b05b0646f889599d8c56e14d02192a34d66da3f2f271f3edc9ff",
+        "bn_buffers": 270,
+        "master_state_sha256": "d07b1489d53afef30aa246dabc7925fe1a4226455bc8224786f600ec747271d5",
+        "checkpoint_sha256": "14fb0b5ca2b11d91c7c3c5426df4f04a8f6b71cd42a7f2c9841a77e03d7eff9e"
+      },
+      "after": {
+        "native_state_sha256": "c19060f705a6cc26a21087ba207fff339a8b32422c1bab66b9d88e7d64ee187f",
+        "bn_buffer_sha256": "de62a0068017b05b0646f889599d8c56e14d02192a34d66da3f2f271f3edc9ff",
+        "bn_buffers": 270
+      },
+      "unchanged": true
+    }
+  },
+  "roi_expansion": 1.3,
+  "roi_grid": 32,
+  "shuffle_roi_size_caliper": 2.5,
+  "shuffle_source_aspect_caliper": 1.25,
+  "shift_fraction_of_roi_axis": 0.25,
+  "layers_validity_strides": [
+    1,
+    4,
+    8
+  ],
+  "gt_other_excluded": true,
+  "matched_control_polygons": 496,
+  "matched_control_donor_sources": 333,
+  "private_roi_mapping_sha256": "2287e99995e3a7c1e92fdf92fa0d6efc68b3d3d1317a1ae3434b75caf3794372",
+  "figures": [
+    "spatial_class_selectivity.png",
+    "spatial_heatmaps_an_by_class.png",
+    "spatial_heatmaps_j1.png",
+    "spatial_heatmaps_pilot_a.png",
+    "spatial_heatmaps_pilot_an.png"
+  ]
+}

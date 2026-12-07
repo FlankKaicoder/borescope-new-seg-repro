@@ -1,0 +1,82 @@
+{
+  "checkpoint": {
+    "model": "pilot_an",
+    "epoch": 200,
+    "status": "available",
+    "path": "/root/autodl-tmp/pcss171r_HlU8u4YX/run/pilot_an/checkpoints/E200.pt",
+    "sha256": "14fb0b5ca2b11d91c7c3c5426df4f04a8f6b71cd42a7f2c9841a77e03d7eff9e",
+    "master_state_sha256": "d07b1489d53afef30aa246dabc7925fe1a4226455bc8224786f600ec747271d5",
+    "master_sha256": "d07b1489d53afef30aa246dabc7925fe1a4226455bc8224786f600ec747271d5"
+  },
+  "layers": {
+    "p2": {
+      "path": "model.2",
+      "type": "C3k2",
+      "stride": 4,
+      "channels": 64,
+      "feature_hw": [
+        160,
+        160
+      ],
+      "upstream": [
+        1
+      ],
+      "downstream": [
+        3
+      ]
+    },
+    "p3": {
+      "path": "model.16",
+      "type": "C3k2",
+      "stride": 8,
+      "channels": 64,
+      "feature_hw": [
+        80,
+        80
+      ],
+      "upstream": [
+        15
+      ],
+      "downstream": [
+        17,
+        23
+      ],
+      "prototype_route": [
+        "model.23.proto.cv1",
+        "model.23.proto.upsample",
+        "model.23.proto.cv2"
+      ]
+    },
+    "proto_cv2": {
+      "path": "model.23.proto.cv2",
+      "type": "Conv",
+      "stride": 4,
+      "channels": 64,
+      "feature_hw": [
+        160,
+        160
+      ],
+      "upstream": [
+        "model.23.proto.upsample"
+      ],
+      "downstream": [
+        "model.23.proto.cv3"
+      ]
+    }
+  },
+  "state": {
+    "before": {
+      "native_state_sha256": "c19060f705a6cc26a21087ba207fff339a8b32422c1bab66b9d88e7d64ee187f",
+      "bn_buffer_sha256": "de62a0068017b05b0646f889599d8c56e14d02192a34d66da3f2f271f3edc9ff",
+      "bn_buffers": 270,
+      "master_state_sha256": "d07b1489d53afef30aa246dabc7925fe1a4226455bc8224786f600ec747271d5",
+      "checkpoint_sha256": "14fb0b5ca2b11d91c7c3c5426df4f04a8f6b71cd42a7f2c9841a77e03d7eff9e"
+    },
+    "after": {
+      "native_state_sha256": "c19060f705a6cc26a21087ba207fff339a8b32422c1bab66b9d88e7d64ee187f",
+      "bn_buffer_sha256": "de62a0068017b05b0646f889599d8c56e14d02192a34d66da3f2f271f3edc9ff",
+      "bn_buffers": 270
+    },
+    "unchanged": true
+  }
+}

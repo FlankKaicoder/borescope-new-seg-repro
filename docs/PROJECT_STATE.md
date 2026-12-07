@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS v0.4 Phase 1 机制诊断完成（2026-12-07）
+
+三臂 E200 MASTER 完成 497 个冻结 Polygon 的同源读出，其中 496 个通过匹配对照；九组 A-only GT ROI 探针覆盖全部 1,266 TRAIN 与 296 VAL 实例；八个真实 MASTER 检查点在四个冻结批次通过 32 个梯度用例。AN 的总体 Proto.cv2 探针相对 J1 −2.07 pp，Crack P3 +11.60 pp。AN Proto.cv2 加权辅助/主任务梯度中位比为 1.94、0.74、0.71。J1-H200 E50 完整张量已退役。原模型更新、TEST 访问为 0；Phase 2 等待 ChatGPT 独立科研审计。 [本轮结果](pcss_phase1/PHASE1_RESULTS.md) · [执行交接](pcss_phase1/PHASE1_HANDOFF.md)
+
 ## PCSS Pilot-AN E171 隔离重建（2026-12-06）
 
 E170／3570 完整恢复和 Update3571 输入核验通过。一次隔离尝试在确定性 ROIAlign 的 Triton 临时缓存操作处中止，完整更新为 0，Update3572 前向为 0。未访问 VAL 或 TEST。原 Pilot-AN 继续 HOLD。 [取证交接](pcss_v04/PCSS_V04_AN_E171_ISOLATED_RECONSTRUCTION_HANDOFF_20261206.md)

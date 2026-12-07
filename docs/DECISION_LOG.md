@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-V04-PHASE1-MECHANISM-20261207 · 科研 Gate 待审
+
+同源 N 的空间选择性主要来自背景响应下降。A-only 读出表现有类别和层差异，历史 AP 不能只由单一 ROI 探针解释。Phase 1 提名 Neck P3 与 Proto.cv2 的两尺度组合和 Proto.cv2 梯度强度上限，四臂矩阵及原固定 PCSS 继续验证均待 ChatGPT 独立审计。J1-H200 E50 保留原回执及缺失标记，原 Pilot-AN 维持 HOLD。 [审计材料](pcss_phase1/PHASE1_RESULTS.md)
+
 ## PCSS-V04-AN-UPDATE3571-SNAPSHOT-SEARCH-20261203 — 所查范围无可验真快照
 
 已连接 borescope7，核验 E170 实物、3571 末条步账本与数值 HOLD。正式及临时目录、备份和本地归档的候选均可排除。账本证明 3571 已更新，未发现该步完整状态。停止，保持原 HOLD，等待单独授权。 [交接](pcss_v04/PCSS_V04_AN_UPDATE3571_SNAPSHOT_SEARCH_HANDOFF_20261203.md)

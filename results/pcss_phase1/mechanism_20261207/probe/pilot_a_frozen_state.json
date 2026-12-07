@@ -1,0 +1,82 @@
+{
+  "checkpoint": {
+    "model": "pilot_a",
+    "epoch": 200,
+    "status": "available",
+    "path": "/root/autodl-tmp/pcss_v04_continue_h200_seed42_20261130/pilot_a/checkpoints/E200.pt",
+    "sha256": "717defc9714a2947a9cd83978128bef2ad00060270e6fc476da09a1ea653a533",
+    "master_state_sha256": "82c5a9c37d437f0fa0e8351c03d01d4a421c1e628e5b6d8265215f67fbb1ef87",
+    "master_sha256": "82c5a9c37d437f0fa0e8351c03d01d4a421c1e628e5b6d8265215f67fbb1ef87"
+  },
+  "layers": {
+    "p2": {
+      "path": "model.2",
+      "type": "C3k2",
+      "stride": 4,
+      "channels": 64,
+      "feature_hw": [
+        160,
+        160
+      ],
+      "upstream": [
+        1
+      ],
+      "downstream": [
+        3
+      ]
+    },
+    "p3": {
+      "path": "model.16",
+      "type": "C3k2",
+      "stride": 8,
+      "channels": 64,
+      "feature_hw": [
+        80,
+        80
+      ],
+      "upstream": [
+        15
+      ],
+      "downstream": [
+        17,
+        23
+      ],
+      "prototype_route": [
+        "model.23.proto.cv1",
+        "model.23.proto.upsample",
+        "model.23.proto.cv2"
+      ]
+    },
+    "proto_cv2": {
+      "path": "model.23.proto.cv2",
+      "type": "Conv",
+      "stride": 4,
+      "channels": 64,
+      "feature_hw": [
+        160,
+        160
+      ],
+      "upstream": [
+        "model.23.proto.upsample"
+      ],
+      "downstream": [
+        "model.23.proto.cv3"
+      ]
+    }
+  },
+  "state": {
+    "before": {
+      "native_state_sha256": "0d3081be85217a3975b9feeb5a8270c6d5595119b390db0cac3bb34d97350939",
+      "bn_buffer_sha256": "214d371a2208031093481d9b2c7141d084a92e5c60e0cf3d4eedc0d924c0df3e",
+      "bn_buffers": 270,
+      "master_state_sha256": "82c5a9c37d437f0fa0e8351c03d01d4a421c1e628e5b6d8265215f67fbb1ef87",
+      "checkpoint_sha256": "717defc9714a2947a9cd83978128bef2ad00060270e6fc476da09a1ea653a533"
+    },
+    "after": {
+      "native_state_sha256": "0d3081be85217a3975b9feeb5a8270c6d5595119b390db0cac3bb34d97350939",
+      "bn_buffer_sha256": "214d371a2208031093481d9b2c7141d084a92e5c60e0cf3d4eedc0d924c0df3e",
+      "bn_buffers": 270
+    },
+    "unchanged": true
+  }
+}

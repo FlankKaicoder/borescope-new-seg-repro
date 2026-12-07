@@ -1,0 +1,82 @@
+{
+  "checkpoint": {
+    "model": "j1",
+    "epoch": 200,
+    "status": "available",
+    "path": "/root/autodl-tmp/exp18_gpu_engineering_v2/formal_h200_seed42/j1/checkpoints/5c802ff793ff43caa467da831af10290/update_004200_r0.pt",
+    "sha256": "8428ccdb401a52564289a7c10c4e6001c627795486bd82f4b6f21c66b98f3847",
+    "master_state_sha256": "9e743edc2568e31ab7b52bab03cc89719a3ba8501713530319705f3cec62caa1",
+    "master_sha256": "9e743edc2568e31ab7b52bab03cc89719a3ba8501713530319705f3cec62caa1"
+  },
+  "layers": {
+    "p2": {
+      "path": "model.2",
+      "type": "C3k2",
+      "stride": 4,
+      "channels": 64,
+      "feature_hw": [
+        160,
+        160
+      ],
+      "upstream": [
+        1
+      ],
+      "downstream": [
+        3
+      ]
+    },
+    "p3": {
+      "path": "model.16",
+      "type": "C3k2",
+      "stride": 8,
+      "channels": 64,
+      "feature_hw": [
+        80,
+        80
+      ],
+      "upstream": [
+        15
+      ],
+      "downstream": [
+        17,
+        23
+      ],
+      "prototype_route": [
+        "model.23.proto.cv1",
+        "model.23.proto.upsample",
+        "model.23.proto.cv2"
+      ]
+    },
+    "proto_cv2": {
+      "path": "model.23.proto.cv2",
+      "type": "Conv",
+      "stride": 4,
+      "channels": 64,
+      "feature_hw": [
+        160,
+        160
+      ],
+      "upstream": [
+        "model.23.proto.upsample"
+      ],
+      "downstream": [
+        "model.23.proto.cv3"
+      ]
+    }
+  },
+  "state": {
+    "before": {
+      "native_state_sha256": "b77237023c42584bca6868f50b114208f1a90be1e745a15a8e91b684ad2ac1d6",
+      "bn_buffer_sha256": "b18620aef3f6fabfff0cf95c1313c06adfbff06522d8f4a5ef348c05d0ea9699",
+      "bn_buffers": 270,
+      "master_state_sha256": "9e743edc2568e31ab7b52bab03cc89719a3ba8501713530319705f3cec62caa1",
+      "checkpoint_sha256": "8428ccdb401a52564289a7c10c4e6001c627795486bd82f4b6f21c66b98f3847"
+    },
+    "after": {
+      "native_state_sha256": "b77237023c42584bca6868f50b114208f1a90be1e745a15a8e91b684ad2ac1d6",
+      "bn_buffer_sha256": "b18620aef3f6fabfff0cf95c1313c06adfbff06522d8f4a5ef348c05d0ea9699",
+      "bn_buffers": 270
+    },
+    "unchanged": true
+  }
+}
