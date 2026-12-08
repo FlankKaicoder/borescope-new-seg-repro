@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-V04-PHASE2-SEED42-H200-20261207 · 五臂完成，最终方法待审
+
+完整执行达到 21,000 次有效更新和 800 份提交 VAL，原 Pilot-AN 继续 HOLD。冻结主指标的最高读数出现在 C2，六类宏均值最高出现在 C4，C3 的受控组合在本轮低于 C2。Phase 2 在五臂 Seed42 停止，最终方法选择等待 ChatGPT 独立审计。 [五臂结果](pcss_phase2/PHASE2_RESULTS.md)
+
 ## PCSS-V04-PHASE2-SEED42-H200-20261207 · Phase 1 Gate PASS 与正式五臂授权
 
 用户转达 ChatGPT 对 `58d503a725cf0b18876b0268f60091bfad704877` 的独立科研审计 PASS，批准五臂 Seed42 H200。C3 冻结 P3+Proto.cv2 的 12+12，C4 冻结 Proto.cv2 当前批的梯度限幅与 ε=1e−12。所有臂从首步使用已验收局部 FP32。工程 Smoke 通过后串行执行。 [协议](pcss_phase2/PHASE2_PROTOCOL.md)

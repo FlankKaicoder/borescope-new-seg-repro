@@ -1,8 +1,8 @@
 # Project state
 
-## PCSS Phase 2 五臂 Seed42 H200 执行中（2026-12-07）
+## PCSS Phase 2 五臂 Seed42 H200 已完成（2026-12-08）
 
-用户确认 ChatGPT 已独立审计 Phase 1 并给出 Gate PASS。五臂在独立目录完成真实 TRAIN E1 Smoke，105 次隔离更新、VAL/TEST 为 0。C4 E1 的有效批次均使用 λ=24，C2 与 C4 的 E1 MASTER/EMA 哈希一致。北京时间 16:38:24 从新 Fresh COCO 启动正式 C0，后续按 C1–C4 串行。原 Pilot-AN 保持 HOLD。 [冻结协议](pcss_phase2/PHASE2_PROTOCOL.md) · [Smoke 回执](../results/pcss_phase2/seed42_h200_20261207/engineering/REAL_E1_SMOKE_SUMMARY.json)
+C0–C4 共 21,000 次有效更新、800 份正式 VAL、205 个完整检查点。AMP Skip 和 TEST 为 0。E200 MASTER Standard 七类 Mask AP50–95 依次为 31.01%、28.39%、32.52%、29.24%、32.02%。C4 六类宏均值最高，C2 主指标和后期七类均值最高。归档与机器验收完成，等待 ChatGPT 独立科研审计。原 Pilot-AN 保持 HOLD。 [实测结果](pcss_phase2/PHASE2_RESULTS.md) · [交接](pcss_phase2/PHASE2_HANDOFF.md)
 
 ## PCSS v0.4 Phase 1 机制诊断完成（2026-12-07）
 
