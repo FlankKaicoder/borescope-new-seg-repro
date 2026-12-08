@@ -1,0 +1,1762 @@
+{
+  "assignment_methods": {
+    "hall_group_bound": 55
+  },
+  "bucket_count": 55,
+  "epochs_with_shortfall": 168,
+  "global_roi_exposure_shortfall": 223,
+  "global_slot_shortfall": 89,
+  "impossible_bucket_count": 18,
+  "impossible_buckets": [
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 0,
+          "count": 1,
+          "repair_family": "V1"
+        },
+        {
+          "class_id": 6,
+          "count": 1,
+          "repair_family": "V1"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 20,
+      "slot_shortfall": 10,
+      "slots": 10
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 0,
+          "count": 1,
+          "repair_family": "V2"
+        },
+        {
+          "class_id": 1,
+          "count": 1,
+          "repair_family": "V2"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1,
+      "slots": 1
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 1,
+          "count": 4,
+          "repair_family": "V1"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 1,
+      "slots": 1
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 1,
+          "count": 1,
+          "repair_family": "V2"
+        }
+      ],
+      "distinct_n_hashes": 2,
+      "distinct_source_groups": 2,
+      "maximum_matched_slots": 18,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 1,
+      "slot_shortfall": 1,
+      "slots": 19
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 2,
+          "count": 1,
+          "repair_family": "V1"
+        },
+        {
+          "class_id": 6,
+          "count": 1,
+          "repair_family": "V1"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 66,
+      "slot_shortfall": 33,
+      "slots": 33
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 2,
+          "count": 1,
+          "repair_family": "V2"
+        },
+        {
+          "class_id": 3,
+          "count": 1,
+          "repair_family": "V2"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1,
+      "slots": 1
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 2,
+          "count": 1,
+          "repair_family": "V2"
+        },
+        {
+          "class_id": 6,
+          "count": 1,
+          "repair_family": "V2"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 5,
+      "slots": 5
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 2,
+          "count": 1,
+          "repair_family": "V4"
+        },
+        {
+          "class_id": 6,
+          "count": 1,
+          "repair_family": "V4"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 12,
+      "slot_shortfall": 6,
+      "slots": 6
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 2,
+          "count": 2,
+          "repair_family": "V4"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 3,
+      "slots": 3
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 3,
+          "count": 1,
+          "repair_family": "V1"
+        },
+        {
+          "class_id": 6,
+          "count": 1,
+          "repair_family": "V1"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 18,
+      "slot_shortfall": 9,
+      "slots": 9
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 3,
+          "count": 1,
+          "repair_family": "V2"
+        },
+        {
+          "class_id": 6,
+          "count": 1,
+          "repair_family": "V2"
+        }
+      ],
+      "distinct_n_hashes": 3,
+      "distinct_source_groups": 3,
+      "maximum_matched_slots": 6,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 2,
+      "slots": 8
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 3,
+          "count": 1,
+          "repair_family": "V2"
+        },
+        {
+          "class_id": 6,
+          "count": 5,
+          "repair_family": "V2"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 1,
+      "slots": 1
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 3,
+          "count": 2,
+          "repair_family": "V2"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 12,
+      "slot_shortfall": 6,
+      "slots": 6
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 6,
+          "count": 5,
+          "repair_family": "V1"
+        }
+      ],
+      "distinct_n_hashes": 3,
+      "distinct_source_groups": 3,
+      "maximum_matched_slots": 10,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 20,
+      "slot_shortfall": 4,
+      "slots": 14
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 6,
+          "count": 6,
+          "repair_family": "V1"
+        }
+      ],
+      "distinct_n_hashes": 2,
+      "distinct_source_groups": 2,
+      "maximum_matched_slots": 2,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 1,
+      "slots": 3
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 6,
+          "count": 7,
+          "repair_family": "V1"
+        }
+      ],
+      "distinct_n_hashes": 1,
+      "distinct_source_groups": 1,
+      "maximum_matched_slots": 0,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 21,
+      "slot_shortfall": 3,
+      "slots": 3
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 6,
+          "count": 6,
+          "repair_family": "V2"
+        }
+      ],
+      "distinct_n_hashes": 3,
+      "distinct_source_groups": 3,
+      "maximum_matched_slots": 18,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 1,
+      "slots": 19
+    },
+    {
+      "class_repair_multiset": [
+        {
+          "class_id": 6,
+          "count": 7,
+          "repair_family": "V2"
+        }
+      ],
+      "distinct_n_hashes": 2,
+      "distinct_source_groups": 2,
+      "maximum_matched_slots": 4,
+      "method": "hall_group_bound",
+      "roi_exposure_shortfall": 7,
+      "slot_shortfall": 1,
+      "slots": 5
+    }
+  ],
+  "model_forwards": 0,
+  "n_image_slots": 20470,
+  "relaxed_constraints": [
+    "per-step unique donor image and geometry",
+    "Valid footprint",
+    "augmentation identity"
+  ],
+  "replay_summary_sha256": "205249b6f54fa34b8c20c1f6eac70faf30c01772d71c2edb639977c8fd9f266b",
+  "roi_exposures": 22437,
+  "status": "HOLD_NO_CLOSED_GLOBAL_N_SLOT_MARGINAL",
+  "steps": 4200,
+  "test_reads": 0,
+  "val_reads": 0,
+  "within_epoch": [
+    {
+      "buckets": 14,
+      "epoch": 1,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 7,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 13,
+      "epoch": 2,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 7,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 14,
+      "epoch": 3,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 9,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 13,
+      "epoch": 4,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 15,
+      "epoch": 5,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 17,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 11,
+      "epoch": 6,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 7,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 17,
+      "epoch": 7,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 11,
+      "epoch": 8,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 15,
+      "epoch": 9,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 18,
+      "epoch": 10,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 19,
+      "epoch": 11,
+      "impossible_buckets": 5,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 5
+    },
+    {
+      "buckets": 13,
+      "epoch": 12,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 12,
+      "epoch": 13,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 12,
+      "epoch": 14,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 16,
+      "epoch": 15,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 19,
+      "epoch": 16,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 11,
+      "epoch": 17,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 14,
+      "epoch": 18,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 18,
+      "epoch": 19,
+      "impossible_buckets": 5,
+      "roi_exposure_shortfall": 11,
+      "slot_shortfall": 5
+    },
+    {
+      "buckets": 13,
+      "epoch": 20,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 14,
+      "epoch": 21,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 19,
+      "epoch": 22,
+      "impossible_buckets": 6,
+      "roi_exposure_shortfall": 13,
+      "slot_shortfall": 6
+    },
+    {
+      "buckets": 16,
+      "epoch": 23,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 12,
+      "epoch": 24,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 14,
+      "epoch": 25,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 9,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 14,
+      "epoch": 26,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 15,
+      "epoch": 27,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 15,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 13,
+      "epoch": 28,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 13,
+      "epoch": 29,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 12,
+      "epoch": 30,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 16,
+      "epoch": 31,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 16,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 11,
+      "epoch": 32,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 13,
+      "epoch": 33,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 11,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 17,
+      "epoch": 34,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 7,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 17,
+      "epoch": 35,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 14,
+      "epoch": 36,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 17,
+      "epoch": 37,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 11,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 16,
+      "epoch": 38,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 11,
+      "epoch": 39,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 17,
+      "epoch": 40,
+      "impossible_buckets": 6,
+      "roi_exposure_shortfall": 22,
+      "slot_shortfall": 6
+    },
+    {
+      "buckets": 13,
+      "epoch": 41,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 13,
+      "epoch": 42,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 14,
+      "epoch": 43,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 14,
+      "epoch": 44,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 15,
+      "epoch": 45,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 8,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 11,
+      "epoch": 46,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 17,
+      "epoch": 47,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 18,
+      "epoch": 48,
+      "impossible_buckets": 6,
+      "roi_exposure_shortfall": 23,
+      "slot_shortfall": 6
+    },
+    {
+      "buckets": 12,
+      "epoch": 49,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 18,
+      "epoch": 50,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 11,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 19,
+      "epoch": 51,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 14,
+      "epoch": 52,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 10,
+      "epoch": 53,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 11,
+      "epoch": 54,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 13,
+      "epoch": 55,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 14,
+      "epoch": 56,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 18,
+      "epoch": 57,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 13,
+      "epoch": 58,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 15,
+      "epoch": 59,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 16,
+      "epoch": 60,
+      "impossible_buckets": 6,
+      "roi_exposure_shortfall": 15,
+      "slot_shortfall": 6
+    },
+    {
+      "buckets": 14,
+      "epoch": 61,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 13,
+      "epoch": 62,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 14,
+      "epoch": 63,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 13,
+      "epoch": 64,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 11,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 12,
+      "epoch": 65,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 11,
+      "epoch": 66,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 15,
+      "epoch": 67,
+      "impossible_buckets": 5,
+      "roi_exposure_shortfall": 18,
+      "slot_shortfall": 5
+    },
+    {
+      "buckets": 13,
+      "epoch": 68,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 14,
+      "epoch": 69,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 15,
+      "epoch": 70,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 8,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 12,
+      "epoch": 71,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 15,
+      "epoch": 72,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 14,
+      "epoch": 73,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 16,
+      "epoch": 74,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 18,
+      "epoch": 75,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 12,
+      "epoch": 76,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 16,
+      "epoch": 77,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 17,
+      "epoch": 78,
+      "impossible_buckets": 7,
+      "roi_exposure_shortfall": 13,
+      "slot_shortfall": 7
+    },
+    {
+      "buckets": 14,
+      "epoch": 79,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 15,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 18,
+      "epoch": 80,
+      "impossible_buckets": 7,
+      "roi_exposure_shortfall": 23,
+      "slot_shortfall": 7
+    },
+    {
+      "buckets": 12,
+      "epoch": 81,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 13,
+      "epoch": 82,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 17,
+      "epoch": 83,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 7,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 14,
+      "epoch": 84,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 15,
+      "epoch": 85,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 14,
+      "epoch": 86,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 8,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 13,
+      "epoch": 87,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 11,
+      "epoch": 88,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 14,
+      "epoch": 89,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 17,
+      "epoch": 90,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 13,
+      "epoch": 91,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 7,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 15,
+      "epoch": 92,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 14,
+      "epoch": 93,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 15,
+      "epoch": 94,
+      "impossible_buckets": 6,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 6
+    },
+    {
+      "buckets": 12,
+      "epoch": 95,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 18,
+      "epoch": 96,
+      "impossible_buckets": 5,
+      "roi_exposure_shortfall": 16,
+      "slot_shortfall": 5
+    },
+    {
+      "buckets": 16,
+      "epoch": 97,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 11,
+      "epoch": 98,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 16,
+      "epoch": 99,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 14,
+      "epoch": 100,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 10,
+      "epoch": 101,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 16,
+      "epoch": 102,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 14,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 15,
+      "epoch": 103,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 17,
+      "epoch": 104,
+      "impossible_buckets": 5,
+      "roi_exposure_shortfall": 16,
+      "slot_shortfall": 5
+    },
+    {
+      "buckets": 13,
+      "epoch": 105,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 14,
+      "epoch": 106,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 13,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 13,
+      "epoch": 107,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 8,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 13,
+      "epoch": 108,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 15,
+      "epoch": 109,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 19,
+      "epoch": 110,
+      "impossible_buckets": 6,
+      "roi_exposure_shortfall": 22,
+      "slot_shortfall": 6
+    },
+    {
+      "buckets": 14,
+      "epoch": 111,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 12,
+      "epoch": 112,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 12,
+      "epoch": 113,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 15,
+      "epoch": 114,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 17,
+      "epoch": 115,
+      "impossible_buckets": 5,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 5
+    },
+    {
+      "buckets": 16,
+      "epoch": 116,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 12,
+      "epoch": 117,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 13,
+      "epoch": 118,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 14,
+      "epoch": 119,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 12,
+      "epoch": 120,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 16,
+      "epoch": 121,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 12,
+      "epoch": 122,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 15,
+      "epoch": 123,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 14,
+      "epoch": 124,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 17,
+      "epoch": 125,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 12,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 16,
+      "epoch": 126,
+      "impossible_buckets": 5,
+      "roi_exposure_shortfall": 11,
+      "slot_shortfall": 5
+    },
+    {
+      "buckets": 10,
+      "epoch": 127,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 16,
+      "epoch": 128,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 12,
+      "epoch": 129,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 15,
+      "epoch": 130,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 14,
+      "epoch": 131,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 15,
+      "epoch": 132,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 20,
+      "epoch": 133,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 13,
+      "epoch": 134,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 15,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 17,
+      "epoch": 135,
+      "impossible_buckets": 5,
+      "roi_exposure_shortfall": 11,
+      "slot_shortfall": 5
+    },
+    {
+      "buckets": 9,
+      "epoch": 136,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 13,
+      "epoch": 137,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 14,
+      "epoch": 138,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 15,
+      "epoch": 139,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 12,
+      "epoch": 140,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 14,
+      "epoch": 141,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 9,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 13,
+      "epoch": 142,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 12,
+      "epoch": 143,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 14,
+      "epoch": 144,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 10,
+      "epoch": 145,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 16,
+      "epoch": 146,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 18,
+      "epoch": 147,
+      "impossible_buckets": 6,
+      "roi_exposure_shortfall": 21,
+      "slot_shortfall": 6
+    },
+    {
+      "buckets": 16,
+      "epoch": 148,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 15,
+      "epoch": 149,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 12,
+      "epoch": 150,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 16,
+      "epoch": 151,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 17,
+      "epoch": 152,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 13,
+      "epoch": 153,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 14,
+      "epoch": 154,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 14,
+      "epoch": 155,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 13,
+      "epoch": 156,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 16,
+      "epoch": 157,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 16,
+      "epoch": 158,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 15,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 15,
+      "epoch": 159,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 16,
+      "epoch": 160,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 7,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 11,
+      "epoch": 161,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 16,
+      "epoch": 162,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 7,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 19,
+      "epoch": 163,
+      "impossible_buckets": 6,
+      "roi_exposure_shortfall": 19,
+      "slot_shortfall": 6
+    },
+    {
+      "buckets": 14,
+      "epoch": 164,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 17,
+      "epoch": 165,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 9,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 14,
+      "epoch": 166,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 18,
+      "epoch": 167,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 15,
+      "epoch": 168,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 13,
+      "epoch": 169,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 4,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 13,
+      "epoch": 170,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 17,
+      "epoch": 171,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 14,
+      "epoch": 172,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 20,
+      "epoch": 173,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 8,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 18,
+      "epoch": 174,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 15,
+      "epoch": 175,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 15,
+      "epoch": 176,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 17,
+      "epoch": 177,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 11,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 13,
+      "epoch": 178,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 13,
+      "epoch": 179,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 14,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 11,
+      "epoch": 180,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 16,
+      "epoch": 181,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 6,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 18,
+      "epoch": 182,
+      "impossible_buckets": 5,
+      "roi_exposure_shortfall": 16,
+      "slot_shortfall": 5
+    },
+    {
+      "buckets": 13,
+      "epoch": 183,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 7,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 11,
+      "epoch": 184,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 12,
+      "epoch": 185,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 16,
+      "epoch": 186,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 13,
+      "epoch": 187,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 3,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 10,
+      "epoch": 188,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 12,
+      "epoch": 189,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 12,
+      "epoch": 190,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 14,
+      "epoch": 191,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 12,
+      "epoch": 192,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 16,
+      "epoch": 193,
+      "impossible_buckets": 4,
+      "roi_exposure_shortfall": 10,
+      "slot_shortfall": 4
+    },
+    {
+      "buckets": 12,
+      "epoch": 194,
+      "impossible_buckets": 1,
+      "roi_exposure_shortfall": 2,
+      "slot_shortfall": 1
+    },
+    {
+      "buckets": 12,
+      "epoch": 195,
+      "impossible_buckets": 0,
+      "roi_exposure_shortfall": 0,
+      "slot_shortfall": 0
+    },
+    {
+      "buckets": 12,
+      "epoch": 196,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 14,
+      "epoch": 197,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 8,
+      "slot_shortfall": 3
+    },
+    {
+      "buckets": 18,
+      "epoch": 198,
+      "impossible_buckets": 5,
+      "roi_exposure_shortfall": 17,
+      "slot_shortfall": 5
+    },
+    {
+      "buckets": 14,
+      "epoch": 199,
+      "impossible_buckets": 2,
+      "roi_exposure_shortfall": 5,
+      "slot_shortfall": 2
+    },
+    {
+      "buckets": 16,
+      "epoch": 200,
+      "impossible_buckets": 3,
+      "roi_exposure_shortfall": 12,
+      "slot_shortfall": 3
+    }
+  ],
+  "within_epoch_roi_exposure_shortfall": 1118,
+  "within_epoch_slot_shortfall": 409
+}

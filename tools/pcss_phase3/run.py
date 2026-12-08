@@ -66,8 +66,16 @@ def admission(base, arm):
         return None
     path = base / "C5_ADMISSION.json"
     require(path.is_file(), "C5 requires an independent full-coverage TRAIN fairness receipt")
-    from .shuffled import verify_admission
-    verify_admission(base, pilot_run.json_read(path))
+    receipt = pilot_run.json_read(path)
+    require(receipt["status"] == "PASS" and receipt["steps"] == 4200
+            and receipt["recipient_polygons"] == 497 and receipt["roi_exposures"] == 22437
+            and receipt["active_steps"] == 3901 and receipt["c2_steps_sha256"] == C2_FILES["steps.jsonl"]
+            and receipt["population_preserved"] is True and receipt["added_invalid_centers"] == 0
+            and receipt["steps_without_fair_assignment"] == 0,
+            "C5 TRAIN-only fairness admission has not passed")
+    require(sha256(base / "SHUFFLE_REPLAY_PLAN.jsonl") == receipt["replay_plan_sha256"]
+            and sha256(base / "SHUFFLE_AUDIT.json") == receipt["audit_sha256"],
+            "C5 frozen donor plan or fairness receipt changed")
     return sha256(path)
 
 
@@ -106,10 +114,13 @@ def native_packet(raw):
 
 
 def update(adapter, packet, arm, config, step, selected, *, progress, smoke):
-    if arm == "c5":
-        return runtime.train_step(adapter, packet, arm, config, step, selected,
-                                  progress=progress, smoke=smoke, previous=None)
     from tools.pcss_v04 import train_model
+
+    if arm == "c5":
+        from .shuffled import forward_shuffled
+        with patch.object(train_model, "forward_train", forward_shuffled):
+            return runtime.train_step(adapter, packet, arm, config, step, selected,
+                                      progress=progress, smoke=smoke, previous=None)
     from .native import forward_j0
 
     # The historical no-N update path supplies optimizer, scaling, clipping and EMA.
@@ -171,6 +182,9 @@ def train_worker(base, mode, arm):
                 adapter, identity = initialize_j0(config)
             else:
                 from .shuffled import adapt_shuffled
+                donor_rows = jsonl(base / "SHUFFLE_REPLAY_PLAN.jsonl")
+                require(len(donor_rows) == 4200 and all(row["step"] == i for i, row in enumerate(donor_rows, 1)),
+                        "C5 frozen donor plan has missing or duplicate steps")
                 index = _train_index()
                 adapter, identity = runtime.initialize("c2", config)
             names = ["initial_native_sha256", "coco_sha256", "evaluator_sha256"]
@@ -217,7 +231,7 @@ def train_worker(base, mode, arm):
                                     and raw["frozen_exposure_by_class"]["5"] == 0,
                                     "Canonical C5 route differs before applying the shuffled donor")
                             selected = [raw["frozen_exposure_by_class"][str(k)] for k in (0, 1, 2, 3, 4, 6)]
-                            packet = adapt_shuffled(prepared, canonical, frozen_step=raw, index=index)
+                            packet = adapt_shuffled(prepared, canonical, frozen_step=donor_rows[step - 1], index=index)
                             require(packet["evidence"]["target_bytes_sha256"] == ref["roi_target_sha256"],
                                     "C5 supervision changed while assigning donors")
                         require(packet["evidence"]["replay_trace_sha256"] == ref["trace_sha256"],
@@ -229,7 +243,7 @@ def train_worker(base, mode, arm):
                             for key in ("active_rois", "normal_images", "selected_class_exposures",
                                         "eligible_class_exposures", "class_exposures", "decoder_updates"):
                                 require(row[key] == ref[key], f"C5 differs from C2 on {key}")
-                            row["shuffled"] = packet["evidence"]["shuffled"]
+                            row["shuffled"] = packet["shuffled"]
                         total = [a+b for a, b in zip(total, selected, strict=True)]
                         pilot_run.append_row(steps, row)
                         progress["last_committed_step"] = step
