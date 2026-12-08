@@ -140,12 +140,18 @@ def deliver(args):
     close = load(e / args.watch / "WATCH_CONCLUSION.json")
     report_dir = e / args.report
     report_seal = sealed(report_dir)
+    report_deployment = load(report_dir / "extracted/DEPLOYMENT.json")
+    require(report_seal["server_base"] == report_deployment["base"]
+            and report_deployment["training_base"] == close["server_base"], "Report belongs to a different Phase 4 attempt")
     report = report_dir / "extracted/results"
     summary = load(report / "summary.json")
     require(summary["schema"] == "PCSS_PHASE4_TWO_SEED_REPORT_V1" and summary["verify_checkpoint_binaries"] is True,
             "Expected the independently verified terminal report")
     replay = load(args.replay_summary)
     initialization = load(args.initialization)
+    controls = summary["seed142_controls_sha256"]
+    require(controls["REPLAY_PASS.json"] == sha_file(args.replay_summary)
+            and controls["INITIALIZATION_RECEIPT.json"] == sha_file(args.initialization), "Report preseal inputs differ")
     require(replay["status"] == "PASS" and replay["seed"] == 142 and replay["steps"] == 4200
             and summary["seed142_replay_vs_seed42"] == replay["seed42_comparison"],
             "Final report bound another or partial replay")
@@ -165,13 +171,33 @@ def deliver(args):
         entry = {}
         for stage, folder in dirs.items():
             package = sealed(folder)
-            require(package["arm"] == arm and package["stage"] == stage, "Archive stage/arm binding differs")
+            require((package["arm"], package["stage"], package["server_base"]) == (arm, stage, close["server_base"]),
+                    "Archive stage/arm binding differs")
+            bundled = package["run_control_sha256"]
+            for name, observed in controls.items():
+                if name != "SMOKE_PASS.json" or stage == "formal" or name in bundled:
+                    require(bundled.get(name) == observed == sha_file(folder / "run-controls" / name),
+                            f"Archive and report controls differ: {arm}/{stage}/{name}")
             entry[stage] = {"folder": folder.name, **package}
             if stage == "formal":
                 if summary["seed142"][arm]["status"] == "COMPLETE":
                     require(package["checkpoint_pt_members"] == 41 and package["run_status"] == "DONE.json",
                             "Completed Seed142 arm lacks its exact checkpoint package")
+                wrapper = f"FORMAL_EXIT_{arm}.json"
+                wrapper_path = folder / "run-controls" / wrapper
+                terminal = close["terminal"][arm]
+                inputs = summary["seed142"][arm]["input_sha256"]
+                require(load(wrapper_path) == terminal
+                        and sha_file(wrapper_path) == bundled[wrapper] == inputs[wrapper],
+                        f"Archive, watcher, and report formal wrapper differ: {arm}")
                 entry.update(hydrate_formal(folder, proof, arm, package, endpoints))
+                if package["run_status"] != "WRAPPER_HOLD":
+                    name = package["run_status"]
+                    require(sha_file(proof / f"{arm}_{name}") == terminal["terminal_sha256"] == inputs[name],
+                            f"Archive, watcher, and report formal terminal differ: {arm}")
+                    if entry["start"]:
+                        require(sha_file(proof / f"{arm}_START.json") == inputs["START.json"],
+                                f"Archive and report formal START differ: {arm}")
         known[arm] = entry
     if summary["status"] == "COMPLETE":
         require(all(known[a]["terminal"]["effective_updates"] == 4200 and
@@ -183,7 +209,8 @@ def deliver(args):
     require(len(codes) <= 1, "Training source changed across arms")
     audit = {
         "status": summary["status"], "phase3_gate": PHASE3, "training_code_commit": next(iter(codes), None),
-        "report_code_commit": load(report_dir / "extracted/DEPLOYMENT.json")["commit"],
+        "report_code_commit": report_deployment["commit"],
+        "training_server_base": close["server_base"],
         "archive_root": e.as_posix(), "seed142_replay_sha256": sha_file(args.replay_summary),
         "seed142_initialization_sha256": sha_file(args.initialization),
         "seed142_replay_vs_seed42": replay["seed42_comparison"], "selected_pair_exposures": replay["class_exposures"],
