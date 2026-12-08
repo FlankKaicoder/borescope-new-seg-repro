@@ -1,0 +1,29 @@
+{
+  "schema": "PCSS_V04_PHASE3_SEED42_H200_V1",
+  "experiment_id": "PCSS-V04-PHASE3-SEED42-H200-20261208",
+  "phase2_commit": "d39f6e12d4f3f262efba9440134d6415adbe9d28",
+  "final_method_candidate": "C2",
+  "formal_h200_authorized": true,
+  "test_authorized": false,
+  "arms_serial": [
+    "j0",
+    "c5"
+  ],
+  "arms": {
+    "j0": {
+      "name": "Native YOLO11n-seg",
+      "branch": "native",
+      "proto_weight": 0,
+      "p3_weight": 0,
+      "dynamic": false
+    },
+    "c5": {
+      "name": "PCSS-Shuffled",
+      "branch": "pcss",
+      "proto_weight": 24,
+      "p3_weight": 0,
+      "dynamic": false
+    }
+  },
+  "storage": "Independent system-disk run root per trained arm; archive each completed arm incrementally on Windows; preserve historical assets"
+}
