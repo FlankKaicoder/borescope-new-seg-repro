@@ -109,7 +109,10 @@ def verify_population(data):
 def describe(arms):
     return {a.name: {"status": a.status, "committed_updates": len(a.steps), "committed_epochs": len(a.epochs),
                      "val_receipts": sum(map(len, a.evaluations.values())), "hold": a.hold,
-                     "out_of_ledger_val_receipts": a.outside_epoch_ledger, "input_sha256": a.input_sha256}
+                     "out_of_ledger_val_receipts": a.outside_epoch_ledger, "input_sha256": a.input_sha256,
+                     "training_wall_seconds": a.done.get("seconds") if a.done else None,
+                     "peak_allocated_bytes": max((row["peak_allocated_bytes"] for row in a.steps), default=None),
+                     "peak_reserved_bytes": max((row["peak_reserved_bytes"] for row in a.steps), default=None)}
             for a in arms}
 
 
@@ -155,6 +158,10 @@ def report(run, phase2_root, phase3_root, output, *, verify=False, figures=True)
     endpoints = seeded(prior["endpoints"], 42) + seeded(phase2.endpoints(completed), 142)
     training = seeded(prior["training"], 42) + seeded(phase2.training_tables(new_arms)[0], 142)
     steps = seeded(phase3.step_rows(new_arms), 142)
+    raw_steps = (step for arm in new_arms for step in arm.steps)
+    for row, source in zip(steps, raw_steps, strict=True):
+        row.update({f"native_loss_{name}": value
+                    for name, value in sorted(source.get("native_loss_parts", {}).items())})
     output.mkdir(parents=True, exist_ok=False)
     summaries, comparisons = {}, {}
     for kind, rows in measured.items():
