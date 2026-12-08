@@ -1,0 +1,99 @@
+{
+  "TEST": 0,
+  "amp_skips": 0,
+  "arm": "j0",
+  "effective_updates": 4200,
+  "endpoint": {
+    "best": {
+      "EMA": {
+        "checkpoint": {
+          "bytes": 46224972,
+          "epoch": 200,
+          "file": "checkpoints/E200.pt",
+          "role_state_sha256": {
+            "EMA": "c8e87b85cd44c0be42da0e39a836fd239e5f077d767154f200bbeb046d25d859",
+            "MASTER": "3ff0121db0231cf0c8f87cec2883404c73df15af26ad38a2f639fbaf62010c36"
+          },
+          "sha256": "2d00b70ada77715270ade735636a582de3f259d41c95c96d59b06591ca6bc2c1",
+          "step": 4200
+        },
+        "epoch": 200,
+        "fitness": 0.6480437081569919,
+        "val_receipt": {
+          "bytes": 15511,
+          "file": "val/validation_200_EMA_STANDARD.json",
+          "sha256": "b643e370e64e788e393fae197439aedc2f27bb3a931a1838a1f4cf2f2b3f9e54"
+        }
+      },
+      "MASTER": {
+        "checkpoint": {
+          "bytes": 46224972,
+          "epoch": 160,
+          "file": "checkpoints/E160.pt",
+          "role_state_sha256": {
+            "EMA": "955189ebdecff7038dfebbfc64062ba3fca75888acfa0027d4ada56d202d2b3a",
+            "MASTER": "398ec7d618a19a17b5d1dc24e20546ac6b3d763bd54e2c56540e87755572a3ad"
+          },
+          "sha256": "4db672faad1cedd3488d5719187e68ee0dd9e27419610be5cd5401971b30fa50",
+          "step": 3360
+        },
+        "epoch": 160,
+        "fitness": 0.6552227632518002,
+        "val_receipt": {
+          "bytes": 15464,
+          "file": "val/validation_160_MASTER_STANDARD.json",
+          "sha256": "a787a91ff4d48e8d8299dbf3c396d8ffe5a0b9fb2229b03b1b6438dfb92a4151"
+        }
+      }
+    },
+    "checkpoint": {
+      "bytes": 46224972,
+      "epoch": 200,
+      "file": "checkpoints/E200.pt",
+      "role_state_sha256": {
+        "EMA": "c8e87b85cd44c0be42da0e39a836fd239e5f077d767154f200bbeb046d25d859",
+        "MASTER": "3ff0121db0231cf0c8f87cec2883404c73df15af26ad38a2f639fbaf62010c36"
+      },
+      "sha256": "2d00b70ada77715270ade735636a582de3f259d41c95c96d59b06591ca6bc2c1",
+      "step": 4200
+    },
+    "val": {
+      "EMA_FIXED": {
+        "bytes": 15481,
+        "file": "val/validation_200_EMA_FIXED.json",
+        "sha256": "2ac51eecfad7dcd6c9fe0af857ad2d44f52fd468b6c0f7b2843d8a3faa107fd7"
+      },
+      "EMA_STANDARD": {
+        "bytes": 15511,
+        "file": "val/validation_200_EMA_STANDARD.json",
+        "sha256": "b643e370e64e788e393fae197439aedc2f27bb3a931a1838a1f4cf2f2b3f9e54"
+      },
+      "MASTER_FIXED": {
+        "bytes": 15338,
+        "file": "val/validation_200_MASTER_FIXED.json",
+        "sha256": "087ea9afccb4abcc43e01fbb79426fe2f8bb18ec651c52ef5e24d9f441777903"
+      },
+      "MASTER_STANDARD": {
+        "bytes": 15459,
+        "file": "val/validation_200_MASTER_STANDARD.json",
+        "sha256": "287ebd15181b1e0758d5c8f799ce2ebb7e301af1036821512e7ca7a97c23ad30"
+      }
+    }
+  },
+  "epochs_sha256": "f600e50c7857c85ec8a1f30b6e4276ed51bb53be947c490b0219c99312c53ce7",
+  "finished_at": "2026-12-08T19:26:57.598365+08:00",
+  "frozen_class_exposures": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "seconds": 8912.254793203436,
+  "stage": "formal",
+  "started_at": "2026-12-08T16:58:25.343589+08:00",
+  "status": "TRAIN_COMPLETE",
+  "steps_sha256": "3f1904a7a45125337f0144957b583442e08408f651825e40b801e0fca1b6c126",
+  "val_passes": 160
+}

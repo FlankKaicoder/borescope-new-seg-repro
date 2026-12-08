@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS Phase 3 原生基线与同源配对消融**。J0 E200 已完成，C5 配对公平性 HOLD。J0 提交 4,200 次有效更新与 160 份 VAL。 [协议](pcss_phase3/PHASE3_PROTOCOL.md) · [结果](pcss_phase3/PHASE3_RESULTS.md) · [交接](pcss_phase3/PHASE3_HANDOFF.md)
+
 - **PCSS Phase 2 五臂 Seed42 H200（2026-12-07 至 2026-12-08）** — 五臂 E200 和 800 份 VAL 均已核验。模型选择等待独立科研审计。 [冻结协议](pcss_phase2/PHASE2_PROTOCOL.md) · [结果](pcss_phase2/PHASE2_RESULTS.md) · [交接](pcss_phase2/PHASE2_HANDOFF.md)
 
 - **PCSS v0.4 Phase 1（2026-12-07）** — 完成多层同源响应、A-only 冻结探针、真实 TRAIN 梯度诊断。结果、候选和最小对照矩阵等待 ChatGPT 审计。 [协议](pcss_phase1/PHASE1_PROTOCOL.md) · [结果](pcss_phase1/PHASE1_RESULTS.md) · [交接](pcss_phase1/PHASE1_HANDOFF.md)

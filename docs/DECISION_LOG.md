@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS Phase 3 · C2 冻结及 C5 配对准入
+
+用户确认 Phase 2 PASS 并冻结 C2 候选。J0 E200 已完成，C5 配对公平性 HOLD。J0 提交 4,200 次有效更新与 160 份 VAL。等待独立科研审计。 [协议](pcss_phase3/PHASE3_PROTOCOL.md) · [结果](pcss_phase3/PHASE3_RESULTS.md) · [交接](pcss_phase3/PHASE3_HANDOFF.md)
+
 ## PCSS-V04-PHASE2-SEED42-H200-20261207 · 五臂完成，最终方法待审
 
 完整执行达到 21,000 次有效更新和 800 份提交 VAL，原 Pilot-AN 继续 HOLD。冻结主指标的最高读数出现在 C2，六类宏均值最高出现在 C4，C3 的受控组合在本轮低于 C2。Phase 2 在五臂 Seed42 停止，最终方法选择等待 ChatGPT 独立审计。 [五臂结果](pcss_phase2/PHASE2_RESULTS.md)
