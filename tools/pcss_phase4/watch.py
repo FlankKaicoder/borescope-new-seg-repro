@@ -89,7 +89,8 @@ def archive_one(args, logs, stage, arm):
 def watch(args):
     if not re.fullmatch(r"/root/p4h200_[a-z0-9_]+", args.base):
         raise ValueError("Expected an independent Phase 4 training root")
-    logs = args.output / "watch"
+    name = "watch" if args.attempt == 1 else f"watch-attempt-{args.attempt:02d}"
+    logs = args.output / name
     logs.mkdir(exist_ok=False)
     ssh = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=15",
            "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3",
@@ -146,4 +147,5 @@ if __name__ == "__main__":
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--index-root", type=Path, required=True)
     cli.add_argument("--interval", type=int, default=60)
+    cli.add_argument("--attempt", type=int, default=1)
     watch(cli.parse_args())

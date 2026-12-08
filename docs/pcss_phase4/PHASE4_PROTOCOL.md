@@ -19,6 +19,8 @@ Phase 3 审计基线为 `0d49856f7dd30bbe40599dd2ee2ae7cf9ebf2917`。J0 Seed42 �
 
 训练前先完成本轮 Seed142 全量回放、E000 初始化预验与四臂独立真实 TRAIN Smoke，每臂 21 次更新，Smoke 不做 VAL。正式顺序固定 J0 → C0 → C1 → C2，每臂重新从 Fresh COCO 初始化。身份不一致、OOM、非有限或 AMP Skip 保留现场并停止受影响训练。VAL 结果不参与配置或方法修改。
 
+首次部署在 GPU 使用前因两份历史依赖的换行符触发逐字节身份核验。第二次部署只恢复这两份封存文件的原始字节，记录 Git 与封存 SHA256，重新执行相同核验。首次部署独立保留。
+
 ## 评价与存储
 
 保存 E000 和每 5 Epoch 的完整 MASTER、EMA、AdamW、Scheduler、GradScaler、RNG、BN 与 backend。复用四口径正式 VAL，主指标为 E200 MASTER Standard Mask AP50–95，后期均值取 E175–E200 六个计划点。MASTER 和 EMA 分别以同一 Standard 检查点的 Box AP50–95 + Mask AP50–95 选 Best，平分取较晚 Epoch，Last 为 E200。

@@ -1,5 +1,6 @@
 """Deploy immutable Phase 4 training or reporting sources to an isolated base."""
 import argparse
+import gzip
 import hashlib
 import io
 import json
@@ -16,6 +17,19 @@ SOURCE = Path(__file__).resolve().parents[2]
 PRECISION = "results/pcss_v04/an_proto_cv2_fp32_e200_20261206/src/precision_patch.py"
 REPLAY = "/root/p4replay_seed142_20261208/REPLAY_PASS.json"
 INIT = "/root/p4init_seed142_20261208/INITIALIZATION_RECEIPT.json"
+# Both legacy modules were sealed from the Phase 1 runtime's CRLF checkout.
+# Git contains the exact same Python text with LF. Restore only these two pinned
+# byte streams in the training package so the runtime keeps its exact SHA gate.
+REPLAY_SOURCE_LINE_ENDINGS = {
+    "tools/exp14/audit_admission.py": (
+        "7d2024dd61997f77d7f5f8dff84fd96b8171c4e526c5769442d23f49aad52bb8",
+        "eeff09efe03af04152e34a8c880073d98a4873d8484e22d75eb3376f96cfe167",
+    ),
+    "tools/exp15/regions.py": (
+        "a3c9f78e855348327b8a707afc879056f2d9ae89666481b59f5b72af865b687e",
+        "683f467f817dcf41ce50036c640ed3b45548abde867667dc1066222d1cafd65a",
+    ),
+}
 SOURCE_STAT = """
 import hashlib,json,os,stat,sys
 path = sys.argv[1]
@@ -25,6 +39,32 @@ with open(path,'rb') as f:
         sha256=hashlib.file_digest(f,'sha256').hexdigest(),mode=oct(stat.S_IMODE(s.st_mode)),
         uid=s.st_uid,gid=s.st_gid,mtime_ns=s.st_mtime_ns,inode=s.st_ino,device=s.st_dev,nlink=s.st_nlink)))
 """
+
+
+def restore_replay_source_bytes(bundle):
+    output = io.BytesIO()
+    restored = {}
+    with (tarfile.open(fileobj=io.BytesIO(bundle), mode="r:gz") as source,
+          gzip.GzipFile(fileobj=output, mode="wb", mtime=0) as compressed,
+          tarfile.open(fileobj=compressed, mode="w", pax_headers=source.pax_headers) as target):
+        for member in source:
+            stream = source.extractfile(member) if member.isfile() else None
+            if member.name in REPLAY_SOURCE_LINE_ENDINGS:
+                if stream is None or member.name in restored:
+                    raise ValueError(f"Unexpected replay source member: {member.name}")
+                git_sha, sealed_sha = REPLAY_SOURCE_LINE_ENDINGS[member.name]
+                git_bytes = stream.read()
+                sealed_bytes = git_bytes.replace(b"\n", b"\r\n")
+                if (hashlib.sha256(git_bytes).hexdigest() != git_sha
+                        or hashlib.sha256(sealed_bytes).hexdigest() != sealed_sha):
+                    raise ValueError(f"Unexpected Git or replay-sealed source bytes: {member.name}")
+                stream = io.BytesIO(sealed_bytes)
+                member.size = len(sealed_bytes)
+                restored[member.name] = {"git_sha256": git_sha, "sealed_sha256": sealed_sha}
+            target.addfile(member, stream)
+    if restored.keys() != REPLAY_SOURCE_LINE_ENDINGS.keys():
+        raise ValueError("Missing replay-sealed source in the training package")
+    return output.getvalue(), restored
 
 
 def deploy(args):
@@ -43,6 +83,8 @@ def deploy(args):
               "results/pcss_phase2/seed42_h200_20261207", "results/pcss_phase3/seed42_h200_20261208"]
     archive_bytes = subprocess.check_output(["git", "-c", "core.autocrlf=false", "archive", "--format=tar.gz",
                                              args.commit, *paths], cwd=SOURCE)
+    if training:
+        archive_bytes, restored = restore_replay_source_bytes(archive_bytes)
     bundle_sha = hashlib.sha256(archive_bytes).hexdigest()
     launcher = "launch.sh" if training else "report_closeout.sh"
     with tarfile.open(fileobj=io.BytesIO(archive_bytes)) as package:
@@ -56,10 +98,13 @@ def deploy(args):
         if (replay["status"], replay["seed"], replay["steps"], initial["status"]) != ("PASS", 142, 4200, "PASS"):
             raise ValueError("Both Seed142 reports must be complete PASS receipts")
         replay_sha, init_sha = (sha_file(path) for path in files)
-        marker.update(replay_summary_sha256=replay_sha, initialization_sha256=init_sha)
+        marker.update(replay_summary_sha256=replay_sha, initialization_sha256=init_sha,
+                      restored_replay_source=restored)
     else:
         marker["training_base"] = args.train_base
     out = args.output.resolve(strict=True) / ("execution" if training else "execution-report")
+    if args.attempt != 1:
+        out = out.with_name(f"{out.name}-attempt-{args.attempt:02d}")
     out.mkdir(exist_ok=False)
     with (out / "source.tar.gz").open("xb") as stream:
         stream.write(archive_bytes)
@@ -121,4 +166,5 @@ if __name__ == "__main__":
     parser.add_argument("--host-key-alias", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--index-root", type=Path, required=True)
+    parser.add_argument("--attempt", type=int, default=1)
     deploy(parser.parse_args())

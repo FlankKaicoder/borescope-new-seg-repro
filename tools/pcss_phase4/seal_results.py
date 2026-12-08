@@ -137,7 +137,7 @@ def hydrate_formal(root, proof, arm, package_info, selected):
 
 def deliver(args):
     e = args.archive_root.resolve(strict=True)
-    close = load(e / "watch/WATCH_CONCLUSION.json")
+    close = load(e / args.watch / "WATCH_CONCLUSION.json")
     report_dir = e / args.report
     report_seal = sealed(report_dir)
     report = report_dir / "extracted/results"
@@ -243,4 +243,5 @@ if __name__ == "__main__":
     parser.add_argument("--replay-summary",type=Path,required=True)
     parser.add_argument("--initialization",type=Path,required=True)
     parser.add_argument("--report",default="report")
+    parser.add_argument("--watch",default="watch")
     deliver(parser.parse_args())
