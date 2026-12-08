@@ -102,3 +102,9 @@
 /docs/pcss_phase2/** -text
 /results/pcss_phase2/** -text
 /tools/pcss_phase2/test_dynamic.py -whitespace
+
+# Preserve Phase 3 executed source, protocol and evidence SHA256 on checkout.
+/tools/pcss_phase3/** -text
+/configs/pcss_phase3/** -text
+/docs/pcss_phase3/** -text
+/results/pcss_phase3/** -text

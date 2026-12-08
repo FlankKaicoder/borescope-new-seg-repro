@@ -35,6 +35,10 @@ J0 提交 200 个 Epoch、4,200 次有效更新、160 份冻结 VAL。C5 在配�
 
 ## 逐类与训练开销
 
+E200 MASTER Standard 下，J0 的 Burn 与 corrosion Mask AP50–95 分别为 12.06% 和 13.72%。C2 分别为 11.22% 和 16.40%。
+
+J0 正式阶段历时 2 小时 28 分钟 32 秒。逐步峰值显存分配 6.61 GiB，预留 7.36 GiB。
+
 对照文件包含完整四口径主指标、七类 AP、Burn 与 corrosion、固定阈值 TP/FP/FN、尺度召回，以及本轮可用的逐步 Loss、LR、耗时与显存。原始账本保存在 Windows 完整归档。
 
 [机器验收](../../results/pcss_phase3/seed42_h200_20261208/FINAL_ACCEPTANCE.json) · [对照结果与图表](../../results/pcss_phase3/seed42_h200_20261208/comparison/) · [C5 配对公平性审计](PHASE3_SHUFFLED_AUDIT.md)
