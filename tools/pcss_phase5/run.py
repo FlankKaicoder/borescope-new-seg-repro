@@ -16,19 +16,21 @@ from uuid import uuid4
 from tools.exp18.common import digest, require, sha256, write_json_exclusive
 from tools.exp18.storage_journal import fsync_directory
 from tools.pcss_phase2.run import EVAL_EPOCHS, approved_val, jsonl, profile as prior_profile
+from tools.pcss_phase2.runtime import PRECISION_FILE, PRECISION_SHA
 from tools.pcss_phase3.run import C2_FILES, compare_native, read_reference
 from tools.pcss_v04 import pilot_run
 from tools.pcss_v04.pilot_packets import FROZEN_ROOT, FROZEN_SUMMARY_SHA256
 
+from .model import FP32_POLICY
 from .packets import ARMS, CLASSES, FIXTURE_STEPS, Packets, build_fixtures, load_fixture, prepared_packet, reference
 
 SOURCE = Path(__file__).resolve().parents[2]
 PROFILE = SOURCE / "configs/pcss_phase5/phase5_seed42.json"
 SEMANTIC_REPAIR_PROOF = PROFILE.with_name("semantic_repair_u2756.json")
+CV2_REPAIR_PROOF = PROFILE.with_name("proto_cv2_repair_u1986.json")
 BASELINE = "726240577fbf8f23d52b3d1d73b08b5562a0c0ec"
 PAIR_KEYS = ("matching_sha256", "roi_target_sha256", "n_replay_sha256", "selected_class_exposures",
              "eligible_class_exposures", "class_exposures", "active_rois", "normal_images", "decoder_updates")
-ONE_GIB = 2**30
 
 
 def profile():
@@ -46,11 +48,22 @@ def profile():
                  proof["ema_updates"], proof["amp_skips"], proof["TEST"]) == ("PASS", 2756, 1, 2756, 0, 0)
             and [row["step"] for row in proof["committed_step_parity"]] == list(range(2731, 2756)),
             "The frozen local semantic precision repair lacks its exact successful U2756 proof")
+    cv2 = pilot_run.json_read(CV2_REPAIR_PROOF)
+    require(sha256(CV2_REPAIR_PROOF) == phase5["proto_cv2_repair_proof_sha256"]
+            and cv2["schema"] == "PCSS_PHASE5_CV2_FORENSIC_V1"
+            and cv2["native_semantic_precision_retained"] == phase5["semantic_precision"]
+            and cv2["repair"]["precision_wrapper_sha256"] == PRECISION_SHA == sha256(PRECISION_FILE)
+            and phase5["proto_fp32"] is True and phase5["master_proto_cv2"] == FP32_POLICY
+            and (cv2["status"], cv2["baseline"]["first_nonfinite"], cv2["target"], cv2["native_failure_adamw_calls"],
+                 cv2["repair"]["adamw_calls"], cv2["repair"]["ema_updates"],
+                 cv2["repair"]["amp_skips"], cv2["TEST"], cv2["VAL"]) == ("PASS", "conv", 1986, 0, 1, 1986, 0, 0, 0)
+            and [row["step"] for row in cv2["committed_prefix"]] == list(range(1891, 1986)),
+            "The frozen Proto26.cv2 precision policy lacks its exact successful U1986 proof")
     return {**original, **phase5}
 
 
 def source_sha256():
-    frozen = [PROFILE, SEMANTIC_REPAIR_PROOF, SOURCE / "configs/pcss_phase2/phase2_seed42.json"]
+    frozen = [PROFILE, SEMANTIC_REPAIR_PROOF, CV2_REPAIR_PROOF, SOURCE / "configs/pcss_phase2/phase2_seed42.json"]
     for directory in ("pcss_phase5", "pcss_phase2", "pcss_phase3", "pcss_v04", "exp15", "exp18"):
         frozen.extend((SOURCE / "tools" / directory).glob("*.py"))
     return digest({path.relative_to(SOURCE).as_posix(): sha256(path) for path in sorted(frozen)})
@@ -96,7 +109,7 @@ def read_config(base, *, formal):
                 and gate["source_sha256"] == marker["source_sha256"]
                 and decision["smoke_pass_sha256"] == sha256(base / "SMOKE_PASS.json")
                 and decision["supcon"] in (4, 8) and decision["pcss"] in (12, 24)
-                and type(decision["proto_fp32"]) is bool
+                and type(decision["proto_fp32"]) is bool and decision["proto_fp32"] == value["proto_fp32"]
                 and decision.get("semantic_precision") == value.get("semantic_precision"),
                 "Formal run lacks a same-source frozen trial decision")
         arms = {**value["arms"], "pcss": {**value["arms"]["pcss"], "proto_weight": decision["pcss"]}}
@@ -312,14 +325,19 @@ def trials(base, marker):
     used = {a: {"checkpoint_bytes": (root / a / "checkpoints/E005.pt").stat().st_size,
                 "allocated_bytes": max(r["peak_allocated_bytes"] for r in values),
                 "reserved_bytes": max(r["peak_reserved_bytes"] for r in values)} for a, values in raws.items()}
-    estimate = sum(41 * (math.ceil(x["checkpoint_bytes"] / 2**20) + 2) * 2**20
-                   for x in used.values()) + 8 * ONE_GIB + 1536 * 2**20
+    checkpoints = sum(41 * (math.ceil(x["checkpoint_bytes"] / 2**20) + 2) * 2**20 for x in used.values())
+    packet_floor = pilot_packets.MAX_EPOCH_BYTES + pilot_packets.MIN_FREE_BYTES
+    # The archived attempts measured about 8 MiB of J0 logs and VAL by E94. This leaves room for all arms and reporting.
+    evidence_allowance = 512 * 2**20
+    estimate = checkpoints + packet_floor + evidence_allowance
     actual = shutil.disk_usage(base).free
     require(actual >= estimate, "Fresh formal capacity is below three-arm measured budget")
     write_json_exclusive(base / "SMOKE_PASS.json", {"status": "PASS", "seed": 42, "test_accesses": 0,
         "config_sha256": sha256(base / "CONFIG.json"), "source_sha256": marker["source_sha256"],
         "arm_done_sha256": {a: sha256(root / a / "DONE.json") for a in ARMS},
-        "trial_resources": used, "projected_formal_required_bytes": estimate, "available_bytes": actual})
+        "trial_resources": used, "projected_formal_required_bytes": estimate, "available_bytes": actual,
+        "capacity_components": {"checkpoints": checkpoints, "packet_generation_floor": packet_floor,
+                                "logs_val_and_report_reserve": evidence_allowance}})
     candidates = {}
     for a, branch, start in (("j1", "supcon", 8), ("pcss", "pcss", 24)):
         initial, later = [ratio_support(pilot_run.json_read(root / a / f"GRADIENT_E{e:03d}.json"), branch, start)

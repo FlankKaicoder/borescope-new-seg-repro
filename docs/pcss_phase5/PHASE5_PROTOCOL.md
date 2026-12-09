@@ -10,6 +10,8 @@
 
 首次正式 J0 在 U2756 的训练前向中止。由完整 E130 恢复后，隔离环境逐位复现 U2731–U2755，定位到 `model.23.proto.semseg.0.conv` 的两个 FP16 负无穷。随后的语义分支使两路语义损失均变为 NaN。Box、分类、L1、实例分割和 Proto26.cv2/cv3 在该批保持有限。修复配置仅在 A 路训练时将首个原生语义 Conv→BN→SiLU 放在 FP32，输出转回 AMP dtype。按同一封存批次验证后，在新运行目录重新完成三臂 E1/E5 验证和正式 E000；原运行作为失败证据留存。
 
+采用首个语义块 FP32 的第二次 J0 在 U1986 暴露了独立的 Proto26.cv2 卷积溢出。相同状态、相同批次和既有 Phase 2 cv2 包装器验证通过后，正式三臂从 E000 统一采用两个局部 FP32 块。cv2 仍在原 SiLU 输出边界恢复 FP16，N 路沿用 A 当前批 BN 统计。保留同一网络、原生损失及数据预算。[两次故障的取证、修复与封存](PHASE5_NUMERICAL_REPAIR.md)
+
 真实 E1 验证连续至 E5，用冻结 TRAIN U13/U21/U355/U2060 比较梯度范数及余弦。每次实际更新及恢复均核验完整状态；若有证据只允许一次按原计划减半，统一受影响臂。前期小样本 VAL 不用于早停。正式 E000 重新起步。
 
 主指标同一 MASTER Best 的 one-to-many Standard Mask AP50–95，Best Fitness 为 Standard Box+Mask AP50–95，平分取后。每五轮保留两角色、Standard/Fixed 共四个正式 VAL；E175–200 六点、各自 Best/Last、同一权重的 one-to-one 端点随报告提交。相关 Seed42 YOLO11 C2 基准为 37.95% Box、33.42% Mask。本阶段优先完成精度；ONNX 基础导出与设备兼容性独立完成，板端缺席不阻塞。
