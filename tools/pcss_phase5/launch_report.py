@@ -31,7 +31,7 @@ def launch(args):
     b, r = map(shlex.quote, (args.base, args.run))
     child = f"""set -euC
 cd {b}
-trap 'code=$?; date --iso-8601=seconds > END_TIME; printf "%s\\n" "$code" > EXIT_CODE; exit "$code"' EXIT
+trap 'code=$?; date --iso-8601=seconds > {b}/END_TIME; printf "%s\\n" "$code" > {b}/EXIT_CODE; exit "$code"' EXIT
 while [[ ! -f {r}/LAUNCH_EXIT.txt ]]; do sleep 30; done
 date --iso-8601=seconds > START_TIME
 export CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2

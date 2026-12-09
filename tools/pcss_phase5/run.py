@@ -24,6 +24,7 @@ from .packets import ARMS, CLASSES, FIXTURE_STEPS, Packets, build_fixtures, load
 
 SOURCE = Path(__file__).resolve().parents[2]
 PROFILE = SOURCE / "configs/pcss_phase5/phase5_seed42.json"
+SEMANTIC_REPAIR_PROOF = PROFILE.with_name("semantic_repair_u2756.json")
 BASELINE = "726240577fbf8f23d52b3d1d73b08b5562a0c0ec"
 PAIR_KEYS = ("matching_sha256", "roi_target_sha256", "n_replay_sha256", "selected_class_exposures",
              "eligible_class_exposures", "class_exposures", "active_rois", "normal_images", "decoder_updates")
@@ -38,11 +39,18 @@ def profile():
             and phase5["smoke_epochs"] == 5 and tuple(phase5["preflight_fixed_batches"]) == FIXTURE_STEPS
             and phase5["arms"]["pcss"]["proto_weight"] == 24 and original["supcon"] == 8
             and original["test_authorized"] is False, "Phase 5 approved matrix changed")
+    proof = pilot_run.json_read(SEMANTIC_REPAIR_PROOF)
+    require(sha256(SEMANTIC_REPAIR_PROOF) == phase5["semantic_repair_proof_sha256"]
+            and proof["candidate_model_sha256"] == sha256(SOURCE / "tools/pcss_phase5/model.py")
+            and (proof["status"], proof["target"], proof["optimizer_updates_at_target"],
+                 proof["ema_updates"], proof["amp_skips"], proof["TEST"]) == ("PASS", 2756, 1, 2756, 0, 0)
+            and [row["step"] for row in proof["committed_step_parity"]] == list(range(2731, 2756)),
+            "The frozen local semantic precision repair lacks its exact successful U2756 proof")
     return {**original, **phase5}
 
 
 def source_sha256():
-    frozen = [PROFILE, SOURCE / "configs/pcss_phase2/phase2_seed42.json"]
+    frozen = [PROFILE, SEMANTIC_REPAIR_PROOF, SOURCE / "configs/pcss_phase2/phase2_seed42.json"]
     for directory in ("pcss_phase5", "pcss_phase2", "pcss_phase3", "pcss_v04", "exp15", "exp18"):
         frozen.extend((SOURCE / "tools" / directory).glob("*.py"))
     return digest({path.relative_to(SOURCE).as_posix(): sha256(path) for path in sorted(frozen)})
@@ -88,7 +96,9 @@ def read_config(base, *, formal):
                 and gate["source_sha256"] == marker["source_sha256"]
                 and decision["smoke_pass_sha256"] == sha256(base / "SMOKE_PASS.json")
                 and decision["supcon"] in (4, 8) and decision["pcss"] in (12, 24)
-                and type(decision["proto_fp32"]) is bool, "Formal run lacks a same-source frozen trial decision")
+                and type(decision["proto_fp32"]) is bool
+                and decision.get("semantic_precision") == value.get("semantic_precision"),
+                "Formal run lacks a same-source frozen trial decision")
         arms = {**value["arms"], "pcss": {**value["arms"]["pcss"], "proto_weight": decision["pcss"]}}
         value = {**value, "arms": arms, "supcon": decision["supcon"], "proto_fp32": decision["proto_fp32"]}
     return marker, value
@@ -417,6 +427,7 @@ def supervise(base, commit, bundle):
         require(latest["above_two"] <= 2, "Authorized half-weight still dominates in the isolated recheck")
     write_json_exclusive(base / "TRAINING_PROFILE.json", {"status": "FROZEN",
         "smoke_pass_sha256": sha256(base / "SMOKE_PASS.json"), **edits, "proto_fp32": marker["profile"]["proto_fp32"],
+        "semantic_precision": marker["profile"].get("semantic_precision"),
         "decision": candidates, "changed_factor": change, "recheck": recheck})
     sequential(base, "formal")
 

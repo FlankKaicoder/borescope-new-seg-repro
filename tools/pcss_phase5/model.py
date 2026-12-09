@@ -21,6 +21,7 @@ PROTO_SHAPE = (64, 160, 160)
 PROTO_ROUTE_CHILDREN = ("feat_refine", "feat_fuse", "cv1", "upsample", "cv2")
 NATIVE_LOSS_NAMES = ("box_loss", "seg_loss", "cls_loss", "l1_loss", "sem_loss")
 FP32_POLICY = "local_fp32_conv_bn_silu_then_original_dtype"
+SEMANTIC_FP32_POLICY = "first_native_semantic_conv_bn_silu_fp32_then_amp_dtype"
 
 
 def _validate_topology(model):
@@ -105,6 +106,31 @@ def _build_model(arm, config):
     return model, hashlib.sha256(rng.numpy().tobytes()).hexdigest()
 
 
+def install_native_semantic_fp32(model):
+    """Keep the original first Proto26 semantic block in FP32 during AMP training."""
+    import torch
+    from torch import nn
+    from ultralytics.nn.modules.conv import Conv
+
+    _validate_topology(model)
+    block = model.model[-1].proto.semseg[0]
+    require(type(block) is Conv and type(block.conv) is nn.Conv2d and type(block.bn) is nn.BatchNorm2d
+            and type(block.act) is nn.SiLU and "forward" not in vars(block)
+            and all(p.dtype == torch.float32 for p in block.parameters()),
+            "Expected the unmodified FP32 first native semantic Conv, BN and SiLU")
+    original = type(block).forward
+
+    def forward(module, value):
+        device = value.device.type
+        if not module.training or not torch.is_autocast_enabled(device):
+            return original(module, value)
+        output_dtype = torch.get_autocast_dtype(device)
+        with torch.autocast(device, enabled=False):
+            return original(module, value.float()).to(output_dtype)
+
+    block.forward = MethodType(forward, block)
+
+
 def initialize(arm, config):
     """Start one independent YOLO26 arm from the same official COCO state."""
     import torch
@@ -128,9 +154,11 @@ def initialize(arm, config):
             "Phase 5 SupCon or AMP scaler initialization differs")
     policy = config.get("master_proto_cv2")
     local_fp32 = config.get("proto_fp32", policy is True or policy == FP32_POLICY)
+    semantic_precision = config.get("semantic_precision")
     proto_weight = config["arms"][arm]["proto_weight"]
     require(type(local_fp32) is bool and proto_weight in ((12, 24) if arm == "pcss" else (0,)),
             "Expected a fixed Phase 5 Proto26.cv2 precision and PCSS weight")
+    require(semantic_precision in (None, SEMANTIC_FP32_POLICY), "Unknown native semantic precision profile")
     torch.set_num_threads(2)
     model, rng = _build_model(arm, config)
     model._phase5_proto_weight = proto_weight
@@ -142,6 +170,9 @@ def initialize(arm, config):
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda epoch: (1 - epoch / config["schedule_epochs"]) * .99 + .01)
     scheduler.last_epoch = -1
     ema = HeadAwareEMA(ModelEMA(model), head_prefix=DECODER_PREFIXES)
+    model._phase5_semantic_precision = semantic_precision
+    if semantic_precision:
+        install_native_semantic_fp32(model)
     scaler = torch.amp.GradScaler("cuda", init_scale=config["amp_initial_scale"])
     weights = None
     if arm == "pcss":
@@ -168,7 +199,7 @@ def initialize(arm, config):
                 "native_adamw_signature_sha256": digest(native_signature), "adamw_signature_sha256": digest(signature),
                 "adamw_group_parameter_tensors": {g["param_group"]: len(g["params"]) for g in signature},
                 "proto_fp32": local_fp32, "supcon_weight": 0 if arm == "j0" else model._phase5_supcon,
-                "pcss_weight": proto_weight}
+                "semantic_precision": semantic_precision, "pcss_weight": proto_weight}
     return SimpleNamespace(model=model, optimizer=optimizer, scheduler=scheduler, ema=ema, scaler=scaler,
                            weights=weights, precision=precision), identity
 

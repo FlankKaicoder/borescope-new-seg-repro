@@ -406,7 +406,9 @@ def markdown(root, summary, endpoints, e2e, spans, decision, evidence):
         lines.append(f"| {LABELS[arm]} | {row['status']} | {row['steps']:,} | {row['val_receipts']} | "
                      + " | ".join(resources) + " |")
     if decision:
-        precision = "Proto26.cv2 局部 FP32" if decision["proto_fp32"] else "原生 AMP"
+        precision = "Proto26.cv2 局部 FP32" if decision["proto_fp32"] else "Proto26.cv2 原生 AMP"
+        if decision.get("semantic_precision"):
+            precision += "、原生语义头首个 Conv→BN→SiLU 局部 FP32"
         lines += ["", f"正式固定配置使用 SupCon ×{decision['supcon']}、PCSS ×{decision['pcss']} 与{precision}。"
                   "三臂均从官方 COCO 权重重新初始化。E5 恢复探针两次从同一 PCSS Smoke 检查点恢复，"
                   "通过一次真实 U106 更新得到一致的 MASTER、EMA 与损失。"

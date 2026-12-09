@@ -4,6 +4,8 @@
   "decoder_seed": 42,
   "proto_fp32": false,
   "master_proto_cv2": "native_amp",
+  "semantic_precision": "first_native_semantic_conv_bn_silu_fp32_then_amp_dtype",
+  "semantic_repair_proof_sha256": "3fb30a82c7224ee38f2cdadd259b6ca3a80c08b6ff57db4f3939cc51f7086555",
   "coco_path": "/root/p5env_y26_seed42_20261210/yolo26n-seg.pt",
   "coco_sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
   "environment": "/root/p5env_y26_seed42_20261210/ENVIRONMENT.json",

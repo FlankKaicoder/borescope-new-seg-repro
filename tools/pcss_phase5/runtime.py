@@ -402,8 +402,11 @@ def _owned_checkpoint(owned, bindings, epoch):
 
 
 def _policy(model):
-    return {"arm": model._phase5_arm, "supcon": model._phase5_supcon,
-            "pcss": model._phase5_proto_weight, "proto_fp32": model._phase5_proto_fp32}
+    policy = {"arm": model._phase5_arm, "supcon": model._phase5_supcon,
+              "pcss": model._phase5_proto_weight, "proto_fp32": model._phase5_proto_fp32}
+    if model._phase5_semantic_precision:
+        policy["semantic_precision"] = model._phase5_semantic_precision
+    return policy
 
 
 def _read_checkpoint(owned, bindings, saved, *, committed):

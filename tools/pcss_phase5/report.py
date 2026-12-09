@@ -95,7 +95,9 @@ def read_run(run):
             and set(smoke["arm_done_sha256"]) == set(ARMS)
             and decision["status"] == "FROZEN" and decision["smoke_pass_sha256"] == sha256(smoke_path)
             and decision["supcon"] in (4, 8) and decision["pcss"] in (12, 24)
-            and type(decision["proto_fp32"]) is bool, "Formal Seed42 decision is not bound to the passing trial")
+            and type(decision["proto_fp32"]) is bool
+            and decision.get("semantic_precision") == profile.get("semantic_precision"),
+            "Formal Seed42 decision is not bound to the passing trial")
     resolved = {**profile, "supcon": decision["supcon"], "proto_fp32": decision["proto_fp32"],
                 "arms": {**profile["arms"], "pcss": {**profile["arms"]["pcss"], "proto_weight": decision["pcss"]}}}
     return {**config, "profile": resolved}, config_sha, {**decision, "sha256": sha256(trial_path)}
