@@ -1,0 +1,47 @@
+{
+  "phase4_gate_commit": "726240577fbf8f23d52b3d1d73b08b5562a0c0ec",
+  "seed": 42,
+  "decoder_seed": 42,
+  "proto_fp32": false,
+  "master_proto_cv2": "native_amp",
+  "coco_path": "/root/p5env_y26_seed42_20261210/yolo26n-seg.pt",
+  "coco_sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+  "environment": "/root/p5env_y26_seed42_20261210/ENVIRONMENT.json",
+  "arms_serial": [
+    "j0",
+    "j1",
+    "pcss"
+  ],
+  "smoke_epochs": 5,
+  "preflight_fixed_batches": [
+    13,
+    21,
+    355,
+    2060
+  ],
+  "allow_one_optional_h200": true,
+  "primary_view": "one_to_many",
+  "arms": {
+    "j0": {
+      "name": "YOLO26n-seg",
+      "branch": "j1",
+      "proto_weight": 0,
+      "p3_weight": 0,
+      "dynamic": false
+    },
+    "j1": {
+      "name": "YOLO26 + SupCon",
+      "branch": "j1",
+      "proto_weight": 0,
+      "p3_weight": 0,
+      "dynamic": false
+    },
+    "pcss": {
+      "name": "YOLO26 + SupCon + PCSS",
+      "branch": "pilot_an",
+      "proto_weight": 24,
+      "p3_weight": 0,
+      "dynamic": false
+    }
+  }
+}
