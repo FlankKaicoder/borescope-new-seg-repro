@@ -1,0 +1,52 @@
+{
+  "adamw_group_parameter_tensors": {
+    "bias": 104,
+    "bn": 90,
+    "weight": 105
+  },
+  "adamw_signature_sha256": "77e5a1d7fe1e5ce0b436c9aba5112f9023d15977ec1d41d903879e3dbd9572c2",
+  "arm": "c1",
+  "auxiliary_state_tensors": {
+    "decoder": 4,
+    "projection": 4
+  },
+  "bindings": {
+    "approval_sha256": "fc960d41e0dddfb8c45b76bede4a0ce048c3c7cf37ee6d28eb319a7d8fc18ddb",
+    "arm_id": "c1",
+    "code_commit": "b8ce5752e562b0139bff7dcbafb10f025db5ac71",
+    "config_sha256": "b80d8125c0b0b018218920887c5fb033a55d8020edc2d7baf583e9a04e3a69b6",
+    "execution_id": "a23b3d8a529447338673dda0e2c1df41",
+    "replay_summary_sha256": "d6dd6f8048307787485af95731578e5c6a8f5b94063c1097762318e2af51b887",
+    "seed": 142,
+    "source_sha256": "a73990f634c23d3c67d36810d5ebc05356e6bcab7fd214cb76079ba30a18b7c2",
+    "stage": "formal"
+  },
+  "coco_sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152",
+  "code_commit": "b8ce5752e562b0139bff7dcbafb10f025db5ac71",
+  "config_sha256": "b80d8125c0b0b018218920887c5fb033a55d8020edc2d7baf583e9a04e3a69b6",
+  "e0_checkpoint": {
+    "bytes": 23591394,
+    "epoch": 0,
+    "file": "checkpoints/E000.pt",
+    "role_state_sha256": {
+      "EMA": "71cf52beacb1b574c085e1b540fd6f067eb1600dba84cd890c03eca4c965e10e",
+      "MASTER": "71cf52beacb1b574c085e1b540fd6f067eb1600dba84cd890c03eca4c965e10e"
+    },
+    "sha256": "f98f327bab0be9e0c73f381cd966ebcf7f6e1072690696c8a90bd75c0a4f3da2",
+    "step": 0
+  },
+  "evaluator_sha256": "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c",
+  "from_fresh_coco": true,
+  "initial_decoder_p3_sha256": null,
+  "initial_decoder_sha256": "fd56c70a506ee0135431ddfcd55b23f25e6d3b8bd63af0ae3255ec573d8682d0",
+  "initial_model_state_sha256": "71cf52beacb1b574c085e1b540fd6f067eb1600dba84cd890c03eca4c965e10e",
+  "initial_native_sha256": "3b7779eb31537a8b402b500741d0187a7efcfce5c66b0ec5482c10e96d6514bc",
+  "initial_native_state_sha256": "f76bbd994086bfed4f8df7a73d1891a5b51776df3764a0c0a009fee0c4d9b0b6",
+  "initial_projection_sha256": "a93dee8bfaa977d920f142d0fc26eeeef9969a5089719a68393d28a98fdf22b3",
+  "initialization_preseal_sha256": "8551918c901027397e8ffdc1b94b85c6443f4744efad5a6823fa2e2c0284e2b7",
+  "native_adamw_signature_sha256": "37d2edfaec208a124c38c080b2f1f0055805c6e6c81aca834f94c1343adaff04",
+  "post_native_cpu_rng_sha256": "5f1d909f582f6f2bd90f8f449b3181afb03fe64ca7ab24ea07a70e8b9c0e96d6",
+  "seed": 142,
+  "stage": "formal",
+  "started_at": "2026-12-09T01:21:43.487155+08:00"
+}

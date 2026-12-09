@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS Phase 4 Seed142**。Seed142 正式状态 COMPLETE，本轮共提交 640 份 VAL。独立回放实测 495 个匹配 Polygon。C2 仍为本轮的冻结候选，等待科研审计。 [协议](pcss_phase4/PHASE4_PROTOCOL.md) · [结果](pcss_phase4/PHASE4_RESULTS.md) · [交接](pcss_phase4/PHASE4_HANDOFF.md)
+
 - **PCSS Phase 3 原生基线与同源配对消融**。J0 E200 已完成，C5 配对公平性 HOLD。J0 提交 4,200 次有效更新与 160 份 VAL。 [协议](pcss_phase3/PHASE3_PROTOCOL.md) · [结果](pcss_phase3/PHASE3_RESULTS.md) · [交接](pcss_phase3/PHASE3_HANDOFF.md)
 
 - **PCSS Phase 2 五臂 Seed42 H200（2026-12-07 至 2026-12-08）** — 五臂 E200 和 800 份 VAL 均已核验。模型选择等待独立科研审计。 [冻结协议](pcss_phase2/PHASE2_PROTOCOL.md) · [结果](pcss_phase2/PHASE2_RESULTS.md) · [交接](pcss_phase2/PHASE2_HANDOFF.md)

@@ -1,0 +1,52 @@
+{
+  "adamw_group_parameter_tensors": {
+    "bias": 100,
+    "bn": 90,
+    "weight": 101
+  },
+  "adamw_signature_sha256": "37d2edfaec208a124c38c080b2f1f0055805c6e6c81aca834f94c1343adaff04",
+  "arm": "j0",
+  "auxiliary_state_tensors": {
+    "decoder": 0,
+    "projection": 0
+  },
+  "bindings": {
+    "approval_sha256": "fc960d41e0dddfb8c45b76bede4a0ce048c3c7cf37ee6d28eb319a7d8fc18ddb",
+    "arm_id": "j0",
+    "code_commit": "b8ce5752e562b0139bff7dcbafb10f025db5ac71",
+    "config_sha256": "b80d8125c0b0b018218920887c5fb033a55d8020edc2d7baf583e9a04e3a69b6",
+    "execution_id": "a23b3d8a529447338673dda0e2c1df41",
+    "replay_summary_sha256": "d6dd6f8048307787485af95731578e5c6a8f5b94063c1097762318e2af51b887",
+    "seed": 142,
+    "source_sha256": "a73990f634c23d3c67d36810d5ebc05356e6bcab7fd214cb76079ba30a18b7c2",
+    "stage": "formal"
+  },
+  "coco_sha256": "55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152",
+  "code_commit": "b8ce5752e562b0139bff7dcbafb10f025db5ac71",
+  "config_sha256": "b80d8125c0b0b018218920887c5fb033a55d8020edc2d7baf583e9a04e3a69b6",
+  "e0_checkpoint": {
+    "bytes": 23238386,
+    "epoch": 0,
+    "file": "checkpoints/E000.pt",
+    "role_state_sha256": {
+      "EMA": "f76bbd994086bfed4f8df7a73d1891a5b51776df3764a0c0a009fee0c4d9b0b6",
+      "MASTER": "f76bbd994086bfed4f8df7a73d1891a5b51776df3764a0c0a009fee0c4d9b0b6"
+    },
+    "sha256": "98679eb3ce5a6cd131d783dc2c99f63911c5b8aa8983d8c22538f8121304046f",
+    "step": 0
+  },
+  "evaluator_sha256": "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c",
+  "from_fresh_coco": true,
+  "initial_decoder_p3_sha256": null,
+  "initial_decoder_sha256": null,
+  "initial_model_state_sha256": "f76bbd994086bfed4f8df7a73d1891a5b51776df3764a0c0a009fee0c4d9b0b6",
+  "initial_native_sha256": "3b7779eb31537a8b402b500741d0187a7efcfce5c66b0ec5482c10e96d6514bc",
+  "initial_native_state_sha256": "f76bbd994086bfed4f8df7a73d1891a5b51776df3764a0c0a009fee0c4d9b0b6",
+  "initial_projection_sha256": null,
+  "initialization_preseal_sha256": "8551918c901027397e8ffdc1b94b85c6443f4744efad5a6823fa2e2c0284e2b7",
+  "native_adamw_signature_sha256": "37d2edfaec208a124c38c080b2f1f0055805c6e6c81aca834f94c1343adaff04",
+  "post_native_cpu_rng_sha256": "5f1d909f582f6f2bd90f8f449b3181afb03fe64ca7ab24ea07a70e8b9c0e96d6",
+  "seed": 142,
+  "stage": "formal",
+  "started_at": "2026-12-08T20:41:56.687745+08:00"
+}

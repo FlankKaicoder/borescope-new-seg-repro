@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS Phase 4 Seed142 跨随机种子验证
+
+Seed142 正式状态 COMPLETE，本轮共提交 640 份 VAL。独立回放实测 495 个匹配 Polygon。C2 仍为本轮的冻结候选，等待科研审计。 [协议](pcss_phase4/PHASE4_PROTOCOL.md) · [结果](pcss_phase4/PHASE4_RESULTS.md) · [交接](pcss_phase4/PHASE4_HANDOFF.md)
+
 ## PCSS Phase 3 J0 E200 已完成，C5 配对公平性 HOLD
 
 J0 E200 已完成，C5 配对公平性 HOLD。J0 提交 4,200 次有效更新与 160 份 VAL。 [协议](pcss_phase3/PHASE3_PROTOCOL.md) · [结果](pcss_phase3/PHASE3_RESULTS.md) · [交接](pcss_phase3/PHASE3_HANDOFF.md)

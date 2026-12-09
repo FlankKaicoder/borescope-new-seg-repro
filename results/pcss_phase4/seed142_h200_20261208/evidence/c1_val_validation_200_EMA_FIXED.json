@@ -1,0 +1,551 @@
+{
+  "binding": {
+    "approval_sha256": "fc960d41e0dddfb8c45b76bede4a0ce048c3c7cf37ee6d28eb319a7d8fc18ddb",
+    "arm_id": "c1",
+    "checkpoint_sha256": "a234e6283cf1e1a500eb87cc1fdf44eb6f0f9e8a4893eb9a263a0c97ddc1088b",
+    "code_commit": "b8ce5752e562b0139bff7dcbafb10f025db5ac71",
+    "config_sha256": "b80d8125c0b0b018218920887c5fb033a55d8020edc2d7baf583e9a04e3a69b6",
+    "epoch": 200,
+    "evaluation_state_sha256": "99c1922971f0c47e35ab0d030914b085a4620259ed4a438319f30c08378189d5",
+    "evaluator_sha256": "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c",
+    "execution_id": "a23b3d8a529447338673dda0e2c1df41",
+    "mode": "FIXED",
+    "replay_summary_sha256": "d6dd6f8048307787485af95731578e5c6a8f5b94063c1097762318e2af51b887",
+    "role": "EMA",
+    "seed": 142,
+    "source_sha256": "a73990f634c23d3c67d36810d5ebc05356e6bcab7fd214cb76079ba30a18b7c2",
+    "split": "VAL",
+    "stage": "formal",
+    "step": 4200,
+    "val_files_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467"
+  },
+  "evaluation": {
+    "box_map": 0.2922826453545428,
+    "box_map50": 0.4955045927397631,
+    "box_precision": 0.7413394615677806,
+    "box_recall": 0.5059554940480017,
+    "configuration": {
+      "agnostic_nms": false,
+      "augment": false,
+      "batch": 32,
+      "cache": false,
+      "compile": false,
+      "conf": 0.25,
+      "data": "/root/autodl-tmp/exp15_jd_val_seed42_20261115/evaluation/val_only.yaml",
+      "device": "0",
+      "fixed_conf": 0.25,
+      "imgsz": 640,
+      "iou": 0.7,
+      "mask_ratio": 4,
+      "matching_iou": 0.5,
+      "max_det": 300,
+      "overlap_mask": true,
+      "plots": false,
+      "precision": "FP32",
+      "quantize": null,
+      "save_json": false,
+      "save_txt": false,
+      "single_cls": false,
+      "size_thresholds": [
+        0.0020196759259259256,
+        0.007364969135802469,
+        0.029209280303030303
+      ],
+      "split": "val",
+      "task": "segment",
+      "workers": 2
+    },
+    "fixed_counts": {
+      "overall": {
+        "box_fn": 177,
+        "box_fp": 104,
+        "box_precision": 0.5336322869955157,
+        "box_recall": 0.40202702702702703,
+        "box_tp": 119,
+        "detections": 223,
+        "gt": 296,
+        "mask_fn": 183,
+        "mask_fp": 110,
+        "mask_precision": 0.5067264573991032,
+        "mask_recall": 0.38175675675675674,
+        "mask_tp": 113
+      },
+      "per_class": [
+        {
+          "box_fn": 61,
+          "box_fp": 37,
+          "box_precision": 0.3508771929824561,
+          "box_recall": 0.24691358024691357,
+          "box_tp": 20,
+          "class": "Burn",
+          "detections": 57,
+          "gt": 81,
+          "id": 0,
+          "mask_fn": 64,
+          "mask_fp": 40,
+          "mask_precision": 0.2982456140350877,
+          "mask_recall": 0.20987654320987653,
+          "mask_tp": 17
+        },
+        {
+          "box_fn": 16,
+          "box_fp": 11,
+          "box_precision": 0.42105263157894735,
+          "box_recall": 0.3333333333333333,
+          "box_tp": 8,
+          "class": "Crack",
+          "detections": 19,
+          "gt": 24,
+          "id": 1,
+          "mask_fn": 16,
+          "mask_fp": 11,
+          "mask_precision": 0.42105263157894735,
+          "mask_recall": 0.3333333333333333,
+          "mask_tp": 8
+        },
+        {
+          "box_fn": 6,
+          "box_fp": 5,
+          "box_precision": 0.8611111111111112,
+          "box_recall": 0.8378378378378378,
+          "box_tp": 31,
+          "class": "Dent",
+          "detections": 36,
+          "gt": 37,
+          "id": 2,
+          "mask_fn": 8,
+          "mask_fp": 7,
+          "mask_precision": 0.8055555555555556,
+          "mask_recall": 0.7837837837837838,
+          "mask_tp": 29
+        },
+        {
+          "box_fn": 17,
+          "box_fp": 4,
+          "box_precision": 0.7894736842105263,
+          "box_recall": 0.46875,
+          "box_tp": 15,
+          "class": "Material missing",
+          "detections": 19,
+          "gt": 32,
+          "id": 3,
+          "mask_fn": 16,
+          "mask_fp": 3,
+          "mask_precision": 0.8421052631578947,
+          "mask_recall": 0.5,
+          "mask_tp": 16
+        },
+        {
+          "box_fn": 2,
+          "box_fp": 2,
+          "box_precision": 0.8,
+          "box_recall": 0.8,
+          "box_tp": 8,
+          "class": "Tears",
+          "detections": 10,
+          "gt": 10,
+          "id": 4,
+          "mask_fn": 2,
+          "mask_fp": 2,
+          "mask_precision": 0.8,
+          "mask_recall": 0.8,
+          "mask_tp": 8
+        },
+        {
+          "box_fn": 1,
+          "box_fp": 0,
+          "box_precision": 1.0,
+          "box_recall": 0.6666666666666666,
+          "box_tp": 2,
+          "class": "Tip curl",
+          "detections": 2,
+          "gt": 3,
+          "id": 5,
+          "mask_fn": 1,
+          "mask_fp": 0,
+          "mask_precision": 1.0,
+          "mask_recall": 0.6666666666666666,
+          "mask_tp": 2
+        },
+        {
+          "box_fn": 74,
+          "box_fp": 45,
+          "box_precision": 0.4375,
+          "box_recall": 0.3211009174311927,
+          "box_tp": 35,
+          "class": "corrosion",
+          "detections": 80,
+          "gt": 109,
+          "id": 6,
+          "mask_fn": 76,
+          "mask_fp": 47,
+          "mask_precision": 0.4125,
+          "mask_recall": 0.30275229357798167,
+          "mask_tp": 33
+        }
+      ]
+    },
+    "images": 154,
+    "instances": 296,
+    "macro7_mask_map": 0.26349316633558534,
+    "mask_map": 0.26349316633558534,
+    "mask_map50": 0.4810244797757114,
+    "mask_precision": 0.7552577085348133,
+    "mask_recall": 0.48159737437137606,
+    "per_class": [
+      {
+        "box_ap50": 0.21438492063492062,
+        "box_ap50_95": 0.12238785173160172,
+        "box_precision": 0.46905061518281804,
+        "box_recall": 0.24691358024691357,
+        "class": "Burn",
+        "id": 0,
+        "mask_ap50": 0.19067460317460316,
+        "mask_ap50_95": 0.0865574209126824,
+        "mask_precision": 0.46550918022298743,
+        "mask_recall": 0.20438048543272525,
+        "support": 81
+      },
+      {
+        "box_ap50": 0.2661904761904762,
+        "box_ap50_95": 0.11913988095238096,
+        "box_precision": 0.674842157118481,
+        "box_recall": 0.2916666666666667,
+        "class": "Crack",
+        "id": 1,
+        "mask_ap50": 0.21500000000000002,
+        "mask_ap50_95": 0.0465,
+        "mask_precision": 0.5965704152595,
+        "mask_recall": 0.18622143409072228,
+        "support": 24
+      },
+      {
+        "box_ap50": 0.8179679720024547,
+        "box_ap50_95": 0.42058719991293747,
+        "box_precision": 0.9056416033353276,
+        "box_recall": 0.8108108108108109,
+        "class": "Dent",
+        "id": 2,
+        "mask_ap50": 0.771895915027172,
+        "mask_ap50_95": 0.3331102369425367,
+        "mask_precision": 0.8758452567399279,
+        "mask_recall": 0.7627877778200262,
+        "support": 37
+      },
+      {
+        "box_ap50": 0.465,
+        "box_ap50_95": 0.38014835164835165,
+        "box_precision": 0.7894736842105263,
+        "box_recall": 0.46875,
+        "class": "Material missing",
+        "id": 3,
+        "mask_ap50": 0.495,
+        "mask_ap50_95": 0.37983441558441566,
+        "mask_precision": 0.8982889824071512,
+        "mask_recall": 0.5,
+        "support": 32
+      },
+      {
+        "box_ap50": 0.795,
+        "box_ap50_95": 0.5545555555555555,
+        "box_precision": 0.8761378121321034,
+        "box_recall": 0.8,
+        "class": "Tears",
+        "id": 4,
+        "mask_ap50": 0.795,
+        "mask_ap50_95": 0.4753650793650793,
+        "mask_precision": 0.9072289414788881,
+        "mask_recall": 0.8,
+        "support": 10
+      },
+      {
+        "box_ap50": 0.665,
+        "box_ap50_95": 0.31625000000000003,
+        "box_precision": 1.0,
+        "box_recall": 0.6666666666666666,
+        "class": "Tip curl",
+        "id": 5,
+        "mask_ap50": 0.665,
+        "mask_ap50_95": 0.399,
+        "mask_precision": 1.0,
+        "mask_recall": 0.6666666666666666,
+        "support": 3
+      },
+      {
+        "box_ap50": 0.24498878035049024,
+        "box_ap50_95": 0.13290967768097195,
+        "box_precision": 0.4742303589952082,
+        "box_recall": 0.25688073394495414,
+        "class": "corrosion",
+        "id": 6,
+        "mask_ap50": 0.23460084022820477,
+        "mask_ap50_95": 0.12408501154438319,
+        "mask_precision": 0.5433611836352383,
+        "mask_recall": 0.2511252565894925,
+        "support": 109
+      }
+    ],
+    "schema": "EXP18_VAL_METRICS_V1",
+    "size_recall": {
+      "overall": {
+        "large": {
+          "gt": 55,
+          "mask_fn": 44,
+          "mask_recall": 0.2,
+          "mask_tp": 11
+        },
+        "medium": {
+          "gt": 62,
+          "mask_fn": 36,
+          "mask_recall": 0.41935483870967744,
+          "mask_tp": 26
+        },
+        "small": {
+          "gt": 76,
+          "mask_fn": 35,
+          "mask_recall": 0.5394736842105263,
+          "mask_tp": 41
+        },
+        "tiny": {
+          "gt": 103,
+          "mask_fn": 68,
+          "mask_recall": 0.33980582524271846,
+          "mask_tp": 35
+        }
+      },
+      "per_class": {
+        "Burn": {
+          "large": {
+            "gt": 33,
+            "mask_fn": 25,
+            "mask_recall": 0.24242424242424243,
+            "mask_tp": 8
+          },
+          "medium": {
+            "gt": 15,
+            "mask_fn": 9,
+            "mask_recall": 0.4,
+            "mask_tp": 6
+          },
+          "small": {
+            "gt": 2,
+            "mask_fn": 2,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          },
+          "tiny": {
+            "gt": 31,
+            "mask_fn": 28,
+            "mask_recall": 0.0967741935483871,
+            "mask_tp": 3
+          }
+        },
+        "Crack": {
+          "large": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          },
+          "medium": {
+            "gt": 8,
+            "mask_fn": 6,
+            "mask_recall": 0.25,
+            "mask_tp": 2
+          },
+          "small": {
+            "gt": 11,
+            "mask_fn": 8,
+            "mask_recall": 0.2727272727272727,
+            "mask_tp": 3
+          },
+          "tiny": {
+            "gt": 5,
+            "mask_fn": 2,
+            "mask_recall": 0.6,
+            "mask_tp": 3
+          }
+        },
+        "Dent": {
+          "large": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          },
+          "medium": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          },
+          "small": {
+            "gt": 11,
+            "mask_fn": 0,
+            "mask_recall": 1.0,
+            "mask_tp": 11
+          },
+          "tiny": {
+            "gt": 26,
+            "mask_fn": 8,
+            "mask_recall": 0.6923076923076923,
+            "mask_tp": 18
+          }
+        },
+        "Material missing": {
+          "large": {
+            "gt": 3,
+            "mask_fn": 2,
+            "mask_recall": 0.3333333333333333,
+            "mask_tp": 1
+          },
+          "medium": {
+            "gt": 17,
+            "mask_fn": 5,
+            "mask_recall": 0.7058823529411765,
+            "mask_tp": 12
+          },
+          "small": {
+            "gt": 9,
+            "mask_fn": 7,
+            "mask_recall": 0.2222222222222222,
+            "mask_tp": 2
+          },
+          "tiny": {
+            "gt": 3,
+            "mask_fn": 2,
+            "mask_recall": 0.3333333333333333,
+            "mask_tp": 1
+          }
+        },
+        "Tears": {
+          "large": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          },
+          "medium": {
+            "gt": 3,
+            "mask_fn": 0,
+            "mask_recall": 1.0,
+            "mask_tp": 3
+          },
+          "small": {
+            "gt": 5,
+            "mask_fn": 1,
+            "mask_recall": 0.8,
+            "mask_tp": 4
+          },
+          "tiny": {
+            "gt": 2,
+            "mask_fn": 1,
+            "mask_recall": 0.5,
+            "mask_tp": 1
+          }
+        },
+        "Tip curl": {
+          "large": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          },
+          "medium": {
+            "gt": 1,
+            "mask_fn": 1,
+            "mask_recall": 0.0,
+            "mask_tp": 0
+          },
+          "small": {
+            "gt": 2,
+            "mask_fn": 0,
+            "mask_recall": 1.0,
+            "mask_tp": 2
+          },
+          "tiny": {
+            "gt": 0,
+            "mask_fn": 0,
+            "mask_recall": null,
+            "mask_tp": 0
+          }
+        },
+        "corrosion": {
+          "large": {
+            "gt": 19,
+            "mask_fn": 17,
+            "mask_recall": 0.10526315789473684,
+            "mask_tp": 2
+          },
+          "medium": {
+            "gt": 18,
+            "mask_fn": 15,
+            "mask_recall": 0.16666666666666666,
+            "mask_tp": 3
+          },
+          "small": {
+            "gt": 36,
+            "mask_fn": 17,
+            "mask_recall": 0.5277777777777778,
+            "mask_tp": 19
+          },
+          "tiny": {
+            "gt": 36,
+            "mask_fn": 27,
+            "mask_recall": 0.25,
+            "mask_tp": 9
+          }
+        }
+      }
+    },
+    "tip_curl": {
+      "fixed": {
+        "box_fn": 1,
+        "box_fp": 0,
+        "box_precision": 1.0,
+        "box_recall": 0.6666666666666666,
+        "box_tp": 2,
+        "class": "Tip curl",
+        "detections": 2,
+        "gt": 3,
+        "id": 5,
+        "mask_fn": 1,
+        "mask_fp": 0,
+        "mask_precision": 1.0,
+        "mask_recall": 0.6666666666666666,
+        "mask_tp": 2
+      },
+      "native": {
+        "box_ap50": 0.665,
+        "box_ap50_95": 0.31625000000000003,
+        "box_precision": 1.0,
+        "box_recall": 0.6666666666666666,
+        "class": "Tip curl",
+        "id": 5,
+        "mask_ap50": 0.665,
+        "mask_ap50_95": 0.399,
+        "mask_precision": 1.0,
+        "mask_recall": 0.6666666666666666,
+        "support": 3
+      }
+    }
+  },
+  "evaluation_sha256": "54eaa34d154278ea7fb972625894a407b2114d1732356629ebe0bedb394b20b8",
+  "evaluator": {
+    "framework_sources_sha256": {
+      "cfg/default.yaml": "9ad9a3150cedb839f7c1a352d37b578aaccd2db107ad63cea2e0bafce2966b71",
+      "engine/validator.py": "b0d3c7496b38df086ecb0e829fe7946a3f9b82079045914808abf71a824bce6f",
+      "models/yolo/segment/val.py": "701f57cd593609e54930d52b29e2b20734b706f8a2464fd450ec625a3992f4d6",
+      "utils/ops.py": "79426eed013e1bb36936b52943c3c158b838e442843438d6fb811a624a039a92"
+    },
+    "locked_val_config_sha256": "a8801cc8f256602a6c1f3d6d6bcf6733b061a19010b2d1815a92cb7b3aec36c0",
+    "native_commit": "41e09feb84f53938ef4a15503167272c7c44e05f",
+    "native_source_sha256_lf": {
+      "tools/exp14/a11_full_eval.py": "7a6fc016ac69e8ea0293403c77f5f62df7229f630d9657c4b2e247a2b9dddc46",
+      "tools/exp17/formal/rng.py": "a88c614be51e62900f6b9dcb2a07e3d120f4d84445855c1bc40d84b458e0c9df",
+      "tools/exp18/formal_v2_outputs.py": "80c730a8261b194649f000e71a2e5a99e133db3a4d0eeb6a35fb14726a640886",
+      "tools/exp18/validation.py": "6f00975c3301e5bbe5c641d27d9d95dd7f244e78a98d857b5fecd670b8a435b5"
+    },
+    "pilot_wrapper_sha256_lf": "4910d5d6005ff6983dd83c0dbefd1dc7c303dac634955957ef060fd867083601"
+  }
+}
