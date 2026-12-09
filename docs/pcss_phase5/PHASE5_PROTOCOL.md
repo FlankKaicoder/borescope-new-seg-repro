@@ -2,6 +2,10 @@
 
 基线 726240577fbf8f23d52b3d1d73b08b5562a0c0ec。按已批准顺序运行 J0、J1、PCSS，默认固定 8×SupCon、24×同源 AN PCSS。固定 Seed42 冻结回放、七类、640、Batch32/尾 28、AdamW、FP16 AMP、Clip10 和 H200 每臂 4200 次有效更新。原生 Segment26、Proto26 多尺度融合、sem_masks、双路 TAL、detach、每完成 Epoch 更新一次的 E2E 权重均保留。PCSS 读出实测 Proto26.cv2，N 路使用 A 当前 BN 统计，在 cv2 后截止。SupCon 采用实测 Neck P3。
 
+固定 Ultralytics 8.4.117。Segment26 读取第 16、19、22 层的 P3/P4/P5，通道分别为 64、128、256，stride 为 8、16、32。SupCon 从第 16 层的 `64×80×80` 特征做 Polygon 加权池化。Proto26 将 P4/P5 对齐至 P3 后求和，经融合和上采样形成 `64×160×160` 的 cv2 特征，再生成 32 个原型。PCSS 只对对齐的 cv2 使用有符号 A−N 差异和既有 CE+Dice。原生语义辅助头读取上采样前的多尺度和，仅训练 A 路时执行。
+
+原生 one-to-many 使用 TAL top-k 10，one-to-one 使用 top-k 7 与第二阶段 top-k 1。One-to-one 接收 detach 后的共享特征与原型输出，保有自身头部的训练梯度。one-to-many 的权重按原生调度从 0.8 衰减至 0.1，one-to-one 取其补数。前期和后期诊断按实际 Epoch 权重比较共享域梯度，避免把双头标量损失与共享主任务梯度等同。
+
 官方 COCO 分割权重来自 Ultralytics assets v8.4.0，SHA256 361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f。学习率沿用已验收 H200，同步记录两路原生损失、o2m/o2o、语义损失与逐步资源。原生 AMP 为初始配置，若实测定位到局部数值故障，由明确的新固定精度权限同应用于受影响对照。
 
 首次正式 J0 在 U2756 的训练前向中止。由完整 E130 恢复后，隔离环境逐位复现 U2731–U2755，定位到 `model.23.proto.semseg.0.conv` 的两个 FP16 负无穷。随后的语义分支使两路语义损失均变为 NaN。Box、分类、L1、实例分割和 Proto26.cv2/cv3 在该批保持有限。修复配置仅在 A 路训练时将首个原生语义 Conv→BN→SiLU 放在 FP32，输出转回 AMP dtype。按同一封存批次验证后，在新运行目录重新完成三臂 E1/E5 验证和正式 E000；原运行作为失败证据留存。
