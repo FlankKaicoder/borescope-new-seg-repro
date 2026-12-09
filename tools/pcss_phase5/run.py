@@ -18,7 +18,7 @@ from tools.exp18.storage_journal import fsync_directory
 from tools.pcss_phase2.run import EVAL_EPOCHS, approved_val, jsonl, profile as prior_profile
 from tools.pcss_phase2.runtime import PRECISION_FILE, PRECISION_SHA
 from tools.pcss_phase3.run import C2_FILES, compare_native, read_reference
-from tools.pcss_v04 import pilot_run
+from tools.pcss_v04 import pilot_packets, pilot_run
 from tools.pcss_v04.pilot_packets import FROZEN_ROOT, FROZEN_SUMMARY_SHA256
 
 from .model import FP32_POLICY

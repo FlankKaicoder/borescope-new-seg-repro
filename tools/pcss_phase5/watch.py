@@ -34,9 +34,12 @@ def last(path):
         except (ValueError,KeyError,UnicodeDecodeError):
             continue
     return None
-pidfile=base/'SUPERVISOR.pid'
+recovery = sys.argv[2] == 'recovery'
+control_root = base/'admission_recovery' if recovery else base
+pidfile=control_root/'SUPERVISOR.pid'
+exitfile=control_root/('EXIT_CODE' if recovery else 'LAUNCH_EXIT.txt')
 print(json.dumps({'alive': (Path('/proc')/pidfile.read_text().strip()).is_dir() if pidfile.is_file() else None,
-                  'exit': (base/'LAUNCH_EXIT.txt').read_text().strip() if (base/'LAUNCH_EXIT.txt').is_file() else None,
+                  'exit': exitfile.read_text().strip() if exitfile.is_file() else None,
                   'smoke':read(base/'SMOKE_EXIT.json'),'smoke_pass':(base/'SMOKE_PASS.json').is_file(),
                   'arms':{arm:{'terminal':read(base/f'FORMAL_EXIT_{arm}.json'),
                                'hold':read(base/'formal'/arm/'HOLD.json'),
@@ -95,7 +98,8 @@ def watch(args):
     ssh = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=15",
            "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3",
            "-o", f"HostKeyAlias={args.host_key_alias}", "borescope7"]
-    command = "/root/autodl-tmp/borescope-new-seg-repro/.venv/bin/python -B - " + shlex.quote(args.base)
+    mode = "recovery" if args.admission_recovery else "launch"
+    command = "/root/autodl-tmp/borescope-new-seg-repro/.venv/bin/python -B - " + shlex.quote(args.base) + " " + mode
     archived = {"smoke": {}, "formal": {}}
     last_signature = None
     with (logs / "watch.jsonl").open("x", encoding="utf-8", newline="\n") as journal:
@@ -133,7 +137,8 @@ def watch(args):
                     print(f"Verified formal archive {folder.name}", flush=True)
             if state["exit"] is not None:
                 write_json(logs / "WATCH_CONCLUSION.json", {"server_base": args.base, "launch_exit": int(state["exit"]),
-                    "archives": archived, "terminal": {k:v["terminal"] for k,v in state["arms"].items()}})
+                    "supervisor": mode, "archives": archived,
+                    "terminal": {k:v["terminal"] for k,v in state["arms"].items()}})
                 return
             if state["alive"] is False:
                 raise RuntimeError("Phase 5 supervisor disappeared without a terminal receipt")
@@ -148,4 +153,5 @@ if __name__ == "__main__":
     cli.add_argument("--index-root", type=Path, required=True)
     cli.add_argument("--interval", type=int, default=60)
     cli.add_argument("--attempt", type=int, default=1)
+    cli.add_argument("--admission-recovery", action="store_true")
     watch(cli.parse_args())

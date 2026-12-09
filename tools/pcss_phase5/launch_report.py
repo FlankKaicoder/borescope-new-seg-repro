@@ -19,20 +19,23 @@ def launch(args):
     if not re.fullmatch(r"/root/p5h200_y26_seed42_[a-z0-9_]+", args.run) or not re.fullmatch(
             r"/root/p5report_[a-z0-9_]+", args.base) or not re.fullmatch(r"[a-f0-9]{40}", args.commit):
         raise ValueError("Invalid Phase 5 report or training path")
-    output = args.output.resolve(strict=True) / "report-deployment"
+    name = "report-deployment" if args.attempt == 1 else f"report-deployment-attempt-{args.attempt:02d}"
+    output = args.output.resolve(strict=True) / name
     output.mkdir(exist_ok=False)
     paths = ["tools", "results/pcss_phase2/seed42_h200_20261207", "results/pcss_phase3/seed42_h200_20261208"]
     bundle = subprocess.check_output(["git", "-c", "core.autocrlf=false", "archive", "--format=tar.gz",
                                       args.commit, *paths], cwd=SOURCE)
     h = hashlib.sha256(bundle).hexdigest()
-    metadata = {"base": args.base, "training_base": args.run, "commit": args.commit, "source_bundle_sha256": h}
+    terminal = "admission_recovery/EXIT_CODE" if args.admission_recovery else "LAUNCH_EXIT.txt"
+    metadata = {"base": args.base, "training_base": args.run, "commit": args.commit, "source_bundle_sha256": h,
+                "training_terminal": terminal}
     write_json(output / "DEPLOYMENT.json", metadata)
     (output / "source.tar.gz").write_bytes(bundle)
     b, r = map(shlex.quote, (args.base, args.run))
     child = f"""set -euC
 cd {b}
 trap 'code=$?; date --iso-8601=seconds > {b}/END_TIME; printf "%s\\n" "$code" > {b}/EXIT_CODE; exit "$code"' EXIT
-while [[ ! -f {r}/LAUNCH_EXIT.txt ]]; do sleep 30; done
+while [[ ! -f {r}/{terminal} ]]; do sleep 30; done
 date --iso-8601=seconds > START_TIME
 export CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2
 export XDG_CACHE_HOME={b}/runtime/cache MPLCONFIGDIR={b}/runtime/matplotlib
@@ -82,4 +85,6 @@ if __name__ == "__main__":
     cli.add_argument("--host-key-alias", required=True)
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--index-root", type=Path, required=True)
+    cli.add_argument("--attempt", type=int, default=1)
+    cli.add_argument("--admission-recovery", action="store_true")
     launch(cli.parse_args())
