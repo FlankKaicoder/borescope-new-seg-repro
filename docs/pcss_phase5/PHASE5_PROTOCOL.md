@@ -17,3 +17,7 @@
 主指标同一 MASTER Best 的 one-to-many Standard Mask AP50–95，Best Fitness 为 Standard Box+Mask AP50–95，平分取后。每五轮保留两角色、Standard/Fixed 共四个正式 VAL；E175–200 六点、各自 Best/Last、同一权重的 one-to-one 端点随报告提交。相关 Seed42 YOLO11 C2 基准为 37.95% Box、33.42% Mask。本阶段优先完成精度；ONNX 基础导出与设备兼容性独立完成，板端缺席不阻塞。
 
 正式矩阵结束后根据 VAL Best、后期轨迹与实测瓶颈，最多另启一次单因素 H200，优先 PCSS 24→12，若明确 SupCon 为瓶颈可 8→4。若基线满意或证据不足结束矩阵。TEST 不进入阶段，论文仓库冻结。每臂独立流式验真归档，禁止清理历史资产。
+
+核心三臂验收后，补充臂冻结为 PCSS λ12。λ24 的 MASTER Best 相较 YOLO11 C2 的 Mask 提高 1.52 pp、Box 低 1.43 pp，相较同架构 J1 的后期 Mask 均值低 0.41 pp。Proto26.cv2 在 E175、E200 的真实 TRAIN 诊断中具有较高的辅助梯度比，同时余弦均为正。这为检验更低固定权重提供依据。补充臂只改变 PCSS 权重，并独立验真初始化、Smoke 和完整训练账本。[冻结决策与输入哈希](../../configs/pcss_phase5/optional_pcss12_seed42.json)
+
+每个 YOLO26 候选先按联合 Fitness 确定其 MASTER Best。对照表保留各候选同一检查点的完整指标。分割优先的推荐按照该检查点的 Mask AP50–95 排序，同分比较 Box AP50–95。论文同时报告联合 Fitness、E200、后期均值、去除 Tip curl 的敏感性和 one-to-one 端点，保留 YOLO11 C2 的检测参考。最终方法选择与 TEST 使用由独立审计决定。

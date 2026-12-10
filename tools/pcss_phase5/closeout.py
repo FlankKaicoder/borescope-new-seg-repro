@@ -33,6 +33,9 @@ PUBLIC_TABLES = ("val_best_and_last.csv", "val_e2e_best_and_last.csv", "val_e2e_
                  "val_classes_by_span.csv", "val_classes_increments.csv", "val_sizes_by_span.csv",
                  "train_by_epoch.csv")
 FIGURES = ("one_to_many_val_trajectory", "class_mask_architecture_delta", "phase5_training_resources")
+TRAINING_FIGURES = ("phase5_native_loss_components", "phase5_joint_and_aux_losses", "phase5_native_weights_and_lr")
+PAPER_ASSETS = ("PAPER_VAL.json", "val_curves.csv", "val_pr_f1.png", "val_pr_f1.pdf", "val_box_confusion.csv",
+                "val_box_confusion.png", "val_box_confusion.pdf")
 
 
 def document(path):
@@ -272,7 +275,7 @@ def training_controls(watch, root, archives, environment, resume_path):
     return config, decision, hashes
 
 
-def verify_onnx(folder, endpoints, e2e):
+def verify_onnx(folder, selected, view):
     if folder is None:
         return None
     path = folder / "ONNX_PARITY.json"
@@ -284,12 +287,43 @@ def verify_onnx(folder, endpoints, e2e):
             and receipt["comparison"]["tensor_parity"] is (receipt["status"] == "PASS"),
             "ONNX parity receipt and tensor result disagree")
     checkpoint = receipt["checkpoint"]["sha256"]
-    require(any(row["architecture"] == "yolo26" and row["role"] == receipt["role"]
-                and row["checkpoint_sha256"] == checkpoint
-                for row in (*endpoints.values(), *e2e.values())), "ONNX was exported from a different endpoint")
+    require(selected and checkpoint == selected["checkpoint_sha256"]
+            and receipt["role"] == selected["role"] and receipt["view"] == view
+            and receipt["checkpoint"]["role_state_sha256"][receipt["role"]] == selected["state_sha256"],
+            "ONNX was exported from a different candidate or role")
     return {"status": receipt["status"], "view": receipt["view"], "role": receipt["role"],
             "epoch": receipt["epoch"], "checkpoint_sha256": checkpoint, "onnx_sha256": model["sha256"],
-            "receipt_sha256": sha256(path)}
+            "receipt_sha256": sha256(path), "onnx_bytes": model["bytes"],
+            "max_abs_errors": {tensor["name"]: tensor["max_abs_error"] for tensor in receipt["comparison"]["tensors"]}}
+
+
+def select_candidate(endpoints, optional):
+    eligible = [row for key, row in endpoints.items() if key[0] == "yolo26" and key[2:] == (BEST, PRIMARY)]
+    if optional and optional["status"] == "COMPLETE":
+        eligible.append(optional["evidence"]["formal_best_primary"])
+    if not eligible:
+        return None
+    require(all(row["architecture"] == "yolo26" and row["role"] == "MASTER" for row in eligible),
+            "Candidate comparison requires the same native MASTER role")
+    return max(eligible, key=lambda row: (scored(row)[1], scored(row)[0]))
+
+
+def verify_paper(directory, selected):
+    if directory is None:
+        return None
+    require(selected is not None, "Paper VAL requires an accepted Best candidate")
+    receipt = document(directory / "PAPER_VAL.json")
+    rows = dict(line.split("  ", 1)[::-1] for line in (directory / "SHA256SUMS").read_text().splitlines())
+    require(set(rows) == set(PAPER_ASSETS) and all(sha256(directory / name) == expected
+                                                   for name, expected in rows.items()), "Paper figures differ from their seal")
+    require((receipt["status"], receipt["role"], receipt["prediction_view"], receipt["split"], receipt["images"],
+             receipt["instances"], receipt["val_passes"], receipt["TEST"], receipt["train_accesses"])
+            == ("PASS", "MASTER", "one_to_many", "VAL", 154, 296, 1, 0, 0)
+            and receipt["checkpoint_sha256"] == selected["checkpoint_sha256"]
+            and receipt["role_state_sha256"] == selected["state_sha256"]
+            and receipt["formal_standard_val_receipt_sha256"] == selected["val_receipt_sha256"],
+            "Paper assets use a different VAL receipt, prediction view or role state")
+    return {**receipt, "asset_sha256": rows}
 
 
 def verify(args):
@@ -346,7 +380,21 @@ def verify(args):
     for key, row in endpoints.items():
         if key[-1] == PRIMARY:
             scored(row)
-    onnx = verify_onnx(args.onnx, endpoints, e2e)
+    optional = None
+    if args.optional_report or args.optional_watch:
+        from .optional_closeout import verify as verify_optional
+        require(args.optional_report and args.optional_watch, "Optional report and watcher are a single evidence pair")
+        optional = verify_optional(args.optional_report, args.optional_watch)
+    selected = select_candidate(endpoints, optional)
+    onnx = verify_onnx(args.onnx, selected, "one_to_many")
+    onnx_e2e = verify_onnx(args.onnx_e2e, selected, "one_to_one")
+    paper = verify_paper(args.paper, selected)
+    topology = document(args.complexity) if args.complexity else None
+    if topology:
+        require(topology["status"] == "PASS" and topology["dataset_reads"] == 0 and topology["imgsz"] == 640
+                and [(r["architecture"], r["prediction_view"]) for r in topology["rows"]]
+                == [("yolo11", "one_to_many"), ("yolo26", "one_to_many"), ("yolo26", "one_to_one")],
+                "Unexpected complexity measurement")
     archived = {"report": report_index, **{f"{stage}-{arm}": item["index"]
                                           for stage, items in archives.items() for arm, item in items.items()}}
     evidence = {"status": status, "seed": 42, "TEST": 0, "code_commit": config["code_commit"],
@@ -355,11 +403,15 @@ def verify(args):
                 "run_controls": controls, "report_binary_rehash": True,
                 "completed_formal_arms": sorted(completed),
                 "formal_one_to_many_val_receipts": sum(row["val_receipts"] for row in summary["arms"].values()),
-                "formal_one_to_one_endpoint_receipts": len(e2e), "onnx": onnx,
+                "formal_one_to_one_endpoint_rows": len(e2e),
+                "formal_one_to_one_endpoint_receipts": len({row["val_receipt_sha256"] for row in e2e.values()}),
+                "onnx": onnx, "onnx_e2e": onnx_e2e, "paper_val": paper,
+                "recommended_yolo26_master_best": selected, "optional_comparison": optional["evidence"] if optional else None,
+                "model_complexity": topology,
                 "archive_packages": {name: {"path": item["archive"], "sha256": item["sha256"],
                                              "members": item["indexed_source_files"]}
                                      for name, item in archived.items()}}
-    return report, report_hashes, root, summary, endpoints, e2e, spans, decision, evidence, archives
+    return report, report_hashes, root, summary, endpoints, e2e, spans, decision, evidence, archives, optional
 
 
 def percent(value):
@@ -370,12 +422,13 @@ def delta(left, right, metric="native_mask_ap50_95"):
     return f"{100 * (float(left[metric]) - float(right[metric])):+.2f}"
 
 
-def markdown(root, summary, endpoints, e2e, spans, decision, evidence):
+def markdown(root, summary, endpoints, e2e, spans, decision, evidence, optional):
     status = evidence["status"]
     formal_count = evidence["formal_one_to_many_val_receipts"]
     lines = ["# Phase 5 YOLO26 迁移结果", "",
              f"Seed42 正式矩阵为 **{status}**。冻结 TRAIN 668 张、1,266 个实例。每次 VAL 使用 154 张、296 个实例。"
-             f"已核验 {formal_count} 份 one-to-many 正式 VAL 回执和 {len(e2e)} 份同一角色、同一检查点的 one-to-one 端点回执。"
+             f"已核验 {formal_count} 份 one-to-many 正式 VAL 回执。one-to-one 含 {len(e2e)} 行端点记录，"
+             f"对应 {evidence['formal_one_to_one_endpoint_receipts']} 份独立回执。"
              "TEST 访问为 0。", "",
              "## 主指标", "",
              "MASTER Standard 使用原生 one-to-many。Best 由 Box + Mask AP50–95 的 Fitness 选定，同分取后。"
@@ -411,6 +464,50 @@ def markdown(root, summary, endpoints, e2e, spans, decision, evidence):
         lines += ["", "差值单位为百分点。Best 比较使用各臂按同一规则选出的检查点。", "",
                   "| 比较 | Best Box | Best Mask | E200 Mask | 后期均值 Mask | Best 去 Tip curl Macro6 Mask | Best Burn Mask | Best Corrosion Mask | Best Tip curl Mask |",
                   "|---|---:|---:|---:|---:|---:|---:|---:|---:|", *comparisons]
+    if optional:
+        lines += ["", "## 单因素权重对照", "",
+                  "另从同一 COCO 权重训练 PCSS λ12，保留 SupCon ×8、A/N 配对、原生双头损失和精度策略。"
+                  "冻结决策同时考虑 λ24 的后期 Mask 轨迹、六类结果和后期共享梯度幅度。"]
+        other = optional["summary"]
+        if optional["status"] == "COMPLETE":
+            candidate = optional["evidence"]["formal_best_primary"]
+            control = endpoints["yolo26", "pcss", BEST, PRIMARY]
+            benchmark = endpoints["yolo11", "pcss", BEST, PRIMARY]
+            late = next(row for row in other["primary_spans"] if row["arm"] == "pcss12" and row["span"] == LATE)
+            lines += ["", "| 方法 | MASTER Best | Best Box | Best Mask | 后期 Box | 后期 Mask | Best Macro6 Mask |",
+                      "|---|---:|---:|---:|---:|---:|---:|"]
+            for name, best, ending in (("YOLO26 PCSS λ12", candidate, late),
+                                       ("YOLO26 PCSS λ24", control, spans["yolo26", "pcss", LATE]),
+                                       ("YOLO11 C2 λ24", benchmark, spans["yolo11", "pcss", LATE])):
+                values = [percent(best[key]) for key in METRICS[:2]] + [
+                    percent(ending[key]) for key in METRICS[:2]] + [percent(best[METRICS[2]])]
+                lines.append(f"| {name} | E{best['epoch']} | " + " | ".join(values) + " |")
+            lines += ["", f"λ12 相对同架构 λ24 的 Best Box 与 Mask 差值分别为 "
+                      f"{delta(candidate, control, METRICS[0])} 和 {delta(candidate, control)} pp。"
+                      f"对照核验 {other['train_identity']['matched_steps']:,} 次同一输入和配对更新。"]
+        else:
+            lines += ["", "λ12 按已核验的终态与已提交记录交接，计分仅使用完成的对照臂。"]
+        if optional["public_tables"]:
+            lines += ["", f"[λ12 对照表](../../{RESULTS}/pcss_lambda12/val_best_and_last.csv) · "
+                      f"[λ12 证据](../../{RESULTS}/pcss_lambda12/CLOSEOUT.json)"]
+    selected = evidence["recommended_yolo26_master_best"]
+    if selected:
+        variant = {"j0": "J0", "j1": "J1", "pcss": "PCSS λ24", "pcss12": "PCSS λ12"}[selected["arm"]]
+        c2 = endpoints["yolo11", "pcss", BEST, PRIMARY]
+        same_view = list(e2e.values()) + (optional["endpoints"]["end_to_end"] if optional else [])
+        same_endpoint = next(row for row in same_view if row["checkpoint_sha256"] == selected["checkpoint_sha256"]
+                             and row["state_sha256"] == selected["state_sha256"] and row["job"] == PRIMARY
+                             and row["endpoint"] == BEST)
+        lines += ["", "## 待审计模型", "",
+                  f"分割优先候选为 **YOLO26 {variant} MASTER E{selected['epoch']}**。在同一检查点，"
+                  f"相较 YOLO11 C2 的 Best Box 差值为 {delta(selected, c2, METRICS[0])} pp，"
+                  f"Best Mask 差值为 {delta(selected, c2)} pp。该候选的 Macro6 Mask、实例数加权 Mask、"
+                  f"Burn Mask 与 Corrosion Mask 分别为 {percent(selected[METRICS[2]])}%、"
+                  f"{percent(selected['support_weighted_mask_ap50_95'])}%、{percent(selected[METRICS[3]])}%、"
+                  f"{percent(selected[METRICS[4]])}%。实例数加权结果是描述统计。"]
+        lines += ["", f"同一权重的 one-to-one Standard Box/Mask AP50–95 为 "
+                  f"{percent(same_endpoint[METRICS[0]])}% / {percent(same_endpoint[METRICS[1]])}%。"
+                  "两个视图保留各自的原生后处理。"]
     lines += ["", "架构对比只覆盖同一 Seed42 与冻结回放。单个种子上的差值和类级变化属于描述性证据。"
               "PCSS 的方法迁移、最终候选与进一步实验由独立科研审计判定。", "",
               "## 执行和工程记录", "",
@@ -420,6 +517,12 @@ def markdown(root, summary, endpoints, e2e, spans, decision, evidence):
         resources = [f"{row[key] / unit:.2f}" if row[key] is not None else "—"
                      for key, unit in (("wall_seconds", 3600), ("peak_allocated_bytes", 2**30), ("peak_reserved_bytes", 2**30))]
         lines.append(f"| {LABELS[arm]} | {row['status']} | {row['steps']:,} | {row['val_receipts']} | "
+                     + " | ".join(resources) + " |")
+    if optional and optional["summary"]:
+        row = optional["summary"]["candidate"]
+        resources = [f"{row[key] / unit:.2f}" if row[key] is not None else "—"
+                     for key, unit in (("wall_seconds", 3600), ("peak_allocated_bytes", 2**30), ("peak_reserved_bytes", 2**30))]
+        lines.append(f"| PCSS λ12 | {row['status']} | {row['steps']:,} | {row['val_receipts']} | "
                      + " | ".join(resources) + " |")
     if decision:
         precision = "Proto26.cv2 局部 FP32" if decision["proto_fp32"] else "Proto26.cv2 原生 AMP"
@@ -436,6 +539,17 @@ def markdown(root, summary, endpoints, e2e, spans, decision, evidence):
                   "RK3588 与 Jetson 的板端结果为待验证。"]
     else:
         lines += ["", "本收尾未收到可验真的 ONNX 工程回执。RK3588 与 Jetson 的板端结果为待验证。"]
+    if evidence["onnx_e2e"]:
+        lines += [f"同一检查点的 one-to-one 导出也记录为 **{evidence['onnx_e2e']['status']}**。"]
+    if evidence["model_complexity"]:
+        dense = [r for r in evidence["model_complexity"]["rows"] if r["prediction_view"] == "one_to_many"]
+        lines += ["", f"640 FP32 融合推理图的参数量和估算 FLOPs 为 YOLO11 "
+                  f"{dense[0]['parameters']:,} / {dense[0]['estimated_fused_gflops']:.2f} GFLOPs、YOLO26 "
+                  f"{dense[1]['parameters']:,} / {dense[1]['estimated_fused_gflops']:.2f} GFLOPs。"
+                  "估算范围为原生图，端侧时延待实机测量。"]
+    if evidence["paper_val"]:
+        lines += ["", f"[Box/Mask PR 和 F1](../../{RESULTS}/selected_val/val_pr_f1.pdf) · "
+                  f"[Box 混淆矩阵](../../{RESULTS}/selected_val/val_box_confusion.pdf)"]
     archive = root.as_posix()
     handoff = ["# Phase 5 交接", "",
                f"Seed42 三臂正式矩阵状态为 **{status}**，已核验 {formal_count} 份正式 VAL 回执。"
@@ -446,9 +560,14 @@ def markdown(root, summary, endpoints, e2e, spans, decision, evidence):
                "| 归档 | 成员 | SHA256 |", "|---|---:|---|"]
     for name, item in sorted(evidence["archive_packages"].items()):
         handoff.append(f"| {name} | {item['members']} | `{item['sha256']}` |")
+    if optional:
+        handoff += ["", f"唯一补充臂 PCSS λ12 状态为 **{optional['status']}**。"
+                    f"完整证据保存于 `{optional['evidence']['windows_root']}`。"]
+        if optional["public_tables"]:
+            handoff += [f"[权重比较和状态回执](../../{RESULTS}/pcss_lambda12/CLOSEOUT.json)"]
     handoff += ["", "未闭合臂的状态和已提交 VAL 位于结果表，原始异常位于归档。"
                 "板端兼容性与候选升级由后续独立证据处理。", "",
-                "[实验协议](PHASE5_PROTOCOL.md) · [结果](PHASE5_RESULTS.md) · "
+                "[实验协议](PHASE5_PROTOCOL.md) · [结果](PHASE5_RESULTS.md) · [数值取证](PHASE5_NUMERICAL_REPAIR.md) · "
                 f"[公开汇总](../../{RESULTS}/summary.json) · [SHA256 清单](../../{RESULTS}/SHA256SUMS)"]
     lines += ["", f"[VAL Best/Last](../../{RESULTS}/val_best_and_last.csv) · "
               f"[one-to-one 端点](../../{RESULTS}/val_e2e_best_and_last.csv) · "
@@ -468,7 +587,7 @@ def add_header(raw, addition):
         line.encode("utf-8") for line in lines[1:])
 
 
-def registry(raw, evidence, root, archives):
+def registry(raw, evidence, root, archives, optional):
     content = raw.decode("utf-8-sig")
     reader = csv.DictReader(StringIO(content))
     times = [item["terminal"] for items in archives.values() for item in items.values() if item["complete"]]
@@ -488,19 +607,40 @@ def registry(raw, evidence, root, archives):
            "output_dir": RESULTS,
            "summary": f"正式 one-to-many VAL {evidence['formal_one_to_many_val_receipts']} 份，"
                       f"同检查点 one-to-one 端点 {evidence['formal_one_to_one_endpoint_receipts']} 份，TEST 为 0。"}
-    claimed = [prior for prior in reader if prior["experiment_id"] == EXPERIMENT]
-    require(not claimed or claimed == [row], "Existing registry ID describes different Phase 5 evidence")
-    if claimed:
+    additions = [row]
+    if optional:
+        other = optional["evidence"]
+        location = Path(other["windows_root"])
+        watch = document(location / "watch" / "WATCH_CONCLUSION.json")
+        arm = watch["terminal"]["pcss"]
+        if arm:
+            controls = location / safe_leaf(watch["archives"]["formal"]["pcss"]) / "run-controls"
+            started = controls / "LAUNCH_START.txt"
+            additions.append({**row, "experiment_id": EXPERIMENT.replace("-20261210", "-LAMBDA12-20261210"),
+                "name": "Phase 5 YOLO26 Seed42 H200 PCSS fixed lambda 12",
+                "status": optional["status"] + "_PENDING_CHATGPT_AUDIT",
+                "start_time": started.read_text().strip(), "end_time": arm["finished_at"],
+                "git_commit": other["code_commit"], "output_dir": f"{RESULTS}/pcss_lambda12",
+                "data_manifest_sha256": other["archive_controls_sha256"]["REPLAY_PASS.json"],
+                "summary": f"PCSS λ24→12，{other['candidate_val_rows']} 份已核验正式 VAL 回执，TEST 为 0。"})
+    existing = list(reader)
+    pending = []
+    for registered in additions:
+        claimed = [prior for prior in existing if prior["experiment_id"] == registered["experiment_id"]]
+        require(not claimed or claimed == [registered], "Existing registry ID describes different Phase 5 evidence")
+        if not claimed:
+            pending.append(registered)
+    if not pending:
         return raw
     line_end = "\r\n" if "\r\n" in content[:1000] else "\n"
     output = StringIO(newline="")
-    csv.DictWriter(output, fieldnames=reader.fieldnames, lineterminator=line_end).writerow(row)
+    csv.DictWriter(output, fieldnames=reader.fieldnames, lineterminator=line_end).writerows(pending)
     require(raw.endswith(b"\n"), "Experiment registry must end in a complete record")
     return raw + output.getvalue().encode("utf-8")
 
 
-def publish(evidence_set):
-    report, hashes, root, summary, endpoints, e2e, spans, decision, evidence, archives = evidence_set
+def publish(evidence_set, args):
+    report, hashes, root, summary, endpoints, e2e, spans, decision, evidence, archives, optional = evidence_set
     adjusted = {**summary, "arms": {
         arm: {**row, "hold": ({"phase": row["hold"].get("phase")} if row["hold"] else None)}
         for arm, row in summary["arms"].items()}}
@@ -511,9 +651,28 @@ def publish(evidence_set):
     exported = {name: (report / name).read_bytes() for name in sorted(tables)}
     exported["summary.json"] = bytes_json(adjusted)
     exported["CLOSEOUT.json"] = bytes_json(evidence)
+    if optional:
+        for name, row in optional["public_tables"].items():
+            raw = Path(row["path"]).read_bytes()
+            require(hashlib.sha256(raw).hexdigest() == row["sha256"], "Optional table changed before publication")
+            exported[f"pcss_lambda12/{safe_leaf(name)}"] = raw
+        exported["pcss_lambda12/CLOSEOUT.json"] = bytes_json(optional["evidence"])
+    if args.paper:
+        for name in PAPER_ASSETS:
+            exported[f"selected_val/{name}"] = (args.paper / name).read_bytes()
+    if args.training_figures:
+        for name in TRAINING_FIGURES:
+            for extension in ("png", "pdf"):
+                leaf = f"{name}.{extension}"
+                exported[leaf] = (args.training_figures / leaf).read_bytes()
+    if args.complexity:
+        exported["MODEL_COMPLEXITY.json"] = args.complexity.read_bytes()
+    for folder, leaf in ((args.onnx, "ONNX_PARITY_DENSE.json"), (args.onnx_e2e, "ONNX_PARITY_E2E.json")):
+        if folder:
+            exported[leaf] = (folder / "ONNX_PARITY.json").read_bytes()
     exported["SHA256SUMS"] = "".join(f"{hashlib.sha256(raw).hexdigest()}  {name}\n"
                                    for name, raw in sorted(exported.items())).encode("utf-8")
-    results, handoff = markdown(root, summary, endpoints, e2e, spans, decision, evidence)
+    results, handoff = markdown(root, summary, endpoints, e2e, spans, decision, evidence, optional)
     immutable = {REPO / RESULTS / name: raw for name, raw in exported.items()}
     immutable[REPO / DOCS / "PHASE5_RESULTS.md"] = results.encode("utf-8")
     immutable[REPO / DOCS / "PHASE5_HANDOFF.md"] = handoff.encode("utf-8")
@@ -530,7 +689,7 @@ def publish(evidence_set):
         entry = f"- **{title}**。{text}" if name == "experiment_index.md" else f"## {title}\n\n{text}"
         immutable[path] = add_header(original, entry)
     registry_path = REPO / "results/experiment_registry.csv"
-    immutable[registry_path] = registry(registry_path.read_bytes(), evidence, root, archives)
+    immutable[registry_path] = registry(registry_path.read_bytes(), evidence, root, archives, optional)
     for path, raw in immutable.items():
         if path.is_file() and path.read_bytes() == raw:
             continue
@@ -550,17 +709,24 @@ def main():
     parser.add_argument("--watch", required=True, type=Path, help="Windows watch/WATCH_CONCLUSION.json")
     parser.add_argument("--environment", required=True, type=Path, help="Archived environment JSON bound by CONFIG")
     parser.add_argument("--resume-proof", type=Path, help="Archived E5 PCSS resume proof, required for formal")
-    parser.add_argument("--onnx", type=Path, help="Optional export directory with ONNX_PARITY.json")
+    parser.add_argument("--optional-report", type=Path, help="Verified independent λ12 report package")
+    parser.add_argument("--optional-watch", type=Path, help="Verified independent λ12 watcher close")
+    parser.add_argument("--onnx", type=Path, help="Selected dense export directory with ONNX_PARITY.json")
+    parser.add_argument("--onnx-e2e", type=Path, help="Selected end-to-end export directory with ONNX_PARITY.json")
+    parser.add_argument("--paper", type=Path, help="Verified selected Best paper replay directory")
+    parser.add_argument("--training-figures", type=Path, help="Local plots from the verified core training CSV")
+    parser.add_argument("--complexity", type=Path, help="Verified CPU architecture measurement receipt")
     parser.add_argument("--publish", action="store_true", help="Write the verified aggregate results and registry")
     args = parser.parse_args()
-    for field in ("report", "watch", "environment", "resume_proof", "onnx"):
+    for field in ("report", "watch", "environment", "resume_proof", "optional_report", "optional_watch",
+                  "onnx", "onnx_e2e", "paper", "training_figures", "complexity"):
         value = getattr(args, field)
         if value:
             setattr(args, field, value.resolve(strict=True))
     verified = verify(args)
     if args.publish:
-        publish(verified)
-    print(json.dumps(verified[-2], indent=2, sort_keys=True, ensure_ascii=False))
+        publish(verified, args)
+    print(json.dumps(verified[8], indent=2, sort_keys=True, ensure_ascii=False))
 
 
 if __name__ == "__main__":
