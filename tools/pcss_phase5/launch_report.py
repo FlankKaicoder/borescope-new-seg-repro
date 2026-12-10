@@ -32,6 +32,15 @@ def launch(args):
     write_json(output / "DEPLOYMENT.json", metadata)
     (output / "source.tar.gz").write_bytes(bundle)
     b, r = map(shlex.quote, (args.base, args.run))
+    command = f"{PYTHON} -B -u -m tools.pcss_phase5.report --phase5-run {r} --verify-checkpoints"
+    if args.optional_pcss12:
+        if args.run != "/root/p5h200_y26_seed42_20261210_lambda12" or args.admission_recovery:
+            raise ValueError("Expected the separate optional comparison and its original supervisor")
+        from tools.pcss_phase5.run import OPTIONAL_GATE
+        gate = json.loads(OPTIONAL_GATE.read_bytes())
+        core, report = (shlex.quote(gate[key]) for key in ("core_run", "core_report"))
+        command = (f"{PYTHON} -B -u -m tools.pcss_phase5.optional_report --optional-run {r} "
+                   f"--core-run {core} --core-report {report}")
     child = f"""set -euC
 cd {b}
 trap 'code=$?; date --iso-8601=seconds > {b}/END_TIME; printf "%s\\n" "$code" > {b}/EXIT_CODE; exit "$code"' EXIT
@@ -42,10 +51,10 @@ export XDG_CACHE_HOME={b}/runtime/cache MPLCONFIGDIR={b}/runtime/matplotlib
 export YOLO_CONFIG_DIR={b}/runtime/yolo YOLO_AUTOINSTALL=false YOLO_OFFLINE=true
 mkdir runtime
 cd source
-{PYTHON} -B -u -m tools.pcss_phase5.report --phase5-run {r} \\
+{command} \\
     --phase2-results results/pcss_phase2/seed42_h200_20261207 \\
     --phase3-results results/pcss_phase3/seed42_h200_20261208 \\
-    --output {b}/results --verify-checkpoints > {b}/stdout.log 2> {b}/stderr.log
+    --output {b}/results > {b}/stdout.log 2> {b}/stderr.log
 """
     body = f"""set -euC
 umask 077
@@ -87,4 +96,5 @@ if __name__ == "__main__":
     cli.add_argument("--index-root", type=Path, required=True)
     cli.add_argument("--attempt", type=int, default=1)
     cli.add_argument("--admission-recovery", action="store_true")
+    cli.add_argument("--optional-pcss12", action="store_true")
     launch(cli.parse_args())

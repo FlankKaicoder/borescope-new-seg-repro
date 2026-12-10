@@ -4,7 +4,6 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
-import re
 import shlex
 import subprocess
 import sys
@@ -13,7 +12,8 @@ import time
 from tools.pcss_phase3.archive_arm import write_json, sha_file
 from tools.pcss_phase3.archive_index import publish
 
-ARMS = ("j0", "j1", "pcss")
+from .archive_arm import OPTIONAL_SCOPE, check_scope
+
 REMOTE = """
 from pathlib import Path
 import json, sys
@@ -35,6 +35,7 @@ def last(path):
             continue
     return None
 recovery = sys.argv[2] == 'recovery'
+arms = ('pcss',) if len(sys.argv) == 4 and sys.argv[3] == 'pcss12' else ('j0','j1','pcss')
 control_root = base/'admission_recovery' if recovery else base
 pidfile=control_root/'SUPERVISOR.pid'
 exitfile=control_root/('EXIT_CODE' if recovery else 'LAUNCH_EXIT.txt')
@@ -46,7 +47,7 @@ print(json.dumps({'alive': (Path('/proc')/pidfile.read_text().strip()).is_dir() 
                                'smoke_terminal': any((base/'smoke'/arm/k).is_file() for k in ('DONE.json','HOLD.json')),
                                'last_epoch':last(base/'formal'/arm/'epochs.jsonl'),
                                'last_step':last(base/'formal'/arm/'steps.jsonl')}
-                          for arm in ('j0','j1','pcss')}}))
+                          for arm in arms}}))
 """
 
 
@@ -60,7 +61,8 @@ def archive_one(args, logs, stage, arm):
         seal = folder / "VERIFIED.json"
         if seal.is_file():
             data = json.loads(seal.read_bytes())
-            if (data["server_base"], data["arm"], data["stage"]) != (args.base, arm, stage):
+            scope = OPTIONAL_SCOPE if args.optional_pcss12 else None
+            if (data["server_base"], data["arm"], data["stage"], data.get("run_scope")) != (args.base, arm, stage, scope):
                 raise ValueError("Existing archive does not bind this run")
             if not (folder / "INDEX_UPDATE.json").is_file():
                 subprocess.run([sys.executable, "-B", "-m", "tools.pcss_phase3.archive_index",
@@ -72,6 +74,8 @@ def archive_one(args, logs, stage, arm):
                 "--host-key-alias", args.host_key_alias, "--base", args.base,
                 "--arm", arm, "--stage", stage, "--output", str(args.output),
                 "--index-root", str(args.index_root), "--attempt", str(attempt)]
+        if args.optional_pcss12:
+            argv.append("--optional-pcss12")
         with (logs / f"{stage}-{arm}-attempt-{attempt:02d}.log").open("xb") as stream:
             result = subprocess.run(argv, stdout=stream, stderr=subprocess.STDOUT, check=False)
         if result.returncode == 0 and seal.is_file():
@@ -90,8 +94,9 @@ def archive_one(args, logs, stage, arm):
 
 
 def watch(args):
-    if not re.fullmatch(r"/root/p5h200_[a-z0-9_]+", args.base):
-        raise ValueError("Expected an independent Phase 5 training root")
+    arms = check_scope(args.base, args.output, args.optional_pcss12)
+    if args.optional_pcss12 and args.admission_recovery:
+        raise ValueError("The optional PCSS ×12 run has its own launcher")
     name = "watch" if args.attempt == 1 else f"watch-attempt-{args.attempt:02d}"
     logs = args.output / name
     logs.mkdir(exist_ok=False)
@@ -100,6 +105,8 @@ def watch(args):
            "-o", f"HostKeyAlias={args.host_key_alias}", "borescope7"]
     mode = "recovery" if args.admission_recovery else "launch"
     command = "/root/autodl-tmp/borescope-new-seg-repro/.venv/bin/python -B - " + shlex.quote(args.base) + " " + mode
+    if args.optional_pcss12:
+        command += " " + OPTIONAL_SCOPE
     archived = {"smoke": {}, "formal": {}}
     last_signature = None
     with (logs / "watch.jsonl").open("x", encoding="utf-8", newline="\n") as journal:
@@ -125,20 +132,28 @@ def watch(args):
                                   for name, row in state["arms"].items()}), flush=True)
                 last_signature = signature
             if state["smoke"] is not None:
-                for arm in ARMS:
+                for arm in arms:
                     if state["arms"][arm]["smoke_terminal"] and arm not in archived["smoke"]:
                         folder = archive_one(args, logs, "smoke", arm)
                         archived["smoke"][arm] = folder.name
                         print(f"Verified Smoke archive {folder.name}", flush=True)
-            for arm in ARMS:
+            for arm in arms:
                 if state["arms"][arm]["terminal"] and arm not in archived["formal"]:
                     folder = archive_one(args, logs, "formal", arm)
                     archived["formal"][arm] = folder.name
                     print(f"Verified formal archive {folder.name}", flush=True)
             if state["exit"] is not None:
-                write_json(logs / "WATCH_CONCLUSION.json", {"server_base": args.base, "launch_exit": int(state["exit"]),
+                conclusion = {"server_base": args.base, "launch_exit": int(state["exit"]),
                     "supervisor": mode, "archives": archived,
-                    "terminal": {k:v["terminal"] for k,v in state["arms"].items()}})
+                    "terminal": {k:v["terminal"] for k,v in state["arms"].items()}}
+                if args.optional_pcss12:
+                    conclusion["run_scope"] = OPTIONAL_SCOPE
+                    if conclusion["launch_exit"] == 0 and (
+                            state["smoke"] != {"pcss": 0} or not state["smoke_pass"]
+                            or (state["arms"]["pcss"]["terminal"] or {}).get("status") != "TRAIN_COMPLETE"
+                            or any(set(stage) != set(arms) for stage in archived.values())):
+                        raise RuntimeError("Successful optional launcher lacks its verified Smoke or formal archive")
+                write_json(logs / "WATCH_CONCLUSION.json", conclusion)
                 return
             if state["alive"] is False:
                 raise RuntimeError("Phase 5 supervisor disappeared without a terminal receipt")
@@ -154,4 +169,5 @@ if __name__ == "__main__":
     cli.add_argument("--interval", type=int, default=60)
     cli.add_argument("--attempt", type=int, default=1)
     cli.add_argument("--admission-recovery", action="store_true")
+    cli.add_argument("--optional-pcss12", action="store_true", help="Watch the independent PCSS weight-12 single arm")
     watch(cli.parse_args())

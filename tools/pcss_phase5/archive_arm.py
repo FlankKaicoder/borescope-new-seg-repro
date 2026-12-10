@@ -13,6 +13,21 @@ from tools.pcss_phase3.archive_index import publish
 
 
 ARMS = ("j0", "j1", "pcss")
+OPTIONAL_BASE = "/root/p5h200_y26_seed42_20261210_lambda12"
+OPTIONAL_OUTPUT = "run-04-pcss12"
+OPTIONAL_ARM = "pcss"
+OPTIONAL_SCOPE = "pcss12"
+
+
+def check_scope(base, output, optional):
+    if not re.fullmatch(r"/root/p5h200_y26_seed42_[a-z0-9_]+", base):
+        raise ValueError("Expected an independent Seed42 Phase 5 server base")
+    optional_root = output.resolve(strict=True).name == OPTIONAL_OUTPUT
+    if optional != (base == OPTIONAL_BASE) or optional != optional_root:
+        raise ValueError(f"--optional-pcss12 requires {OPTIONAL_BASE} and a separate {OPTIONAL_OUTPUT} archive root")
+    return (OPTIONAL_ARM,) if optional else ARMS
+
+
 SOURCE = r"""
 from datetime import datetime
 import hashlib
@@ -23,6 +38,7 @@ import stat
 import sys
 
 base, stage, arm = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+optional = len(sys.argv) == 5 and sys.argv[4] == "pcss12"
 root, owned = base / stage, base / stage / arm
 if root.resolve(strict=True) != root or (owned.exists() and owned.resolve(strict=True) != owned):
     raise ValueError("Arm path escaped the independent run")
@@ -56,6 +72,35 @@ elif not raw_terminal:
 for leaf in ("LAUNCH_START.txt", "LAUNCH_INPUT_CHECK.txt", "SMOKE_PASS.json", "SMOKE_EXIT.json"):
     if leaf not in controls and (base / leaf).is_file():
         controls[leaf] = read_control(base / leaf).hex()
+if optional:
+    def control(leaf):
+        return json.loads(bytes.fromhex(controls[leaf]))
+
+    controls["OPTIONAL_GATE.json"] = read_control(base / "OPTIONAL_GATE.json").hex()
+    gate, config = control("OPTIONAL_GATE.json"), control("CONFIG.json")
+    if (arm != "pcss" or config["optional"] != gate
+            or (gate["status"], gate["arm"], gate["factor"], gate["from_weight"], gate["to_weight"],
+                gate["seed"], gate["test_accesses"]) != ("APPROVED", "pcss", "pcss", 24, 12, 42, 0)
+            or set(gate["core_done_sha256"]) != {"j0", "j1", "pcss"}
+            or gate["shared_precision"]["proto_fp32"] is not True
+            or not gate["shared_precision"]["semantic_precision"]):
+        raise ValueError("The optional archive does not bind the registered PCSS 24→12 gate")
+    smoke_exit = control("SMOKE_EXIT.json")
+    if (set(smoke_exit) != {arm} or type(smoke_exit[arm]) is not int
+            or (smoke_exit[arm] == 0) != (stage == "formal" or complete)):
+        raise ValueError("The optional Smoke wrapper does not bind its single arm")
+    if stage == "formal":
+        smoke, decision = control("SMOKE_PASS.json"), control("TRAINING_PROFILE.json")
+        smoke_done = read_control(base / "smoke" / arm / "DONE.json")
+        if ((smoke["status"], smoke["seed"], smoke["test_accesses"]) != ("PASS", 42, 0)
+                or smoke["config_sha256"] != hashlib.sha256(bytes.fromhex(controls["CONFIG.json"])).hexdigest()
+                or smoke["source_sha256"] != config["source_sha256"]
+                or smoke["arm_done_sha256"] != {arm: hashlib.sha256(smoke_done).hexdigest()}
+                or decision["smoke_pass_sha256"] != hashlib.sha256(bytes.fromhex(controls["SMOKE_PASS.json"])).hexdigest()
+                or (decision["status"], decision["supcon"], decision["pcss"], decision["changed_factor"])
+                    != ("FROZEN", 8, 12, "pcss")
+                or any(decision.get(key) != value for key, value in gate["shared_precision"].items())):
+            raise ValueError("The optional formal archive lacks its own passing Smoke and frozen PCSS ×12 profile")
 if raw_terminal:
     receipt = json.loads(raw_terminal)
     if receipt["arm"] != arm or receipt["stage"] != stage or receipt["status"] != ("TRAIN_COMPLETE" if complete else "HOLD"):
@@ -104,11 +149,18 @@ if terminal and indexed[f"{arm}/{terminal}"]["sha256"] != hashlib.sha256(raw_ter
 if complete and any(indexed[f"{arm}/{ledger}.jsonl"]["sha256"] != receipt[f"{ledger}_sha256"]
                     for ledger in ("epochs", "steps")):
     raise ValueError("Archive ledger and DONE hashes differ")
-if complete and stage == "formal":
-    checkpoints = {r["member"] for r in members if r["member"].startswith(arm + "/checkpoints/") and r["member"].endswith(".pt")}
-    val = [r for r in members if r["member"].startswith(arm + "/val/validation_")]
-    if checkpoints != {f"{arm}/checkpoints/E{epoch:03d}.pt" for epoch in range(0, 201, 5)} or len(val) != 160:
-        raise ValueError("Formal arm archive requires exact 41 checkpoint paths and 160 VAL receipts")
+if complete and (stage == "formal" or optional):
+    final_epoch = 200 if stage == "formal" else 5
+    val = {name for name in indexed if name.startswith(f"{arm}/val/validation_")}
+    checkpoints = {name for name in indexed if name.startswith(f"{arm}/checkpoints/") and name.endswith(".pt")}
+    expected_epochs = range(0, final_epoch + 1, 5) if stage == "formal" else (0, 1, 5)
+    if (len(val) != final_epoch // 5 * 4
+            or checkpoints != {f"{arm}/checkpoints/E{epoch:03d}.pt" for epoch in expected_epochs}):
+        raise ValueError("Completed arm archive lacks its exact checkpoint paths or VAL receipt count")
+    if optional and val != {f"{arm}/val/validation_{epoch:03d}_{role}_{mode}.json"
+                            for epoch in range(5, final_epoch + 1, 5)
+                            for role in ("MASTER", "EMA") for mode in ("STANDARD", "FIXED")}:
+        raise ValueError("Completed optional archive lacks its exact VAL paths")
 print(json.dumps({"base": base.as_posix(), "stage": stage, "arm": arm, "complete": complete,
                   "terminal": terminal, "run_controls_hex": controls, "members": members,
                   "inventoried_at": datetime.now().astimezone().isoformat()}, ensure_ascii=False))
@@ -116,8 +168,9 @@ print(json.dumps({"base": base.as_posix(), "stage": stage, "arm": arm, "complete
 
 
 def run(args):
-    if not re.fullmatch(r"/root/p5h200_y26_seed42_[a-z0-9_]+", args.base):
-        raise ValueError("Expected an independent Seed42 Phase 5 server base")
+    arms = check_scope(args.base, args.output, args.optional_pcss12)
+    if args.arm not in arms:
+        raise ValueError("The optional archive contains only the pcss arm")
     if args.attempt < 1:
         raise ValueError("Attempt number must be positive")
     suffix = "" if args.attempt == 1 else f"-attempt-{args.attempt:02d}"
@@ -127,6 +180,8 @@ def run(args):
            "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=4", "-o", f"HostKeyAlias={args.host_key_alias}", args.host]
     remote = "/root/autodl-tmp/borescope-new-seg-repro/.venv/bin/python -B - "
     remote += " ".join(map(shlex.quote, (args.base, args.stage, args.arm)))
+    if args.optional_pcss12:
+        remote += " " + OPTIONAL_SCOPE
     raw = subprocess.check_output([*ssh, remote], input=SOURCE.encode(), timeout=600)
     inventory = json.loads(raw)
     if (inventory["base"], inventory["stage"], inventory["arm"]) != (args.base, args.stage, args.arm):
@@ -167,6 +222,8 @@ def run(args):
                "run_control_sha256": {p.name: sha_file(p) for p in sorted(control_dir.iterdir())},
                "checkpoint_pt_members": sum("/checkpoints/" in p and p.endswith(".pt") for p in members),
                "server_files_removed": 0, "server_archive_created": False}
+    if args.optional_pcss12:
+        receipt["run_scope"] = OPTIONAL_SCOPE
     write_json(dest / "VERIFIED.json", receipt)
     print(json.dumps(receipt, ensure_ascii=False), flush=True)
     if args.index_root:
@@ -183,6 +240,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--index-root", type=Path)
     parser.add_argument("--attempt", type=int, default=1)
+    parser.add_argument("--optional-pcss12", action="store_true", help="Collect the independent PCSS weight-12 single arm")
     run(parser.parse_args())
 
 

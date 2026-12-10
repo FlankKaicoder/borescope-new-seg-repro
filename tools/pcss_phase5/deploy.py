@@ -22,6 +22,8 @@ def deploy(args):
         raise ValueError("Expected the independent Phase 5 seed42 base")
     if not re.fullmatch(r"[a-f0-9]{40}", args.commit):
         raise ValueError("Expected a full Phase 5 source commit")
+    if args.optional_pcss12 != (args.base == "/root/p5h200_y26_seed42_20261210_lambda12"):
+        raise ValueError("The optional supervisor has one registered run directory")
     archive0 = subprocess.check_output(["git", "-c", "core.autocrlf=false", "archive", "--format=tar.gz",
                                         args.commit, "tools", "configs", PRECISION], cwd=SOURCE)
     bundle, dependencies = restore_replay_source_bytes(archive0)
@@ -36,6 +38,7 @@ def deploy(args):
     (local / "source.tar.gz").write_bytes(bundle)
     write_json(local / "DEPLOYMENT.json", marker)
     base = shlex.quote(args.base)
+    mode = "optional" if args.optional_pcss12 else "supervise"
     body = f"""set -euC
 umask 077
 test -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
@@ -47,7 +50,7 @@ mkdir source
 tar --no-same-owner -xzf source.tar.gz -C source
 printf '%s\\n' {shlex.quote(json.dumps(marker, sort_keys=True))} > DEPLOYMENT.json
 df -B1 / /root/autodl-tmp > PRELAUNCH_DISK.txt
-nohup bash source/tools/pcss_phase5/launch.sh {base} {args.commit} {bundle_sha} </dev/null > SUPERVISOR.log 2>&1 &
+nohup bash source/tools/pcss_phase5/launch.sh {base} {args.commit} {bundle_sha} {mode} </dev/null > SUPERVISOR.log 2>&1 &
 printf '%s\\n' "$!" > SUPERVISOR.pid
 cat SUPERVISOR.pid
 """
@@ -77,4 +80,5 @@ if __name__ == "__main__":
     parser.add_argument("--host-key-alias", required=True)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--index-root", required=True, type=Path)
+    parser.add_argument("--optional-pcss12", action="store_true")
     deploy(parser.parse_args())

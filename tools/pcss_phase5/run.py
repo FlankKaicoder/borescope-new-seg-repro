@@ -28,6 +28,9 @@ SOURCE = Path(__file__).resolve().parents[2]
 PROFILE = SOURCE / "configs/pcss_phase5/phase5_seed42.json"
 SEMANTIC_REPAIR_PROOF = PROFILE.with_name("semantic_repair_u2756.json")
 CV2_REPAIR_PROOF = PROFILE.with_name("proto_cv2_repair_u1986.json")
+OPTIONAL_GATE = PROFILE.with_name("optional_pcss12_seed42.json")
+OPTIONAL_BASE = Path("/root/p5h200_y26_seed42_20261210_lambda12")
+OPTIONAL_PACKET_RESERVE = 3 * 2**30
 BASELINE = "726240577fbf8f23d52b3d1d73b08b5562a0c0ec"
 PAIR_KEYS = ("matching_sha256", "roi_target_sha256", "n_replay_sha256", "selected_class_exposures",
              "eligible_class_exposures", "class_exposures", "active_rois", "normal_images", "decoder_updates")
@@ -64,6 +67,8 @@ def profile():
 
 def source_sha256():
     frozen = [PROFILE, SEMANTIC_REPAIR_PROOF, CV2_REPAIR_PROOF, SOURCE / "configs/pcss_phase2/phase2_seed42.json"]
+    if OPTIONAL_GATE.exists():
+        frozen.append(OPTIONAL_GATE)
     for directory in ("pcss_phase5", "pcss_phase2", "pcss_phase3", "pcss_v04", "exp15", "exp18"):
         frozen.extend((SOURCE / "tools" / directory).glob("*.py"))
     return digest({path.relative_to(SOURCE).as_posix(): sha256(path) for path in sorted(frozen)})
@@ -102,6 +107,12 @@ def read_config(base, *, formal):
             and marker["environment_sha256"] == sha256(Path(marker["profile"]["environment"]))
             and marker["replay_sha256"] == sha256(base / "REPLAY_PASS.json"), "Phase 5 configuration identities differ")
     value = marker["profile"]
+    optional = marker["optional"]
+    if optional is not None:
+        require(base == OPTIONAL_BASE and optional == pilot_run.json_read(OPTIONAL_GATE)
+                and sha256(base / "OPTIONAL_GATE.json") == sha256(OPTIONAL_GATE),
+                "Optional run is not bound to the frozen single-weight experiment")
+        value = {**value, "arms": {**value["arms"], "pcss": {**value["arms"]["pcss"], "proto_weight": 12}}}
     if formal:
         gate = pilot_run.json_read(base / "SMOKE_PASS.json")
         decision = pilot_run.json_read(base / "TRAINING_PROFILE.json")
@@ -109,6 +120,7 @@ def read_config(base, *, formal):
                 and gate["source_sha256"] == marker["source_sha256"]
                 and decision["smoke_pass_sha256"] == sha256(base / "SMOKE_PASS.json")
                 and decision["supcon"] in (4, 8) and decision["pcss"] in (12, 24)
+                and (optional is None or (decision["supcon"], decision["pcss"], decision["changed_factor"]) == (8, 12, "pcss"))
                 and type(decision["proto_fp32"]) is bool and decision["proto_fp32"] == value["proto_fp32"]
                 and decision.get("semantic_precision") == value.get("semantic_precision"),
                 "Formal run lacks a same-source frozen trial decision")
@@ -118,7 +130,8 @@ def read_config(base, *, formal):
 
 
 def binding(base, marker, config, stage, arm):
-    return {"arm_id": arm, "stage": stage, "seed": 42, "code_commit": marker["code_commit"],
+    capacity = {"packet_free_reserve_bytes": OPTIONAL_PACKET_RESERVE} if marker["optional"] else {}
+    return {**capacity, "arm_id": arm, "stage": stage, "seed": 42, "code_commit": marker["code_commit"],
             "source_sha256": marker["source_sha256"], "execution_id": marker["execution_id"],
             "config_sha256": digest(config), "approval_sha256": sha256(base / "CONFIG.json"),
             "prediction_view": "one_to_many", "replay_summary_sha256": marker["replay_sha256"]}
@@ -156,6 +169,8 @@ def e2e_endpoints(evaluator, owned, endpoint, bindings, arm, config):
 
 def worker(base, stage, arm):
     marker, config = read_config(base, formal=stage == "formal")
+    require(marker["optional"] is None or (arm == "pcss" and stage in ("smoke", "formal")),
+            "Only PCSS Smoke and formal jobs are authorized in the optional run")
     if stage == "recheck":
         decision = pilot_run.json_read(base / "RECHECK_PROFILE.json")
         require(arm in decision["arms"] and decision["smoke_pass_sha256"] == sha256(base / "SMOKE_PASS.json"),
@@ -359,11 +374,11 @@ def flag(base, stage, arm, code):
     return code == 0 and path == done
 
 
-def sequential(base, mode):
+def sequential(base, mode, arms=ARMS):
     root = base / mode
     root.mkdir(exist_ok=False)
     status = {}
-    for arm in ARMS:
+    for arm in arms:
         print(f"{pilot_run.now()} launch {mode} {arm}", flush=True)
         with (root / f"{arm}.stdout.log").open("xb") as out, (root / f"{arm}.stderr.log").open("xb") as err:
             process = subprocess.run([sys.executable, "-B", "-u", "-m", "tools.pcss_phase5.run", "worker",
@@ -373,7 +388,7 @@ def sequential(base, mode):
             status[arm] = process.returncode or 1
             break
     write_json_exclusive(base / f"{mode.upper()}_EXIT.json", status)
-    require(set(status) == set(ARMS) and not any(status.values()), f"Phase 5 {mode} incomplete: {status}")
+    require(set(status) == set(arms) and not any(status.values()), f"Phase 5 {mode} incomplete: {status}")
 
 
 def recovery_probe(base):
@@ -450,6 +465,72 @@ def supervise(base, commit, bundle):
     sequential(base, "formal")
 
 
+def optional_comparison(base, commit, bundle):
+    require(base == OPTIONAL_BASE, "Only one fresh λ12 run directory is authorized")
+    gate = pilot_run.json_read(OPTIONAL_GATE)
+    require((gate["status"], gate["arm"], gate["factor"], gate["from_weight"], gate["to_weight"],
+             gate["seed"], gate["test_accesses"]) == ("APPROVED", "pcss", "pcss", 24, 12, 42, 0),
+            "Optional comparison must change only PCSS 24 to 12")
+    core, report = (Path(gate[key]).resolve(strict=True) for key in ("core_run", "core_report"))
+    require((core / "admission_recovery/EXIT_CODE").read_text().strip() == "0"
+            and sha256(core / "CONFIG.json") == gate["core_config_sha256"]
+            and sha256(core / "TRAINING_PROFILE.json") == gate["core_training_profile_sha256"]
+            and sha256(report / "summary.json") == gate["core_report_summary_sha256"]
+            and sha256(report / "SHA256SUMS") == gate["core_report_manifest_sha256"]
+            and pilot_run.json_read(report / "summary.json")["status"] == "COMPLETE"
+            and set(gate["core_done_sha256"]) == set(ARMS),
+            "Optional comparison requires the same explicitly verified complete three-arm core")
+    for name, expected in gate["core_done_sha256"].items():
+        done = core / "formal" / name / "DONE.json"
+        contents = pilot_run.json_read(done)
+        require(sha256(done) == expected and contents["status"] == "TRAIN_COMPLETE"
+                and (contents["effective_updates"], contents["val_passes"], contents["amp_skips"],
+                     contents["TEST"]) == (4200, 160, 0, 0), f"Core {name} was not closed")
+    fixed = pilot_run.json_read(core / "TRAINING_PROFILE.json")
+    reference = pilot_run.json_read(core / "CONFIG.json")["profile"]
+    require((fixed["supcon"], fixed["pcss"]) == (8, 24) and reference == profile()
+            and all(fixed[key] == value for key, value in gate["shared_precision"].items()),
+            "Core training inputs, precision or weight differ")
+    with (base / "OPTIONAL_GATE.json").open("xb") as stream:
+        stream.write(OPTIONAL_GATE.read_bytes())
+    marker = seal_input(base, commit, bundle, optional=gate)
+    build_fixtures(base, marker)
+    sequential(base, "smoke", ("pcss",))
+    owned = base / "smoke" / "pcss"
+    closed = pilot_run.json_read(owned / "DONE.json")
+    start = pilot_run.json_read(owned / "START.json")
+    native = pilot_run.json_read(core / "formal" / "pcss" / "START.json")
+    keys = ("initial_native_state_sha256", "initial_projection_sha256", "initial_decoder_sha256",
+            "evaluator_sha256", "semantic_precision", "proto_fp32", "supcon_weight")
+    rows = jsonl(owned / "steps.jsonl")
+    require(all(start[k] == native[k] for k in keys) and start["pcss_weight"] == 12
+            and closed["status"] == "TRAIN_COMPLETE"
+            and (closed["effective_updates"], closed["val_passes"], closed["amp_skips"], closed["TEST"]) == (105, 4, 0, 0)
+            and len(rows) == 105 and all(row["adamw_calls"] == 1 and row["amp_skips"] == 0
+                                        and (not row["normal_images"] or row["n_bn_unchanged"] is True) for row in rows)
+            and (owned / "checkpoints/E001.receipt.json").is_file(),
+            "Optional λ12 Smoke initialization, numerical or auxiliary identity differs")
+    checkpoint_bytes = (owned / "checkpoints/E005.pt").stat().st_size
+    checkpoint_allowance = 41 * (math.ceil(checkpoint_bytes / 2**20) + 2) * 2**20
+    packet_floor = pilot_packets.MAX_EPOCH_BYTES + OPTIONAL_PACKET_RESERVE
+    report_allowance = 512 * 2**20
+    estimate = checkpoint_allowance + packet_floor + report_allowance
+    available = shutil.disk_usage(base).free
+    require(available >= estimate, "Insufficient space for the independently archived λ12 arm")
+    write_json_exclusive(base / "SMOKE_PASS.json", {"status": "PASS", "seed": 42, "test_accesses": 0,
+        "config_sha256": sha256(base / "CONFIG.json"), "source_sha256": marker["source_sha256"],
+        "arm_done_sha256": {"pcss": sha256(owned / "DONE.json")}, "projected_formal_required_bytes": estimate,
+        "available_bytes": available, "capacity_components": {"checkpoints": checkpoint_allowance,
+            "packet_generation_floor": packet_floor, "logs_val_and_report_reserve": report_allowance},
+        "trial_resources": {"pcss": {"checkpoint_bytes": checkpoint_bytes,
+            "allocated_bytes": max(row["peak_allocated_bytes"] for row in rows),
+            "reserved_bytes": max(row["peak_reserved_bytes"] for row in rows)}}})
+    write_json_exclusive(base / "TRAINING_PROFILE.json", {"status": "FROZEN", "supcon": 8, "pcss": 12,
+        "smoke_pass_sha256": sha256(base / "SMOKE_PASS.json"), **gate["shared_precision"],
+        "changed_factor": "pcss", "gate_sha256": sha256(base / "OPTIONAL_GATE.json")})
+    sequential(base, "formal", ("pcss",))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="command", required=True)
@@ -457,6 +538,10 @@ if __name__ == "__main__":
     parent.add_argument("base", type=Path)
     parent.add_argument("commit")
     parent.add_argument("bundle")
+    option = modes.add_parser("optional")
+    option.add_argument("base", type=Path)
+    option.add_argument("commit")
+    option.add_argument("bundle")
     child = modes.add_parser("worker")
     child.add_argument("base", type=Path)
     child.add_argument("stage", choices=("smoke", "formal", "recheck"))
@@ -471,5 +556,7 @@ if __name__ == "__main__":
         worker(base, args.stage, args.arm)
     elif args.command == "recovery-probe":
         recovery_probe(base)
+    elif args.command == "optional":
+        optional_comparison(base, args.commit, args.bundle)
     else:
         supervise(base, args.commit, args.bundle)

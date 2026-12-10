@@ -253,6 +253,22 @@ def training_controls(watch, root, archives, environment, resume_path):
                 and all(SHA.fullmatch(row[field]) for field in ("master_sha256", "ema_sha256"))
                 and math.isfinite(row["weighted_loss"]), "Recovery proof used a different Smoke checkpoint or U106")
         hashes["RESUME_PROOF.json"] = sha256(resume_path)
+        if watch.get("supervisor") == "recovery":
+            recovery_path = root / "preflight" / "CONTINUE.json"
+            recovery = document(recovery_path)
+            previous = recovery["original_controls_sha256"]
+            require(recovery["execution_id"] == config["execution_id"]
+                    and recovery["source_sha256"] == config["source_sha256"]
+                    and recovery["worker_commit"] == config["code_commit"]
+                    and recovery["completed_smoke_sha256"] == smoke_dones
+                    and recovery["resume_proof_sha256"] == hashes["RESUME_PROOF.json"]
+                    and previous["CONFIG.json"] == hashes["CONFIG.json"]
+                    and recovery["pending_step"] == "trials(base, marker)" and recovery["TEST"] == 0,
+                    "Admission continuation is not bound to the original successful Smoke")
+            require(all(sha256(root / "preflight" / leaf) == previous[leaf] for leaf in ("LAUNCH_EXIT.txt", "SUPERVISOR.log"))
+                    and (root / "preflight" / "LAUNCH_EXIT.txt").read_text().strip() == "1",
+                    "Original controller failure was not preserved through admission recovery")
+            hashes["CONTINUE.json"] = sha256(recovery_path)
     return config, decision, hashes
 
 

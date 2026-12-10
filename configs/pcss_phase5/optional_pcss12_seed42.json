@@ -1,0 +1,33 @@
+{
+  "status": "APPROVED",
+  "arm": "pcss",
+  "factor": "pcss",
+  "from_weight": 24,
+  "to_weight": 12,
+  "seed": 42,
+  "test_accesses": 0,
+  "core_run": "/root/p5h200_y26_seed42_20261210_r3",
+  "core_report": "/root/p5report_y26_seed42_20261210_r3_admitted/results",
+  "core_config_sha256": "0dd04c8bb635be1df0b204144513d669b1b881a6a6da2596a2386e1459a422ea",
+  "core_training_profile_sha256": "33847689e34ed210221206beb7692aa24ec3c2e4bbb367db2fcaad7b2bca7aa4",
+  "core_report_summary_sha256": "83ac9ddf5baed69369318525d7259a9e4b4ab38fb40cd580984b4a409fe9b7ae",
+  "core_report_manifest_sha256": "debb76ff37f0906d0a6e16480eece6962e253b5cd8dfe5897cf73a099590cd9a",
+  "core_done_sha256": {
+    "j0": "eca402931aac63c885e0ae3890107f45b5cc73cf6a5f75cbf82c4c0e87e96918",
+    "j1": "efeda2f568855c89a304c64cf70ef939c940466bc721c2c89621205fc8d378f1",
+    "pcss": "3701122801e9f95060b143677e2d21b80cf84ee4f5d259ea3579ecbb5d31cff9"
+  },
+  "shared_precision": {
+    "proto_fp32": true,
+    "semantic_precision": "first_native_semantic_conv_bn_silu_fp32_then_amp_dtype"
+  },
+  "rationale": {
+    "core_vs_yolo11_c2_best_box_pp": -1.42848409214349,
+    "core_vs_yolo11_c2_best_mask_pp": 1.515542879834331,
+    "core_pcss_vs_yolo26_j1_late_mask_pp": -0.41391075496552965,
+    "core_pcss_vs_yolo26_j1_best_macro6_mask_pp": -0.7474803461716809,
+    "core_weighted_proto_pcss_over_yolo_e175_range": [1.43960, 6.58327],
+    "core_weighted_proto_pcss_over_yolo_e200_range": [3.10112, 8.31879],
+    "common_gradient_direction_note": "Cosines were positive for all four frozen Proto.cv2 comparisons at both E175 and E200. These samples motivate one fixed weight reduction based on gradient magnitude and do not infer a causal accuracy bottleneck."
+  }
+}

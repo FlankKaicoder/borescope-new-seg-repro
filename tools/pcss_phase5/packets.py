@@ -75,7 +75,14 @@ class Packets(continuation.ContinuedPackets):
                     [replay_fingerprint(row, pilot_packets.SOURCE_ARM) for row in rows])
 
         def stage(folder):
-            require(shutil.disk_usage(self.root).free >= pilot_packets.MAX_EPOCH_BYTES + pilot_packets.MIN_FREE_BYTES,
+            reserve = self.bindings["pilot"].get("packet_free_reserve_bytes", pilot_packets.MIN_FREE_BYTES)
+            if reserve != pilot_packets.MIN_FREE_BYTES:
+                base = self.root.parent.parent
+                cfg = pilot_run.json_read(base / "CONFIG.json")
+                require(base == Path("/root/p5h200_y26_seed42_20261210_lambda12") and self.root.name == "pcss"
+                        and cfg["optional"]["to_weight"] == 12 and reserve == 3 * 2**30,
+                        "Reduced packet reserve belongs to the single optional PCSS run only")
+            require(shutil.disk_usage(self.root).free >= pilot_packets.MAX_EPOCH_BYTES + reserve,
                     "Insufficient space for bounded Phase 5 replay")
             spec = folder / "spec.json"
             write_json_exclusive(spec, {"epoch": epoch, "bindings": self.bindings, "reference_sha256": digest(rows)})
@@ -153,6 +160,8 @@ def build_fixtures(base, marker):
     owned = base / "fixtures" / "pcss"
     owned.mkdir(parents=True, exist_ok=False)
     bindings = {"arm_id": "pcss", "scope": "TRAIN_ONLY_STATIC_DIAGNOSTICS", "source_sha256": marker["source_sha256"]}
+    if marker["optional"]:
+        bindings["packet_free_reserve_bytes"] = 3 * 2**30
     packets = Packets(owned, bindings=bindings)
     table = {}
     for epoch in sorted({(step - 1) // 21 for step in STORED_STEPS}):
