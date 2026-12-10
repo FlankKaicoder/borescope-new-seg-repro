@@ -1,0 +1,128 @@
+{
+  "TEST": 0,
+  "TRAIN_batch_index": 0,
+  "TRAIN_fixture_step": 106,
+  "VAL": 0,
+  "checkpoint_sha256": "3eaedea930bf0eae6252e400af4b3f24339470b2d3ed1a6762ed73ad19b606d4",
+  "epoch": 200,
+  "fixture_sha256": "5b313391210e06c1ca8bba5e1cc7cf7d468c6c720969c6515dfc7d01f1aceaf9",
+  "native_batch_sha256": "5d692c96e88a3687bd4474988c560a914d346f3c05b85dc2bd71551db2b7ac21",
+  "prediction_views": {
+    "one_to_many": {
+      "comparison": {
+        "atol": 0.001,
+        "fixed_postprocessing_views": [
+          {
+            "conf": 0.001,
+            "identical_binary_masks": true,
+            "labelled_mask_iou_min": 1.0,
+            "max_box_coordinate_error": 0.00018310546875,
+            "onnx_instances": 49,
+            "ordered_classes_equal": true,
+            "torch_instances": 49
+          },
+          {
+            "conf": 0.25,
+            "identical_binary_masks": true,
+            "labelled_mask_iou_min": 1.0,
+            "max_box_coordinate_error": 1.52587890625e-05,
+            "onnx_instances": 2,
+            "ordered_classes_equal": true,
+            "torch_instances": 2
+          }
+        ],
+        "provider": [
+          "CPUExecutionProvider"
+        ],
+        "rtol": 0.001,
+        "tensor_parity": true,
+        "tensors": [
+          {
+            "allclose": true,
+            "max_abs_error": 0.00048828125,
+            "mean_abs_error": 3.6442550026549725e-06,
+            "name": "output0",
+            "shape": [
+              1,
+              43,
+              8400
+            ]
+          },
+          {
+            "allclose": true,
+            "max_abs_error": 7.107853889465332e-06,
+            "mean_abs_error": 2.27815874609405e-07,
+            "name": "output1",
+            "shape": [
+              1,
+              32,
+              160,
+              160
+            ]
+          }
+        ]
+      },
+      "onnx_sha256": "33adcb24c06f5ac9df4811bb8f0a5fdd4850a61862c8d7e616be2f0fc41cdcac"
+    },
+    "one_to_one": {
+      "comparison": {
+        "atol": 0.001,
+        "fixed_postprocessing_views": [
+          {
+            "conf": 0.001,
+            "identical_binary_masks": true,
+            "labelled_mask_iou_min": 1.0,
+            "max_box_coordinate_error": 6.103515625e-05,
+            "onnx_instances": 54,
+            "ordered_classes_equal": true,
+            "torch_instances": 54
+          },
+          {
+            "conf": 0.25,
+            "identical_binary_masks": true,
+            "labelled_mask_iou_min": 1.0,
+            "max_box_coordinate_error": 3.0517578125e-05,
+            "onnx_instances": 4,
+            "ordered_classes_equal": true,
+            "torch_instances": 4
+          }
+        ],
+        "provider": [
+          "CPUExecutionProvider"
+        ],
+        "rtol": 0.001,
+        "tensor_parity": false,
+        "tensors": [
+          {
+            "allclose": false,
+            "max_abs_error": 406.98382568359375,
+            "mean_abs_error": 0.6104442477226257,
+            "name": "output0",
+            "shape": [
+              1,
+              300,
+              38
+            ]
+          },
+          {
+            "allclose": true,
+            "max_abs_error": 7.107853889465332e-06,
+            "mean_abs_error": 2.27815874609405e-07,
+            "name": "output1",
+            "shape": [
+              1,
+              32,
+              160,
+              160
+            ]
+          }
+        ]
+      },
+      "onnx_sha256": "5393147212cf34c2ef16f34f00c828063d297850f30d90cbcc1e821ea126ddda"
+    }
+  },
+  "rgb_nchw_fp32_sha256": "fc9309c6585875327a74c9cff31287cebbf6b653fe3145227d868ab3dc520bcc",
+  "role": "MASTER",
+  "schema": "PCSS_PHASE5_ONNX_TRAIN_PROBE_V1",
+  "training_updates": 0
+}

@@ -1,0 +1,36 @@
+{
+  "batch": 1,
+  "dataset_reads": 0,
+  "device": "CPU",
+  "dtype": "FP32",
+  "estimator": "Ultralytics 8.4.117 THOP",
+  "imgsz": 640,
+  "rows": [
+    {
+      "architecture": "yolo11",
+      "checkpoint_sha256": "61de79e186e9eb310a05df5d1e76f05223c268462e9e28bef23db2b2d9fea5b4",
+      "estimated_fused_gflops": 9.6372224,
+      "master_state_sha256": "c1d628da3c0ba83e78038f93637e9a12a23c4aa7383bf6ca72e6cccdc0c3e925",
+      "parameters": 2835933,
+      "prediction_view": "one_to_many"
+    },
+    {
+      "architecture": "yolo26",
+      "checkpoint_sha256": "c3ed3ed3f290b092e448469ad21423dc33e99baf905fc51e21baae965f161c5a",
+      "estimated_fused_gflops": 9.086208,
+      "master_state_sha256": "37baeaa58fd3c533ecdf4475e9f70c2d9d12ff04629df0dfde181ce44fa7eda7",
+      "parameters": 2690249,
+      "prediction_view": "one_to_many"
+    },
+    {
+      "architecture": "yolo26",
+      "checkpoint_sha256": "c3ed3ed3f290b092e448469ad21423dc33e99baf905fc51e21baae965f161c5a",
+      "estimated_fused_gflops": 9.086208,
+      "master_state_sha256": "37baeaa58fd3c533ecdf4475e9f70c2d9d12ff04629df0dfde181ce44fa7eda7",
+      "parameters": 2690249,
+      "prediction_view": "one_to_one"
+    }
+  ],
+  "scope": "fused native prediction graph before NMS and predicted mask composition",
+  "status": "PASS"
+}

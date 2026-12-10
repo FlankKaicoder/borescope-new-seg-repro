@@ -388,6 +388,15 @@ def verify(args):
     selected = select_candidate(endpoints, optional)
     onnx = verify_onnx(args.onnx, selected, "one_to_many")
     onnx_e2e = verify_onnx(args.onnx_e2e, selected, "one_to_one")
+    onnx_train_probe = document(args.onnx_train_probe) if args.onnx_train_probe else None
+    if onnx_train_probe:
+        views = onnx_train_probe["prediction_views"]
+        require(onnx and onnx_e2e and onnx_train_probe["checkpoint_sha256"] == selected["checkpoint_sha256"]
+                and onnx_train_probe["role"] == selected["role"] and onnx_train_probe["TEST"] == onnx_train_probe["VAL"] == 0
+                and onnx_train_probe["training_updates"] == 0 and set(views) == {"one_to_many", "one_to_one"}
+                and views["one_to_many"]["onnx_sha256"] == onnx["onnx_sha256"]
+                and views["one_to_one"]["onnx_sha256"] == onnx_e2e["onnx_sha256"],
+                "ONNX TRAIN input parity evidence is from a different exported checkpoint")
     paper = verify_paper(args.paper, selected)
     topology = document(args.complexity) if args.complexity else None
     if topology:
@@ -405,7 +414,7 @@ def verify(args):
                 "formal_one_to_many_val_receipts": sum(row["val_receipts"] for row in summary["arms"].values()),
                 "formal_one_to_one_endpoint_rows": len(e2e),
                 "formal_one_to_one_endpoint_receipts": len({row["val_receipt_sha256"] for row in e2e.values()}),
-                "onnx": onnx, "onnx_e2e": onnx_e2e, "paper_val": paper,
+                "onnx": onnx, "onnx_e2e": onnx_e2e, "onnx_train_probe": onnx_train_probe, "paper_val": paper,
                 "recommended_yolo26_master_best": selected, "optional_comparison": optional["evidence"] if optional else None,
                 "model_complexity": topology,
                 "archive_packages": {name: {"path": item["archive"], "sha256": item["sha256"],
@@ -484,7 +493,8 @@ def markdown(root, summary, endpoints, e2e, spans, decision, evidence, optional)
                 lines.append(f"| {name} | E{best['epoch']} | " + " | ".join(values) + " |")
             lines += ["", f"λ12 相对同架构 λ24 的 Best Box 与 Mask 差值分别为 "
                       f"{delta(candidate, control, METRICS[0])} 和 {delta(candidate, control)} pp。"
-                      f"对照核验 {other['train_identity']['matched_steps']:,} 次同一输入和配对更新。"]
+                      f"对照核验 {other['train_identity']['matched_steps']:,} 次同一输入和配对更新。"
+                      "这组结果支持保留 λ24。晚期梯度比例来自四个固定批次，适合作为提出降权候选的依据。"]
         else:
             lines += ["", "λ12 按已核验的终态与已提交记录交接，计分仅使用完成的对照臂。"]
         if optional["public_tables"]:
@@ -541,6 +551,13 @@ def markdown(root, summary, endpoints, e2e, spans, decision, evidence, optional)
         lines += ["", "本收尾未收到可验真的 ONNX 工程回执。RK3588 与 Jetson 的板端结果为待验证。"]
     if evidence["onnx_e2e"]:
         lines += [f"同一检查点的 one-to-one 导出也记录为 **{evidence['onnx_e2e']['status']}**。"]
+    if evidence["onnx_train_probe"]:
+        probe = evidence["onnx_train_probe"]["prediction_views"]
+        views = probe["one_to_many"]["comparison"]["fixed_postprocessing_views"]
+        lines += ["", f"在固定 TRAIN 图像上，dense ONNX 在 0.001 和 0.25 置信度下分别保留 "
+                  f"{views[0]['onnx_instances']} 和 {views[1]['onnx_instances']} 个预测，类别与二值掩膜均一致。"
+                  "one-to-one 在该图的两个阈值保留结果同样匹配，完整 Top-300 张量仍未通过逐元素对齐。"
+                  "[工程回执](../../" + RESULTS + "/ONNX_TRAIN_PARITY.json)"]
     if evidence["model_complexity"]:
         dense = [r for r in evidence["model_complexity"]["rows"] if r["prediction_view"] == "one_to_many"]
         lines += ["", f"640 FP32 融合推理图的参数量和估算 FLOPs 为 YOLO11 "
@@ -565,8 +582,7 @@ def markdown(root, summary, endpoints, e2e, spans, decision, evidence, optional)
                     f"完整证据保存于 `{optional['evidence']['windows_root']}`。"]
         if optional["public_tables"]:
             handoff += [f"[权重比较和状态回执](../../{RESULTS}/pcss_lambda12/CLOSEOUT.json)"]
-    handoff += ["", "未闭合臂的状态和已提交 VAL 位于结果表，原始异常位于归档。"
-                "板端兼容性与候选升级由后续独立证据处理。", "",
+    handoff += ["", "原始故障与修复证据位于取证报告。正式模型留待科研审计，RK3588 和 Jetson 实机验证待开展。", "",
                 "[实验协议](PHASE5_PROTOCOL.md) · [结果](PHASE5_RESULTS.md) · [数值取证](PHASE5_NUMERICAL_REPAIR.md) · "
                 f"[公开汇总](../../{RESULTS}/summary.json) · [SHA256 清单](../../{RESULTS}/SHA256SUMS)"]
     lines += ["", f"[VAL Best/Last](../../{RESULTS}/val_best_and_last.csv) · "
@@ -667,6 +683,8 @@ def publish(evidence_set, args):
                 exported[leaf] = (args.training_figures / leaf).read_bytes()
     if args.complexity:
         exported["MODEL_COMPLEXITY.json"] = args.complexity.read_bytes()
+    if args.onnx_train_probe:
+        exported["ONNX_TRAIN_PARITY.json"] = args.onnx_train_probe.read_bytes()
     for folder, leaf in ((args.onnx, "ONNX_PARITY_DENSE.json"), (args.onnx_e2e, "ONNX_PARITY_E2E.json")):
         if folder:
             exported[leaf] = (folder / "ONNX_PARITY.json").read_bytes()
@@ -713,13 +731,14 @@ def main():
     parser.add_argument("--optional-watch", type=Path, help="Verified independent λ12 watcher close")
     parser.add_argument("--onnx", type=Path, help="Selected dense export directory with ONNX_PARITY.json")
     parser.add_argument("--onnx-e2e", type=Path, help="Selected end-to-end export directory with ONNX_PARITY.json")
+    parser.add_argument("--onnx-train-probe", type=Path, help="Verified same-export parity on one frozen TRAIN sample")
     parser.add_argument("--paper", type=Path, help="Verified selected Best paper replay directory")
     parser.add_argument("--training-figures", type=Path, help="Local plots from the verified core training CSV")
     parser.add_argument("--complexity", type=Path, help="Verified CPU architecture measurement receipt")
     parser.add_argument("--publish", action="store_true", help="Write the verified aggregate results and registry")
     args = parser.parse_args()
     for field in ("report", "watch", "environment", "resume_proof", "optional_report", "optional_watch",
-                  "onnx", "onnx_e2e", "paper", "training_figures", "complexity"):
+                  "onnx", "onnx_e2e", "onnx_train_probe", "paper", "training_figures", "complexity"):
         value = getattr(args, field)
         if value:
             setattr(args, field, value.resolve(strict=True))

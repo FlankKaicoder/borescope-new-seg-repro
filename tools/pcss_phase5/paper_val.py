@@ -1,5 +1,6 @@
 """Rerun the authenticated MASTER Best on frozen VAL for aggregate paper curves."""
 import argparse
+from contextlib import contextmanager, nullcontext
 import csv
 import os
 from pathlib import Path
@@ -20,12 +21,38 @@ CONFUSION_IOU = .45
 
 
 class PaperIO(pilot_run.PilotIO):
+    def __init__(self, output, frozen, arm_root):
+        super().__init__(output, frozen)
+        self.arm_root = arm_root
+        self.receipt_path = None
+
+    @contextmanager
+    def archived_receipt(self, reference, directory, epoch):
+        require(self.receipt_path is None and directory in ("val", "val_e2e") and epoch in range(5, 201, 5),
+                "Expected one registered archived Standard receipt")
+        relative = f"{directory}/validation_{epoch:03d}_{JOB}.json"
+        path = self.arm_root / relative
+        require(reference["file"] == relative and path.resolve(strict=True) == path and path.is_file(),
+                "Archived Standard receipt must be the exact canonical file")
+        self.receipt_path = path
+        try:
+            yield
+        finally:
+            self.receipt_path = None
+
     def _read(self, value):
         if isinstance(value, (str, bytes, os.PathLike)):
             path = Path(os.fsdecode(value))
-            parts = {part.casefold() for candidate in (path, path.resolve()) for part in candidate.parts}
+            resolved = path.resolve()
+            parts = {part.casefold() for candidate in (path, resolved) for part in candidate.parts}
             require(not parts & {"train", "training", "test", "testing"},
                     "The aggregate paper replay opens frozen VAL only")
+            archived = any(candidate.is_relative_to(self.arm_root / directory)
+                           for candidate in (path, resolved) for directory in ("val", "val_e2e"))
+            if archived:
+                require(path == resolved == self.receipt_path, "Read only the selected archived Standard receipt in its scope")
+                self.cpu.check_read(path)
+                return
         super()._read(value)
 
 
@@ -36,7 +63,7 @@ def val_plan(protocol):
     return frozen, frozen_evaluator(frozen)
 
 
-def select_best(arm_root, formal_exit, view, evaluator):
+def select_best(arm_root, formal_exit, view, evaluator, guard=None):
     arm = arm_root.name
     require(arm in ARMS and view in (DENSE, END_TO_END), "Expected a registered Phase 5 arm and prediction view")
     terminal_path = arm_root / "DONE.json"
@@ -60,9 +87,11 @@ def select_best(arm_root, formal_exit, view, evaluator):
     pilot_report.validate_checkpoint(checkpoint, arm_root, epoch=epoch, verify_binary=True)
 
     def check(reference, expected_binding, directory):
-        path = pilot_report.receipt_path(arm_root, reference)
-        require(path.parent == arm_root / directory, "Selected VAL pass escaped its registered output directory")
-        document = pilot_report.read_json(path)
+        scoped = guard.archived_receipt(reference, directory, epoch) if guard else nullcontext()
+        with scoped:
+            path = pilot_report.receipt_path(arm_root, reference)
+            require(path.parent == arm_root / directory, "Selected VAL pass escaped its registered output directory")
+            document = pilot_report.read_json(path)
         require(document["evaluator"] == evaluator, "Selected VAL evaluator differs from the sealed paper replay")
         metrics = pilot_report.validate_val(document, checkpoint, epoch, JOB, expected_binding)
         return document, metrics
@@ -214,6 +243,10 @@ def write_assets(output, curves, support, matrix):
 
 
 def produce(args):
+    # Load the pinned operator library before opening the VAL-only I/O guard.
+    # torchvision imports PyTorch's testing helpers, which are package code.
+    import torchvision
+
     output = args.output.absolute()
     arm = args.arm_root.resolve(strict=True)
     exit_path = (args.formal_exit or arm.parent.parent / f"FORMAL_EXIT_{arm.name}.json").resolve(strict=True)
@@ -227,13 +260,15 @@ def produce(args):
     os.environ["YOLO_AUTOINSTALL"] = "false"
     os.environ["YOLO_OFFLINE"] = "true"
     frozen, evaluator = val_plan(protocol)
-    guard = PaperIO(output, frozen)
+    guard = PaperIO(output, frozen, arm)
     with guard.scope():
         from ultralytics.utils.torch_utils import init_seeds
 
-        checkpoint, dense_ref, reference, sealed = select_best(arm, exit_path, args.view, evaluator)
+        checkpoint, dense_ref, reference, sealed = select_best(arm, exit_path, args.view, evaluator, guard)
         init_seeds(42, deterministic=True)
         graph, artifact, native_state = native_role(arm, checkpoint, ROLE)
+        graph.task = "segment"
+        graph.cuda()
         metrics, curves, support, matrix = one_pass(graph, frozen, output, guard, checkpoint["epoch"], args.view)
         observed_sha = digest(metrics)
         original_sha = sealed["evaluation_sha256"]
@@ -244,9 +279,10 @@ def produce(args):
                 "comparison_fields": keys, "observed_sha256": observed_sha, "formal_sha256": original_sha,
                 "source_checkpoint_sha256": checkpoint["sha256"], "role": ROLE, "view": args.view})
             raise ValueError(f"Exact Best VAL metrics differ in {', '.join(keys)}")
+        for archived, directory in ((dense_ref, "val"), (reference, "val" if args.view == DENSE else "val_e2e")):
+            with guard.archived_receipt(archived, directory, checkpoint["epoch"]):
+                pilot_report.receipt_path(arm, archived)
         require(sha256(artifact) == checkpoint["sha256"]
-                and pilot_report.receipt_path(arm, reference).is_file()
-                and pilot_report.receipt_path(arm, dense_ref).is_file()
                 and guard.cpu.events["blocked_TEST"] == guard.train.events["blocked_TEST"] == 0,
                 "Protected checkpoint or VAL identity changed")
         write_assets(output, curves, support, matrix)

@@ -1,0 +1,140 @@
+{
+  "checkpoint": {
+    "bytes": 50708966,
+    "criterion_state_sha256": "c08876b462ff137c7ea28011e862beb7b8b2174db0b0181c2bf574b1abe920ac",
+    "epoch": 200,
+    "file": "checkpoints/E200.pt",
+    "payload_state_sha256": "043a5249e9956950250fbfe4c0d86f1604191ec920cb63cec4819455a82f360a",
+    "policy_sha256": "46ac3935e3ef24be063c050c898798696af727e95b1ad593cab40605c45e308a",
+    "role_state_sha256": {
+      "EMA": "b508b3e4ec3798d96b6b5a7e1bdf42f316dd87bfa85d56def2b8981ee0359666",
+      "MASTER": "ed07ed9889f19530c761b01bfa532632b3e374c7609c1ff113911d78cbff5750"
+    },
+    "sha256": "3eaedea930bf0eae6252e400af4b3f24339470b2d3ed1a6762ed73ad19b606d4",
+    "step": 4200
+  },
+  "comparison": {
+    "atol": 0.001,
+    "fixed_postprocessing_views": [
+      {
+        "conf": 0.001,
+        "identical_binary_masks": null,
+        "labelled_mask_iou_min": null,
+        "max_box_coordinate_error": null,
+        "onnx_instances": 0,
+        "ordered_classes_equal": true,
+        "torch_instances": 0
+      },
+      {
+        "conf": 0.25,
+        "identical_binary_masks": null,
+        "labelled_mask_iou_min": null,
+        "max_box_coordinate_error": null,
+        "onnx_instances": 0,
+        "ordered_classes_equal": true,
+        "torch_instances": 0
+      }
+    ],
+    "provider": [
+      "CPUExecutionProvider"
+    ],
+    "rtol": 0.001,
+    "tensor_parity": true,
+    "tensors": [
+      {
+        "allclose": true,
+        "max_abs_error": 0.00018310546875,
+        "mean_abs_error": 1.5876281622695387e-06,
+        "name": "output0",
+        "shape": [
+          1,
+          43,
+          8400
+        ]
+      },
+      {
+        "allclose": true,
+        "max_abs_error": 1.430511474609375e-06,
+        "mean_abs_error": 6.424630782930763e-08,
+        "name": "output1",
+        "shape": [
+          1,
+          32,
+          160,
+          160
+        ]
+      }
+    ]
+  },
+  "epoch": 200,
+  "native_export_state_sha256": "be79df80256bcb8653591136df40e7c802d9dab25778977ba72a425418cc17b1",
+  "onnx": {
+    "bytes": 11020047,
+    "file": "model.onnx",
+    "inputs": [
+      {
+        "dtype": "float32",
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ]
+      }
+    ],
+    "metadata": {
+      "args": "{'data': None, 'batch': 1, 'fraction': 1.0, 'quantize': None, 'dynamic': False, 'simplify': False, 'opset': 17, 'nms': False}",
+      "author": "Ultralytics",
+      "batch": "1",
+      "channels": "3",
+      "date": "2026-12-10T21:06:18.543384+08:00",
+      "description": "Ultralytics YOLO26n-seg model ",
+      "docs": "https://docs.ultralytics.com",
+      "end2end": "False",
+      "head": "Segment26",
+      "imgsz": "[640, 640]",
+      "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+      "names": "{0: 'Burn', 1: 'Crack', 2: 'Dent', 3: 'Material missing', 4: 'Tears', 5: 'Tip curl', 6: 'corrosion'}",
+      "stride": "32",
+      "task": "segment",
+      "version": "8.4.117"
+    },
+    "outputs": [
+      {
+        "name": "output0",
+        "shape": [
+          1,
+          43,
+          8400
+        ]
+      },
+      {
+        "name": "output1",
+        "shape": [
+          1,
+          32,
+          160,
+          160
+        ]
+      }
+    ],
+    "sha256": "33adcb24c06f5ac9df4811bb8f0a5fdd4850a61862c8d7e616be2f0fc41cdcac"
+  },
+  "role": "MASTER",
+  "sample": {
+    "kind": "synthetic_wiring_only",
+    "rgb_nchw_fp32_sha256": "4b9b10f10e078938c68d7a6697e4fc736d8e6233ac00bd411a51548077d0bdbd"
+  },
+  "schema": "PCSS_PHASE5_ONNX_PARITY_V1",
+  "status": "PASS",
+  "toolchain": {
+    "numpy": "2.3.2",
+    "onnx": "1.18.0",
+    "onnxruntime": "1.22.1",
+    "torch": "2.8.0+cu128",
+    "ultralytics": "8.4.117"
+  },
+  "training_only_tensor_count_omitted": 8,
+  "view": "one_to_many"
+}

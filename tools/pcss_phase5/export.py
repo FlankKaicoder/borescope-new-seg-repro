@@ -56,6 +56,7 @@ def native_role(arm_root, receipt, role):
     require(set(native) == set(graph.state_dict()), "Unrecognized training-only state or incomplete native inference tensors")
     graph.load_state_dict(native, strict=True)
     graph.names = names
+    graph.task = "segment"
     graph.requires_grad_(False).eval().float()
     return graph, artifact, {"native_export_state_sha256": state_hash(native),
                              "training_only_tensor_count_omitted": len(state) - len(native)}
