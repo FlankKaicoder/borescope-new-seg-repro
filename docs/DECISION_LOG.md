@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-PHASE6A-AUDIT-20261213 · 仅执行 CPU 审计
+
+本轮不更改冻结成员、标注、评价和 PCSS 资产。521 个可信候选在 Seed42 / Seed142 分别实际覆盖 497 / 495 个。YOLO26 同架构完整方法相对 J0 的 Best Mask +0.54 pp，去 Tip curl 为 −0.20 pp。现有证据不足以裁定普遍增益或触发重训。建议先核实来源、监督规则和逐图评价。独立科研 Gate 待定。 [交接](pcss_phase6/PHASE6_HANDOFF.md) · [数据](pcss_phase6/DATASET_QUALITY_AUDIT.md) · [评价](pcss_phase6/EVALUATION_RELIABILITY.md) · [版本建议](pcss_phase6/DATASET_V2_DECISION.md) · [论文逻辑](pcss_phase6/THESIS_RESEARCH_LOGIC.md)
+
 ## PCSS Phase 5 YOLO26 Seed42 迁移
 
 正式矩阵 COMPLETE，核验 480 份正式 VAL。等待独立科研审计。 [协议](pcss_phase5/PHASE5_PROTOCOL.md) · [结果](pcss_phase5/PHASE5_RESULTS.md) · [交接](pcss_phase5/PHASE5_HANDOFF.md)

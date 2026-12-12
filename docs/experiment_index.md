@@ -1,5 +1,7 @@
 # Experiment index
 
+- **Phase 6A · 冻结数据质量审计与论文收敛**（2026-12-13）。CPU 审计交付，等待独立科研审计。[交接](pcss_phase6/PHASE6_HANDOFF.md) · [数据](pcss_phase6/DATASET_QUALITY_AUDIT.md) · [评价](pcss_phase6/EVALUATION_RELIABILITY.md) · [版本建议](pcss_phase6/DATASET_V2_DECISION.md) · [论文逻辑](pcss_phase6/THESIS_RESEARCH_LOGIC.md)
+
 - **PCSS Phase 5 YOLO26 Seed42 迁移**。正式矩阵 COMPLETE，核验 480 份正式 VAL。等待独立科研审计。 [协议](pcss_phase5/PHASE5_PROTOCOL.md) · [结果](pcss_phase5/PHASE5_RESULTS.md) · [交接](pcss_phase5/PHASE5_HANDOFF.md)
 
 - **PCSS Phase 4 Seed142**。Seed142 正式状态 COMPLETE，本轮共提交 640 份 VAL。独立回放实测 495 个匹配 Polygon。C2 仍为本轮的冻结候选，等待科研审计。 [协议](pcss_phase4/PHASE4_PROTOCOL.md) · [结果](pcss_phase4/PHASE4_RESULTS.md) · [交接](pcss_phase4/PHASE4_HANDOFF.md)

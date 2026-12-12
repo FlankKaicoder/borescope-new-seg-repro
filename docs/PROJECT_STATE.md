@@ -1,5 +1,9 @@
 # Project state
 
+## Phase 6A · 冻结数据质量审计与论文收敛
+
+2026-12-13。完成 822 张 TRAIN/VAL 图、1,562 个实例、721 个视觉组、4 臂 PCSS 账本与 2,262 份 VAL 回执复核。JSON 转换逐行一致。7 对跨划分画面需补来源核查。Phase 2–5 缺逐图预测，未计算配对 AP 区间。建议保留 V1，优先专家盲审和冻结模型补评。Phase 5 科研判断及 V2 变更均待独立授权。未训练、未推理、未访问 TEST。 [交接](pcss_phase6/PHASE6_HANDOFF.md) · [数据](pcss_phase6/DATASET_QUALITY_AUDIT.md) · [评价](pcss_phase6/EVALUATION_RELIABILITY.md) · [版本建议](pcss_phase6/DATASET_V2_DECISION.md) · [论文逻辑](pcss_phase6/THESIS_RESEARCH_LOGIC.md)
+
 ## PCSS Phase 5 YOLO26 Seed42 迁移
 
 正式矩阵 COMPLETE，核验 480 份正式 VAL。等待独立科研审计。 [协议](pcss_phase5/PHASE5_PROTOCOL.md) · [结果](pcss_phase5/PHASE5_RESULTS.md) · [交接](pcss_phase5/PHASE5_HANDOFF.md)
