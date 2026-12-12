@@ -1,0 +1,41 @@
+{
+  "train_manifest": "289848daad87bbb8601251a88305d58dd48f41963f7d6adff0c4777603b14c4e",
+  "val_manifest": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467",
+  "exp02_2_val": "3e69096ebfbd1383621480037d1ce2ed059d5db801525e5b9465f1ce8292abf1",
+  "removed_points": 1,
+  "near_edges": 156,
+  "reconstructed_groups_equal": true,
+  "cross_split_groups": 0,
+  "duplicate_image_hashes": 0,
+  "json_to_label_mismatches": 0,
+  "train": {
+    "images": 668,
+    "instances": 1266,
+    "group_count": 632,
+    "near_groups": 18,
+    "near_images": 54,
+    "different_classes": 4,
+    "different_classes_images": 13,
+    "count_only": 4,
+    "versions": {
+      "2026.8.3.0": 415,
+      "5.1.1": 30,
+      "5.0.1": 223
+    }
+  },
+  "val": {
+    "images": 154,
+    "instances": 296,
+    "group_count": 89,
+    "near_groups": 36,
+    "near_images": 101,
+    "different_classes": 7,
+    "different_classes_images": 24,
+    "count_only": 7,
+    "versions": {
+      "2026.8.3.0": 83,
+      "5.1.1": 7,
+      "5.0.1": 64
+    }
+  }
+}

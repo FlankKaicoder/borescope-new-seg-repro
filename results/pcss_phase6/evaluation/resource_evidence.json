@@ -1,0 +1,42 @@
+{
+  "cpu_differences": [
+    "box_precision",
+    "box_recall",
+    "mask_precision",
+    "mask_recall",
+    "per_class",
+    "tip_curl"
+  ],
+  "cpu_hold_receipt": "2389e6be099e6bc23fa99cbc085ce3643fb1f5807f3feadf913e17af49b9748a",
+  "cuda_pass_receipt": "0f65a9f4d1542e59c25e74ffb515b984afff480b6c052b6ece48d1bd2f96e42c",
+  "history": [
+    {
+      "arm": "j0",
+      "checkpoint_bytes": 50000654,
+      "inventory_sha256": "8f91ce4d02d504d7153b010a7196efce3c93d166c108b170610fe994201dbaff",
+      "max_s": 4.431701608,
+      "median_s": 4.009279941,
+      "min_s": 3.808033895,
+      "n": 40
+    },
+    {
+      "arm": "pcss",
+      "checkpoint_bytes": 50708966,
+      "inventory_sha256": "39e156b3d7122e8b0926d0dc9bf93276f92cf3620622241f3db78689dcb39d18",
+      "max_s": 5.727990178,
+      "median_s": 4.0467406605,
+      "min_s": 3.895170514,
+      "n": 40
+    },
+    {
+      "arm": "j1",
+      "checkpoint_bytes": 50403962,
+      "inventory_sha256": "ddc2f4aaef7a7e4ab774e798db1c762440e2fd0a7a72c9b373631642e1c02ffc",
+      "max_s": 4.543633942,
+      "median_s": 4.0155653375,
+      "min_s": 3.823002904,
+      "n": 40
+    }
+  ],
+  "method": "MASTER_STANDARD validation mtime minus begin mtime"
+}

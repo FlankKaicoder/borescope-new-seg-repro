@@ -120,3 +120,9 @@
 /configs/pcss_phase5/** -text
 /docs/pcss_phase5/** -text
 /results/pcss_phase5/** -text
+
+# Preserve SHA256 evidence and scripts with their executed line endings for Phase 6A.
+/scripts/pcss_phase6/** -text
+/docs/pcss_phase6/** -text
+/results/pcss_phase6/** -text
+/results/pcss_phase6/**/*.csv whitespace=cr-at-eol

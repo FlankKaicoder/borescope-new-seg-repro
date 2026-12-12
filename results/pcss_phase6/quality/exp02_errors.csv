@@ -1,0 +1,75 @@
+population,feature,value,n,groups,tp,no_same_class,wrong_class,low_box,low_mask,low_box_with_zero_at_best_mask
+all,all,all,296,89,123,59,6,96,12,60
+all,historical_context,near_cross_label,24,7,17,6,1,0,0,0
+all,historical_context,near_same_label,115,29,48,19,3,37,8,25
+all,historical_context,singleton,157,53,58,34,2,59,4,35
+all,cnr_below_025,0,211,72,89,35,5,74,8,47
+all,cnr_below_025,1,85,50,34,24,1,22,4,13
+all,border_within_2,0,274,85,117,54,6,85,12,56
+all,border_within_2,1,22,17,6,5,0,11,0,4
+Burn,all,all,81,25,23,10,0,45,3,26
+Burn,historical_context,near_same_label,37,5,10,2,0,25,0,17
+Burn,historical_context,singleton,44,20,13,8,0,20,3,9
+Burn,cnr_below_025,0,58,17,12,4,0,41,1,25
+Burn,cnr_below_025,1,23,15,11,6,0,4,2,1
+Burn,border_within_2,0,66,23,18,9,0,36,3,24
+Burn,border_within_2,1,15,11,5,1,0,9,0,2
+Crack,all,all,24,11,5,8,0,3,8,1
+Crack,historical_context,near_same_label,15,5,3,3,0,1,8,0
+Crack,historical_context,singleton,9,6,2,5,0,2,0,1
+Crack,cnr_below_025,0,14,6,3,4,0,1,6,0
+Crack,cnr_below_025,1,10,7,2,4,0,2,2,1
+Crack,border_within_2,0,24,11,5,8,0,3,8,1
+Dent,all,all,37,14,35,2,0,0,0,0
+Dent,historical_context,near_cross_label,15,6,14,1,0,0,0,0
+Dent,historical_context,near_same_label,21,7,20,1,0,0,0,0
+Dent,historical_context,singleton,1,1,1,0,0,0,0,0
+Dent,cnr_below_025,0,28,12,27,1,0,0,0,0
+Dent,cnr_below_025,1,9,6,8,1,0,0,0,0
+Dent,border_within_2,0,37,14,35,2,0,0,0,0
+Material missing,all,all,32,19,13,14,5,0,0,0
+Material missing,historical_context,near_cross_label,6,5,1,5,0,0,0,0
+Material missing,historical_context,near_same_label,12,3,5,4,3,0,0,0
+Material missing,historical_context,singleton,14,11,7,5,2,0,0,0
+Material missing,cnr_below_025,0,28,16,13,10,5,0,0,0
+Material missing,cnr_below_025,1,4,4,0,4,0,0,0,0
+Material missing,border_within_2,0,30,17,12,13,5,0,0,0
+Material missing,border_within_2,1,2,2,1,1,0,0,0,0
+Tears,all,all,10,6,8,1,1,0,0,0
+Tears,historical_context,near_cross_label,3,3,2,0,1,0,0,0
+Tears,historical_context,near_same_label,7,3,6,1,0,0,0,0
+Tears,cnr_below_025,0,3,2,2,1,0,0,0,0
+Tears,cnr_below_025,1,7,4,6,0,1,0,0,0
+Tears,border_within_2,0,10,6,8,1,1,0,0,0
+Tip curl,all,all,3,2,2,1,0,0,0,0
+Tip curl,historical_context,near_same_label,2,1,2,0,0,0,0,0
+Tip curl,historical_context,singleton,1,1,0,1,0,0,0,0
+Tip curl,cnr_below_025,0,3,2,2,1,0,0,0,0
+Tip curl,border_within_2,0,3,2,2,1,0,0,0,0
+corrosion,all,all,109,28,37,23,0,48,1,33
+corrosion,historical_context,near_same_label,21,5,2,8,0,11,0,8
+corrosion,historical_context,singleton,88,23,35,15,0,37,1,25
+corrosion,cnr_below_025,0,77,24,30,14,0,32,1,22
+corrosion,cnr_below_025,1,32,18,7,9,0,16,0,11
+corrosion,border_within_2,0,104,27,37,20,0,46,1,31
+corrosion,border_within_2,1,5,5,0,3,0,2,0,2
+Burn tiny,all,all,31,7,5,0,0,26,0,17
+Burn tiny,historical_context,near_same_label,23,3,4,0,0,19,0,13
+Burn tiny,historical_context,singleton,8,4,1,0,0,7,0,4
+Burn tiny,cnr_below_025,0,27,4,2,0,0,25,0,17
+Burn tiny,cnr_below_025,1,4,3,3,0,0,1,0,0
+Burn tiny,border_within_2,0,30,7,5,0,0,25,0,16
+Burn tiny,border_within_2,1,1,1,0,0,0,1,0,1
+Dent tiny,all,all,26,11,24,2,0,0,0,0
+Dent tiny,historical_context,near_cross_label,7,4,6,1,0,0,0,0
+Dent tiny,historical_context,near_same_label,19,7,18,1,0,0,0,0
+Dent tiny,cnr_below_025,0,22,10,21,1,0,0,0,0
+Dent tiny,cnr_below_025,1,4,4,3,1,0,0,0,0
+Dent tiny,border_within_2,0,26,11,24,2,0,0,0,0
+corrosion large,all,all,19,15,2,10,0,7,0,2
+corrosion large,historical_context,near_same_label,2,1,0,2,0,0,0,0
+corrosion large,historical_context,singleton,17,14,2,8,0,7,0,2
+corrosion large,cnr_below_025,0,9,8,1,7,0,1,0,0
+corrosion large,cnr_below_025,1,10,8,1,3,0,6,0,2
+corrosion large,border_within_2,0,16,13,2,7,0,7,0,2
+corrosion large,border_within_2,1,3,3,0,3,0,0,0,0

@@ -1,0 +1,42 @@
+{
+  "phase1_roi_sha256": {
+    "val": "f4306d300b5efaafd58d05effe7cc9ce2b3f27cb73d02ad663f274bede9b7162",
+    "train": "4c69b02c6a37c3a581f3f553d3b52fead0ff118f66f27b6c3c5171df48fa5216"
+  },
+  "exp02_2_val_sha256": "3e69096ebfbd1383621480037d1ce2ed059d5db801525e5b9465f1ce8292abf1",
+  "phase5_sizes_sha256": "b347741383979f5d74a00cc4c4375ac1149ab6ec41da00efed7a052b982e19d0",
+  "geometry_sha256": "54873e15300eb34f468270e2c5b0c9edd7efec8e9b589558cddb9c67df5a2aa7",
+  "validated_area_rows": 1562,
+  "max_abs_area640_delta": 0.010457725664309692,
+  "validated_val_raster_and_groups": 296,
+  "train_raster_quartiles": [
+    0.0020196759259259256,
+    0.007364969135802469,
+    0.029209280303030303
+  ],
+  "population": [
+    {
+      "split": "train",
+      "images": 668,
+      "instances": 1266,
+      "groups": 632,
+      "nonsingleton_groups": 18,
+      "different_label_sets": 4,
+      "multiclass_images": 80
+    },
+    {
+      "split": "val",
+      "images": 154,
+      "instances": 296,
+      "groups": 89,
+      "nonsingleton_groups": 36,
+      "different_label_sets": 7,
+      "multiclass_images": 7
+    }
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  }
+}

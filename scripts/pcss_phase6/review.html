@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width">
+<title>Phase 6A · 专家复核索引</title>
+<style>
+body{font:15px/1.65 "Microsoft YaHei",sans-serif;color:#1b3343;background:#f5f6f2;margin:2em auto;padding:0 2%;max-width:1280px}h1{font-size:26px}a{color:#00685f}p{max-width:80ch}input,select{font:inherit;border:1px solid #9aaeb0;border-radius:4px;background:white;padding:5px 10px}
+table{width:100%;border-collapse:collapse;background:white}td,th{padding:8px 12px;text-align:left;border-bottom:1px solid #dae4e2}th{background:#183846;color:white;position:sticky;top:0}tr:hover{background:#edf6f2}td:first-child{font-family:Consolas,monospace}td:last-child{white-space:nowrap}header{padding-bottom:14px}
+</style>
+<header><h1>孔探图像复核 · Phase 6A</h1>
+<p>点击样本编号查看原图、轮廓和局部放大，点击组号比较同组画面。编号末尾为从 0 开始的 Polygon 序号。浅灰线表示其他实例。未生成面板的条目可打开原图。仅限内部审查。</p>
+<p>筛查项允许重叠。请先独立判断可辨识性、同一部位、分类依据、漏标、边界和实例粒度。记录到 <a href="expert_queue.csv">实例表副本</a> 和 <a href="group_review.csv">组表副本</a>。无法判断请保留待复核。原始标签只读。</p>
+<select id="level" aria-label="范围"><option value="review">重点复核</option><option value="screen">补充筛查</option><option value="">全部条目</option><option value="context">其余样本</option></select>
+<input id="term" aria-label="搜索" type="search" placeholder="例如 val Burn tiny 或 class_set" size="37">　<span id="counter"></span></header>
+<table><thead><tr><th>样本及序号</th><th>专业标注</th><th>尺度</th><th>视觉组</th><th>筛查项</th><th>源图</th></tr></thead><tbody><!--DATA--></tbody></table>
+<script>
+const rows=Array.from(document.querySelectorAll('tbody tr')),level=document.querySelector('#level'),term=document.querySelector('#term');
+function apply(){const words=term.value.trim().toLowerCase().split(/\s+/); let n=0;
+for(const row of rows){row.hidden=(level.value && level.value!==row.dataset.level)||!words.every(w=>row.textContent.toLowerCase().includes(w));if(!row.hidden)n++}
+document.querySelector('#counter').textContent=n+' / '+rows.length+' 个实例'}
+level.onchange=term.oninput=apply; apply();
+</script></html>
