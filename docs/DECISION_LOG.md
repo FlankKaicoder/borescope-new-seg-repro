@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-B01-01 · B01 冻结三臂补评与空间诊断
+
+PASS_L1。保留 640 整图，960 与固定切片的实际检出与误报不足。固定点不能证明等召回误报普遍降低。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-B03-01 · B03 数据质量复核工作台
 
 REVIEW_READY。仅收取审核意见，模拟记录不得纳入裁决。冻结配置前须再次汇入实际回执。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

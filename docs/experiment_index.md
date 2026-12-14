@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P6-B01-01** PASS_L1。3×154 图核对历史摘要与 AP。等 125 TP 对应 J0/J1/J2 的最少 FP 为 73/98/91。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 - **PCSS-P6-B03-01** REVIEW_READY。已核 3,318 个输入，822 图 1,562 例全部单列未审。首批 TRAIN 70 图、VAL 72 图。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
 
 - **PCSS-P6-P00-20261214** PASS_METADATA_ONLY。2026-12-14 独立分支完成连接及资源核对。历史 Exp11 曾完成一次冻结评价，本轮保持 TEST 冻结。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
