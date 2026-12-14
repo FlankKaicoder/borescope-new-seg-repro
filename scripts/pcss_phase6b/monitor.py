@@ -29,7 +29,7 @@ def main():
     args = p.parse_args()
     if not (args.root.is_absolute() and args.root.resolve(strict=True) == args.root
             and args.root.name.startswith("p6final_") and
-            all(re.fullmatch("[bcde][a-z0-9_]+", n) for n in args.jobs)):
+            all(re.fullmatch("(?:[bcde]|rs_)[a-z0-9_]+", n) for n in args.jobs)):
         raise ValueError("Unexpected scope")
     jobs = {n: args.root/("log_"+n) for n in args.jobs}
     if not all((d/"pid").is_file() for d in jobs.values()):

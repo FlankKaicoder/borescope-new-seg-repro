@@ -1,5 +1,13 @@
 # Decision log
 
+## PCSS-P6-B06-01 · 四结构压力、梯度、目标分配及 CPU ONNX
+
+PASS_L1_WITH_LIMITS。Small 和 P2 成本按卸载估算。原生 Nano 保留首项 Recipe-S 严格对照，不提前指定最终胜者。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+## PCSS-P6-B05-02 · Nano 空间蒸馏工程验证
+
+PASS_SMOKE。技术准入不等于性能收益。保留一次正式预训练上限。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-B04-02 · PCSS 同源预算与来源覆盖双种子审计
 
 PASS_OFFLINE_ONLY。全局再分配未增加独立覆盖且使极小 Burn 集中，仅允许逐步策略进入真实供包验真。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

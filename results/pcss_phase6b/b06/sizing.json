@@ -1,0 +1,80 @@
+{
+  "checkpoint_written": false,
+  "excludes": "owner, receipts, bindings and criterion metadata",
+  "optimizer_steps": 0,
+  "rows": [
+    {
+      "arm": "j0",
+      "bytes": 50010511,
+      "moments": 442,
+      "name": "native"
+    },
+    {
+      "arm": "j1",
+      "bytes": 50414011,
+      "moments": 446,
+      "name": "native"
+    },
+    {
+      "arm": "pcss",
+      "bytes": 50719143,
+      "moments": 450,
+      "name": "native"
+    },
+    {
+      "arm": "j0",
+      "bytes": 45286945,
+      "moments": 352,
+      "name": "dense"
+    },
+    {
+      "arm": "j1",
+      "bytes": 45690381,
+      "moments": 356,
+      "name": "dense"
+    },
+    {
+      "arm": "pcss",
+      "bytes": 45995513,
+      "moments": 360,
+      "name": "dense"
+    },
+    {
+      "arm": "j0",
+      "bytes": 184316623,
+      "moments": 442,
+      "name": "small"
+    },
+    {
+      "arm": "j1",
+      "bytes": 184851195,
+      "moments": 446,
+      "name": "small"
+    },
+    {
+      "arm": "pcss",
+      "bytes": 185451239,
+      "moments": 450,
+      "name": "small"
+    },
+    {
+      "arm": "j0",
+      "bytes": 52445273,
+      "moments": 508,
+      "name": "p2"
+    },
+    {
+      "arm": "j1",
+      "bytes": 52848709,
+      "moments": 512,
+      "name": "p2"
+    },
+    {
+      "arm": "pcss",
+      "bytes": 53153841,
+      "moments": 516,
+      "name": "p2"
+    }
+  ],
+  "synthetic_moments": true
+}

@@ -1,0 +1,545 @@
+{
+  "SUMMARY": {
+    "board": false,
+    "device": "CPU",
+    "opset": 17,
+    "sample": {
+      "kind": "synthetic_wiring_only",
+      "rgb_nchw_fp32_sha256": "4b9b10f10e078938c68d7a6697e4fc736d8e6233ac00bd411a51548077d0bdbd"
+    },
+    "statuses": {
+      "dense": "PASS",
+      "native": "PASS",
+      "p2": "PASS",
+      "small": "PASS"
+    },
+    "threads": 2,
+    "training": false,
+    "versions": {
+      "numpy": "2.3.2",
+      "onnx": "1.18.0",
+      "onnxruntime": "1.22.1",
+      "torch": "2.8.0+cu128",
+      "ultralytics": "8.4.117"
+    }
+  },
+  "dense": {
+    "bytes": 11028402,
+    "comparison": {
+      "atol": 0.001,
+      "fixed_postprocessing_views": [
+        {
+          "conf": 0.001,
+          "identical_binary_masks": null,
+          "labelled_mask_iou_min": null,
+          "max_box_coordinate_error": null,
+          "onnx_instances": 300,
+          "ordered_classes_equal": false,
+          "torch_instances": 300
+        },
+        {
+          "conf": 0.25,
+          "identical_binary_masks": null,
+          "labelled_mask_iou_min": null,
+          "max_box_coordinate_error": null,
+          "onnx_instances": 0,
+          "ordered_classes_equal": true,
+          "torch_instances": 0
+        }
+      ],
+      "provider": [
+        "CPUExecutionProvider"
+      ],
+      "rtol": 0.001,
+      "tensor_parity": true,
+      "tensors": [
+        {
+          "allclose": true,
+          "max_abs_error": 0.00086212158203125,
+          "mean_abs_error": 4.548368906398537e-06,
+          "name": "output0",
+          "shape": [
+            1,
+            43,
+            8400
+          ]
+        },
+        {
+          "allclose": true,
+          "max_abs_error": 1.615285873413086e-05,
+          "mean_abs_error": 5.827033646710333e-07,
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ]
+        }
+      ]
+    },
+    "layout": {
+      "inputs": [
+        {
+          "dtype": "float32",
+          "name": "images",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ]
+        }
+      ],
+      "metadata": {
+        "end2end": "False",
+        "task": "segment",
+        "variant": "dense"
+      },
+      "outputs": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            43,
+            8400
+          ]
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ]
+        }
+      ]
+    },
+    "operators": {
+      "Add": 33,
+      "Concat": 24,
+      "Constant": 81,
+      "Conv": 117,
+      "ConvTranspose": 1,
+      "Div": 10,
+      "Gather": 9,
+      "Identity": 8,
+      "MatMul": 4,
+      "MaxPool": 3,
+      "Mul": 120,
+      "Reshape": 15,
+      "Resize": 4,
+      "Shape": 9,
+      "Sigmoid": 100,
+      "Slice": 18,
+      "Softmax": 2,
+      "Split": 3,
+      "Sub": 2,
+      "Transpose": 4
+    },
+    "postprocess": {
+      "mask_ms": 3.3379308879375458,
+      "mask_shape": [
+        96,
+        160,
+        160
+      ],
+      "n": 96,
+      "nms_ms": 7.0702992379665375,
+      "repeats": 5
+    },
+    "sha256": "7046a50dbbb7491d5c5c18f44f2f89696f49891233fca0dc10b26e2af4428123",
+    "status": "PASS",
+    "variant": "dense"
+  },
+  "native": {
+    "bytes": 11028403,
+    "comparison": {
+      "atol": 0.001,
+      "fixed_postprocessing_views": [
+        {
+          "conf": 0.001,
+          "identical_binary_masks": null,
+          "labelled_mask_iou_min": null,
+          "max_box_coordinate_error": null,
+          "onnx_instances": 300,
+          "ordered_classes_equal": false,
+          "torch_instances": 300
+        },
+        {
+          "conf": 0.25,
+          "identical_binary_masks": null,
+          "labelled_mask_iou_min": null,
+          "max_box_coordinate_error": null,
+          "onnx_instances": 0,
+          "ordered_classes_equal": true,
+          "torch_instances": 0
+        }
+      ],
+      "provider": [
+        "CPUExecutionProvider"
+      ],
+      "rtol": 0.001,
+      "tensor_parity": true,
+      "tensors": [
+        {
+          "allclose": true,
+          "max_abs_error": 0.00086212158203125,
+          "mean_abs_error": 4.548368906398537e-06,
+          "name": "output0",
+          "shape": [
+            1,
+            43,
+            8400
+          ]
+        },
+        {
+          "allclose": true,
+          "max_abs_error": 1.615285873413086e-05,
+          "mean_abs_error": 5.827033646710333e-07,
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ]
+        }
+      ]
+    },
+    "layout": {
+      "inputs": [
+        {
+          "dtype": "float32",
+          "name": "images",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ]
+        }
+      ],
+      "metadata": {
+        "end2end": "False",
+        "task": "segment",
+        "variant": "native"
+      },
+      "outputs": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            43,
+            8400
+          ]
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ]
+        }
+      ]
+    },
+    "operators": {
+      "Add": 33,
+      "Concat": 24,
+      "Constant": 81,
+      "Conv": 117,
+      "ConvTranspose": 1,
+      "Div": 10,
+      "Gather": 9,
+      "Identity": 8,
+      "MatMul": 4,
+      "MaxPool": 3,
+      "Mul": 120,
+      "Reshape": 15,
+      "Resize": 4,
+      "Shape": 9,
+      "Sigmoid": 100,
+      "Slice": 18,
+      "Softmax": 2,
+      "Split": 3,
+      "Sub": 2,
+      "Transpose": 4
+    },
+    "postprocess": {
+      "mask_ms": 3.1931325793266296,
+      "mask_shape": [
+        96,
+        160,
+        160
+      ],
+      "n": 96,
+      "nms_ms": 7.4264537543058395,
+      "repeats": 5
+    },
+    "sha256": "b1dfc7c7d7365f9035429864ac0607ccf0c4fd25298bfe72614ec0f52104f0ef",
+    "status": "PASS",
+    "variant": "native"
+  },
+  "p2": {
+    "bytes": 11714639,
+    "comparison": {
+      "atol": 0.001,
+      "fixed_postprocessing_views": [
+        {
+          "conf": 0.001,
+          "identical_binary_masks": null,
+          "labelled_mask_iou_min": null,
+          "max_box_coordinate_error": null,
+          "onnx_instances": 300,
+          "ordered_classes_equal": false,
+          "torch_instances": 300
+        },
+        {
+          "conf": 0.25,
+          "identical_binary_masks": null,
+          "labelled_mask_iou_min": null,
+          "max_box_coordinate_error": null,
+          "onnx_instances": 0,
+          "ordered_classes_equal": true,
+          "torch_instances": 0
+        }
+      ],
+      "provider": [
+        "CPUExecutionProvider"
+      ],
+      "rtol": 0.001,
+      "tensor_parity": true,
+      "tensors": [
+        {
+          "allclose": true,
+          "max_abs_error": 0.00086212158203125,
+          "mean_abs_error": 1.3669034615304554e-06,
+          "name": "output0",
+          "shape": [
+            1,
+            43,
+            34000
+          ]
+        },
+        {
+          "allclose": true,
+          "max_abs_error": 1.615285873413086e-05,
+          "mean_abs_error": 5.827033646710333e-07,
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ]
+        }
+      ]
+    },
+    "layout": {
+      "inputs": [
+        {
+          "dtype": "float32",
+          "name": "images",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ]
+        }
+      ],
+      "metadata": {
+        "end2end": "False",
+        "task": "segment",
+        "variant": "p2"
+      },
+      "outputs": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            43,
+            34000
+          ]
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ]
+        }
+      ]
+    },
+    "operators": {
+      "Add": 34,
+      "Concat": 24,
+      "Constant": 85,
+      "Conv": 130,
+      "ConvTranspose": 1,
+      "Div": 10,
+      "Gather": 9,
+      "Identity": 31,
+      "MatMul": 4,
+      "MaxPool": 3,
+      "Mul": 130,
+      "Reshape": 18,
+      "Resize": 5,
+      "Shape": 9,
+      "Sigmoid": 110,
+      "Slice": 18,
+      "Softmax": 2,
+      "Split": 3,
+      "Sub": 2,
+      "Transpose": 4
+    },
+    "postprocess": {
+      "mask_ms": 3.469988703727722,
+      "mask_shape": [
+        96,
+        160,
+        160
+      ],
+      "n": 96,
+      "nms_ms": 7.343797013163567,
+      "repeats": 5
+    },
+    "sha256": "1fb768f05d9381e779aac9c2942c4486b8d89e88263d10803fed03f90bb1d179",
+    "status": "PASS",
+    "variant": "p2"
+  },
+  "small": {
+    "bytes": 41741469,
+    "comparison": {
+      "atol": 0.001,
+      "fixed_postprocessing_views": [
+        {
+          "conf": 0.001,
+          "identical_binary_masks": true,
+          "labelled_mask_iou_min": 1.0,
+          "max_box_coordinate_error": 0.00201416015625,
+          "onnx_instances": 300,
+          "ordered_classes_equal": true,
+          "torch_instances": 300
+        },
+        {
+          "conf": 0.25,
+          "identical_binary_masks": null,
+          "labelled_mask_iou_min": null,
+          "max_box_coordinate_error": null,
+          "onnx_instances": 0,
+          "ordered_classes_equal": true,
+          "torch_instances": 0
+        }
+      ],
+      "provider": [
+        "CPUExecutionProvider"
+      ],
+      "rtol": 0.001,
+      "tensor_parity": true,
+      "tensors": [
+        {
+          "allclose": true,
+          "max_abs_error": 0.00201416015625,
+          "mean_abs_error": 4.537139830063097e-06,
+          "name": "output0",
+          "shape": [
+            1,
+            43,
+            8400
+          ]
+        },
+        {
+          "allclose": true,
+          "max_abs_error": 7.033348083496094e-06,
+          "mean_abs_error": 4.0074678508972283e-07,
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ]
+        }
+      ]
+    },
+    "layout": {
+      "inputs": [
+        {
+          "dtype": "float32",
+          "name": "images",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ]
+        }
+      ],
+      "metadata": {
+        "end2end": "False",
+        "task": "segment",
+        "variant": "small"
+      },
+      "outputs": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            43,
+            8400
+          ]
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ]
+        }
+      ]
+    },
+    "operators": {
+      "Add": 33,
+      "Concat": 24,
+      "Constant": 81,
+      "Conv": 117,
+      "ConvTranspose": 1,
+      "Div": 10,
+      "Gather": 9,
+      "MatMul": 4,
+      "MaxPool": 3,
+      "Mul": 120,
+      "Reshape": 15,
+      "Resize": 4,
+      "Shape": 9,
+      "Sigmoid": 100,
+      "Slice": 18,
+      "Softmax": 2,
+      "Split": 3,
+      "Sub": 2,
+      "Transpose": 4
+    },
+    "postprocess": {
+      "mask_ms": 3.189781680703163,
+      "mask_shape": [
+        96,
+        160,
+        160
+      ],
+      "n": 96,
+      "nms_ms": 7.062902674078941,
+      "repeats": 5
+    },
+    "sha256": "4a70f72f12d8e6900962a435dfded8b8570d522b85c64001c18e8ba1a5466edf",
+    "status": "PASS",
+    "variant": "small"
+  }
+}

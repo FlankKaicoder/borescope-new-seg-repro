@@ -1,3 +1,15 @@
+# 当前交接 · 四结构压力、梯度、目标分配及 CPU ONNX
+
+PCSS-P6-B06-01 · PASS_L1_WITH_LIMITS。10 个运行包复核通过。保留三条 OOM 和低阈值后处理差异，非实机测速。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+---
+
+# 当前交接 · Nano 空间蒸馏工程验证
+
+PCSS-P6-B05-02 · PASS_SMOKE。隔离三步和 U2→U3 续跑一致，已核对移植及正式入口拒绝 Smoke 权重。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+---
+
 # 当前交接 · PCSS 同源预算与来源覆盖双种子审计
 
 PCSS-P6-B04-02 · PASS_OFFLINE_ONLY。4,200 步 × 两种子完成几何复核，严格重排的共同覆盖实例 494→519、组 314→327。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

@@ -1,0 +1,221 @@
+{
+  "assumptions": [
+    "Two B32 isolated timings at fixtures 355 and 2129, all PCSS active",
+    "J1 unmeasured. Proxy scales J0 by historical J1/J0 training duration",
+    "4200 steps with historical non-update remainder. No extrapolated VAL or archive uplift",
+    "No complete run measured. Sizing uses memory-only synthetic optimizer moments"
+  ],
+  "epochs_sha256": "0edf4ef8d292f5083b7432ee84b1b27c74a1c88cbf6ba6392031251d137df177",
+  "history": {
+    "j0": {
+      "residual_s": 7834.6849401555955,
+      "total_s": 9389.277428748086,
+      "train_s": 1554.5924885924906
+    },
+    "j1": {
+      "residual_s": 8018.589852469042,
+      "total_s": 9603.168904539198,
+      "train_s": 1584.5790520701557
+    },
+    "pcss": {
+      "residual_s": 13824.618812756613,
+      "total_s": 15813.937144007534,
+      "train_s": 1989.318331250921
+    }
+  },
+  "measurements": {
+    "dense03": {
+      "arm_hours": {
+        "j0": 2.404918829938397,
+        "j1": 2.4604133342039023,
+        "pcss": 5.2599876391892835
+      },
+      "checkpoint_mib": {
+        "j0": 43.18899631500244,
+        "j1": 43.57374286651611,
+        "pcss": 43.864739418029785
+      },
+      "peaks": {
+        "j0": {
+          "allocated_gib": 6.026958465576172,
+          "process_rss_gib": null,
+          "reserved_gib": 6.455078125
+        },
+        "pcss": {
+          "allocated_gib": 6.313406944274902,
+          "process_rss_gib": null,
+          "reserved_gib": 6.681640625
+        }
+      },
+      "planning_gib": 12.7265625,
+      "reference_seconds": {
+        "j0": 0.19595782086253166,
+        "j1": 0.19973765492023987,
+        "pcss": 1.2169849257916212
+      },
+      "six_arm_hours": 20.250639606663164,
+      "six_arm_states_only_gib": 10.460403559729457
+    },
+    "native03": {
+      "arm_hours": {
+        "j0": 2.496989217925196,
+        "j1": 2.554259669620037,
+        "pcss": 5.405180655345838
+      },
+      "checkpoint_mib": {
+        "j0": 47.693739891052246,
+        "j1": 48.07854747772217,
+        "pcss": 48.36954402923584
+      },
+      "peaks": {
+        "j0": {
+          "allocated_gib": 6.6282572746276855,
+          "process_rss_gib": null,
+          "reserved_gib": 7.11328125
+        },
+        "pcss": {
+          "allocated_gib": 6.92110538482666,
+          "process_rss_gib": null,
+          "reserved_gib": 7.3515625
+        }
+      },
+      "planning_gib": 12.94140625,
+      "reference_seconds": {
+        "j0": 0.274875296279788,
+        "j1": 0.280177370991212,
+        "pcss": 1.3414360824972391
+      },
+      "six_arm_hours": 20.91285908578214,
+      "six_arm_states_only_gib": 11.54260759241879
+    },
+    "native04": {
+      "arm_hours": {
+        "j0": 2.616886137391751,
+        "j1": 2.6764692830001042,
+        "pcss": 5.350967572617551
+      },
+      "checkpoint_mib": {
+        "j0": 47.693739891052246,
+        "j1": 48.07854747772217,
+        "pcss": 48.36954402923584
+      },
+      "peaks": {
+        "j0": {
+          "allocated_gib": 6.6282572746276855,
+          "process_rss_gib": 2.7884559631347656,
+          "reserved_gib": 7.11328125
+        },
+        "pcss": {
+          "allocated_gib": 6.92110538482666,
+          "process_rss_gib": 2.996166229248047,
+          "reserved_gib": 7.3515625
+        }
+      },
+      "planning_gib": 12.94140625,
+      "reference_seconds": {
+        "j0": 0.3776440843939781,
+        "j1": 0.3849284681741272,
+        "pcss": 1.2949677258729935
+      },
+      "six_arm_hours": 21.288645986018814,
+      "six_arm_states_only_gib": 11.54260759241879
+    },
+    "native05": {
+      "arm_hours": {
+        "j0": 4.1926805422299855,
+        "j1": 4.282659215473503,
+        "pcss": 7.2126591355420855
+      },
+      "checkpoint_mib": {
+        "j0": 47.693739891052246,
+        "j1": 48.07854747772217,
+        "pcss": 48.36954402923584
+      },
+      "peaks": {
+        "j0": {
+          "allocated_gib": 1.468360424041748,
+          "process_rss_gib": 10.03708267211914,
+          "reserved_gib": 2.283203125
+        },
+        "pcss": {
+          "allocated_gib": 1.6626091003417969,
+          "process_rss_gib": 10.246627807617188,
+          "reserved_gib": 2.25
+        }
+      },
+      "planning_gib": 12.94140625,
+      "reference_seconds": {
+        "j0": 1.7283250028267503,
+        "j1": 1.7616626960084685,
+        "pcss": 2.89070335123688
+      },
+      "six_arm_hours": 31.375997786491148,
+      "six_arm_states_only_gib": 11.54260759241879
+    },
+    "p205": {
+      "arm_hours": {
+        "j0": 6.185377092749501,
+        "j1": 6.313792926883959,
+        "pcss": 8.49403931720855
+      },
+      "checkpoint_mib": {
+        "j0": 50.01570987701416,
+        "j1": 50.40045642852783,
+        "pcss": 50.691452980041504
+      },
+      "peaks": {
+        "j0": {
+          "allocated_gib": 1.634213924407959,
+          "process_rss_gib": 15.704391479492188,
+          "reserved_gib": 2.07421875
+        },
+        "pcss": {
+          "allocated_gib": 1.812840461730957,
+          "process_rss_gib": 15.914398193359375,
+          "reserved_gib": 2.326171875
+        }
+      },
+      "planning_gib": 13.02734375,
+      "reference_seconds": {
+        "j0": 3.436350617557764,
+        "j1": 3.502634448646003,
+        "pcss": 3.989029221236706
+      },
+      "six_arm_hours": 41.98641867368402,
+      "six_arm_states_only_gib": 12.100414825603366
+    },
+    "small05": {
+      "arm_hours": {
+        "j0": 5.8362437348781775,
+        "j1": 5.957925129167595,
+        "pcss": 8.79674436330847
+      },
+      "checkpoint_mib": {
+        "j0": 175.7780294418335,
+        "j1": 176.28783702850342,
+        "pcss": 176.8600835800171
+      },
+      "peaks": {
+        "j0": {
+          "allocated_gib": 2.530975818634033,
+          "process_rss_gib": 16.877681732177734,
+          "reserved_gib": 4.25390625
+        },
+        "pcss": {
+          "allocated_gib": 2.8403992652893066,
+          "process_rss_gib": 17.081790924072266,
+          "reserved_gib": 4.515625
+        }
+      },
+      "planning_gib": 18.44140625,
+      "reference_seconds": {
+        "j0": 3.137093453668058,
+        "j1": 3.197604907746262,
+        "pcss": 4.248490689322352
+      },
+      "six_arm_hours": 41.181826454708485,
+      "six_arm_states_only_gib": 42.355398343876004
+    }
+  },
+  "summary_sha256": "83ac9ddf5baed69369318525d7259a9e4b4ab38fb40cd580984b4a409fe9b7ae"
+}

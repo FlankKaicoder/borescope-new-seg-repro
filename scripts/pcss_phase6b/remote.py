@@ -45,7 +45,8 @@ def publish(folder, files):
             src = (ROOT / name).resolve(strict=True)
             if (src.relative_to(ROOT).as_posix() != name or src.suffix not in (".py", ".sh", ".csv", ".json")
                     or (not name.startswith(("scripts/pcss_phase6", "results/pcss_phase6", "configs/pcss_phase6"))
-                        and name not in {"tools/pcss_phase5/paper_val.py", "tools/pcss_phase5/export.py"})):
+                        and name not in {"tools/pcss_phase5/paper_val.py", "tools/pcss_phase5/export.py",
+                                         "scripts/pcss_storage_r3/remote_exact_unlink.py"})):
                 raise ValueError(name)
             data = src.read_bytes().replace(b"\r\n", b"\n")
             info = tarfile.TarInfo(name)
