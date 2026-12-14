@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P6-P00-20261214** PASS_METADATA_ONLY。2026-12-14 独立分支完成连接及资源核对。历史 Exp11 曾完成一次冻结评价，本轮保持 TEST 冻结。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 - **第三轮 AutoDL 存储治理**（2026-12-14）。存储维护 PASS，系统盘可用 20.26 GiB。[治理交接](pcss_storage_r3/STORAGE_R3_HANDOFF.md) · [清理验收](pcss_storage_r3/DELETION_ACCEPTANCE.md) · [容量预算](pcss_storage_r3/FUTURE_CAPACITY_PLAN.md)
 
 - **Phase 6A · 冻结数据质量审计与论文收敛**（2026-12-13）。CPU 审计交付，等待独立科研审计。[交接](pcss_phase6/PHASE6_HANDOFF.md) · [数据](pcss_phase6/DATASET_QUALITY_AUDIT.md) · [评价](pcss_phase6/EVALUATION_RELIABILITY.md) · [版本建议](pcss_phase6/DATASET_V2_DECISION.md) · [论文逻辑](pcss_phase6/THESIS_RESEARCH_LOGIC.md)

@@ -1,0 +1,180 @@
+{
+  "audit": "P00_HISTORY",
+  "status": "PASS_METADATA_ONLY",
+  "test_gate": "FROZEN",
+  "identity": {
+    "split": "V1",
+    "declared_split_manifest_sha256": "35d577c18eee0a697c4eae9119b9950197f949e8c6c737b57f2018f7f9c9634d",
+    "val_files_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467",
+    "split_sizes": [
+      668,
+      154,
+      147
+    ],
+    "historical_test_instances": 285,
+    "same_protocol_presumed_used": true,
+    "exp11_runtime_manifest_digest_proven": false,
+    "sample_identity_rechecked": false,
+    "acquisition_independence_proven": false
+  },
+  "history": {
+    "exp00": "PRE_SPLIT_POLICY",
+    "exp01": "INCLUDES_TEST_QA",
+    "exp02_to_exp10": "TRAIN_VAL_SCOPE_OR_DECLARED_NO_TEST_ACCESS",
+    "exp11": {
+      "frozen_candidate": "YOLO11n-seg baseline seed44",
+      "checkpoint_sha256": "2dbec80d31d978bdadcd436cf243921be81903284e00b08c5beb75d9808948e9",
+      "evaluator_git_blob": "282384ad2d5720822bbde2a0e89beb1acc2532aa",
+      "interrupted_attempt": "POSSIBLY_ACCESSED",
+      "authorized_same_parameter_retries": 1,
+      "completed_frozen_evaluations": 1,
+      "test_access_recorded": true
+    }
+  },
+  "fresh_blind_test_claim_allowed": false,
+  "test_reuse_authorized": false,
+  "scope": "GIT_METADATA_FIXED_TOKENS_ONLY",
+  "test_scores_or_samples_loaded": false,
+  "source_lines_by_revision": {
+    "9991fcfcb9cf6c0ab8920ad7deadeed579ce5585": {
+      "docs/exp00_4_unpaired_image_review.md": [
+        3
+      ],
+      "docs/exp00_5_near_duplicate_conflict_review.md": [
+        3
+      ],
+      "docs/exp01_1_group_aware_split.md": [
+        15,
+        30
+      ],
+      "docs/exp01_2_dataset_freeze.md": [
+        7,
+        9,
+        15,
+        16,
+        18
+      ],
+      "docs/exp02_0_smoke_batch_probe.md": [
+        8,
+        10
+      ],
+      "docs/exp02_1_yolo11n_seg_640_baseline.md": [
+        8
+      ],
+      "docs/handoffs/EXP02_BASELINE_REVIEW.md": [
+        5,
+        10
+      ],
+      "docs/exp02_2_baseline_size_error_audit.md": [
+        5
+      ],
+      "docs/exp02_2a_early_val_nan_root_cause.md": [
+        7
+      ],
+      "docs/exp03_low_conf_fast_repro.md": [
+        3
+      ],
+      "docs/exp04_crack_oneclass_fast_repro.md": [
+        3
+      ],
+      "docs/exp05_hard_mining_fast_repro.md": [
+        3
+      ],
+      "docs/exp06_roi_resnet_fast_repro.md": [
+        3
+      ],
+      "docs/exp06_supcon_fast_repro.md": [
+        3
+      ],
+      "docs/exp07_stage2_fast_repro.md": [
+        3
+      ],
+      "docs/exp08_kd_fast_repro.md": [
+        3
+      ],
+      "docs/exp09_simsiam_fast_repro.md": [
+        3
+      ],
+      "docs/exp09_transfer_verification_repair.md": [
+        3
+      ],
+      "docs/exp10_1a_seed43_treatment_nan_root_cause.md": [
+        5
+      ],
+      "docs/exp10_1b_true_fp32_verification.md": [
+        109
+      ],
+      "docs/exp10_controlled_restart.md": [
+        3,
+        26
+      ],
+      "docs/exp10_three_seed_final_verify.md": [
+        5,
+        23
+      ],
+      "docs/final_candidate_freeze.md": [
+        5,
+        9,
+        16
+      ],
+      "scripts/exp11_final_test.sh": [
+        5,
+        7,
+        18
+      ],
+      "tools/evaluation/exp11_final_test.py": [
+        26,
+        139,
+        169,
+        183
+      ]
+    },
+    "4fd982f49fc949fd99f4dd121b77791d3060c649": {
+      "docs/handoffs/EXP11_EVALUATION_INVALIDATING_GATE.md": [
+        5,
+        17,
+        23
+      ],
+      "scripts/exp11_authorized_retry.sh": [
+        5,
+        7,
+        24
+      ]
+    },
+    "4cc5383cdb61d9b2a05388a2664218361c014403": {
+      "docs/PROJECT_STATE.md": [
+        15,
+        17
+      ],
+      "docs/handoffs/EXP11_FINAL_PROJECT_REVIEW.md": [
+        5,
+        8,
+        10,
+        11,
+        15,
+        73
+      ]
+    },
+    "55fa004f96b95c25aab7ec5eb4fbd3b51a807ba8": {
+      "tools/exp13_cloud/g3/verify_train_export.py": [
+        15
+      ],
+      "tools/exp14/audit_admission.py": [
+        14,
+        15
+      ],
+      "tools/exp15/jd.py": [
+        16,
+        23,
+        156,
+        157
+      ],
+      "configs/exp18/formal_h200/protocol.json": [
+        103
+      ],
+      "scripts/pcss_phase6/collect.py": [
+        11
+      ]
+    }
+  }
+}

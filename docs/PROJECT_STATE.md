@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P6-P00-20261214 · Phase 6B–6E 运行预检与历史边界
+
+PASS_METADATA_ONLY。2026-12-14 独立分支完成连接及资源核对。历史 Exp11 曾完成一次冻结评价，本轮保持 TEST 冻结。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## 第三轮 AutoDL 存储治理
 
 2026-12-14 · PCSS-STORAGE-R3-20261214 · PASS。两批白名单共删除 3,138 项，实测释放 14.47 GiB。系统盘可用 20.26 GiB，数据盘可用 8.80 GiB。19,402 个保护文件无变化。Windows 增量归档 4 包、159 成员。未训练、推理或访问 TEST。Phase 5、Phase 6A 科研判断继续待审。 [治理交接](pcss_storage_r3/STORAGE_R3_HANDOFF.md) · [清理验收](pcss_storage_r3/DELETION_ACCEPTANCE.md) · [容量预算](pcss_storage_r3/FUTURE_CAPACITY_PLAN.md)

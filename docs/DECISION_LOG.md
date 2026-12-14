@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-P00-20261214 · Phase 6B–6E 运行预检与历史边界
+
+PASS_METADATA_ONLY。采纳用户六项修订。严禁短程 AP 淘汰，最多八次新增下游和一次预训练。历史 TEST 已用，不能作为首次盲测。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-STORAGE-R3-20261214 · 存储维护通过
 
 已退役 TRAIN 扫描缓存须具备同一代次提交记录和退役回执，训练回放与原始标注继续保护。保留两次故障的 227 份缓存和全部关键端点。后续按臂归档、逐成员验真和轮转，P2 与 Small 须另行获准后以 Smoke 实测判定。[治理交接](pcss_storage_r3/STORAGE_R3_HANDOFF.md) · [清理验收](pcss_storage_r3/DELETION_ACCEPTANCE.md) · [容量预算](pcss_storage_r3/FUTURE_CAPACITY_PLAN.md)
