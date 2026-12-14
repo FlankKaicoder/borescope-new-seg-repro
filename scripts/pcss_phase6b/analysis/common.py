@@ -74,10 +74,11 @@ def load_gt_rows(path):
     return gt,groups,sizes,keys
 
 
-def ap_matrix(rows, domain):
+def ap_matrix(rows, domain, order=None):
     """Independent 7x10 native AP readback from kept post-NMS TP flags."""
     labels = np.concatenate([r["target_cls"] for r in rows])
-    order = np.argsort(-np.concatenate([r["conf"] for r in rows]))
+    if order is None:
+        order = np.argsort(-np.concatenate([r["conf"] for r in rows]))
     preds = np.concatenate([r["pred_cls"] for r in rows])[order]
     tp = np.concatenate([r["tp_m" if domain=="mask" else "tp"] for r in rows])[order]
     grid = np.linspace(0.,1.,101)
@@ -98,8 +99,8 @@ def ap_matrix(rows, domain):
     return out
 
 
-def check_ap(rows, metrics, domain):
-    a = ap_matrix(rows, domain)
+def check_ap(rows, metrics, domain, order=None):
+    a = ap_matrix(rows, domain, order)
     require(abs(float(a.mean())-metrics[domain+"_map"])<=1e-12 and
             abs(float(a[:,0].mean())-metrics[domain+"_map50"])<=1e-12, "Native AP mean")
     for i,r in enumerate(metrics["per_class"]):

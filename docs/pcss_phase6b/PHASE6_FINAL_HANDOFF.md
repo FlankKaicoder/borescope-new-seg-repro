@@ -49,3 +49,7 @@ B01 已按原生评价摘要复现 J0 E200、J1 E195、J2 λ24 E200，[逐图验
 [A0 历史回放](REPLAY_A0_H200.md)与[严格同源预算](B04_A0_NATIVE.md)已在两个种子通过。[真实 N 首轮](../../results/pcss_phase6b/b04/a0_strict_stream.json)分别有 92/85 和 130/113 个 ROI/N 槽，各 21 步，父进程 RNG 不变。Windows 包 b04-a0-strict-01 共 1,222 件 47,029,523 B，SHA256 `fef685c19d05bb4f6b0086ad66cc6badb51de10bb0c53a0e2291431a047df526`，恢复抽验 E075 并完成双表登记。全程 N 实际曝光仍须按正式日志检查。
 
 [唯一上游](C02_DISTILL_RESULT.md)完成，预训练 1/1，禁止再启。移植成功不代表 AP 收益。T01 已结束，完整逐图回放按原生 NumPy 置信度同分排序复核中。
+
+## Phase 6C · T01 结论和 T02 准入
+
+[T01](T01_RESULT.md)全程核验通过，MASTER Best Mask 33.687%，较历史 A0 低 0.708 pp。固定点误报减少但 125 TP 的误报多 9，Burn 走低。[对照总览](../../results/pcss_phase6b/c01/overview01/overview.csv)。决定采用 [T02](T02_A0_B05.md) 的原配方做正式蒸馏初始化对照。当前已启下游 1/8，预训练 1/1。

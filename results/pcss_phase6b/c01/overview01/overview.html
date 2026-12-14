@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七类孔探缺陷 · MASTER 验证汇总</title>
+<style>
+body{font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#173245;background:#f4f7fa;margin:2vw}
+main{max-width:1420px;margin:auto}section{background:white;padding:1rem 1.25rem;border-radius:12px;margin:1rem 0;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:right;padding:.55rem .7rem;border-bottom:1px solid #e2e8ef}
+th:first-child,td:first-child{text-align:left}thead{color:#34576a}tbody tr:hover{background:#f0f9fa}
+b{color:#08645e}h2{font-size:1.1rem}p,footer{color:#436275}td.bar{min-width:110px;padding-right:0}
+span{display:block;padding:3px 7px;border-radius:3px}h1{font-size:1.5rem}
+</style><main><h1>七类孔探缺陷 · MASTER 验证汇总</h1>
+<p>V1 VAL 共 154 图、296 个实例。仅展示正式结果和已封存历史参考。所有阈值曲线均来自同一验证集，只用于描述。</p>
+<section><h2>主指标与稳定性</h2><p>Mask AP50–95。所有条形从 0 到 100%。Best 按 Box 与 Mask AP 之和选择，同分取更晚轮次。末六点取 E175～E200。</p><table><thead><tr>
+<th>标识</th>
+<th>种子</th>
+<th>实验臂</th>
+<th>配方</th>
+<th>初始化</th>
+<th>Best 轮</th>
+<th>Best</th>
+<th>Last</th>
+<th>末六点</th>
+<th>Best 去 Tip curl</th>
+</tr></thead><tbody>
+<tr><td><b>ref_j0</b></td>
+<td>42</td>
+<td>j0</td>
+<td>A0</td>
+<td>COCO</td>
+<td>200</td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 34.395%,transparent 0)">34.39%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 34.395%,transparent 0)">34.39%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 33.440%,transparent 0)">33.44%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 30.413%,transparent 0)">30.41%</span></td>
+</tr>
+<tr><td><b>ref_j1</b></td>
+<td>42</td>
+<td>j1</td>
+<td>A0</td>
+<td>COCO</td>
+<td>195</td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 34.835%,transparent 0)">34.83%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 33.628%,transparent 0)">33.63%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 33.522%,transparent 0)">33.52%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 30.961%,transparent 0)">30.96%</span></td>
+</tr>
+<tr><td><b>ref_pcss</b></td>
+<td>42</td>
+<td>pcss</td>
+<td>A0</td>
+<td>COCO</td>
+<td>200</td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 34.935%,transparent 0)">34.93%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 34.935%,transparent 0)">34.93%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 33.108%,transparent 0)">33.11%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 30.214%,transparent 0)">30.21%</span></td>
+</tr>
+<tr><td><b>T01</b></td>
+<td>42</td>
+<td>j0</td>
+<td>S</td>
+<td>COCO</td>
+<td>185</td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 33.687%,transparent 0)">33.69%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 34.090%,transparent 0)">34.09%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 33.371%,transparent 0)">33.37%</span></td>
+<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 29.614%,transparent 0)">29.61%</span></td>
+</tr>
+</tbody></table></section>
+<section><h2>Best 的工作点</h2><p>固定置信度 0.25。无法恰好获得 125 TP 时该列留空，另列最近点的实际 TP / FP。93 FP 为上限。</p><table><thead><tr>
+<th>标识</th>
+<th>固定 TP</th>
+<th>固定 FP</th>
+<th>FP @ 125 TP</th>
+<th>最近 TP / FP</th>
+<th>TP @ ≤ 93 FP</th>
+<th>实际 FP</th>
+</tr></thead><tbody>
+<tr><td><b>ref_j0</b></td>
+<td>125</td>
+<td>93</td>
+<td>73</td>
+<td>125 / 73</td>
+<td>125</td>
+<td>73</td>
+</tr>
+<tr><td><b>ref_j1</b></td>
+<td>119</td>
+<td>78</td>
+<td>98</td>
+<td>125 / 98</td>
+<td>123</td>
+<td>91</td>
+</tr>
+<tr><td><b>ref_pcss</b></td>
+<td>118</td>
+<td>70</td>
+<td>91</td>
+<td>125 / 91</td>
+<td>126</td>
+<td>92</td>
+</tr>
+<tr><td><b>T01</b></td>
+<td>126</td>
+<td>82</td>
+<td>82</td>
+<td>125 / 82</td>
+<td>126</td>
+<td>82</td>
+</tr>
+</tbody></table></section>
+<section><h2>关键缺陷</h2><p>Best 固定点。每格为命中实例数及涉及的视觉组数，分组无法证明工件独立。</p><table><thead><tr>
+<th>标识</th>
+<th>Burn / 81</th>
+<th>tiny Burn / 31</th>
+<th>corrosion / 109</th>
+<th>large corrosion / 19</th>
+</tr></thead><tbody>
+<tr><td><b>ref_j0</b></td>
+<td>23  (13 组)</td>
+<td>4  (3 组)</td>
+<td>34  (13 组)</td>
+<td>2  (2 组)</td>
+</tr>
+<tr><td><b>ref_j1</b></td>
+<td>21  (13 组)</td>
+<td>3  (2 组)</td>
+<td>33  (10 组)</td>
+<td>0  (0 组)</td>
+</tr>
+<tr><td><b>ref_pcss</b></td>
+<td>21  (14 组)</td>
+<td>2  (2 组)</td>
+<td>35  (10 组)</td>
+<td>1  (1 组)</td>
+</tr>
+<tr><td><b>T01</b></td>
+<td>19  (13 组)</td>
+<td>2  (2 组)</td>
+<td>37  (13 组)</td>
+<td>5  (5 组)</td>
+</tr>
+</tbody></table></section>
+<footer>历史臂以 ref_ 开头。阈值、其他工作点及完整精度见同目录 overview.csv。跨种子结论另见配对表。</footer></main></html>

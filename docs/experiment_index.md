@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P6-C01-H200** PASS_NEGATIVE。160 份评价与 80 份逐图全部复核。MASTER Best Mask 33.687%，低于 A0 0.708 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 - **PCSS-P6-C02-INIT** PASS_FORMAL_INIT。2000 步完成，两个种子三臂移植通过，预训练已用 1/1。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
 
 - **PCSS-P6-RS-03** PASS_L1_CPU。双种子 8400 步与历史吻合，首轮 N 供包验真。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

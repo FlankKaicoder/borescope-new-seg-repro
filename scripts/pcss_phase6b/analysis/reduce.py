@@ -10,7 +10,7 @@ import numpy as np
 from scripts.pcss_phase6b.engine import evaluation as val
 from tools.pcss_v04 import pilot_report as pilot
 
-from . import packed
+from . import packed, native_order
 from .common import (AP, ARMS, COUNTS, GT_SHA, LABELS, ROLES, PR, check_ap, csv_out, digest, gt_check, hit_stats,
                      label, load_gt_rows, outdir, point_rows, read, require, safe, save_json, sha256, spans)
 
@@ -98,7 +98,7 @@ def summarize_metrics(m, role, mode, epoch):
     return overall, classes
 
 
-def prediction(root, epoch, role, m, table, deep=False):
+def prediction(root, epoch, role, m, table, deep=False, orders=None):
     directory = root/"predictions"
     stem = f"{epoch:03d}_{role}"
     side = read(directory/(stem+".json"))
@@ -116,8 +116,9 @@ def prediction(root, epoch, role, m, table, deep=False):
         if deep:
             for row in rows:
                 packed.check(row)
+        order=native_order.order_for(orders,stem,rows,path) if orders else None
         for domain in ("mask","box"):
-            ap = check_ap(rows,m,domain)
+            ap = check_ap(rows,m,domain,order)
             require(np.allclose(get("ap_"+domain),ap,atol=1e-12,rtol=0), "Stored 7x10 AP matrix")
     records = {str(r["image_id"]):r for r in rows}
     gt_check(records,table)
@@ -126,17 +127,19 @@ def prediction(root, epoch, role, m, table, deep=False):
     return records
 
 def _verify_one(item):
-    root,epoch,role,metrics,table,deep,chosen = item
-    records = prediction(root,epoch,role,metrics,table,deep)
+    root,epoch,role,metrics,table,deep,chosen,orders = item
+    records = prediction(root,epoch,role,metrics,table,deep,orders)
     return (epoch,role,chosen,point_rows(records,table) if chosen else None)
 
 
-def reduce(root, table, out, private, smoke=False, pin=None, deep=False, workers=1):
+def reduce(root, table, out, private, smoke=False, pin=None, deep=False, workers=1, orders=None):
     require(not out.exists() and not private.exists() and not out.is_relative_to(root)
             and not private.is_relative_to(root) and not private.is_relative_to(out)
             and not out.is_relative_to(private) and out.resolve()==out and private.resolve()==private,
             "Need separate new public and private destinations")
     start,done,epochs,proof = inputs(root,smoke,pin)
+    if orders:
+        proof.update(native_order.validate(safe(orders),proof['done_sha256'],len(epochs)//5))
     bindings = start["bindings"]
     overview,classes,receipts = [],[],[]
     best = {}
@@ -184,7 +187,7 @@ def reduce(root, table, out, private, smoke=False, pin=None, deep=False, workers
         for role in ROLES:
             chosen = [] if smoke else [name for name,v in (("BEST",selections[role]),("LAST",200)) if epoch==v]
             m = jobs[epoch,role,"STANDARD"]
-            work.append((root,epoch,role,m,table,deep or smoke or bool(chosen),chosen))
+            work.append((root,epoch,role,m,table,deep or smoke or bool(chosen),chosen,orders))
     from contextlib import nullcontext
     from concurrent.futures import ProcessPoolExecutor
     require(1<=workers<=6,"Bounded worker count")
@@ -220,12 +223,13 @@ def main():
     for k in ("arm-root","gt","out","private"):
         cli.add_argument("--"+k,type=Path,required=True)
     cli.add_argument("--done-sha")
+    cli.add_argument("--orders",type=Path)
     cli.add_argument("--workers", type=int, choices=range(1,7), default=1)
     cli.add_argument("--smoke",action="store_true")
     cli.add_argument("--deep",action="store_true",help="Also reconstruct masks and TP in all intermediate epochs")
     args = cli.parse_args()
     reduce(safe(args.arm_root), load_gt_rows(args.gt), args.out.absolute(), args.private.absolute(),
-           args.smoke,args.done_sha,args.deep,args.workers)
+           args.smoke,args.done_sha,args.deep,args.workers,args.orders)
 
 
 if __name__=="__main__":
