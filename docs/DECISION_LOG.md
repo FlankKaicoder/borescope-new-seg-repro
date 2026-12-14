@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-B03-01 · B03 数据质量复核工作台
+
+REVIEW_READY。仅收取审核意见，模拟记录不得纳入裁决。冻结配置前须再次汇入实际回执。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-P00-20261214 · Phase 6B–6E 运行预检与历史边界
 
 PASS_METADATA_ONLY。采纳用户六项修订。严禁短程 AP 淘汰，最多八次新增下游和一次预训练。历史 TEST 已用，不能作为首次盲测。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

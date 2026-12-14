@@ -1,0 +1,249 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src file:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>孔探标注复核 · B03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f3;color:#17333f;font:15px/1.6 'Microsoft YaHei',sans-serif}
+main{max-width:1580px;margin:auto;padding:18px 2.2% 42px}header,.row,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header{justify-content:space-between}h1,h2,p,figure{margin:0}h1{font-size:25px}h2{font-size:17px}small,.hint{font-size:13px;color:#48606d}
+button,.upload,select,input,textarea{background:white;border:1px solid #b3c6cd;border-radius:7px;padding:8px 10px;font:inherit;color:inherit;max-width:100%}
+button,.upload,summary{cursor:pointer}button:hover,.upload:hover{border-color:#157e78}button:disabled{opacity:.45;cursor:default}
+button.main,.active{color:white;background:#006961;border-color:#006961;font-weight:600}
+input[type=checkbox]{accent-color:#006961}textarea{display:block;width:100%;resize:vertical}select{padding:8px 7px}
+fieldset{padding:0;border:none;margin:0;display:grid;gap:10px}.panel{padding:15px 17px;border-radius:10px;background:#fff;border:1px solid #d9e3e7}
+.controls{margin:14px 0;padding:11px 14px}.controls .end{margin-left:auto}aside{display:grid;align-content:start;gap:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(385px,1fr);gap:14px}
+#canvas{display:grid;place-items:center;background:#0c1821;border-radius:7px;min-height:270px;overflow:auto;max-height:72vh;margin:12px 0;padding:0}
+#layer{position:relative;max-width:100%;width:max-content}#photo{display:block;max-width:100%;max-height:70vh;object-fit:contain}
+#canvas.zoom{display:block}#canvas.zoom #layer{max-width:none;width:max-content}#canvas.zoom #photo{max-height:none;max-width:none}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}polygon{stroke:#ffcf48;fill:#ffcb2930;stroke-width:2;vector-effect:non-scaling-stroke}
+#status{background:#e0ede9;border-left:4px solid #11776d;padding:8px 12px;margin:11px 0;min-height:39px}
+#status.warn{background:#fff2e4;border-left-color:#af4c12;color:#903400}
+a{color:#076761;text-underline-offset:3px}.badge{color:#006961;font-weight:bold}details{margin-top:10px}
+#panels img{display:block;margin:12px auto;max-width:100%;border-radius:5px}summary{color:#075c59}
+#keys{max-height:115px;overflow:auto;margin:8px 0}#keys button{padding:5px 9px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields select,.all select{width:100%}
+#reviewer{width:118px}#q{width:165px}.muted{opacity:.75}
+footer{margin-top:14px}code{overflow-wrap:anywhere}strong{color:#006961}#help{margin:0}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.panel{padding:12px}main{padding:10px}.controls .end{margin-left:0}.fields{grid-template-columns:1fr}#photo{max-height:58vh}}
+</style><main>
+<header><div><h1>孔探标注复核 <small>Phase 6B · B03</small></h1><p class="hint">先看原图，再看轮廓。只记录意见，原始标注始终只读。</p></div>
+<div class="row"><label>审核人 <input id="reviewer" maxlength="40" placeholder="姓名或代号"></label>
+<label class="upload" for="upload">导入 JSON</label><input hidden id="upload" type="file" accept=".json,application/json">
+<button class="main" id="export">导出审核 JSON</button></div></header>
+<div id="status" role="status" aria-live="polite"></div>
+<details class="panel" id="help"><summary>操作与交还说明 · 可以分批审核</summary>
+<p>① 填写审核人代号。默认先处理 TRAIN 首批抽样，混有普通对照。首看请独立观察可疑位置与可见程度，再展开专业轮廓。分组和类别过滤可能提前提示内容，建议留作复查。</p>
+<p>② 黄色轮廓为当前实例，灰色为其他实例。按实例独立选择质量、难度及处理意见，填入理由，点击保存。图内有多个实例时逐一记录。发现漏标可在任何实例备注中写位置，并将整图记录为疑有遗漏。</p>
+<p>③ 未知类别、边界和实例划分交专家复核。难度高不代表标注差。没有保存的条目保持未审，配对风险与主任务分开判断。只需提交已完成部分。</p>
+<p>④ 同一浏览器本地缓存只作临时备份。离开前点击「导出审核 JSON」。将下载的 <b>B03_decisions_日期时间.json</b> 直接附在当前对话，或放入本页面旁的 <b>returns</b> 文件夹并告知文件名。换设备或浏览器可导入继续，冲突时保留两份原文件并分别交回。不要发送原图或 HTML。</p>
+</details>
+<div class="panel controls">
+<select id="split" aria-label="范围"><option value="train">TRAIN</option><option value="val">VAL</option><option value="">两者</option></select>
+<select id="batch" aria-label="任务"><option value="first">首批混合抽查</option><option value="priority">重点复核</option><option value="dispute">同组差异</option><option value="source">跨划分复核</option><option value="pair">配对风险</option><option value="unused">可信未曝光</option><option value="control">未命中对照</option><option value="">全部图像</option></select>
+<select id="state" aria-label="状态"><option value="">全部状态</option><option value="open">含未审</option><option value="done">已审完整图</option><option value="pending">有待专家</option></select>
+<input id="q" type="search" placeholder="复查编号、组或类别" aria-label="复查搜索">
+<span class="badge" id="count"></span><span class="end" id="total"></span>
+</div>
+<div class="grid" id="work">
+<section><div class="panel"><div class="row"><button id="prev">上一图</button><button id="next">下一图</button><b id="position"></b>
+<button id="zoom">放大两倍</button><a id="original" target="_blank" rel="noopener">打开原图</a><label id="showLabel" hidden><input type="checkbox" id="show" checked>显示轮廓</label></div>
+<div id="canvas"><div id="layer"><img id="photo" alt="当前待审原图"><svg id="overlay" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+<p class="hint" id="caption"></p><div id="panels"></div></div></section>
+<aside><section class="panel"><h2>第一步　独立观察</h2>
+<p class="hint">记录看到的异常、位置、个数及不确定之处。如果已知标注或看过同组案例，请说明。</p>
+<textarea id="blind" rows="2" maxlength="1200" placeholder="例如：左上叶缘有缺口，右下反光处看不清。"></textarea>
+<div class="row" style="margin-top:10px"><button id="reveal" class="main">查看标注与同组资料</button><span class="hint" id="blindInfo"></span></div></section>
+<section id="details" class="panel" hidden>
+<h2>第二步　逐个检查实例</h2>
+<div id="keys" class="row"></div><p id="tags" class="hint"></p>
+<fieldset id="editor"><div class="fields"><label>监督质量<select id="quality">
+<option value="">请选择</option><option value="Q1">Q1 清晰可信</option><option value="Q2">Q2 有干扰仍可信</option><option value="Q3">Q3 监督不确定</option><option value="Q4">Q4 疑无效或不可修复</option></select></label>
+<label>识别难度<select id="difficulty"><option value="">请选择</option><option value="D1">D1 明显</option><option value="D2">D2 一般</option><option value="D3">D3 困难</option><option value="UNKNOWN">暂不可判</option></select></label></div>
+<label class="all">处理建议<select id="action"><option value="">请选择</option><option value="KEEP">保留</option><option value="EXPERT_PENDING">待专家判定</option><option value="RELABEL_CANDIDATE">修订候选</option><option value="EXCLUDE_CANDIDATE">整图暂缓候选</option></select></label>
+<div class="fields">
+<label>整图标注完整性<select id="completeness"><option value="UNKNOWN">未确认</option><option value="COMPLETE">未见遗漏</option><option value="MISSING">疑有遗漏</option></select></label>
+<label>首要问题<select id="issue"><option value="UNKNOWN">未确认</option><option value="NONE">未见异常</option><option value="CLASS">类别</option><option value="EDGE">边界</option><option value="SPLIT">拆分 / 合并</option><option value="MISS">漏标</option><option value="BLOCK">遮挡 / 可见性</option><option value="SOURCE">同部位 / 来源</option><option value="OTHER">其他</option></select></label>
+<label>SupCon 区域意见<select id="supcon"><option value="UNREVIEWED">未审</option><option value="ACCEPT">可用候选</option><option value="HOLD">需复核</option></select></label>
+<label>PCSS 配对意见<select id="pcss"><option value="UNREVIEWED">未审或无面板</option><option value="ACCEPT">可用候选</option><option value="HOLD">需复核</option></select></label></div>
+<label>判断理由和其他疑点<textarea id="note" maxlength="2000" rows="3" placeholder="记录类别、完整性、遮挡、边界、实例拆分或 A/N 可靠性。"></textarea></label>
+<div class="row"><button class="main" id="saveNext">保存并继续</button><button id="save">仅保存</button><span id="current" class="hint"></span></div></fieldset>
+</section></aside></div>
+<footer class="hint">私有离线审核 · 不显示模型预测或成绩。观察意见不等于专业裁决，待审项不计为高质量。若关闭本地储存，请每次离开前导出文件。</footer>
+</main><script>
+"use strict";
+const frames=/*CASES*/[], pin="/*PIN*/", schema="pcss.b03.v1", storageKey=schema+"."+pin.slice(0,16);
+const $=id=>document.getElementById(id), index=new Map(frames.map(f=>[f.id,f])), keys=new Map();
+for(const f of frames) for(const r of f.rois) keys.set(r.id,{r,f});
+const statuses={review:"重点复核",screen:"补充筛查",context:"一般观察"};
+const labels={micro_burn:"极小烧伤",count:"同组计数差异",class_set:"同组类别差异",contrast:"局部对比度",border:"贴边",dense:"密集实例",diffuse_screen:"弥散区域",thin_crack:"细长裂纹",overlap_or_dark_margin:"重叠或暗边",exposure:"曝光",rare:"低频类别"};
+const fields=["quality","difficulty","action","completeness","issue","supcon","pcss","note"];
+const state={records:{},observations:{}};
+let visible=[],pos=0,which=0,f,r,opened=false,dirty=false,zoom=false,canStore=true;
+function info(s,problem=false){$("status").textContent=s;$("status").className=problem?"warn":""}
+function text(id,s){$(id).textContent=s}
+function packet(){return {schema,pin,...state,exported:new Date().toISOString()}}
+function cache(){
+ try{localStorage.setItem(storageKey,JSON.stringify(packet()));localStorage.setItem(storageKey+".reviewer",$("reviewer").value.trim());canStore=true}
+ catch{canStore=false;info("本机缓存不可用，请立即导出 JSON，关闭页面会丢失进度。",true)}
+}
+function reviewer(){return $("reviewer").value.trim()}
+function applicable(row){
+ return !!(row && row.quality && row.difficulty && row.action && row.note.trim() && row.reviewer.trim()
+  && !(row.action==="KEEP" && ["Q3","Q4"].includes(row.quality)))
+}
+function valid(v,kind,key){
+ const rec=kind==="records",item=rec?keys.get(key):index.get(key);
+ if(!item || typeof v!=="object" || !v || v.id!==key || typeof v.reviewer!=="string" || v.reviewer.length>40 || !Number.isFinite(Date.parse(v.time)))return false;
+ if(rec){
+   const {f,r}=item;
+   return v.frame===f.id && v.group===f.group && v.ordinal===f.rois.indexOf(r) &&
+    fields.every(k=>typeof v[k]==="string" && (k==="note"?v[k].length<=2000:Array.from($(k).options).some(o=>o.value===v[k]))) &&
+    (r.pair || v.pcss==="UNREVIEWED") && applicable(v);
+ }
+ return typeof v.observation==="string" && v.observation.length<=1200;
+}
+function merge(doc){
+ if(doc.schema!==schema || doc.pin!==pin)throw Error("文件版本或审核队列不一致。");
+ const sections=["records","observations"];
+ for(const k of sections){
+  if(!doc[k]||typeof doc[k]!=="object"||Array.isArray(doc[k]))throw Error("缺少记录。");
+  for(const [key,v] of Object.entries(doc[k])){
+   if(!valid(v,k,key))throw Error("记录校验失败，请检查原始导出文件。");
+   const old=state[k][key];
+   if(old && JSON.stringify(old)!==JSON.stringify(v))throw Error("同一编号有不同记录，未合并。请分开交回两份 JSON。");
+  }
+ }
+ for(const row of Object.values(doc.records)){
+  if(!(doc.observations[row.frame]||state.observations[row.frame]))throw Error("记录缺少初看信息。");
+ }
+ for(const k of sections)Object.assign(state[k],doc[k]);
+}
+function inspect(){
+ text("total","已记录 "+Object.keys(state.records).length+" / "+keys.size+" 例");
+ text("count",visible.length+" 图");
+}
+function discard(){return !dirty||confirm("当前尚有未保存的修改，放弃并继续吗？")}
+function filter(){
+ const token=$("q").value.trim().toLowerCase(),s=$("split").value,b=$("batch").value,st=$("state").value;
+ visible=frames.filter(x=>(!s||x.split===s)&&(!b||x.queues.includes(b))&&
+   (!st || (st==="pending"?x.rois.some(z=>state.records[z.id]?.action==="EXPERT_PENDING"):
+      x.rois.every(z=>!!state.records[z.id])===(st==="done")))&&
+   (!token||[x.id,x.group,...x.rois.flatMap(z=>[z.id,z.label,z.size,...z.tags])].join(" ").toLowerCase().includes(token)));
+ inspect();$("work").hidden=!visible.length;
+ if(visible.length)go(0);else{dirty=false;info("没有匹配的图像，试试切换到全部图像或清空搜索。")}
+}
+function go(n){
+ pos=n;f=visible[pos];which=0;opened=dirty=false;zoom=false;
+ $("photo").src=f.photo;$("original").href=f.photo;$("overlay").replaceChildren();
+ $("details").hidden=$("showLabel").hidden=true;$("reveal").disabled=false;
+ $("blind").value=state.observations[f.id]?.observation||"";$("blind").readOnly=!!state.observations[f.id];
+ text("blindInfo",$("blind").readOnly?"已看过标注，初次观察已锁定":"可填写或注明无法判断");
+ text("caption",f.split.toUpperCase()+"　"+f.width+" × "+f.height+"　盲审阶段仅显示原图");
+ text("position",(pos+1)+" / "+visible.length);$("panels").replaceChildren();
+ $("prev").disabled=!pos;$("next").disabled=pos+1===visible.length;setZoom();inspect();
+ info(canStore?"首批为分层抽样，支持分批提交。请在退出前导出 JSON。":"缓存不可用，请立即导出再退出。",!canStore);
+}
+function setZoom(){
+ $("canvas").classList.toggle("zoom",zoom);$("photo").style.width=zoom?(f.width*2)+"px":"";
+ text("zoom",zoom?"适应窗口":"放大两倍");
+}
+function draw(){
+ $("overlay").replaceChildren();
+ if(!opened||!$("show").checked)return;
+ for(const z of [...f.rois.filter(z=>z!==r),r]){
+  const poly=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+  poly.setAttribute("points",z.points);
+  if(z!==r){poly.style.stroke="#9fb9c6";poly.style.strokeWidth=1;poly.style.fill="none"}
+  $("overlay").append(poly);
+ }
+}
+function detail(title,links){
+ const el=document.createElement("details"),summary=document.createElement("summary");
+ summary.textContent=title;el.append(summary);
+ for(const [url,label] of links){
+  const a=document.createElement("a"),img=document.createElement("img");
+  a.href=url;a.target="_blank";a.rel="noopener";a.textContent=label+" · 打开大图";img.alt=label;
+  el.addEventListener("toggle",()=>{if(el.open&&!img.src)img.src=url});
+  a.append(img);el.append(a);
+ }
+ $("panels").append(el);
+}
+function selectROI(n){
+ which=n;r=f.rois[n];const row=state.records[r.id];
+ $("keys").replaceChildren();$("panels").replaceChildren();$("show").checked=true;
+ f.rois.forEach((z,i)=>{
+  const b=document.createElement("button");b.textContent=(state.records[z.id]?"✓ ":"")+"#"+i+" "+z.label;
+  b.className=z===r?"active":"";b.onclick=()=>{if(discard())selectROI(i)};$("keys").append(b)
+ });
+ text("caption",r.id+"　"+f.group+"　黄色为当前轮廓，灰色为同图其他标注。");
+ text("tags",[statuses[r.level],r.size,...r.tags.map(v=>labels[v]||v),r.risk?"配对待复核":"",r.pairState==="unused"?"既有可信参考未曝光，暂无对照板":""].filter(Boolean).join(" · "));
+ if(r.panel)detail("查看局部放大与原标注",[[r.panel,"原图、轮廓和局部放大"]]);
+ const peers=frames.filter(x=>x.group===f.group&&x!==f);
+ if(peers.length)detail("同视觉组对照 · 查看后可能影响其他图的盲审",[
+  ...(f.board?[[f.board,"同组标注"]]:[]),...peers.map(x=>[x.photo,x.id])]);
+ if(f.cross.length)detail("跨划分相似画面 · 仅核查来源",f.cross.map(k=>[index.get(k).photo,k]));
+ if(r.pair)detail("同源 A/N 配对 · 仅供辅助复核",[[r.pair,"A、原标注、修复参考及差异"]]);
+ fields.forEach(k=>$(k).value=row?row[k]:(k==="note"?"":$(k).options[0].value));
+ $("pcss").disabled=!r.pair;
+ text("current",row?"已保存 · "+row.reviewer:"未审");
+ draw();dirty=false;
+}
+$("reveal").onclick=()=>{
+ if(!reviewer()){info("请先填写审核人的姓名或代号。",true);$("reviewer").focus();return}
+ if(!state.observations[f.id]){
+  state.observations[f.id]={id:f.id,observation:$("blind").value.trim(),reviewer:reviewer(),time:new Date().toISOString()};
+  cache()
+ }
+ opened=true;$("blind").readOnly=true;$("reveal").disabled=true;
+ $("details").hidden=$("showLabel").hidden=false;text("blindInfo","首次观察已锁定");
+ selectROI(Math.max(0,f.rois.findIndex(z=>!state.records[z.id])));
+ if(canStore)info("黄色为当前标注。请分开判断监督质量与识别难度。");
+};
+function save(advance){
+ if(!opened)return;
+ const row={id:r.id,frame:f.id,group:f.group,ordinal:which,reviewer:reviewer(),time:new Date().toISOString()};
+ for(const k of fields)row[k]=$(k).value.trim();
+ if(!valid(row,"records",r.id)){
+   info("请填写审核人、质量、难度、处理意见及理由。Q3 / Q4 请标待专家、修订候选或暂缓候选。",true);return
+ }
+ if(state.records[r.id]&&!confirm("此实例已有记录，确认更新本浏览器里的记录吗？"))return;
+ state.records[r.id]=row;cache();dirty=false;inspect();
+ const next=f.rois.findIndex(z=>!state.records[z.id]);
+ if(advance&&next>=0)selectROI(next);
+ else if(advance&&pos+1<visible.length)go(pos+1);
+ else selectROI(which);
+ if(canStore)info("已保存 "+row.id+"。本地记录已更新，请记得导出。");
+}
+$("save").onclick=()=>save(false);$("saveNext").onclick=()=>save(true);
+for(const k of [...fields,"blind"])$(k).oninput=()=>dirty=true;
+$("prev").onclick=()=>{if(pos>0&&discard())go(pos-1)};
+$("next").onclick=()=>{if(pos+1<visible.length&&discard())go(pos+1)};
+$("zoom").onclick=()=>{zoom=!zoom;setZoom()};$("show").onchange=draw;
+$("photo").onerror=()=>info("原图无法载入，先确认 Phase 6A 本地归档路径，不要在图像缺失时审核。",true);
+for(const k of ["split","batch","state","q"]){
+ let last=$(k).value;$(k).onchange=()=>{if(discard()){last=$(k).value;filter()}else $(k).value=last}
+}
+$("export").onclick=()=>{
+ if(dirty){info("当前还有未保存内容，先保存当前实例或完成首看，再导出。",true);return}
+ const doc=packet(),a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:"application/json"}));
+ a.download="B03_decisions_"+doc.exported.replace(/[:.]/g,"-")+".json";
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+ info("已请求下载 "+a.download+"。请将 JSON 附在对话，或放入本页旁的 returns 文件夹并告知文件名。")
+};
+$("upload").onchange=async()=>{
+ const file=$("upload").files[0];$("upload").value="";if(!file||!discard())return;
+ try{
+  merge(JSON.parse(await file.text()));cache();filter();
+  if(canStore)info("已导入审核意见。相同编号、内容一致的记录只保留一份。");
+ }catch(err){info("未导入。"+err.message,true)}
+};
+window.addEventListener("beforeunload",e=>{if(dirty||!canStore){e.preventDefault();e.returnValue=""}});
+try{
+ const doc=localStorage.getItem(storageKey);if(doc)merge(JSON.parse(doc));
+ $("reviewer").value=localStorage.getItem(storageKey+".reviewer")||"";
+}catch{canStore=false}
+filter();
+</script></html>

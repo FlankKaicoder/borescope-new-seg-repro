@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P6-B03-01** REVIEW_READY。已核 3,318 个输入，822 图 1,562 例全部单列未审。首批 TRAIN 70 图、VAL 72 图。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 - **PCSS-P6-P00-20261214** PASS_METADATA_ONLY。2026-12-14 独立分支完成连接及资源核对。历史 Exp11 曾完成一次冻结评价，本轮保持 TEST 冻结。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
 
 - **第三轮 AutoDL 存储治理**（2026-12-14）。存储维护 PASS，系统盘可用 20.26 GiB。[治理交接](pcss_storage_r3/STORAGE_R3_HANDOFF.md) · [清理验收](pcss_storage_r3/DELETION_ACCEPTANCE.md) · [容量预算](pcss_storage_r3/FUTURE_CAPACITY_PLAN.md)

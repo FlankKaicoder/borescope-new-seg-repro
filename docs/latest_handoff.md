@@ -1,3 +1,9 @@
+# 当前交接 · B03 数据质量复核工作台
+
+PCSS-P6-B03-01 · REVIEW_READY。已核 3,318 个输入，822 图 1,562 例全部单列未审。首批 TRAIN 70 图、VAL 72 图。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+---
+
 # 当前交接 · Phase 6B–6E 运行预检与历史边界
 
 PCSS-P6-P00-20261214 · PASS_METADATA_ONLY。2026-12-14 独立分支完成连接及资源核对。历史 Exp11 曾完成一次冻结评价，本轮保持 TEST 冻结。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
