@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-D04-H200 · T04 · Seed42 J1 SupCon
+
+PASS_H200。这一种子支持等召回下减少误报。Burn 的 Mask AP 下降，tiny 仍为 3/31。93 FP 上限内总体命中组从 66 降至 63，收益并未覆盖更多组。保留两种方向的结果，T05 按冻结计划在此基础上加入严格同源 PCSS，第二种子独立复核。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-D00-ROTATE01 · T02、T03 与私有缓存回查
 
 CONFIRMED。双索引与服务器回查通过。T02 的早期操作因目录占用停在移除前，本次重新测量净变化。保留最近两份恢复状态及两角色端点。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
