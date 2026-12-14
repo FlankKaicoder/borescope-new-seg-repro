@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-C03-SMOKE01 · T03 J0 Seed42 B05 恢复与预测
+
+PASS_SMOKE。仅允许 T03 同策略正式训练，启动前重新核算存储。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C02-H200 · A0 Seed42 J0 域蒸馏初始化
 
 PASS_WITH_LIMITS。保留 B05，比较一次同初始化的 Dense-only，余下五臂留给核心。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

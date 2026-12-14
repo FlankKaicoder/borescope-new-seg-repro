@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P6-C03-SMOKE01 · T03 J0 Seed42 B05 恢复与预测
+
+PASS_SMOKE。105 步与独立 U106 恢复一致，四份评价和两份逐图深验通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C02-H200 · A0 Seed42 J0 域蒸馏初始化
 
 PASS_WITH_LIMITS。MASTER Best 36.110%，125 TP 时 66 FP。去 Tip 后 Best 仅增加 0.099 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
