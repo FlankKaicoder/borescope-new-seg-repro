@@ -1,0 +1,159 @@
+{
+  "task": "PCSS-STORAGE-R3-20261214",
+  "status": "PASS",
+  "volumes": {
+    "system": {
+      "before": 6214680576,
+      "total": 32212254720,
+      "after": 21750800384,
+      "net": 15536119808
+    },
+    "data": {
+      "before": 9452081152,
+      "total": 53687091200,
+      "after": 9452081152,
+      "net": 0
+    }
+  },
+  "deleted": 3138,
+  "batches": [
+    {
+      "manifest_sha256": "024981fba988860c8dd93539062560380273f84c4ab499da1847b40e4f5de32e",
+      "receipt_sha256": "2eb60de218046f7fc7000db7ad7e3938caabce76f79a6f30fec14e130f10abc8",
+      "archive_packages": 18,
+      "deleted": 277,
+      "skipped": 0,
+      "exceptions": 0,
+      "before": "2026-12-14T08:39:50.525583+00:00",
+      "after": "2026-12-14T08:42:19.213982+00:00",
+      "allocated": 14071287808,
+      "protection_at_execution": 167
+    },
+    {
+      "manifest_sha256": "b84f5e3bfed13334d895f1d0fd19f780446e5ce229ef45d90807c12297291fdd",
+      "receipt_sha256": "c1e96d748bf88d7f6dd90c0c9e332787c64324450af2b0082f267209065c5ecc",
+      "archive_packages": 35,
+      "deleted": 2861,
+      "skipped": 0,
+      "exceptions": 0,
+      "before": "2026-12-14T08:49:17.262588+00:00",
+      "after": "2026-12-14T08:53:16.805944+00:00",
+      "allocated": 1464832000,
+      "protection_at_execution": 167
+    }
+  ],
+  "categories": [
+    {
+      "batch": 1,
+      "category": "failed",
+      "files": 42,
+      "allocated_bytes": 2100166656
+    },
+    {
+      "batch": 1,
+      "category": "pch",
+      "files": 9,
+      "allocated_bytes": 1036800000
+    },
+    {
+      "batch": 1,
+      "category": "smoke",
+      "files": 30,
+      "allocated_bytes": 1262153728
+    },
+    {
+      "batch": 1,
+      "category": "e131_duplicate",
+      "files": 42,
+      "allocated_bytes": 1901740032
+    },
+    {
+      "batch": 1,
+      "category": "complete",
+      "files": 154,
+      "allocated_bytes": 7770427392
+    },
+    {
+      "batch": 2,
+      "category": "phase_2_train_cache",
+      "files": 1006,
+      "allocated_bytes": 515072000
+    },
+    {
+      "batch": 2,
+      "category": "phase_3_train_cache",
+      "files": 201,
+      "allocated_bytes": 102912000
+    },
+    {
+      "batch": 2,
+      "category": "phase_4_train_cache",
+      "files": 804,
+      "allocated_bytes": 411648000
+    },
+    {
+      "batch": 2,
+      "category": "phase_5_train_cache",
+      "files": 850,
+      "allocated_bytes": 435200000
+    }
+  ],
+  "affected_archives": 39,
+  "protection": {
+    "files": 19402,
+    "directories": 93,
+    "endpoints": 59,
+    "difference_count": 0,
+    "cpu_load": [
+      {
+        "arm": "j0",
+        "ema": "e8c47526484cdafe3462fff1613b018a94dbd70fa036d4a38ac3c45ae675251c",
+        "epoch": 200,
+        "master": "6e70a43948c151c79d0310396dda0950d6a6ab9d5ebb2decf535ad9829617f6f",
+        "status": "PASS",
+        "tensors": 844
+      },
+      {
+        "arm": "pcss",
+        "ema": "b508b3e4ec3798d96b6b5a7e1bdf42f316dd87bfa85d56def2b8981ee0359666",
+        "epoch": 200,
+        "master": "ed07ed9889f19530c761b01bfa532632b3e374c7609c1ff113911d78cbff5750",
+        "status": "PASS",
+        "tensors": 852
+      },
+      {
+        "arm": "j1",
+        "ema": "2c02fb49049e62535887bc4e346a5e82e76893508a721ba457149ccf27466e38",
+        "epoch": 195,
+        "master": "57f36277f5b813fd7df0c4780f426a4f7db8a8b8023c3dac838a1bd839759333",
+        "status": "PASS",
+        "tensors": 848
+      }
+    ]
+  },
+  "phase5_packages": 43,
+  "restored_checkpoints": 16,
+  "new_packages": 4,
+  "new_members": 159,
+  "new_local_manifest": 1,
+  "archive_bytes": 1604206774,
+  "held_failure_caches": 227,
+  "known_retained": {
+    "data": {
+      "paths": 256,
+      "unique": 256,
+      "allocation": 11288260608
+    },
+    "system": {
+      "paths": 52,
+      "unique": 52,
+      "allocation": 2060361728
+    },
+    "excluded": 0
+  },
+  "index_sha256": "eed3810b0ec9b0f219cf5ae2a9b5e7e5cdbee91995bedb48e122e2ba37b2bb1e",
+  "files_sha256": "822ab2f93c5159e2d732807abdf9dab2e2eb80fa94d9e492ab046721b8066ab3",
+  "training_started": 0,
+  "model_inference": 0,
+  "test_asset_reads": 0
+}

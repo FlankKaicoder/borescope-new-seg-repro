@@ -126,3 +126,10 @@
 /docs/pcss_phase6/** -text
 /results/pcss_phase6/** -text
 /results/pcss_phase6/**/*.csv whitespace=cr-at-eol
+
+# Preserve exact script and receipt bytes for storage round 3.
+/scripts/pcss_storage_r3/** -text
+/docs/pcss_storage_r3/** -text
+/results/pcss_storage_r3/** -text
+/scripts/pcss_storage_r3/** whitespace=cr-at-eol
+/docs/pcss_storage_r3/** whitespace=cr-at-eol
