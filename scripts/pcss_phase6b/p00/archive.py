@@ -367,6 +367,8 @@ def publish(root, tag, receipt_pin):
             guarded(other, True)
             require(other == dest or not exists(other / JOURNAL) or exists(other / COMMITTED),
                     "Recover the outstanding Phase 6 index transaction first")
+            require(not exists(other / "RETENTION_PREPARED.json") or exists(other / "RETENTION_COMMITTED.json"),
+                    "Recover the pending formal arm retention transition first")
         receipt, inventory = verify(root, tag, receipt_pin)
         name, items = rows(root, dest, inventory, receipt)
         return transaction(root, dest, name, items, receipt_pin)

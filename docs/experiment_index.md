@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P6-IO-01** PASS_L1。双种子同臂原生起点、首轮三路供包、历史 J0 E200 四个评价摘要及独立 U1 更新通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 - **PCSS-P6-B06-01** PASS_L1_WITH_LIMITS。10 个运行包复核通过。保留三条 OOM 和低阈值后处理差异，非实机测速。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
 
 - **PCSS-P6-B05-02** PASS_SMOKE。隔离三步和 U2→U3 续跑一致，已核对移植及正式入口拒绝 Smoke 权重。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

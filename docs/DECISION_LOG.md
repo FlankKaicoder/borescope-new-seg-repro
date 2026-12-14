@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-IO-01 · 首轮回放、初始化及逐图评价链验收
+
+PASS_L1。准许按完整清单进入 T01 工程验证。正式训练仍须独立恢复等价、资源和输入准入。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-B06-01 · 四结构压力、梯度、目标分配及 CPU ONNX
 
 PASS_L1_WITH_LIMITS。Small 和 P2 成本按卸载估算。原生 Nano 保留首项 Recipe-S 严格对照，不提前指定最终胜者。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

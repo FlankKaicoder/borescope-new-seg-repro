@@ -1,3 +1,9 @@
+# 当前交接 · 首轮回放、初始化及逐图评价链验收
+
+PCSS-P6-IO-01 · PASS_L1。双种子同臂原生起点、首轮三路供包、历史 J0 E200 四个评价摘要及独立 U1 更新通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+---
+
 # 当前交接 · 四结构压力、梯度、目标分配及 CPU ONNX
 
 PCSS-P6-B06-01 · PASS_L1_WITH_LIMITS。10 个运行包复核通过。保留三条 OOM 和低阈值后处理差异，非实机测速。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
