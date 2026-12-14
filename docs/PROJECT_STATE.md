@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P6-D04-SMOKE01 · T04 J1 Seed42 B05 恢复与预测
+
+PASS_SMOKE。105 步与独立 U106 恢复一致，四份评价和两份逐图深验通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C03-H200 · T03 原生与密集头全程配对
 
 PASS_NEGATIVE。T03 Best 32.024%，Last 同轮，等 125 TP 误报由 66 增到 174。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-D04-SMOKE01 · T04 J1 Seed42 B05 恢复与预测
+
+PASS_SMOKE。仅允许 T04 同策略正式训练，启动前重新核算存储。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C03-H200 · T03 原生与密集头全程配对
 
 PASS_NEGATIVE。选择 T02 原生 A0 加 B05。后续五次仅用于双种子三臂，B03 未审项维持原状。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
