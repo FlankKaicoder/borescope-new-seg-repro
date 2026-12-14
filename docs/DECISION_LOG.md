@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-C03-H200 · T03 原生与密集头全程配对
+
+PASS_NEGATIVE。选择 T02 原生 A0 加 B05。后续五次仅用于双种子三臂，B03 未审项维持原状。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-D00-PEAK01 · 原生 A0 B05 的 J2 峰值
 
 PASS_L1_PEAK_ONLY。本步允许原生 J2 进入资源评估，正式准入还需独立 Smoke 与容量检查。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
