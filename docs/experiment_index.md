@@ -1,5 +1,9 @@
 # Experiment index
 
+- **PCSS-P6-C02-INIT** PASS_FORMAL_INIT。2000 步完成，两个种子三臂移植通过，预训练已用 1/1。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+- **PCSS-P6-RS-03** PASS_L1_CPU。双种子 8400 步与历史吻合，首轮 N 供包验真。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 - **PCSS-P6-RS-02** PASS_L1_CPU。两种子各 4,200 步严格预算一致，实例覆盖分别为 520 和 519。两种子首轮真实供包核对通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
 
 - **PCSS-P6-C01-SMOKE01** PASS_SMOKE。完整 S42 清单封存。五轮 105 步与 U106 重载一致，四份回执和双角色逐图均通过独立复核。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

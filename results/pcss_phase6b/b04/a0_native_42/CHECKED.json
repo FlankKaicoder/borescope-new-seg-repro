@@ -1,0 +1,87 @@
+{
+  "N_source_positions_changed": {
+    "added": 272,
+    "removed": 272,
+    "steps": 263
+  },
+  "actual_N_forward_verified": false,
+  "all_tied_peaks": [
+    {
+      "batch": 19,
+      "epoch": 17,
+      "images": 32,
+      "rois": 18,
+      "slots": 16,
+      "step": 355
+    },
+    {
+      "batch": 8,
+      "epoch": 102,
+      "images": 32,
+      "rois": 25,
+      "slots": 14,
+      "step": 2129
+    },
+    {
+      "batch": 12,
+      "epoch": 149,
+      "images": 32,
+      "rois": 16,
+      "slots": 16,
+      "step": 3120
+    }
+  ],
+  "candidates": 100867,
+  "epochs_verified": 200,
+  "formal_training_approved": false,
+  "global_search": false,
+  "historical_binding_sha256": "2b7524a554af612adfb0f11952a3514e72efbf4081e72167136a41495a1035d4",
+  "model_updates": 0,
+  "native_batches_and_traces_sha256": "2475663720738ad9d499a3a4564f2be7be4aaf0a5f1777a93a76a47610f07b1b",
+  "native_binding_sha256": "dbd4c6ca4dd407f2682ccb0794e284736f98fc7dd90a4428be758b75b5624cd3",
+  "native_tensor_trace_mismatches": 0,
+  "old_audit_sha256": "c992e43fd81aba6e194934475ae4160ae791da2b57397d7098164b99501e8566",
+  "old_budget_and_strata_rows_matched": {
+    "budgets.csv": 5,
+    "by_class_scale.csv": 200
+  },
+  "old_positions_sha256": "83d04a5a8f796383c5bdb5031e4b79662fe26b351aaa259754eeafeccd54cc2c",
+  "ordered_candidate_mismatches": 0,
+  "ordered_strict_slot_target_mismatches": 0,
+  "plan_manifest_sha256": "2e0230544cc6e958606a73f315af5fa39acf5be0ef7e72717ced207585c3d433",
+  "plan_member_count": 401,
+  "prior_matching_mismatches": 0,
+  "probe_choices": {
+    "rois": {
+      "batch": 8,
+      "boundary_sha256": "a8cc481d5e6f7363968276cdf912ce2a5f5b4d3b3480e8193ba5a013db974468",
+      "epoch": 102,
+      "images": 32,
+      "rois": 25,
+      "slots": 14,
+      "step": 2129
+    },
+    "slots": {
+      "batch": 19,
+      "boundary_sha256": "3102b611a856d283db9f34c909ac3f7f7fb4f8875c0d9536c8c232f01c375074",
+      "epoch": 17,
+      "images": 32,
+      "rois": 18,
+      "slots": 16,
+      "step": 355
+    }
+  },
+  "recipe": "A0",
+  "review_return_files": 0,
+  "review_sha256": "d80aa230cf930ee0acd0a71f47c590c9b4e7521d1e0e78ed3fde58d8806c3072",
+  "review_states": {
+    "UNREVIEWED": 521
+  },
+  "rois": 22437,
+  "seed": 42,
+  "slots": 20470,
+  "source_manifest_sha256": "65f44b4939fd73293764f6887c32923ebfa2c6753d5b9215ecd350e05d47d4fc",
+  "status": "PASS_OFFLINE_ONLY",
+  "steps_verified": 4200,
+  "verified_sha256": "3214db55ea8c5229f917dce3ddb35577655aefd74bfb310253949d55ffe1a92e"
+}

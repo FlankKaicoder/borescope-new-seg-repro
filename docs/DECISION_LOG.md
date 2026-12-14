@@ -1,5 +1,13 @@
 # Decision log
 
+## PCSS-P6-C02-INIT · DINOv2 域内空间蒸馏
+
+PASS_FORMAL_INIT。只迁移主干 0～6 层，效果按匹配的完整 H200 核定。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+## PCSS-P6-RS-03 · A0 双种子回放与首轮 N 供包
+
+PASS_L1_CPU。A0 Seed42 的 R3 历史控制只可用于身份相符的比较。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-RS-02 · 两种子 S 回放与严格同源供包
 
 PASS_L1_CPU。保留严格重排。微小 Burn 新增实例同图集中，不据此声称跨组改善。T01 正式进行中。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

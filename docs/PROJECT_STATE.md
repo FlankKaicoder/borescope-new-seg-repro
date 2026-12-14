@@ -1,5 +1,13 @@
 # Project state
 
+## PCSS-P6-C02-INIT · DINOv2 域内空间蒸馏
+
+PASS_FORMAL_INIT。2000 步完成，两个种子三臂移植通过，预训练已用 1/1。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+## PCSS-P6-RS-03 · A0 双种子回放与首轮 N 供包
+
+PASS_L1_CPU。双种子 8400 步与历史吻合，首轮 N 供包验真。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-RS-02 · 两种子 S 回放与严格同源供包
 
 PASS_L1_CPU。两种子各 4,200 步严格预算一致，实例覆盖分别为 520 和 519。两种子首轮真实供包核对通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

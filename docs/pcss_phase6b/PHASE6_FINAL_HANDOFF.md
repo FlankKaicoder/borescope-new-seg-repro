@@ -43,3 +43,9 @@ B01 已按原生评价摘要复现 J0 E200、J1 E195、J2 λ24 E200，[逐图验
 [配方差异](REPLAY_S_H200.md)、[严格曝光与风险](B04_PCSS_RECIPE_S.md)、[实际首轮供包](../../results/pcss_phase6b/b04/s_strict_stream.json)。对应 Python 入口为 replay_s.produce、b04.build_plan、b04.publish 与 replay_s.stream。新清单先在 Windows 以原生摘要独立读回，再按每个种子 201 个成员和冻结摘要发布。两种子实际回放各 21 批，共 299 个 ROI、268 个 N 槽，逐项匹配原生 A 和轨迹，随机状态未变化。该检查没有运行模型，不能代替训练时的 GPU 负载、梯度和全程验收。
 
 双种子 Windows 包 b04-s-strict-01 已逐项复核，共 1,222 个成员 48,189,273 B，包 SHA256 为 `dd0520cb378a29d58b01319f6afd72860f1c7df52fe0461ffb0d2cccfccd310d`。恢复抽验 Seed142 E001，更新两张总表。PCSS 若入选 S，先检查最大 N 和最大 ROI 两处的 GPU 实测。补充 [Dense-only 接口](../../scripts/pcss_phase6b/dense/README.md)，当前仅完成本地接口核查。T01 之外无新增正式训练。
+
+## PCSS-P6-RS-03 与唯一正式预训练
+
+[A0 历史回放](REPLAY_A0_H200.md)与[严格同源预算](B04_A0_NATIVE.md)已在两个种子通过。[真实 N 首轮](../../results/pcss_phase6b/b04/a0_strict_stream.json)分别有 92/85 和 130/113 个 ROI/N 槽，各 21 步，父进程 RNG 不变。Windows 包 b04-a0-strict-01 共 1,222 件 47,029,523 B，SHA256 `fef685c19d05bb4f6b0086ad66cc6badb51de10bb0c53a0e2291431a047df526`，恢复抽验 E075 并完成双表登记。全程 N 实际曝光仍须按正式日志检查。
+
+[唯一上游](C02_DISTILL_RESULT.md)完成，预训练 1/1，禁止再启。移植成功不代表 AP 收益。T01 已结束，完整逐图回放按原生 NumPy 置信度同分排序复核中。
