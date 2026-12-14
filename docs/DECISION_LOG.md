@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-C01-SMOKE01 · Recipe-S J0 Seed42 恢复与逐图验真
+
+PASS_SMOKE。仅准入同一身份的 T01 J0 正式运行，短程结果不参与比较。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-IO-01 · 首轮回放、初始化及逐图评价链验收
 
 PASS_L1。准许按完整清单进入 T01 工程验证。正式训练仍须独立恢复等价、资源和输入准入。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
