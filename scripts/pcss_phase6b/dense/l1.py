@@ -39,7 +39,9 @@ def compare(baseline, dense, a, b):
             require(head.shape == (1,43,8400) and basis.shape == (1,32,160,160)
                     and torch.equal(head,detections) and torch.equal(basis,proto), "Dense E000 outputs differ")
             results[role] = dict(shared=len(shared), removed=len(removed), output_equal=True)
-    return results
+    return results, dict(reference_order=digest(names),retained_order=digest(active),
+                         removed_parameters=sum(map(len,names))-sum(map(len,active)),
+                         removed_keys=removed)
 
 
 def parse():
@@ -107,7 +109,7 @@ def run(args,arm,seed,header,prefix):
         cfg = dict(config, objective=OBJECTIVE)
         with installed():
             candidate, ident = initialize(arm,cfg)
-            comparisons = compare(baseline,candidate,a,ident)
+            comparisons, mapping = compare(baseline,candidate,a,ident)
             del baseline
             gc.collect()
             torch.cuda.empty_cache()
@@ -141,10 +143,13 @@ def run(args,arm,seed,header,prefix):
             require(not any(guard.train.events.values()), "TRAIN scope violated")
             result = dict(status="PASS_L1_ZERO_UPDATE",seed=seed,recipe=header["recipe"],arm=arm,
                           objective=OBJECTIVE,initial=ident,dense_parity=comparisons,
+                          native_manifest=args.manifest,plan_sha=args.plan_sha,optimizer_mapping=mapping,
+                          native_adamw=a["native_adamw_signature_sha256"],dense_adamw=ident["native_adamw_signature_sha256"],
+                          source_bundle=sha256(Path(__file__).resolve().parents[3]/"source.tgz"),
                           actual_TAL_anchors=counts,train_probes=observations,formal_training_approved=False,
                           E000=saved["sha256"],restored=True,optimizer_steps=0,VAL=0,TEST=0)
-            write_json_exclusive(root/"L1.json",result)
-            print(result["status"],arm,seed)
+            pin=write_json_exclusive(root/"L1.json",result)["sha256"]
+            print(result["status"],arm,seed,pin)
 
 
 if __name__ == "__main__":
