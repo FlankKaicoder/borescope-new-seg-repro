@@ -31,7 +31,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Archive readback stopped' }
 下列步骤只在具备真实清理授权且已核实当前及后续任务依赖时使用。未确认的检查点通过重复 `--keep <轮号>` 单独保留。任何无法限定的依赖均暂停该臂。示例额外保留第 100 轮，仅用于说明接口。
 
 ```powershell
-$permit = & $py @cli permit --receipt-sha256 $archive.receipt_sha256 --dependencies-closed --keep 100 | ConvertFrom-Json
+# 先按 scripts/pcss_phase6b/rotation/ADMISSION.md 恢复、深验并关闭外部依赖。
+$evidence = @('--recovered-dir',$inputs,'--reduction-dir',$public,'--summary-dir',$private)
+$permit = & $py @cli permit @evidence --receipt-sha256 $archive.receipt_sha256 --dependencies-closed --keep 100 | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw 'Index or permit stopped' }
 $permit
 ```

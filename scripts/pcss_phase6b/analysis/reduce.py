@@ -10,6 +10,7 @@ import numpy as np
 from scripts.pcss_phase6b.engine import evaluation as val
 from tools.pcss_v04 import pilot_report as pilot
 
+from . import packed
 from .common import (AP, ARMS, COUNTS, GT_SHA, LABELS, ROLES, PR, check_ap, csv_out, digest, gt_check, hit_stats,
                      label, load_gt_rows, outdir, point_rows, read, require, safe, save_json, sha256, spans)
 
@@ -111,7 +112,10 @@ def prediction(root, epoch, role, m, table, deep=False):
             return np.lib.format.read_array(io.BytesIO(z.read(k+".npy")),allow_pickle=False)
         require(json.loads(str(get("receipt")))==side["receipt"], "Embedded receipt")
         rows = [{k:get(f"{i:03d}_"+k) for k in val.FIELDS} for i in range(154)]
-        require(val._index(rows,deep=deep)==side["images"], "Per-image SHA256 or coverage")
+        require(val._index(rows,deep=False)==side["images"], "Per-image SHA256 or coverage")
+        if deep:
+            for row in rows:
+                packed.check(row)
         for domain in ("mask","box"):
             ap = check_ap(rows,m,domain)
             require(np.allclose(get("ap_"+domain),ap,atol=1e-12,rtol=0), "Stored 7x10 AP matrix")
@@ -121,7 +125,13 @@ def prediction(root, epoch, role, m, table, deep=False):
     require(all(counts[k]==m["fixed_counts"]["overall"][k] for k in COUNTS), "Fixed point rematch")
     return records
 
-def reduce(root, table, out, private, smoke=False, pin=None, deep=False):
+def _verify_one(item):
+    root,epoch,role,metrics,table,deep,chosen = item
+    records = prediction(root,epoch,role,metrics,table,deep)
+    return (epoch,role,chosen,point_rows(records,table) if chosen else None)
+
+
+def reduce(root, table, out, private, smoke=False, pin=None, deep=False, workers=1):
     require(not out.exists() and not private.exists() and not out.is_relative_to(root)
             and not private.is_relative_to(root) and not private.is_relative_to(out)
             and not out.is_relative_to(private) and out.resolve()==out and private.resolve()==private,
@@ -168,21 +178,27 @@ def reduce(root, table, out, private, smoke=False, pin=None, deep=False):
                  reduction="SMOKE_VERIFIED" if smoke else "FORMAL_VERIFIED")
     summaries, selections = ([],{}) if smoke else spans(overview)
     operating, strata, cases = [], [], {}
+    work = []
     for event in epochs[4::5]:
         epoch = event["epoch"]
         for role in ROLES:
             chosen = [] if smoke else [name for name,v in (("BEST",selections[role]),("LAST",200)) if epoch==v]
             m = jobs[epoch,role,"STANDARD"]
-            records = prediction(root,epoch,role,m,table,deep=deep or smoke or bool(chosen))
-            if chosen:
-                evidence = point_rows(records,table)
-                for name in chosen:
-                    head = dict(role=role,span=name,epoch=epoch)
-                    operating.extend(dict(**head,**x) for x in evidence["points"])
-                    strata.extend(dict(**head,**x) for x in evidence["subsets"])
-                    cases[role+"_"+name] = evidence
-            del records
-        print("VERIFIED",epoch,flush=True)
+            work.append((root,epoch,role,m,table,deep or smoke or bool(chosen),chosen))
+    from contextlib import nullcontext
+    from concurrent.futures import ProcessPoolExecutor
+    require(1<=workers<=6,"Bounded worker count")
+    with (ProcessPoolExecutor(max_workers=workers) if workers>1 else nullcontext()) as pool:
+        results = pool.map(_verify_one,work) if pool else map(_verify_one,work)
+        for item,(epoch,role,chosen,evidence) in zip(work,results,strict=True):
+            require((epoch,role,chosen)==(item[1],item[2],item[6]),"Prediction task mismatch")
+            for name in chosen:
+                head = dict(role=role,span=name,epoch=epoch)
+                operating.extend(dict(**head,**x) for x in evidence["points"])
+                strata.extend(dict(**head,**x) for x in evidence["subsets"])
+                cases[role+"_"+name] = evidence
+            if role == ROLES[-1]:
+                print("VERIFIED",epoch,flush=True)
     outdir(private)
     outdir(out)
     if not smoke:
@@ -204,11 +220,12 @@ def main():
     for k in ("arm-root","gt","out","private"):
         cli.add_argument("--"+k,type=Path,required=True)
     cli.add_argument("--done-sha")
+    cli.add_argument("--workers", type=int, choices=range(1,7), default=1)
     cli.add_argument("--smoke",action="store_true")
     cli.add_argument("--deep",action="store_true",help="Also reconstruct masks and TP in all intermediate epochs")
     args = cli.parse_args()
     reduce(safe(args.arm_root), load_gt_rows(args.gt), args.out.absolute(), args.private.absolute(),
-           args.smoke,args.done_sha,args.deep)
+           args.smoke,args.done_sha,args.deep,args.workers)
 
 
 if __name__=="__main__":

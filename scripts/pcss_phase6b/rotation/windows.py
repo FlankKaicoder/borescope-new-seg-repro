@@ -133,6 +133,9 @@ def dispatch(args):
         return dict(verified=receipt["sha256"], protected=plan["protection"])
     with exclusive(root, dest):
         if args.action == "permit":
+            # Keep NumPy and the offline evaluator out of archive/verify/apply/confirm.
+            from .admission import admit
+            admit(dest, args)
             return authorize(root, dest, args.task, args.arm, args.receipt_sha256, args.keep,
                              args.dependencies_closed)
         applying = args.action == "apply"
@@ -159,6 +162,9 @@ def main():
     sub.add_parser("verify").add_argument("--receipt-sha256", required=True)
     p = sub.add_parser("permit")
     p.add_argument("--receipt-sha256", required=True)
+    p.add_argument("--recovered-dir", required=True, type=Path, help="Private analysis.prepare output")
+    p.add_argument("--reduction-dir", required=True, type=Path, help="Public analysis.reduce --deep output")
+    p.add_argument("--summary-dir", required=True, type=Path, help="Private analysis.reduce --deep output")
     p.add_argument("--keep", type=int, action="append", default=[])
     p.add_argument("--dependencies-closed", action="store_true", required=True)
     for name in ("apply", "confirm"):
