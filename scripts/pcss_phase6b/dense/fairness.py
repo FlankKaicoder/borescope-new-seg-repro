@@ -197,6 +197,14 @@ def check_l1(doc, record, first):
                 and probe["train_identity"] == {k:row[k] for k in ("native_batch_sha256","trace_sha256",*native.PAIRS)}
                 and diagnostic["amp_scale"] == 1 and diagnostic["loss_weights"] == row["loss_weights"]
                 and set(diagnostic["domains"]) == {"p3","proto_cv2"}, "L1 probe mismatch")
+    if "native_manifest" in doc:
+        mapping=doc["optimizer_mapping"]
+        require(doc["native_manifest"]==p["manifest"] and doc["plan_sha"]==p["plan_sha"]
+                and doc["source_bundle"]==p["implementation"]["bundle"]
+                and doc["dense_adamw"]==s["native_adamw_signature_sha256"]
+                and doc["native_adamw"]==native.ADAMW_NATIVE
+                and mapping["removed_parameters"]==90 and mapping["removed_keys"]==omitted()
+                and SHA(mapping["reference_order"]) and SHA(mapping["retained_order"]), "Unbound Dense L1")
     if "manifest" in doc:
         require(doc["manifest"] == p["manifest"] and doc.get("plan_sha") == p["plan_sha"], "L1 replay mismatch")
     if "removed_keys" in doc:

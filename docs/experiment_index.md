@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P6-C03-L1** PASS_L1_ZERO_UPDATE。三批真实输入、682 个共享张量、双角色输出和 E000 恢复通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 - **PCSS-P6-C02-SMOKE01** PASS_SMOKE。105 步与独立 U106 恢复一致，四份评价和两份逐图深验通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
 
 - **PCSS-P6-C01-H200** PASS_NEGATIVE。160 份评价与 80 份逐图全部复核。MASTER Best Mask 33.687%，低于 A0 0.708 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-C03-L1 · Dense-only J0 A0 B05 初始和训练路径
+
+PASS_L1_ZERO_UPDATE。可进入候选比较。训练目标和头结构一起改变，归因限整体。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C02-SMOKE01 · T02 J0 Seed42 B05 恢复与预测
 
 PASS_SMOKE。仅允许 T02 同策略正式训练，启动前重新核算存储。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

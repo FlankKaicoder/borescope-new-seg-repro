@@ -1,0 +1,528 @@
+{
+  "E000": "a8cd86c1b94051dc8d094d89ef6d6a2a4afc2ca56107f5e9a400af6e0d9e5df1",
+  "TEST": 0,
+  "VAL": 0,
+  "actual_TAL_anchors": [
+    8400,
+    8400,
+    8400
+  ],
+  "arm": "j0",
+  "dense_adamw": "fc50f67236a7fb777c3e35736329caa5d1fc1fe3a6592b55a5547e2280825a93",
+  "dense_parity": {
+    "EMA": {
+      "output_equal": true,
+      "removed": 162,
+      "shared": 682
+    },
+    "MASTER": {
+      "output_equal": true,
+      "removed": 162,
+      "shared": 682
+    }
+  },
+  "formal_training_approved": false,
+  "initial": {
+    "adamw_group_parameter_tensors": {
+      "bias": 121,
+      "bn": 110,
+      "weight": 121
+    },
+    "adamw_signature_sha256": "fc50f67236a7fb777c3e35736329caa5d1fc1fe3a6592b55a5547e2280825a93",
+    "auxiliary_state_tensors": {
+      "decoder": 0,
+      "projection": 0
+    },
+    "coco_sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+    "decoder_seed": 42,
+    "end2end": false,
+    "initial_decoder_p3_sha256": null,
+    "initial_decoder_sha256": null,
+    "initial_model_state_sha256": "709ae2c1473dc0f670146df65f76ee4083bc44b6d14e6d2c47ed84641772d856",
+    "initial_native_sha256": "b1abe80b852fda1ac0cdc1c8fc8cef731759a22ed972a63055945a67346c00a9",
+    "initial_native_state_sha256": "709ae2c1473dc0f670146df65f76ee4083bc44b6d14e6d2c47ed84641772d856",
+    "initial_projection_sha256": null,
+    "native_adamw_signature_sha256": "fc50f67236a7fb777c3e35736329caa5d1fc1fe3a6592b55a5547e2280825a93",
+    "objective": "P6_DENSE_V8SEG_V1",
+    "pcss_weight": 0,
+    "post_native_cpu_rng_sha256": "c1320537e4873439daa1a7eb17f91b49628efac41599ce63bcbc561636c7eeba",
+    "post_seed_rng_sha256": "c1320537e4873439daa1a7eb17f91b49628efac41599ce63bcbc561636c7eeba",
+    "prefix": {
+      "prefix_sha256": "1e2ed5d08bc614582b6a2637948d9a0ec41516ed4e49c71c1e5e9df0f0777b98",
+      "retained_other_tensors": true,
+      "source_prefix_sha256": "d298bb37b403248a2d798318694dbc49a1bae82b377ff255f0779f0d95a770f7",
+      "transfer_sha256": "e485da55701013052c6a8c248e216355d73a5e4c7e1178510deb944eeb4baad6",
+      "transferred_keys": 126
+    },
+    "proto_fp32": true,
+    "recipe": "A0",
+    "reference_e0_sha256": "2e972d1055f7ab703d9cd428e2c25faf81f98f04be1023bed7723e000777d71f",
+    "reference_projection_sha256": null,
+    "removed_keys_sha256": "db58322de125143c0a73649a15368c0d8511c38b980479d796d7c6ca01ab188f",
+    "removed_tensors": 162,
+    "seed": 42,
+    "semantic_precision": "first_native_semantic_conv_bn_silu_fp32_then_amp_dtype",
+    "shared_sha256": "709ae2c1473dc0f670146df65f76ee4083bc44b6d14e6d2c47ed84641772d856",
+    "supcon_weight": 0
+  },
+  "native_adamw": "478d52008c205bc369ea9a2bf40ad8102b150bcdcf9b8ebb3745956d53476236",
+  "native_manifest": "65f44b4939fd73293764f6887c32923ebfa2c6753d5b9215ecd350e05d47d4fc",
+  "objective": "P6_DENSE_V8SEG_V1",
+  "optimizer_mapping": {
+    "reference_order": "8fb9f2ec0f43d4eff23211ed0bfe90ed4905d9ca10485a51c67f7aa8a3cfcd6d",
+    "removed_keys": [
+      "model.23.one2one_cv2.0.0.bn.bias",
+      "model.23.one2one_cv2.0.0.bn.num_batches_tracked",
+      "model.23.one2one_cv2.0.0.bn.running_mean",
+      "model.23.one2one_cv2.0.0.bn.running_var",
+      "model.23.one2one_cv2.0.0.bn.weight",
+      "model.23.one2one_cv2.0.0.conv.weight",
+      "model.23.one2one_cv2.0.1.bn.bias",
+      "model.23.one2one_cv2.0.1.bn.num_batches_tracked",
+      "model.23.one2one_cv2.0.1.bn.running_mean",
+      "model.23.one2one_cv2.0.1.bn.running_var",
+      "model.23.one2one_cv2.0.1.bn.weight",
+      "model.23.one2one_cv2.0.1.conv.weight",
+      "model.23.one2one_cv2.0.2.bias",
+      "model.23.one2one_cv2.0.2.weight",
+      "model.23.one2one_cv2.1.0.bn.bias",
+      "model.23.one2one_cv2.1.0.bn.num_batches_tracked",
+      "model.23.one2one_cv2.1.0.bn.running_mean",
+      "model.23.one2one_cv2.1.0.bn.running_var",
+      "model.23.one2one_cv2.1.0.bn.weight",
+      "model.23.one2one_cv2.1.0.conv.weight",
+      "model.23.one2one_cv2.1.1.bn.bias",
+      "model.23.one2one_cv2.1.1.bn.num_batches_tracked",
+      "model.23.one2one_cv2.1.1.bn.running_mean",
+      "model.23.one2one_cv2.1.1.bn.running_var",
+      "model.23.one2one_cv2.1.1.bn.weight",
+      "model.23.one2one_cv2.1.1.conv.weight",
+      "model.23.one2one_cv2.1.2.bias",
+      "model.23.one2one_cv2.1.2.weight",
+      "model.23.one2one_cv2.2.0.bn.bias",
+      "model.23.one2one_cv2.2.0.bn.num_batches_tracked",
+      "model.23.one2one_cv2.2.0.bn.running_mean",
+      "model.23.one2one_cv2.2.0.bn.running_var",
+      "model.23.one2one_cv2.2.0.bn.weight",
+      "model.23.one2one_cv2.2.0.conv.weight",
+      "model.23.one2one_cv2.2.1.bn.bias",
+      "model.23.one2one_cv2.2.1.bn.num_batches_tracked",
+      "model.23.one2one_cv2.2.1.bn.running_mean",
+      "model.23.one2one_cv2.2.1.bn.running_var",
+      "model.23.one2one_cv2.2.1.bn.weight",
+      "model.23.one2one_cv2.2.1.conv.weight",
+      "model.23.one2one_cv2.2.2.bias",
+      "model.23.one2one_cv2.2.2.weight",
+      "model.23.one2one_cv3.0.0.0.bn.bias",
+      "model.23.one2one_cv3.0.0.0.bn.num_batches_tracked",
+      "model.23.one2one_cv3.0.0.0.bn.running_mean",
+      "model.23.one2one_cv3.0.0.0.bn.running_var",
+      "model.23.one2one_cv3.0.0.0.bn.weight",
+      "model.23.one2one_cv3.0.0.0.conv.weight",
+      "model.23.one2one_cv3.0.0.1.bn.bias",
+      "model.23.one2one_cv3.0.0.1.bn.num_batches_tracked",
+      "model.23.one2one_cv3.0.0.1.bn.running_mean",
+      "model.23.one2one_cv3.0.0.1.bn.running_var",
+      "model.23.one2one_cv3.0.0.1.bn.weight",
+      "model.23.one2one_cv3.0.0.1.conv.weight",
+      "model.23.one2one_cv3.0.1.0.bn.bias",
+      "model.23.one2one_cv3.0.1.0.bn.num_batches_tracked",
+      "model.23.one2one_cv3.0.1.0.bn.running_mean",
+      "model.23.one2one_cv3.0.1.0.bn.running_var",
+      "model.23.one2one_cv3.0.1.0.bn.weight",
+      "model.23.one2one_cv3.0.1.0.conv.weight",
+      "model.23.one2one_cv3.0.1.1.bn.bias",
+      "model.23.one2one_cv3.0.1.1.bn.num_batches_tracked",
+      "model.23.one2one_cv3.0.1.1.bn.running_mean",
+      "model.23.one2one_cv3.0.1.1.bn.running_var",
+      "model.23.one2one_cv3.0.1.1.bn.weight",
+      "model.23.one2one_cv3.0.1.1.conv.weight",
+      "model.23.one2one_cv3.0.2.bias",
+      "model.23.one2one_cv3.0.2.weight",
+      "model.23.one2one_cv3.1.0.0.bn.bias",
+      "model.23.one2one_cv3.1.0.0.bn.num_batches_tracked",
+      "model.23.one2one_cv3.1.0.0.bn.running_mean",
+      "model.23.one2one_cv3.1.0.0.bn.running_var",
+      "model.23.one2one_cv3.1.0.0.bn.weight",
+      "model.23.one2one_cv3.1.0.0.conv.weight",
+      "model.23.one2one_cv3.1.0.1.bn.bias",
+      "model.23.one2one_cv3.1.0.1.bn.num_batches_tracked",
+      "model.23.one2one_cv3.1.0.1.bn.running_mean",
+      "model.23.one2one_cv3.1.0.1.bn.running_var",
+      "model.23.one2one_cv3.1.0.1.bn.weight",
+      "model.23.one2one_cv3.1.0.1.conv.weight",
+      "model.23.one2one_cv3.1.1.0.bn.bias",
+      "model.23.one2one_cv3.1.1.0.bn.num_batches_tracked",
+      "model.23.one2one_cv3.1.1.0.bn.running_mean",
+      "model.23.one2one_cv3.1.1.0.bn.running_var",
+      "model.23.one2one_cv3.1.1.0.bn.weight",
+      "model.23.one2one_cv3.1.1.0.conv.weight",
+      "model.23.one2one_cv3.1.1.1.bn.bias",
+      "model.23.one2one_cv3.1.1.1.bn.num_batches_tracked",
+      "model.23.one2one_cv3.1.1.1.bn.running_mean",
+      "model.23.one2one_cv3.1.1.1.bn.running_var",
+      "model.23.one2one_cv3.1.1.1.bn.weight",
+      "model.23.one2one_cv3.1.1.1.conv.weight",
+      "model.23.one2one_cv3.1.2.bias",
+      "model.23.one2one_cv3.1.2.weight",
+      "model.23.one2one_cv3.2.0.0.bn.bias",
+      "model.23.one2one_cv3.2.0.0.bn.num_batches_tracked",
+      "model.23.one2one_cv3.2.0.0.bn.running_mean",
+      "model.23.one2one_cv3.2.0.0.bn.running_var",
+      "model.23.one2one_cv3.2.0.0.bn.weight",
+      "model.23.one2one_cv3.2.0.0.conv.weight",
+      "model.23.one2one_cv3.2.0.1.bn.bias",
+      "model.23.one2one_cv3.2.0.1.bn.num_batches_tracked",
+      "model.23.one2one_cv3.2.0.1.bn.running_mean",
+      "model.23.one2one_cv3.2.0.1.bn.running_var",
+      "model.23.one2one_cv3.2.0.1.bn.weight",
+      "model.23.one2one_cv3.2.0.1.conv.weight",
+      "model.23.one2one_cv3.2.1.0.bn.bias",
+      "model.23.one2one_cv3.2.1.0.bn.num_batches_tracked",
+      "model.23.one2one_cv3.2.1.0.bn.running_mean",
+      "model.23.one2one_cv3.2.1.0.bn.running_var",
+      "model.23.one2one_cv3.2.1.0.bn.weight",
+      "model.23.one2one_cv3.2.1.0.conv.weight",
+      "model.23.one2one_cv3.2.1.1.bn.bias",
+      "model.23.one2one_cv3.2.1.1.bn.num_batches_tracked",
+      "model.23.one2one_cv3.2.1.1.bn.running_mean",
+      "model.23.one2one_cv3.2.1.1.bn.running_var",
+      "model.23.one2one_cv3.2.1.1.bn.weight",
+      "model.23.one2one_cv3.2.1.1.conv.weight",
+      "model.23.one2one_cv3.2.2.bias",
+      "model.23.one2one_cv3.2.2.weight",
+      "model.23.one2one_cv4.0.0.bn.bias",
+      "model.23.one2one_cv4.0.0.bn.num_batches_tracked",
+      "model.23.one2one_cv4.0.0.bn.running_mean",
+      "model.23.one2one_cv4.0.0.bn.running_var",
+      "model.23.one2one_cv4.0.0.bn.weight",
+      "model.23.one2one_cv4.0.0.conv.weight",
+      "model.23.one2one_cv4.0.1.bn.bias",
+      "model.23.one2one_cv4.0.1.bn.num_batches_tracked",
+      "model.23.one2one_cv4.0.1.bn.running_mean",
+      "model.23.one2one_cv4.0.1.bn.running_var",
+      "model.23.one2one_cv4.0.1.bn.weight",
+      "model.23.one2one_cv4.0.1.conv.weight",
+      "model.23.one2one_cv4.0.2.bias",
+      "model.23.one2one_cv4.0.2.weight",
+      "model.23.one2one_cv4.1.0.bn.bias",
+      "model.23.one2one_cv4.1.0.bn.num_batches_tracked",
+      "model.23.one2one_cv4.1.0.bn.running_mean",
+      "model.23.one2one_cv4.1.0.bn.running_var",
+      "model.23.one2one_cv4.1.0.bn.weight",
+      "model.23.one2one_cv4.1.0.conv.weight",
+      "model.23.one2one_cv4.1.1.bn.bias",
+      "model.23.one2one_cv4.1.1.bn.num_batches_tracked",
+      "model.23.one2one_cv4.1.1.bn.running_mean",
+      "model.23.one2one_cv4.1.1.bn.running_var",
+      "model.23.one2one_cv4.1.1.bn.weight",
+      "model.23.one2one_cv4.1.1.conv.weight",
+      "model.23.one2one_cv4.1.2.bias",
+      "model.23.one2one_cv4.1.2.weight",
+      "model.23.one2one_cv4.2.0.bn.bias",
+      "model.23.one2one_cv4.2.0.bn.num_batches_tracked",
+      "model.23.one2one_cv4.2.0.bn.running_mean",
+      "model.23.one2one_cv4.2.0.bn.running_var",
+      "model.23.one2one_cv4.2.0.bn.weight",
+      "model.23.one2one_cv4.2.0.conv.weight",
+      "model.23.one2one_cv4.2.1.bn.bias",
+      "model.23.one2one_cv4.2.1.bn.num_batches_tracked",
+      "model.23.one2one_cv4.2.1.bn.running_mean",
+      "model.23.one2one_cv4.2.1.bn.running_var",
+      "model.23.one2one_cv4.2.1.bn.weight",
+      "model.23.one2one_cv4.2.1.conv.weight",
+      "model.23.one2one_cv4.2.2.bias",
+      "model.23.one2one_cv4.2.2.weight"
+    ],
+    "removed_parameters": 90,
+    "retained_order": "2167a3a10fd305627c1060a82e2bead43e39800ec459c2b3395b223ce7b2db02"
+  },
+  "optimizer_steps": 0,
+  "plan_sha": null,
+  "recipe": "A0",
+  "restored": true,
+  "seed": 42,
+  "source_bundle": "d98ced5f5789f3582855b17930f0173d4c98a286cdba84a5f26eac4b219226b1",
+  "status": "PASS_L1_ZERO_UPDATE",
+  "train_probes": [
+    {
+      "active_rois": 0,
+      "arm": "j0",
+      "criterion": {
+        "dense_gain": 1.0,
+        "objective": "P6_DENSE_V8SEG_V1",
+        "tal_topk": 10,
+        "tal_topk2": 10,
+        "updates": 0
+      },
+      "ema_updates": 0,
+      "gradient_diagnostic": {
+        "amp_scale": 1,
+        "domains": {
+          "p3": {
+            "components": {
+              "pcss": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "supcon": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "yolo": {
+                "connected_parameter_tensors": 27,
+                "l2": 292.03193811421283,
+                "weighted_l2": 292.03193811421283
+              }
+            },
+            "cosines": {
+              "supcon_pcss": null,
+              "yolo_pcss": null,
+              "yolo_supcon": null
+            },
+            "parameter_tensors": 27,
+            "weighted_over_yolo": {
+              "pcss": null,
+              "supcon": null
+            }
+          },
+          "proto_cv2": {
+            "components": {
+              "pcss": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "supcon": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "yolo": {
+                "connected_parameter_tensors": 3,
+                "l2": 143.48729944238687,
+                "weighted_l2": 143.48729944238687
+              }
+            },
+            "cosines": {
+              "supcon_pcss": null,
+              "yolo_pcss": null,
+              "yolo_supcon": null
+            },
+            "parameter_tensors": 3,
+            "weighted_over_yolo": {
+              "pcss": null,
+              "supcon": null
+            }
+          }
+        },
+        "loss_weights": {
+          "pcss": 0,
+          "supcon": 0.0,
+          "yolo": 1.0
+        },
+        "parameter_tensors": 30,
+        "scope": "same TRAIN graph, FP32 unscaled, before Clip10",
+        "vjp_seconds": 3.27999253757298
+      },
+      "master_before_and_after_sha256": "709ae2c1473dc0f670146df65f76ee4083bc44b6d14e6d2c47ed84641772d856",
+      "optimizer_updates": 0,
+      "source_step": 1,
+      "train_identity": {
+        "matching_sha256": null,
+        "n_replay_sha256": null,
+        "native_batch_sha256": "cd68f03b38dd29874322e54a22052ff78401dc042f66fd0313dd4dd03443b63a",
+        "roi_target_sha256": null,
+        "trace_sha256": "41bb4d8cf2e92a739c9b87877f172aafef4a5cdf8208dfacccd4b300f883b164"
+      }
+    },
+    {
+      "active_rois": 0,
+      "arm": "j0",
+      "criterion": {
+        "dense_gain": 1.0,
+        "objective": "P6_DENSE_V8SEG_V1",
+        "tal_topk": 10,
+        "tal_topk2": 10,
+        "updates": 0
+      },
+      "ema_updates": 0,
+      "gradient_diagnostic": {
+        "amp_scale": 1,
+        "domains": {
+          "p3": {
+            "components": {
+              "pcss": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "supcon": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "yolo": {
+                "connected_parameter_tensors": 27,
+                "l2": 312.5278002947529,
+                "weighted_l2": 312.5278002947529
+              }
+            },
+            "cosines": {
+              "supcon_pcss": null,
+              "yolo_pcss": null,
+              "yolo_supcon": null
+            },
+            "parameter_tensors": 27,
+            "weighted_over_yolo": {
+              "pcss": null,
+              "supcon": null
+            }
+          },
+          "proto_cv2": {
+            "components": {
+              "pcss": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "supcon": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "yolo": {
+                "connected_parameter_tensors": 3,
+                "l2": 189.17187879791422,
+                "weighted_l2": 189.17187879791422
+              }
+            },
+            "cosines": {
+              "supcon_pcss": null,
+              "yolo_pcss": null,
+              "yolo_supcon": null
+            },
+            "parameter_tensors": 3,
+            "weighted_over_yolo": {
+              "pcss": null,
+              "supcon": null
+            }
+          }
+        },
+        "loss_weights": {
+          "pcss": 0,
+          "supcon": 0.0,
+          "yolo": 1.0
+        },
+        "parameter_tensors": 30,
+        "scope": "same TRAIN graph, FP32 unscaled, before Clip10",
+        "vjp_seconds": 0.07625677436590195
+      },
+      "master_before_and_after_sha256": "709ae2c1473dc0f670146df65f76ee4083bc44b6d14e6d2c47ed84641772d856",
+      "optimizer_updates": 0,
+      "source_step": 13,
+      "train_identity": {
+        "matching_sha256": null,
+        "n_replay_sha256": null,
+        "native_batch_sha256": "c22d95c156433c6220e28612a5cbc602bfa060ee2bc6ddf6dd5b144581baf04f",
+        "roi_target_sha256": null,
+        "trace_sha256": "01336b830d3a2dba22441e307f79a4a0503d57cefe82128387b15cf3fa2ea8ea"
+      }
+    },
+    {
+      "active_rois": 0,
+      "arm": "j0",
+      "criterion": {
+        "dense_gain": 1.0,
+        "objective": "P6_DENSE_V8SEG_V1",
+        "tal_topk": 10,
+        "tal_topk2": 10,
+        "updates": 0
+      },
+      "ema_updates": 0,
+      "gradient_diagnostic": {
+        "amp_scale": 1,
+        "domains": {
+          "p3": {
+            "components": {
+              "pcss": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "supcon": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "yolo": {
+                "connected_parameter_tensors": 27,
+                "l2": 304.3290320734791,
+                "weighted_l2": 304.3290320734791
+              }
+            },
+            "cosines": {
+              "supcon_pcss": null,
+              "yolo_pcss": null,
+              "yolo_supcon": null
+            },
+            "parameter_tensors": 27,
+            "weighted_over_yolo": {
+              "pcss": null,
+              "supcon": null
+            }
+          },
+          "proto_cv2": {
+            "components": {
+              "pcss": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "supcon": {
+                "connected_parameter_tensors": 0,
+                "l2": null,
+                "weighted_l2": null
+              },
+              "yolo": {
+                "connected_parameter_tensors": 3,
+                "l2": 125.62306373428612,
+                "weighted_l2": 125.62306373428612
+              }
+            },
+            "cosines": {
+              "supcon_pcss": null,
+              "yolo_pcss": null,
+              "yolo_supcon": null
+            },
+            "parameter_tensors": 3,
+            "weighted_over_yolo": {
+              "pcss": null,
+              "supcon": null
+            }
+          }
+        },
+        "loss_weights": {
+          "pcss": 0,
+          "supcon": 0.0,
+          "yolo": 1.0
+        },
+        "parameter_tensors": 30,
+        "scope": "same TRAIN graph, FP32 unscaled, before Clip10",
+        "vjp_seconds": 3.099997630342841
+      },
+      "master_before_and_after_sha256": "709ae2c1473dc0f670146df65f76ee4083bc44b6d14e6d2c47ed84641772d856",
+      "optimizer_updates": 0,
+      "source_step": 21,
+      "train_identity": {
+        "matching_sha256": null,
+        "n_replay_sha256": null,
+        "native_batch_sha256": "c4e9cdbbe0a16a25441f449f87edb0623fab2d0881d8950706274d5ec9d20e82",
+        "roi_target_sha256": null,
+        "trace_sha256": "67b09ad85fa350d83d03476cfd16cebbe1c686e02e8d3f1f13cf611cb1453075"
+      }
+    }
+  ]
+}

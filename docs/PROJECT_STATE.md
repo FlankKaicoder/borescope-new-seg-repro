@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P6-C03-L1 · Dense-only J0 A0 B05 初始和训练路径
+
+PASS_L1_ZERO_UPDATE。三批真实输入、682 个共享张量、双角色输出和 E000 恢复通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C02-SMOKE01 · T02 J0 Seed42 B05 恢复与预测
 
 PASS_SMOKE。105 步与独立 U106 恢复一致，四份评价和两份逐图深验通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
