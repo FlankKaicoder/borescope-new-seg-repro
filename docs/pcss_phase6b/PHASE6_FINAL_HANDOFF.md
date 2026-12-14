@@ -53,3 +53,7 @@ B01 已按原生评价摘要复现 J0 E200、J1 E195、J2 λ24 E200，[逐图验
 ## Phase 6C · T01 结论和 T02 准入
 
 [T01](T01_RESULT.md)全程核验通过，MASTER Best Mask 33.687%，较历史 A0 低 0.708 pp。固定点误报减少但 125 TP 的误报多 9，Burn 走低。[对照总览](../../results/pcss_phase6b/c01/overview01/overview.csv)。决定采用 [T02](T02_A0_B05.md) 的原配方做正式蒸馏初始化对照。当前已启下游 1/8，预训练 1/1。
+
+## T02 J0 Seed42 B05
+
+[工程验收](T02_SMOKE01.md)通过。新鲜 E000 正式启动占第 2/8 次，预训练 1/1。截至本次 Smoke，95 个已结束的监督进程中，GPU 作业共占 1.567 小时，含失败与工程开销。见[资源快照](../../results/pcss_phase6b/engine/resources02/resources.json)。

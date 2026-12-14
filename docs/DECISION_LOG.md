@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-C02-SMOKE01 · T02 J0 Seed42 B05 恢复与预测
+
+PASS_SMOKE。仅允许 T02 同策略正式训练，启动前重新核算存储。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C01-H200 · Recipe-S Seed42 J0 完整训练
 
 PASS_NEGATIVE。不将 Recipe-S 作为后续配方。等 125 TP 误报增加 9，Burn 受损。T02 回到 A0。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

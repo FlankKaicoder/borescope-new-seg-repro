@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P6-C02-SMOKE01 · T02 J0 Seed42 B05 恢复与预测
+
+PASS_SMOKE。105 步与独立 U106 恢复一致，四份评价和两份逐图深验通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C01-H200 · Recipe-S Seed42 J0 完整训练
 
 PASS_NEGATIVE。160 份评价与 80 份逐图全部复核。MASTER Best Mask 33.687%，低于 A0 0.708 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
