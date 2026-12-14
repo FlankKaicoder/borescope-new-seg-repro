@@ -1,0 +1,124 @@
+{
+  "architecture": "yolo26n-seg-dense",
+  "objective": "P6_DENSE_V8SEG_V1",
+  "receipt_hashes_resupplied": true,
+  "seed42_j0_contrast": {
+    "control": "PHASE6_NATIVE",
+    "control_done_sha256": "70aa8e42b0f7061213eab98e308ab9eaa9e8b1bdbd65071bd12f8363e80b1bb5",
+    "control_e0_sha256": "2e972d1055f7ab703d9cd428e2c25faf81f98f04be1023bed7723e000777d71f",
+    "dense": {
+      "active": 0,
+      "adamw_sha256": "fc50f67236a7fb777c3e35736329caa5d1fc1fe3a6592b55a5547e2280825a93",
+      "archive_sha256": "010e002c6865a4320d12a775ab57309a5677c4d9fc7a82a0e59f521641e4d843",
+      "arm": "j0",
+      "decision_sha256": "fd865df6f7f675184ec7e5f10a734e21625e4c259fb84dd0fc31675172969386",
+      "decoder": null,
+      "done_sha256": "1cc5efb3dbb3779df943ad06f533925589318128c4e2180e598bafd0dd909f63",
+      "e0_sha256": "709ae2c1473dc0f670146df65f76ee4083bc44b6d14e6d2c47ed84641772d856",
+      "implementation_sha256": "026419450d70ad8b7b951229a81d361c337ffae1c9c1e1e07a1f9c7256f49cf7",
+      "l1_sha256": "4761562cfdd659a6d0b576e1125b02d62f357acbecf580b6da94592665068211",
+      "native_adamw_sha256": "fc50f67236a7fb777c3e35736329caa5d1fc1fe3a6592b55a5547e2280825a93",
+      "policy_sha256": "2e9989ed9d60ab2ded6304ac68d92447d00678c78fbb002cabe7609f89ed34fd",
+      "projection": null,
+      "receipt_sha256": "f35ea641e57788c172d10fda5869f09fbce7d939b88b2c507b6511b817d41cf7",
+      "reference_e0_sha256": "2e972d1055f7ab703d9cd428e2c25faf81f98f04be1023bed7723e000777d71f",
+      "removed_keys_sha256": "db58322de125143c0a73649a15368c0d8511c38b980479d796d7c6ca01ab188f",
+      "removed_state_tensors": 162,
+      "roi": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "slots": 0,
+      "task": "T03"
+    },
+    "dense_clock": [
+      {
+        "dense_gain": 1.0,
+        "objective": "P6_DENSE_V8SEG_V1",
+        "tal_topk": 10,
+        "tal_topk2": 10,
+        "updates": 0
+      },
+      {
+        "dense_gain": 1.0,
+        "objective": "P6_DENSE_V8SEG_V1",
+        "tal_topk": 10,
+        "tal_topk2": 10,
+        "updates": 199
+      },
+      {
+        "dense_gain": 1.0,
+        "objective": "P6_DENSE_V8SEG_V1",
+        "tal_topk": 10,
+        "tal_topk2": 10,
+        "updates": 200
+      }
+    ],
+    "dense_trainable_tensors": 352,
+    "evaluation": "479333ddedbed44a35014e33209a9d77ac6725ed842282031d8bce53754bcc3e",
+    "native": {
+      "active": 0,
+      "adamw_sha256": "478d52008c205bc369ea9a2bf40ad8102b150bcdcf9b8ebb3745956d53476236",
+      "archive_sha256": "b4763e90877b682e15367e6be9133f595f556a2e632a781a15e343d1e9eb80dc",
+      "arm": "j0",
+      "decision_sha256": "1342cf3d0220ee281f17af3d6f0d49074cc427543251124977ddaf29368e7788",
+      "decoder": null,
+      "done_sha256": "70aa8e42b0f7061213eab98e308ab9eaa9e8b1bdbd65071bd12f8363e80b1bb5",
+      "e0_sha256": "2e972d1055f7ab703d9cd428e2c25faf81f98f04be1023bed7723e000777d71f",
+      "implementation_sha256": "0b6f545cbb11b5f4027730e2ea9b1c6ae2ed173d0f5bc415ba8ecdeb9e85d37d",
+      "policy_sha256": "f3f6e98154c2ec4ff978f846b5899853ca4c8ba2f7eeb78e5797c9c2afc380aa",
+      "projection": null,
+      "receipt_sha256": "257d424e246b2b4e57eb8dc945137f40062e3b4082db46cfcc58df5d6e5d54ef",
+      "roi": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "slots": 0,
+      "task": "T02"
+    },
+    "native_clock": [
+      {
+        "final_o2m": 0.1,
+        "o2m": 0.8,
+        "o2m_copy": 0.8,
+        "o2o": 0.19999999999999996,
+        "total": 1.0,
+        "updates": 0
+      },
+      {
+        "final_o2m": 0.1,
+        "o2m": 0.1,
+        "o2m_copy": 0.8,
+        "o2o": 0.9,
+        "total": 1.0,
+        "updates": 199
+      },
+      {
+        "final_o2m": 0.1,
+        "o2m": 0.1,
+        "o2m_copy": 0.8,
+        "o2o": 0.9,
+        "total": 1.0,
+        "updates": 200
+      }
+    ],
+    "native_inputs": "2475663720738ad9d499a3a4564f2be7be4aaf0a5f1777a93a76a47610f07b1b",
+    "native_trainable_tensors": 442,
+    "prefix": "e485da55701013052c6a8c248e216355d73a5e4c7e1178510deb944eeb4baad6",
+    "recipe": "A0",
+    "removed_state_tensors": 162,
+    "seed": 42,
+    "shared_state_tensors": 682,
+    "view": "one_to_many"
+  },
+  "status": "PASS_DENSE_J0_CONTRAST_ONLY",
+  "val_deep_reduction_included": false
+}
