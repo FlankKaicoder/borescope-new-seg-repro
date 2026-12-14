@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-D00-PEAK01 · 原生 A0 B05 的 J2 峰值
+
+PASS_L1_PEAK_ONLY。本步允许原生 J2 进入资源评估，正式准入还需独立 Smoke 与容量检查。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C03-SMOKE01 · T03 J0 Seed42 B05 恢复与预测
 
 PASS_SMOKE。仅允许 T03 同策略正式训练，启动前重新核算存储。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

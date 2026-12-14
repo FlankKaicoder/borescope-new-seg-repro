@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P6-D00-PEAK01** PASS_L1_PEAK_ONLY。两个种子各验证最大 ROI 和最大 N，四处梯度与模型恢复通过，零参数更新。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 - **PCSS-P6-C03-SMOKE01** PASS_SMOKE。105 步与独立 U106 恢复一致，四份评价和两份逐图深验通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
 
 - **PCSS-P6-C02-H200** PASS_WITH_LIMITS。MASTER Best 36.110%，125 TP 时 66 FP。去 Tip 后 Best 仅增加 0.099 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
