@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-D00-ROTATE01 · T02、T03 与私有缓存回查
+
+CONFIRMED。双索引与服务器回查通过。T02 的早期操作因目录占用停在移除前，本次重新测量净变化。保留最近两份恢复状态及两角色端点。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-D00-REPLAY01 · 双种子独立同源回放
 
 CPU_REPLAY_VERIFIED。严格同源日程继续用于 T05、T08。完整训练结束后再逐行核对九个字段，区分独立供包一致性和检测性能。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P6-D00-ROTATE01 · T02、T03 与私有缓存回查
+
+CONFIRMED。T02、T03 与十个已结束工程任务共移除 83 项，逻辑 4,632,049,934 B，窗口实测净增 4,631,396,352 B。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-D00-REPLAY01 · 双种子独立同源回放
 
 CPU_REPLAY_VERIFIED。两个种子的独立 TRAIN 回放均完成 200 轮。共核对 8,400 步原生增强与曝光预算，四个极值批次一致。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
