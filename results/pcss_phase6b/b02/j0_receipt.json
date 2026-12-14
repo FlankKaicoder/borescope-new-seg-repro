@@ -1,0 +1,40 @@
+{
+  "checkpoints": {
+    "j0": [
+      200,
+      "c5ca6d581bfdc42136dba78fb3f0b49391e7bd03d5b837e94271c987dd6bdac0",
+      "6e70a43948c151c79d0310396dda0950d6a6ab9d5ebb2decf535ad9829617f6f"
+    ],
+    "j1": [
+      195,
+      "215189574c7aae72db01e4bc4601d93e4aa5b9854e1d0b767ffe53bd3ea6f684",
+      "57f36277f5b813fd7df0c4780f426a4f7db8a8b8023c3dac838a1bd839759333"
+    ]
+  },
+  "extra_sha256": "cedea0bb8d41e3f09bf0cc9a4e63536d0fe90b88148bdaef44bfe510d6184ec4",
+  "files": {
+    "features.csv": "b1721bec5c6150ee85bfab5206f272ee76d4d8b298b303e1ded605d2bed184a7",
+    "isolated_steps.csv": "5d76837ff9bdfe91f9244898f211963e1c8cbe805f30007df4ca934537f4fdc3",
+    "j0_diagnostics.json": "6d566134bfb096d8dad18cb0af4c29b7a5060debff5bc27ebf322f77900d4c60",
+    "j1_diagnostics.json": "3d0769d56caf68c93ab1723d17015f1cb575e757d3b9bfa81a0a9990483da375"
+  },
+  "fixture_sha256": "c43a9201fdd34b08b3d5c61fc808ca31cdb41eccb30c8c5ef4d4fb160ed8fe0e",
+  "manifest_sha256": "2c736c2f8b6d64207dc9a4cc13764f31e6fc5a828f76eeec60fa230bf9b779aa",
+  "part": "all",
+  "scope": {
+    "blocked_CUDA": 0,
+    "blocked_TEST": 0,
+    "blocked_delete": 0,
+    "blocked_load": 0,
+    "blocked_real_model": 0,
+    "blocked_write": 0,
+    "verified_CPU_loads": 0
+  },
+  "sources": {
+    "continuous.py": "8bdef326007389a66c190acd11700997f981743c9ba67936ba6861081d2a6b5d",
+    "extra.py": "b2164d61cf9dfde74f967036739a4f94dd8515721a2cf97d27db0dca8e88edad",
+    "history.py": "adfe221176b391f573464640d5af444fad3c68ab0b45dd22451ed4caf7db0ca8",
+    "isolation.py": "438d37ef1a788b4c57c4ebfeaa9f81d6e2a262ff662fa479ed70997e2e225228"
+  },
+  "split": "train"
+}

@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-B02-01 · B02 原生增强优化器及 B04 SupCon 诊断
+
+PASS_L1。Recipe-S 固定 V1 仅改缩放。保留现有 AdamW、stride4 互斥池化与两处局部 FP32。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-B01-01 · B01 冻结三臂补评与空间诊断
 
 PASS_L1。保留 640 整图，960 与固定切片的实际检出与误报不足。固定点不能证明等召回误报普遍降低。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
