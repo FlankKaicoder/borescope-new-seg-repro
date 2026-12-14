@@ -1,0 +1,9 @@
+kind,control_recipe,candidate_recipe,control_init,candidate_init,endpoint,point,n_seeds,seeds,mask_tp_delta_mean,mask_tp_delta_min,mask_tp_delta_max,mask_tp_delta_positive,mask_fp_delta_mean,mask_fp_delta_min,mask_fp_delta_max,mask_fp_delta_positive,burn_fp_delta_mean,burn_fp_delta_min,burn_fp_delta_max,burn_fp_delta_positive,corrosion_fp_delta_mean,corrosion_fp_delta_min,corrosion_fp_delta_max,corrosion_fp_delta_positive
+baseline,A0,A0,COCO,B05,MASTER_BEST,nearest_118,1,42,0,0,0,0,-5,-5,-5,0,-3,-3,-3,0,0,0,0,0
+baseline,A0,A0,COCO,B05,MASTER_BEST,nearest_119,1,42,0,0,0,0,-3,-3,-3,0,-2,-2,-2,0,2,2,2,1
+baseline,A0,A0,COCO,B05,MASTER_BEST,nearest_125,1,42,0,0,0,0,-7,-7,-7,0,-6,-6,-6,0,6,6,6,1
+baseline,A0,A0,COCO,B05,MASTER_BEST,max_tp_fp_le_70,1,42,6,6,6,1,-1,-1,-1,0,-2,-2,-2,0,7,7,7,1
+baseline,A0,A0,COCO,B05,MASTER_BEST,max_tp_fp_le_78,1,42,6,6,6,1,-1,-1,-1,0,-3,-3,-3,0,7,7,7,1
+baseline,A0,A0,COCO,B05,MASTER_BEST,max_tp_fp_le_93,1,42,7,7,7,1,18,18,18,1,2,2,2,1,18,18,18,1
+baseline,A0,A0,COCO,B05,MASTER_BEST,fixed,1,42,13,13,13,1,38,38,38,1,5,5,5,1,30,30,30,1
+baseline,A0,A0,COCO,B05,MASTER_BEST,minimum_conf,1,42,5,5,5,1,1320,1320,1320,1,133,133,133,1,1366,1366,1366,1

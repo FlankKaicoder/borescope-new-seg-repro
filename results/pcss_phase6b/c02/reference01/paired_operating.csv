@@ -1,0 +1,9 @@
+seed,kind,control_recipe,candidate_recipe,control_init,candidate_init,alignment,before,after,endpoint,point,control_threshold,candidate_threshold,control_exact,candidate_exact,tp_matched,control_mask_tp,candidate_mask_tp,mask_tp_delta,control_mask_fp,candidate_mask_fp,mask_fp_delta,control_box_tp,candidate_box_tp,box_tp_delta,control_burn_fp,candidate_burn_fp,burn_fp_delta,control_corrosion_fp,candidate_corrosion_fp,corrosion_fp_delta
+42,baseline,A0,A0,COCO,B05,HISTORICAL_AGGREGATE_ONLY,ref_j0,T02,MASTER_BEST,nearest_118,0.36725544929504395,0.4762837290763855,True,True,True,118,118,0,46,41,-5,122,121,-1,13,10,-3,18,18,0
+42,baseline,A0,A0,COCO,B05,HISTORICAL_AGGREGATE_ONLY,ref_j0,T02,MASTER_BEST,nearest_119,0.36410558223724365,0.4489182233810425,True,True,True,119,119,0,47,44,-3,123,122,-1,13,11,-2,18,20,2
+42,baseline,A0,A0,COCO,B05,HISTORICAL_AGGREGATE_ONLY,ref_j0,T02,MASTER_BEST,nearest_125,0.2859102189540863,0.39343202114105225,True,True,True,125,125,0,73,66,-7,131,129,-2,22,16,-6,27,33,6
+42,baseline,A0,A0,COCO,B05,HISTORICAL_AGGREGATE_ONLY,ref_j0,T02,MASTER_BEST,max_tp_fp_le_70,0.2913575768470764,0.37387266755104065,,,False,123,129,6,70,69,-1,129,133,4,20,18,-2,27,34,7
+42,baseline,A0,A0,COCO,B05,HISTORICAL_AGGREGATE_ONLY,ref_j0,T02,MASTER_BEST,max_tp_fp_le_78,0.2859102189540863,0.36261865496635437,,,False,125,131,6,73,72,-1,131,135,4,22,19,-3,27,34,7
+42,baseline,A0,A0,COCO,B05,HISTORICAL_AGGREGATE_ONLY,ref_j0,T02,MASTER_BEST,max_tp_fp_le_93,0.2859102189540863,0.3205757141113281,,,False,125,132,7,73,91,18,131,137,6,22,24,2,27,45,18
+42,baseline,A0,A0,COCO,B05,HISTORICAL_AGGREGATE_ONLY,ref_j0,T02,MASTER_BEST,fixed,0.25,0.25,,,False,125,138,13,93,131,38,131,145,14,26,31,5,37,67,30
+42,baseline,A0,A0,COCO,B05,HISTORICAL_AGGREGATE_ONLY,ref_j0,T02,MASTER_BEST,minimum_conf,0.001,0.001,,,False,201,206,5,7492,8812,1320,223,229,6,1435,1568,133,3080,4446,1366

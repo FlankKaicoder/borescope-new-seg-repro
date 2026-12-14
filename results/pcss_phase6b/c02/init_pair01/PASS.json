@@ -1,0 +1,163 @@
+{
+  "b05_pair": {
+    "candidate": {
+      "active": 0,
+      "adamw_sha256": "478d52008c205bc369ea9a2bf40ad8102b150bcdcf9b8ebb3745956d53476236",
+      "archive_sha256": "b4763e90877b682e15367e6be9133f595f556a2e632a781a15e343d1e9eb80dc",
+      "arm": "j0",
+      "decision_sha256": "1342cf3d0220ee281f17af3d6f0d49074cc427543251124977ddaf29368e7788",
+      "decoder": null,
+      "done_sha256": "70aa8e42b0f7061213eab98e308ab9eaa9e8b1bdbd65071bd12f8363e80b1bb5",
+      "e0_sha256": "2e972d1055f7ab703d9cd428e2c25faf81f98f04be1023bed7723e000777d71f",
+      "implementation_sha256": "0b6f545cbb11b5f4027730e2ea9b1c6ae2ed173d0f5bc415ba8ecdeb9e85d37d",
+      "policy_sha256": "f3f6e98154c2ec4ff978f846b5899853ca4c8ba2f7eeb78e5797c9c2afc380aa",
+      "projection": null,
+      "receipt_sha256": "257d424e246b2b4e57eb8dc945137f40062e3b4082db46cfcc58df5d6e5d54ef",
+      "roi": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "slots": 0,
+      "task": "T02"
+    },
+    "control_done_sha256": "eca402931aac63c885e0ae3890107f45b5cc73cf6a5f75cbf82c4c0e87e96918",
+    "prefix_sha256": "e485da55701013052c6a8c248e216355d73a5e4c7e1178510deb944eeb4baad6",
+    "status": "PASS_HISTORICAL_PAIR"
+  },
+  "historical_j0": {
+    "adamw_sha256": "478d52008c205bc369ea9a2bf40ad8102b150bcdcf9b8ebb3745956d53476236",
+    "archive_sha256": "df391e5e4d664c5b31f32a879e8743597287a115506656edb3fce97738664a89",
+    "arm": "j0",
+    "best": {
+      "EMA": 200,
+      "MASTER": 200
+    },
+    "checked_members": 405,
+    "done_sha256": "eca402931aac63c885e0ae3890107f45b5cc73cf6a5f75cbf82c4c0e87e96918",
+    "environment_sha256": "7e123028b75832b5f4e29fa3a0c4af5ae2032d91f91f6cb87acbb597ddf7f272",
+    "evaluation": "479333ddedbed44a35014e33209a9d77ac6725ed842282031d8bce53754bcc3e",
+    "evaluator_sha256": "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c",
+    "initial_native_sha256": "37baeaa58fd3c533ecdf4475e9f70c2d9d12ff04629df0dfde181ce44fa7eda7",
+    "initialization": "COCO",
+    "jobs": 160,
+    "last_checkpoint": "c5ca6d581bfdc42136dba78fb3f0b49391e7bd03d5b837e94271c987dd6bdac0",
+    "last_role_states": {
+      "EMA": "e8c47526484cdafe3462fff1613b018a94dbd70fa036d4a38ac3c45ae675251c",
+      "MASTER": "6e70a43948c151c79d0310396dda0950d6a6ab9d5ebb2decf535ad9829617f6f"
+    },
+    "native_and_trace_sha256": "2475663720738ad9d499a3a4564f2be7be4aaf0a5f1777a93a76a47610f07b1b",
+    "phase6_control_modules_sha256": "c91d4d901ebd3898f5b98c53600ac31753cec0fb319af89621e0663d0ec298e0",
+    "preflight_initial_sha256": "2e0c3bea5ab2102840714eb185e70aece387829655842c63891a9eb24e0a4441",
+    "profile_sha256": "3293db9b95cc3f9f457c238344f8b941716a82d116ac21df2fc6202f5b04fbe8",
+    "recipe": "A0",
+    "ref_table_sha256": "f15624283f377a0e4ad6d5a99c07c400b46b96da48700823fd95ce8058396c4b",
+    "reference_policy_sha256": "6fd5558e089ef00b676d47ffe2141c496bccb8ae7893e9e59aaf2a26617232af",
+    "restored_receipt_sha256": "9c31ad268d574842ba80928d81c71db8e85e3db3840fdc032008b0ec8badb011",
+    "restored_val_matches": 4,
+    "runtime_sha256": "4d0369be83cccbcdebb5be19694d16439bbd249f886b0c900bad0db348b5e072",
+    "seed": 42,
+    "steps": 4200,
+    "steps_sha256": "946d677342fbf028654c32982c7101e8fd9375a6cd5a7b5995cb2e499ec83962",
+    "val_files_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467",
+    "verified_sha256": "154d70b99705961d459f1ad1cc134e4faf1a739fa695d25bde40be1e544fbda7"
+  },
+  "schedules": [
+    {
+      "code_sha256": "7657ee8284e4fe821a2b05f78f0a70c1ef39e5c55e9a0d8bf0cb86d6afc1493e",
+      "counts": {
+        "active": 3901,
+        "augmented": 246023,
+        "candidates": 100867,
+        "filtered": 7177,
+        "images": 133600,
+        "n": 20470,
+        "raw": 253200,
+        "roi": 22437
+      },
+      "guard": {
+        "blocked_CUDA": 0,
+        "blocked_TEST": 0,
+        "blocked_delete": 0,
+        "blocked_load": 0,
+        "blocked_real_model": 0,
+        "blocked_write": 0,
+        "verified_CPU_loads": 0
+      },
+      "historical_archive_sha256": "804981f7d388b12316a1d6b42d1551c9bfc674f75b711663a3ec73cf08a0b4c8",
+      "manifest": "65f44b4939fd73293764f6887c32923ebfa2c6753d5b9215ecd350e05d47d4fc",
+      "member_bytes": 22000080,
+      "native_and_trace_sha256": "2475663720738ad9d499a3a4564f2be7be4aaf0a5f1777a93a76a47610f07b1b",
+      "original_peaks": {
+        "n": {
+          "images": 32,
+          "n": 16,
+          "roi": 18,
+          "step": 355
+        },
+        "roi": {
+          "images": 32,
+          "n": 14,
+          "roi": 25,
+          "step": 2129
+        }
+      },
+      "recipe": "A0",
+      "recipe_sha256": "1768867b16396f36229b60a2b0648c903d9968238a587cc38858f8d9b24c07d2",
+      "scope": "TRAIN",
+      "seed": 42,
+      "steps": 4200,
+      "unique_selected": 497
+    },
+    {
+      "code_sha256": "7657ee8284e4fe821a2b05f78f0a70c1ef39e5c55e9a0d8bf0cb86d6afc1493e",
+      "counts": {
+        "active": 3930,
+        "augmented": 246379,
+        "candidates": 100960,
+        "filtered": 6821,
+        "images": 133600,
+        "n": 20681,
+        "raw": 253200,
+        "roi": 22618
+      },
+      "guard": {
+        "blocked_CUDA": 0,
+        "blocked_TEST": 0,
+        "blocked_delete": 0,
+        "blocked_load": 0,
+        "blocked_real_model": 0,
+        "blocked_write": 0,
+        "verified_CPU_loads": 0
+      },
+      "historical_archive_sha256": "5e841d4515bab0d7e3bb223cba0b31f45b7e1a7d687843ad1185f1ad363bb536",
+      "manifest": "f2bf99c503f213045d4acc0e1109d5357bba40e72ea35d7d1c2b1f8ac4ccc6a2",
+      "member_bytes": 22010898,
+      "native_and_trace_sha256": "609c4312261fcd692424e3c973d4c591c72a72ade720245a7c6ef0d5c68c033c",
+      "original_peaks": {
+        "n": {
+          "images": 32,
+          "n": 16,
+          "roi": 17,
+          "step": 1157
+        },
+        "roi": {
+          "images": 32,
+          "n": 15,
+          "roi": 22,
+          "step": 901
+        }
+      },
+      "recipe": "A0",
+      "recipe_sha256": "c9582798bd2f593519d14f2f78c551a439b1f382f1475f01bd71f88967b9e60c",
+      "scope": "TRAIN",
+      "seed": 142,
+      "steps": 4200,
+      "unique_selected": 495
+    }
+  ],
+  "status": "PASS_A0_REPLAY_AND_R3_CONTROL"
+}

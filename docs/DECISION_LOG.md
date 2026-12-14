@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-C02-H200 · A0 Seed42 J0 域蒸馏初始化
+
+PASS_WITH_LIMITS。保留 B05，比较一次同初始化的 Dense-only，余下五臂留给核心。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C03-L1 · Dense-only J0 A0 B05 初始和训练路径
 
 PASS_L1_ZERO_UPDATE。可进入候选比较。训练目标和头结构一起改变，归因限整体。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

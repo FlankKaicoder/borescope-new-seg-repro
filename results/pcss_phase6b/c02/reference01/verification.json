@@ -1,0 +1,35 @@
+{
+  "gt_sha256": "3e69096ebfbd1383621480037d1ce2ed059d5db801525e5b9465f1ce8292abf1",
+  "pairs": [
+    [
+      "baseline",
+      "ref_j0",
+      "T02"
+    ]
+  ],
+  "references": {
+    "T02": {
+      "arm": "j0",
+      "binding_sha256": "70aa8e42b0f7061213eab98e308ab9eaa9e8b1bdbd65071bd12f8363e80b1bb5",
+      "endpoints": [
+        "EMA_BEST",
+        "EMA_LAST",
+        "MASTER_BEST",
+        "MASTER_LAST"
+      ],
+      "legacy": false,
+      "seed": 42
+    },
+    "ref_j0": {
+      "arm": "j0",
+      "binding_sha256": "4f8887f39e76391d327030ac589a78a5be0f58c2482c82c4f82b424786cf8df3",
+      "endpoints": [
+        "MASTER_BEST"
+      ],
+      "legacy": true,
+      "seed": 42
+    }
+  },
+  "roles": "MASTER & EMA",
+  "val_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467"
+}

@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P6-C02-H200 · A0 Seed42 J0 域蒸馏初始化
+
+PASS_WITH_LIMITS。MASTER Best 36.110%，125 TP 时 66 FP。去 Tip 后 Best 仅增加 0.099 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C03-L1 · Dense-only J0 A0 B05 初始和训练路径
 
 PASS_L1_ZERO_UPDATE。三批真实输入、682 个共享张量、双角色输出和 E000 恢复通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
