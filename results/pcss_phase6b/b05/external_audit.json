@@ -1,0 +1,134 @@
+{
+  "03_AeBAD": {
+    "AppleDouble_image_files": {
+      "AeBAD_S/ground_truth": 4,
+      "AeBAD_S/test": 141,
+      "AeBAD_S/train": 33,
+      "AeBAD_V/test": 26,
+      "AeBAD_V/train": 32
+    },
+    "actual_encodings": {
+      "AeBAD_S/evaluation/.png/JPEG": 1639,
+      "AeBAD_S/mask/.png/PNG": 1149,
+      "AeBAD_S/training_good/.png/JPEG": 521,
+      "AeBAD_V/evaluation/.jpg/JPEG": 2703,
+      "AeBAD_V/training_good/.jpg/JPEG": 707
+    },
+    "admitted": 0,
+    "by_role": {
+      "AeBAD_S/evaluation/ablation": 169,
+      "AeBAD_S/evaluation/breakdown": 329,
+      "AeBAD_S/evaluation/fracture": 389,
+      "AeBAD_S/evaluation/good": 490,
+      "AeBAD_S/evaluation/groove": 262,
+      "AeBAD_S/mask/ablation": 169,
+      "AeBAD_S/mask/breakdown": 329,
+      "AeBAD_S/mask/fracture": 389,
+      "AeBAD_S/mask/groove": 262,
+      "AeBAD_S/training_good/good": 521,
+      "AeBAD_V/evaluation/anomaly": 1538,
+      "AeBAD_V/evaluation/good": 1165,
+      "AeBAD_V/training_good/good": 707
+    },
+    "exact_image_hash_intersection": 0,
+    "extracted_bytes": 1696227595,
+    "files": 7006,
+    "image_shapes": {
+      "AeBAD_S/evaluation/ablation/3024x3024": 169,
+      "AeBAD_S/evaluation/breakdown/3024x3024": 329,
+      "AeBAD_S/evaluation/fracture/3024x3024": 389,
+      "AeBAD_S/evaluation/good/3024x3024": 490,
+      "AeBAD_S/evaluation/groove/3024x3024": 262,
+      "AeBAD_S/mask/ablation/3024x3024": 169,
+      "AeBAD_S/mask/breakdown/3024x3024": 329,
+      "AeBAD_S/mask/fracture/3024x3024": 389,
+      "AeBAD_S/mask/groove/3024x3024": 262,
+      "AeBAD_S/training_good/good/3024x3024": 521,
+      "AeBAD_V/evaluation/anomaly/800x800": 1538,
+      "AeBAD_V/evaluation/good/800x800": 1165,
+      "AeBAD_V/training_good/good/800x800": 707
+    },
+    "images_and_masks": {
+      "AeBAD_S/evaluation": 1639,
+      "AeBAD_S/mask": 1149,
+      "AeBAD_S/training_good": 521,
+      "AeBAD_V/evaluation": 2703,
+      "AeBAD_V/training_good": 707
+    },
+    "mask_checks": {
+      "chromatic_masks": 0,
+      "nonempty_masks": 1149
+    },
+    "mask_gray_level_sets": {
+      "0,255": 1149
+    },
+    "mask_image_pairs": 1149,
+    "mask_modes": {
+      "L": 1149
+    },
+    "paired_dimensions_equal": 1149,
+    "prior_matches": 0,
+    "sha256": "c643b5e956acdf5949cceab0b495b86be846cda198c01c05666207b81b450080",
+    "training_spatial_labels": 0,
+    "unique_hashes_by_role": {
+      "evaluation": 4342,
+      "training_good": 1227
+    }
+  },
+  "05_CA2_Aero-engine_Blade": {
+    "AppleDouble_image_files": {},
+    "actual_encodings": {
+      "PT6/evaluation/.jpg/JPEG": 29,
+      "PT6/training_good/.jpg/JPEG": 112,
+      "RB211/evaluation/.jpg/JPEG": 59,
+      "RB211/training_good/.jpg/JPEG": 147,
+      "V2500/evaluation/.jpg/JPEG": 122,
+      "V2500/training_good/.jpg/JPEG": 209
+    },
+    "admitted": 0,
+    "by_role": {
+      "PT6/evaluation/anomaly": 29,
+      "PT6/training_good/good": 112,
+      "RB211/evaluation/anomaly": 59,
+      "RB211/training_good/good": 147,
+      "V2500/evaluation/anomaly": 122,
+      "V2500/training_good/good": 209
+    },
+    "exact_image_hash_intersection": 0,
+    "extracted_bytes": 56226575,
+    "files": 679,
+    "image_shapes": {
+      "PT6/evaluation/anomaly/640x480": 29,
+      "PT6/training_good/good/640x480": 112,
+      "RB211/evaluation/anomaly/384x288": 59,
+      "RB211/training_good/good/384x288": 147,
+      "V2500/evaluation/anomaly/1280x720": 122,
+      "V2500/training_good/good/1280x720": 209
+    },
+    "images_and_masks": {
+      "PT6/evaluation": 29,
+      "PT6/training_good": 112,
+      "RB211/evaluation": 59,
+      "RB211/training_good": 147,
+      "V2500/evaluation": 122,
+      "V2500/training_good": 209
+    },
+    "mask_checks": {},
+    "mask_gray_level_sets": {},
+    "mask_image_pairs": 0,
+    "mask_modes": {},
+    "paired_dimensions_equal": 0,
+    "prior_matches": 468,
+    "sha256": "0152acd6f6ac2dcbb297248487f1dc65f676e4c0f104164cd31788e2813e03dd",
+    "training_spatial_labels": 0,
+    "unique_hashes_by_role": {
+      "evaluation": 210,
+      "training_good": 468
+    }
+  },
+  "admission": "HOLD",
+  "boundary": "ISOLATED_EXTERNAL_RELEASE_AUDIT_ONLY",
+  "model_or_probe_use": false,
+  "training_exports": false,
+  "v1_assets": false
+}

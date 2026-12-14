@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-B05-01 · 外部数据资格与 TRAIN 组间探针
+
+PASS_L1。外部数据暂不准入。优先评估 TRAIN 内空间蒸馏，留出探针不代表下游 AP。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-B02-01 · B02 原生增强优化器及 B04 SupCon 诊断
 
 PASS_L1。Recipe-S 固定 V1 仅改缩放。保留现有 AdamW、stride4 互斥池化与两处局部 FP32。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

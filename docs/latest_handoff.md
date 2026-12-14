@@ -1,3 +1,9 @@
+# 当前交接 · 外部数据资格与 TRAIN 组间探针
+
+PCSS-P6-B05-01 · PASS_L1。四路探针已复验，DINOv2 相对 Nano 局部空间恢复 +3.58 pp，极小 Burn 未同步获益。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+---
+
 # 当前交接 · B02 原生增强优化器及 B04 SupCon 诊断
 
 PCSS-P6-B02-01 · PASS_L1。历史 200 轮和五配方原生回放已核对。五批优化器与八批区域特征诊断完成，无正式训练。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

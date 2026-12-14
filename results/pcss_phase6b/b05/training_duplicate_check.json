@@ -1,0 +1,79 @@
+{
+  "admitted": 0,
+  "analysis": {
+    "AeBAD_S_vs_AeBAD_S": {
+      "groups": 519,
+      "high_correlations": 2,
+      "images_in_multi": 4,
+      "largest": 2,
+      "n1": 521,
+      "n2": 521,
+      "strict_pairs_including_exact": 2,
+      "unique_bytes": 520,
+      "unique_rgb": 520
+    },
+    "AeBAD_S_vs_AeBAD_V": {
+      "high_correlations": 0,
+      "max_gray_corr": 0.769038,
+      "n1": 521,
+      "n2": 707,
+      "rgb_match": 0,
+      "sha_match": 0,
+      "strict_pairs_including_exact": 0
+    },
+    "AeBAD_S_vs_train": {
+      "high_correlations": 0,
+      "max_gray_corr": 0.799228,
+      "n1": 521,
+      "n2": 668,
+      "rgb_match": 0,
+      "sha_match": 0,
+      "strict_pairs_including_exact": 0
+    },
+    "AeBAD_S_vs_val": {
+      "high_correlations": 0,
+      "max_gray_corr": 0.770998,
+      "n1": 521,
+      "n2": 154,
+      "rgb_match": 0,
+      "sha_match": 0,
+      "strict_pairs_including_exact": 0
+    },
+    "AeBAD_V_vs_AeBAD_V": {
+      "groups": 575,
+      "high_correlations": 193,
+      "images_in_multi": 157,
+      "largest": 21,
+      "n1": 707,
+      "n2": 707,
+      "strict_pairs_including_exact": 165,
+      "unique_bytes": 707,
+      "unique_rgb": 707
+    },
+    "AeBAD_V_vs_train": {
+      "high_correlations": 0,
+      "max_gray_corr": 0.732232,
+      "n1": 707,
+      "n2": 668,
+      "rgb_match": 0,
+      "sha_match": 0,
+      "strict_pairs_including_exact": 0
+    },
+    "AeBAD_V_vs_val": {
+      "high_correlations": 0,
+      "max_gray_corr": 0.677028,
+      "n1": 707,
+      "n2": 154,
+      "rgb_match": 0,
+      "sha_match": 0,
+      "strict_pairs_including_exact": 0
+    }
+  },
+  "boundary": "AeBAD training good and frozen V1 TRAIN/VAL copies only",
+  "hash_thresholds": [
+    6,
+    8,
+    0.98
+  ],
+  "provenance_confirmed": false
+}
