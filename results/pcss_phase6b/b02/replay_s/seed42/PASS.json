@@ -1,0 +1,106 @@
+{
+  "candidate_bindings_sha256": "e58aa76b3366f70554feaa4fc671e6c9efe7d63487cd810a5f7de931f8e50d5f",
+  "changes": {
+    "geometry_changed": 4200,
+    "input_changed": 4200
+  },
+  "common_unique": 497,
+  "counts": {
+    "A0_active": 3901,
+    "A0_augmented": 246023,
+    "A0_candidates": 100867,
+    "A0_filtered": 7177,
+    "A0_images": 133600,
+    "A0_n": 20470,
+    "A0_raw": 253200,
+    "A0_roi": 22437,
+    "S_active": 4100,
+    "S_augmented": 250592,
+    "S_candidates": 102430,
+    "S_filtered": 2608,
+    "S_images": 133600,
+    "S_n": 27282,
+    "S_raw": 253200,
+    "S_roi": 30157,
+    "same_active": 3895,
+    "same_candidates": 100330,
+    "same_selected": 20928
+  },
+  "epoch_signs": {
+    "active": {
+      "decreased": 4,
+      "increased": 132
+    },
+    "candidates": {
+      "decreased": 2,
+      "increased": 194
+    },
+    "filtered": {
+      "decreased": 200,
+      "increased": 0
+    },
+    "n": {
+      "decreased": 0,
+      "increased": 200
+    },
+    "roi": {
+      "decreased": 0,
+      "increased": 200
+    }
+  },
+  "epochs": 200,
+  "guard": {
+    "blocked_CUDA": 0,
+    "blocked_TEST": 0,
+    "blocked_delete": 0,
+    "blocked_load": 0,
+    "blocked_real_model": 0,
+    "blocked_write": 0,
+    "verified_CPU_loads": 0
+  },
+  "historical_archive_sha256": "804981f7d388b12316a1d6b42d1551c9bfc674f75b711663a3ec73cf08a0b4c8",
+  "member_bytes": 22244439,
+  "native_sha256": "3764e17210ca3adbd30909a5f443574581302e4b2bb6b86f1691e0adf7a853e1",
+  "paired_order_hsv_sha256": "df525236f388779a591c6eb144e18bb18fca4c5a333db36e9b3bf95f754be6cc",
+  "peaks": {
+    "A0": {
+      "n": [
+        16,
+        355
+      ],
+      "roi": [
+        25,
+        2129
+      ]
+    },
+    "S": {
+      "n": [
+        19,
+        355
+      ],
+      "roi": [
+        30,
+        824
+      ]
+    }
+  },
+  "preview_manifest_sha256": "94fa367aa867ba02d89cadec95c84c6f5a5d4dfdc909b3d517a3d3701d94d0e8",
+  "recipe": "S",
+  "recipe_sha256": "4b36bdef4d6ecb41a75c0a979ca7d7c37abedb49875da062c95f01e6a8b73d28",
+  "scope": "TRAIN_ONLY",
+  "seed": 42,
+  "selection": "historical matching separately applied to A0 and S, before B04 reassignment",
+  "shards": [
+    "94fa367aa867ba02d89cadec95c84c6f5a5d4dfdc909b3d517a3d3701d94d0e8",
+    "46ddbe539054033af91c9038964d600ad28fd56418eaf2e2e42f9d0eb7ba9cd5",
+    "a0fb125a5a61ee3b680e7f408f74956a414a00147af8735e972a7589b5ecc0f3",
+    "e7e7748f09a60963511853c0dfa6129ab2e4e8379dfda12156fab6df94948a8f",
+    "7709bdab1b38ec19b254df54b92691baf375c3d82cc91381b4f52976ca4e5346"
+  ],
+  "source_manifest_sha256": "c808cf2f69d45ab1bd9f68f9bda328a8adb0d98fa32a7e5d5b714d518d1f9dc9",
+  "steps": 4200,
+  "unique": {
+    "A0": 497,
+    "S": 498
+  }
+}

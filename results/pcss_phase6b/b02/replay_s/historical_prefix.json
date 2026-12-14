@@ -1,0 +1,37 @@
+{
+  "arms": {
+    "j0": {
+      "common_prefix_sha256": "7d85a9db8909629e9f06c8db7bc30315728b171a816a3fa3e0dafff0cd75c5f5",
+      "role_state_sha256": {
+        "EMA": "b22b3ec487f06a5e0aca07b4e4134e57159066b7985b4f0eb10c49300c86c1c3",
+        "MASTER": "c6a22b05a7f66d444b0b04784e72abf79529a792780f2b602c8fbaea41fcf57c"
+      },
+      "steps": 105
+    },
+    "j1": {
+      "common_prefix_sha256": "11b68ea78f4fe19e6447ee9490863f839ffcda8410f2786114ea7c60b7b5f52f",
+      "role_state_sha256": {
+        "EMA": "3eb1f6e2c4ddbec57bb469a033a782e44c8537485de3a7d66a0228831c567d21",
+        "MASTER": "ea35b633b7b31e9abf4f5aae1cef1cb2eb0d123ac5eca66ea23facce487de5be"
+      },
+      "steps": 105
+    },
+    "pcss": {
+      "common_prefix_sha256": "ef33e7a437059e05afc6bcf6c164edf261a3cc833815434e8ddde16b98410aee",
+      "role_state_sha256": {
+        "EMA": "a9fd5582be04dc659651ef8f1e0de633e34448d0010710bf8b04cfdca7700865",
+        "MASTER": "684955f1fd6a2b356a652b4418e06edf8724c2a1890d53b589328e67211ca1cc"
+      },
+      "steps": 105
+    }
+  },
+  "excluded": [
+    "seconds",
+    "peak_allocated_bytes",
+    "peak_reserved_bytes",
+    "inactive_decoder_bitwise_unchanged"
+  ],
+  "historical_only": true,
+  "recipe": "A0",
+  "seed": 42
+}

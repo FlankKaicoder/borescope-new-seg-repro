@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P6-RS-02** PASS_L1_CPU。两种子各 4,200 步严格预算一致，实例覆盖分别为 520 和 519。两种子首轮真实供包核对通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 - **PCSS-P6-C01-SMOKE01** PASS_SMOKE。完整 S42 清单封存。五轮 105 步与 U106 重载一致，四份回执和双角色逐图均通过独立复核。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
 
 - **PCSS-P6-IO-01** PASS_L1。双种子同臂原生起点、首轮三路供包、历史 J0 E200 四个评价摘要及独立 U1 更新通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

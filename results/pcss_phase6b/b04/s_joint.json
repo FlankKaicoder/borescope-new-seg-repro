@@ -1,0 +1,198 @@
+{
+  "cross_seed": [
+    {
+      "common_groups": 316,
+      "common_images": 334,
+      "common_instances": 497,
+      "label": "all",
+      "mode": "historical",
+      "union_groups": 316,
+      "union_images": 334,
+      "union_instances": 498
+    },
+    {
+      "common_groups": 3,
+      "common_images": 3,
+      "common_instances": 3,
+      "label": "tiny Burn",
+      "mode": "historical",
+      "union_groups": 3,
+      "union_images": 3,
+      "union_instances": 3
+    },
+    {
+      "common_groups": 29,
+      "common_images": 29,
+      "common_instances": 46,
+      "label": "Burn",
+      "mode": "historical",
+      "union_groups": 29,
+      "union_images": 29,
+      "union_instances": 46
+    },
+    {
+      "common_groups": 72,
+      "common_images": 72,
+      "common_instances": 195,
+      "label": "corrosion",
+      "mode": "historical",
+      "union_groups": 72,
+      "union_images": 72,
+      "union_instances": 196
+    },
+    {
+      "common_groups": 327,
+      "common_images": 345,
+      "common_instances": 519,
+      "label": "all",
+      "mode": "strict",
+      "union_groups": 327,
+      "union_images": 345,
+      "union_instances": 520
+    },
+    {
+      "common_groups": 4,
+      "common_images": 4,
+      "common_instances": 8,
+      "label": "tiny Burn",
+      "mode": "strict",
+      "union_groups": 4,
+      "union_images": 4,
+      "union_instances": 8
+    },
+    {
+      "common_groups": 32,
+      "common_images": 32,
+      "common_instances": 54,
+      "label": "Burn",
+      "mode": "strict",
+      "union_groups": 32,
+      "union_images": 32,
+      "union_instances": 54
+    },
+    {
+      "common_groups": 72,
+      "common_images": 72,
+      "common_instances": 199,
+      "label": "corrosion",
+      "mode": "strict",
+      "union_groups": 72,
+      "union_images": 72,
+      "union_instances": 200
+    },
+    {
+      "common_groups": 14,
+      "common_images": 14,
+      "common_instances": 22,
+      "label": "all",
+      "mode": "newly_covered",
+      "union_groups": 14,
+      "union_images": 14,
+      "union_instances": 22
+    },
+    {
+      "common_groups": 1,
+      "common_images": 1,
+      "common_instances": 5,
+      "label": "tiny Burn",
+      "mode": "newly_covered",
+      "union_groups": 1,
+      "union_images": 1,
+      "union_instances": 5
+    },
+    {
+      "common_groups": 3,
+      "common_images": 3,
+      "common_instances": 8,
+      "label": "Burn",
+      "mode": "newly_covered",
+      "union_groups": 3,
+      "union_images": 3,
+      "union_instances": 8
+    },
+    {
+      "common_groups": 2,
+      "common_images": 2,
+      "common_instances": 4,
+      "label": "corrosion",
+      "mode": "newly_covered",
+      "union_groups": 2,
+      "union_images": 2,
+      "union_instances": 4
+    }
+  ],
+  "model_updates": 0,
+  "seeds": {
+    "142": {
+      "added": 278,
+      "added_roi_on_flagged_images": 55,
+      "all_tied_peaks": [
+        {
+          "rois": 30,
+          "slots": 14,
+          "step": 2941
+        },
+        {
+          "rois": 22,
+          "slots": 18,
+          "step": 3683
+        }
+      ],
+      "edited_steps": 267,
+      "new_N_slots": 228,
+      "new_N_slots_on_flagged_images": 8,
+      "peak_rois": 30,
+      "peak_slots": 18,
+      "receipt_sha256": "72c911ead2c98780390b8f215907ba4d4055e4bc14d26e048b9e8c06be37cb82",
+      "removed_N_slots": 228,
+      "removed_N_slots_on_flagged_images": 3,
+      "risk_exposures": 2696,
+      "roi_probe": 2941,
+      "rois": 30539,
+      "slots": 27637,
+      "slots_probe": 3683,
+      "steps_with_changed_N": 218
+    },
+    "42": {
+      "added": 284,
+      "added_roi_on_flagged_images": 48,
+      "all_tied_peaks": [
+        {
+          "rois": 21,
+          "slots": 19,
+          "step": 355
+        },
+        {
+          "rois": 30,
+          "slots": 10,
+          "step": 824
+        },
+        {
+          "rois": 30,
+          "slots": 13,
+          "step": 1649
+        },
+        {
+          "rois": 30,
+          "slots": 9,
+          "step": 3070
+        }
+      ],
+      "edited_steps": 270,
+      "new_N_slots": 230,
+      "new_N_slots_on_flagged_images": 2,
+      "peak_rois": 30,
+      "peak_slots": 19,
+      "receipt_sha256": "c2ded606e8a6ea717b51332137efd6be9180db8ab17afa62641ceae3f3cff188",
+      "removed_N_slots": 230,
+      "removed_N_slots_on_flagged_images": 5,
+      "risk_exposures": 2596,
+      "roi_probe": 1649,
+      "rois": 30157,
+      "slots": 27282,
+      "slots_probe": 355,
+      "steps_with_changed_N": 219
+    }
+  },
+  "status": "PASS_OFFLINE_ONLY"
+}

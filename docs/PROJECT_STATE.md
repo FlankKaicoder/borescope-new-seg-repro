@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P6-RS-02 · 两种子 S 回放与严格同源供包
+
+PASS_L1_CPU。两种子各 4,200 步严格预算一致，实例覆盖分别为 520 和 519。两种子首轮真实供包核对通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C01-SMOKE01 · Recipe-S J0 Seed42 恢复与逐图验真
 
 PASS_SMOKE。完整 S42 清单封存。五轮 105 步与 U106 重载一致，四份回执和双角色逐图均通过独立复核。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

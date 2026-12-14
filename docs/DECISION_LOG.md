@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-RS-02 · 两种子 S 回放与严格同源供包
+
+PASS_L1_CPU。保留严格重排。微小 Burn 新增实例同图集中，不据此声称跨组改善。T01 正式进行中。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-C01-SMOKE01 · Recipe-S J0 Seed42 恢复与逐图验真
 
 PASS_SMOKE。仅准入同一身份的 T01 J0 正式运行，短程结果不参与比较。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

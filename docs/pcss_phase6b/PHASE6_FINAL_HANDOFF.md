@@ -37,3 +37,9 @@ B01 已按原生评价摘要复现 J0 E200、J1 E195、J2 λ24 E200，[逐图验
 [五轮工程验收](T01_SMOKE.md)通过。Windows 深验回执、独立 U106、E005 恢复与索引均通过。采用同一封存的策略和执行器准入第一臂。
 
 2026-12-15 00:40 CST 已登记 T01 正式 J0 Seed42。第 1/8 个名额，预训练 0/1。实测系统盘 19,266,752,512 B，高于准入所需的 14,730,395,648 B。不得重复发起同一名额。正式臂结束后核对全程 4,200 步、160 份回执、80 份逐图及完整状态，按完整结果作候选决策。
+
+## PCSS-P6-RS-02 · 两个种子与严格曝光
+
+[配方差异](REPLAY_S_H200.md)、[严格曝光与风险](B04_PCSS_RECIPE_S.md)、[实际首轮供包](../../results/pcss_phase6b/b04/s_strict_stream.json)。对应 Python 入口为 replay_s.produce、b04.build_plan、b04.publish 与 replay_s.stream。新清单先在 Windows 以原生摘要独立读回，再按每个种子 201 个成员和冻结摘要发布。两种子实际回放各 21 批，共 299 个 ROI、268 个 N 槽，逐项匹配原生 A 和轨迹，随机状态未变化。该检查没有运行模型，不能代替训练时的 GPU 负载、梯度和全程验收。
+
+双种子 Windows 包 b04-s-strict-01 已逐项复核，共 1,222 个成员 48,189,273 B，包 SHA256 为 `dd0520cb378a29d58b01319f6afd72860f1c7df52fe0461ffb0d2cccfccd310d`。恢复抽验 Seed142 E001，更新两张总表。PCSS 若入选 S，先检查最大 N 和最大 ROI 两处的 GPU 实测。补充 [Dense-only 接口](../../scripts/pcss_phase6b/dense/README.md)，当前仅完成本地接口核查。T01 之外无新增正式训练。
