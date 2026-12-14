@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-D08-SMOKE01 · T08 J2 Seed142 B05 恢复与预测
+
+PASS_SMOKE。仅允许 T08 同策略正式训练，启动前重新核算存储。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-D07-SMOKE01 · T07 J1 Seed142 B05 恢复与预测
 
 PASS_SMOKE。仅允许 T07 同策略正式训练，启动前重新核算存储。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
