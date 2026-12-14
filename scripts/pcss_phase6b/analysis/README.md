@@ -69,3 +69,14 @@ python -B -m scripts.pcss_phase6b.analysis.acceptance --gt $gt --b01 $B01
 运行 reduce 时可加 `--workers 4 --deep`。各进程独立核对一个角色的一份 STANDARD 档案，父进程按原顺序复核返回身份。继续按图检查所有成员、GT、AP 矩阵、几何、原生匹配及阈值计数。掩膜用 NumPy 2 的 bitwise_count 对已打包的二进制值统计交集和面积，按 |A| + |B| − |A∩B| 求并集。像素数不能被 8 整除时先验证补齐位再按单实例打包。原始服务器代码和评价精度保持不变。
 
 2026-12-15 使用 T01 Smoke E005 双角色在 Windows 对比。154 × 2 张图的 592 个 GT 曝光，177,600 对预测和 GT 的交集、并集计数逐项完全相同。两进程深验耗时 3.51 秒，verification.json 与 receipts.csv 均和原算法的结果逐字节一致。
+
+## 原生同分排序的可复现读回
+
+T01 E010 的 Windows NumPy 2.5.5 与服务器 NumPy 2.3.2 对置信度相等的部分检测给出了不同的 quicksort 次序。正式复核在 Windows 恢复后、归约前运行下列入口。变量分别指已恢复的该臂、独立保留的 DONE 摘要、全新私有目录和训练环境的 Python。通过项目已核准 SSH 传输匿名分数向量，不传图像、类别或真值。
+
+```powershell
+python -B -m scripts.pcss_phase6b.analysis.native_order --root $root --done-sha $done --out $orders --python $serverPython
+python -B -m scripts.pcss_phase6b.analysis.reduce --arm-root $root --gt $gt --out $public --private $private --done-sha $done --orders $orders --workers 4 --deep
+```
+
+仅服务器 CPU 对各向量执行原生 `np.argsort(-scores)`。不把 AP 或匹配结果输入排序程序。每一排列必须覆盖全部下标恰好一次并与本地分数降序逐值相同。保留空数组引起的 dtype 提升。回执锁定每个原始文件、分数、置换、算法、两端版本与 DONE，按原有容差 1e−12 核验两个域、所有类及各 IoU 阈值。工作点仍然按整组同分一起处理。
