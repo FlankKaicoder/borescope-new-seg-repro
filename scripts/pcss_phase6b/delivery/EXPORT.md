@@ -44,3 +44,9 @@ CUDA_VISIBLE_DEVICES='' python -B -m scripts.pcss_phase6b.delivery.export \
 
 退出 0 要求 `REPORT.json` 明示 PASS，且图和逐图记录的 SHA256 均已验真。数值或后处理不达标返回 2 并写入 HOLD。权限、身份、依赖、结构或运行时异常直接停止。缺少完整 PASS 回执的图禁止作为已验收交付件。保留失败目录，修复后使用新编号复核同一锁定候选，不凭导出结果更换种子或臂。
 
+
+## 正式前置校验
+
+在独立版本 export_src02 增加 frozen_val 目录规范路径检查，显式为历史加载器重建的模块设置 segment 任务属性。仅使用历史 R3 依赖，不改写历史环境。脚本 SHA256 为 `6ad0752ce0c5e191408a51ae7ef876ade94f1e1a8a98e5d326d0ba3d0d232c76`，源码包为 `953f21345ce6b99b12df590d6d4545cd25f5536aa92db592ed48f14c98f35a9e`。
+
+以 T02 已知端点回归检查 selected，160 个正式 VAL 回执和 MASTER E175 文件摘要核对通过。服务器依赖探测为 Ultralytics 8.4.117、PyTorch 2.8.0+cu128、ONNX 1.18.0、ORT 1.22.1、NumPy 2.3.2。此次只检查读取和绑定，不运行模型，不决定最终导出对象。实际选择使用八臂证据的 costs.csv 中 done_sha256 和 weights.csv 同臂 MASTER、BEST 的 checkpoint 文件摘要。

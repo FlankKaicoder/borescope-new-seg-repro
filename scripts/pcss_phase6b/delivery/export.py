@@ -113,6 +113,8 @@ def model(root, bindings, ck, identity):
         require(counts == {"j0": [0, 0], "j1": [4, 0], "pcss": [4, 4]}[identity["arm"]], "Auxiliary state")
         del payload
         graph, _, state = old.native_role(root, ck, "MASTER")
+        # The R3 helper predates explicit task metadata on the reconstructed module.
+        graph.task = "segment"
         if identity["architecture"] == "yolo26n-seg":
             p5._validate_topology(graph)
         require(state["training_only_tensor_count_omitted"] == sum(counts), "Unexpected omitted tensors")
@@ -335,6 +337,8 @@ def run(args):
     torch.set_num_threads(2)
     cv2.setNumThreads(1)
     versions.update(opencv=cv2.__version__, torchvision=torchvision.__version__)
+    val_root = VAL/"frozen_val"
+    require(val_root.resolve(strict=True) == val_root and val_root.is_dir(), "Canonical frozen VAL root")
     frozen, evaluator = approved_val(profile())
     meta = frozen["val_metadata"]
     require(digest(evaluator) == EVALUATOR_SHA256 and meta["val_files_sha256"] == VAL_FILES_SHA
