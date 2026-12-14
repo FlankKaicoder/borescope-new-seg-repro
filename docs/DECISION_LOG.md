@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-B04-02 · PCSS 同源预算与来源覆盖双种子审计
+
+PASS_OFFLINE_ONLY。全局再分配未增加独立覆盖且使极小 Burn 集中，仅允许逐步策略进入真实供包验真。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-B05-01 · 外部数据资格与 TRAIN 组间探针
 
 PASS_L1。外部数据暂不准入。优先评估 TRAIN 内空间蒸馏，留出探针不代表下游 AP。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

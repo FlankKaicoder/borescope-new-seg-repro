@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P6-B04-02** PASS_OFFLINE_ONLY。4,200 步 × 两种子完成几何复核，严格重排的共同覆盖实例 494→519、组 314→327。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 - **PCSS-P6-B05-01** PASS_L1。四路探针已复验，DINOv2 相对 Nano 局部空间恢复 +3.58 pp，极小 Burn 未同步获益。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
 
 - **PCSS-P6-B02-01** PASS_L1。历史 200 轮和五配方原生回放已核对。五批优化器与八批区域特征诊断完成，无正式训练。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

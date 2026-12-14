@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P6-B04-02 · PCSS 同源预算与来源覆盖双种子审计
+
+PASS_OFFLINE_ONLY。4,200 步 × 两种子完成几何复核，严格重排的共同覆盖实例 494→519、组 314→327。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-B05-01 · 外部数据资格与 TRAIN 组间探针
 
 PASS_L1。四路探针已复验，DINOv2 相对 Nano 局部空间恢复 +3.58 pp，极小 Burn 未同步获益。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
