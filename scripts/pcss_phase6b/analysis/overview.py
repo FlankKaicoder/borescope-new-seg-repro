@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from .common import ARMS, GT_SHA, csv_out, digest, label, load_gt_rows, outdir, require, safe, save_json
-from .compare import load_summary, reference
+from .compare import architecture, load_summary, reference
 
 
 def build_row(alias, item):
@@ -19,7 +19,7 @@ def build_row(alias, item):
     require(limited["mask_fp"]<=93 and matched["exact_target"]==(matched["mask_tp"]==125),
             "Budget point mismatch")
     r = dict(alias=label(alias), seed=int(p["seed"]), arm=label(p["arm"]),recipe=label(p["recipe"]),
-             init=label(p["init"]), historical=bool(p.get("legacy")),best_epoch=main["BEST"]["epoch"],
+             architecture=architecture(p),init=label(p["init"]), historical=bool(p.get("legacy")),best_epoch=main["BEST"]["epoch"],
              mask_peak_epoch=main["BEST"]["mask_peak_epoch"],mask_peak_ap=main["BEST"]["mask_peak_ap"])
     for name in ("BEST","LAST","TAIL6"):
         for metric in ("mask_ap50_95","no_tip_mask_ap50_95","box_ap50_95","mask_ap50","burn_mask_ap50_95",
@@ -65,8 +65,8 @@ span{display:block;padding:3px 7px;border-radius:3px}h1{font-size:1.5rem}
         require(0<=v<=1,"AP outside range")
         return f'<td class="bar"><span style="background:linear-gradient(to right,#bce9e1 {100*v:.3f}%,transparent 0)">{100*v:.2f}%</span></td>'
     table("主指标与稳定性","Mask AP50–95。所有条形从 0 到 100%。Best 按 Box 与 Mask AP 之和选择，同分取更晚轮次。末六点取 E175～E200。",
-          ("标识","种子","实验臂","配方","初始化","Best 轮","Best","Last","末六点","Best 去 Tip curl"),
-          lambda r:cells(r["seed"],r["arm"],r["recipe"],r["init"],r["best_epoch"])+
+          ("标识","种子","实验臂","训练头","配方","初始化","Best 轮","Best","Last","末六点","Best 去 Tip curl"),
+          lambda r:cells(r["seed"],r["arm"],"Dense-only" if r["architecture"].endswith("-dense") else "原生双头",r["recipe"],r["init"],r["best_epoch"])+
           [bar(r[k]) for k in ("best_mask_ap50_95","last_mask_ap50_95","tail6_mask_ap50_95","best_no_tip_mask_ap50_95")])
     table("Best 的工作点","固定置信度 0.25。无法恰好获得 125 TP 时该列留空，另列最近点的实际 TP / FP。93 FP 为上限。",
           ("标识","固定 TP","固定 FP","FP @ 125 TP","最近 TP / FP","TP @ ≤ 93 FP","实际 FP"),

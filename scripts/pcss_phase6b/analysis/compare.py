@@ -20,6 +20,27 @@ COLUMNS = ("mask_ap50_95","no_tip_mask_ap50_95","burn_mask_ap50_95","corrosion_m
            "tip_mask_ap50_95","box_ap50_95","mask_ap50","mask_tp","mask_fp")
 
 
+def architecture(proof):
+    # These two verified immutable summaries predate the architecture field.
+    prior = {"6ac7a79b42f45425100d9cc28c25e0e35f64e00b35adc23b5e39db6a471417f6",
+             "70aa8e42b0f7061213eab98e308ab9eaa9e8b1bdbd65071bd12f8363e80b1bb5"}
+    if proof.get("legacy") or proof["done_sha256"] in prior:
+        require(proof.get("architecture","yolo26n-seg")=="yolo26n-seg", "Contradictory prior identity")
+        return "yolo26n-seg"
+    require(proof.get("architecture") in ("yolo26n-seg", "yolo26n-seg-dense"), "Unknown topology")
+    return proof["architecture"]
+
+
+def eligible(point, before, after):
+    """Retain both rows for audit. Only pool exact matched TP targets."""
+    if not point.startswith("nearest_"):
+        return True
+    target = int(point.removeprefix("nearest_"))
+    for record in (before, after):
+        require(record["exact_target"] is (record["mask_tp"] == target), "Invalid exact-match marker")
+    return before["exact_target"] and after["exact_target"]
+
+
 def ref_spans(arm):
     data = (HIST/"val_overall_by_epoch.csv").read_bytes().replace(b"\r\n",b"\n")
     require(hasher(data).hexdigest()==REF_PIN, "Historical table changed")
@@ -69,6 +90,9 @@ def load_summary(folder):
             and proof["gt_sha256"]==GT_SHA and proof["val_sha256"]==VAL_FILES_SHA and proof["jobs"]==160
             and proof["archives"]==80 and proof["arm"] in ARMS and proof["seed"] in (42,142)
             and len(item["spans"])==12 and len(item["cases"])==4, "Incomplete or unverified formal arm")
+    require(not proof.get("legacy") and proof["policy_checked"] and proof["pinned"] and
+            proof["all_archives_raster_checked"] and len(proof["orders_sha256"]) == 64, "Incomplete deep reduction")
+    architecture(proof)
     return item
 
 
@@ -102,6 +126,7 @@ def pair_proof(kind, left, right):
             "Use same-seed ordered J0-to-J0, J0-to-J1, J1-to-J2 or J0-to-J2 comparisons")
     legacy = bool(x.get("legacy") or y.get("legacy"))
     if kind!="baseline":
+        require(architecture(x)==architecture(y), "Auxiliary arms differ in topology")
         require(x["init"]==y["init"] and x["recipe"]==y["recipe"], "Auxiliary contrast mixes base settings")
         if not legacy:
             require(all(x[k]==y[k] for k in ("native_batches_and_traces","native_state","adamw_signature")),
@@ -109,6 +134,7 @@ def pair_proof(kind, left, right):
             if kind=="pcss":
                 require(x["projection"]==y["projection"] and x["supcon"]==y["supcon"], "SupCon initial state")
     return dict(seed=x["seed"],kind=kind,control_recipe=label(x["recipe"]),candidate_recipe=label(y["recipe"]),
+                control_architecture=architecture(x),candidate_architecture=architecture(y),
                 control_init=label(x["init"]),candidate_init=label(y["init"]),
                 alignment="HISTORICAL_AGGREGATE_ONLY" if legacy else
                 ("BASE_CHANGE" if kind=="baseline" else "SAME_NATIVE_BATCHES_AND_STATE"))
@@ -130,7 +156,7 @@ def compare_pair(header,left,right,table):
         for a in before["points"]:
             b, = [pt for pt in after["points"] if pt["point"]==a["point"]]
             point = a["point"]
-            head = dict(**header,endpoint=key,point=point)
+            head = dict(**header,endpoint=key,point=point,eligible_for_pool=eligible(point,a,b))
             op = dict(**head, control_threshold=a["conf_ge"],candidate_threshold=b["conf_ge"],
                       control_exact=a["exact_target"],candidate_exact=b["exact_target"],
                       tp_matched=a["mask_tp"]==b["mask_tp"])
@@ -172,12 +198,13 @@ def compare(arms,pairs,table,out):
         spans_out.extend(rows)
         ops.extend(points)
         groups.extend(paired)
-    scope = ("kind","control_recipe","candidate_recipe","control_init","candidate_init")
+    scope = ("kind","control_recipe","candidate_recipe","control_init","candidate_init",
+             "control_architecture","candidate_architecture")
     span_aggregate = list(aggregate(spans_out,(*scope,"span","role","mode"),
                       tuple(k+("_delta" if k in COUNTS else "_delta_pp") for k in COLUMNS)))
-    op_aggregate = list(aggregate(ops,(*scope,"endpoint","point"),
+    op_aggregate = list(aggregate([r for r in ops if r["eligible_for_pool"]],(*scope,"endpoint","point"),
                         ("mask_tp_delta","mask_fp_delta","burn_fp_delta","corrosion_fp_delta")))
-    group_aggregate = list(aggregate(groups,(*scope,"endpoint","point","label","size"),
+    group_aggregate = list(aggregate([r for r in groups if r["eligible_for_pool"]],(*scope,"endpoint","point","label","size"),
                            ("group_recall_mean_delta_pp","instance_recall_delta_pp","groups_net_better","groups_net_worse")))
     if out is not None:
         outdir(out)

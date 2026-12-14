@@ -80,3 +80,9 @@ python -B -m scripts.pcss_phase6b.analysis.reduce --arm-root $root --gt $gt --ou
 ```
 
 仅服务器 CPU 对各向量执行原生 `np.argsort(-scores)`。不把 AP 或匹配结果输入排序程序。每一排列必须覆盖全部下标恰好一次并与本地分数降序逐值相同。保留空数组引起的 dtype 提升。回执锁定每个原始文件、分数、置换、算法、两端版本与 DONE，按原有容差 1e−12 核验两个域、所有类及各 IoU 阈值。工作点仍然按整组同分一起处理。
+
+## 训练头与实际召回
+
+T03 起，归约时同时读取 POLICY、START 和绑定的目标函数，区分原生双头与 Dense-only。仅 T01、T02 的两个既有 DONE 摘要可按已验身份补记原生双头。辅助对照拒绝混合训练头。跨种子汇总键包含两边的训练头。另须由独立三臂复核核对策略和正式日志，不能只凭配方和初始化名称判定公平。
+
+工作点保留全部可达最近点。仅双方都精确达到目标 TP 时，nearest 行的 eligible_for_pool 才为真，才进入 seed_operating 和 seed_groups。各项使用该行实际的 n_seeds 和 seeds，两边都无法达到目标的行不汇总。固定点与 FP 预算仍按自身定义汇总。不得将相同轮次的 Best 和 Last 当作两次独立重复。

@@ -7,10 +7,24 @@ import numpy as np
 
 from .common import ARMS, b01, load_gt_rows, require
 from .overview import build_row, render
-from .compare import compare, reference
+from .compare import compare, reference, eligible, pair_proof
 
 
 def synthetic():
+    exact = dict(mask_tp=125,exact_target=True)
+    close = dict(mask_tp=124,exact_target=False)
+    require(eligible("nearest_125",exact,exact) and not eligible("nearest_125",exact,close)
+            and not eligible("nearest_125",close,close) and eligible("fixed",close,close), "Target pooling")
+    x = dict(seed=42,arm="j0",recipe="A0",init="B05",done_sha256="0"*64,architecture="yolo26n-seg")
+    y = dict(x,architecture="yolo26n-seg-dense",done_sha256="1"*64)
+    require(pair_proof("baseline",dict(proof=x),dict(proof=y))["candidate_architecture"]==y["architecture"],
+            "Different baseline heads merged")
+    try:
+        pair_proof("supcon",dict(proof=x),dict(proof=dict(y,arm="j1")))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Mismatched training heads accepted")
     threshold = np.float32(.90)
     a = dict(conf=np.array([threshold,threshold,.8]), target_cls=np.array([0]), pred_cls=np.array([0,0,0]),
              mask_iou=np.array([[.60,.85,.90]]))

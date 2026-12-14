@@ -54,16 +54,21 @@ def inputs(root, smoke, pin):
             and done["frozen_class_exposures"]==done["actual_class_exposures"]==totals, "Auxiliary coverage")
     pairs = digest([(r["native_batch_sha256"],r["trace_sha256"]) for r in steps])
     policy_checked = False
+    architecture = None
     if (root/"POLICY.json").is_file():
         policy = read(root/"POLICY.json")
         require(digest(policy)==done["policy_sha256"] and digest(policy["config"])==start["config_sha256"]
                 and (smoke or policy["native_sha256"]==pairs), "Policy mismatch")
+        architecture = policy["architecture"]
+        objective = "P6_DENSE_V8SEG_V1" if architecture == "yolo26n-seg-dense" else None
+        require(architecture in ("yolo26n-seg", "yolo26n-seg-dense") and
+                start.get("objective") == b.get("objective") == objective, "Unknown objective or topology")
         policy_checked = True
     if smoke:
         proof = read(root/"RESUME.json")
         require(sha256(root/"RESUME.json")==done["resume_sha256"] and proof["status"]=="PASS"
                 and proof["continuous"]==proof["reloaded"] and proof["TEST"]==0, "Smoke resume evidence")
-    return start, done, epochs, dict(stage=start["stage"], arm=start["arm"], seed=start["seed"],
+    return start, done, epochs, dict(stage=start["stage"], arm=start["arm"], seed=start["seed"], architecture=architecture,
         recipe=label(start["recipe"]), init="COCO" if start["from_fresh_coco"] else "B05", updates=n*21,
         native_state=start["initial_native_state_sha256"], native_batches_and_traces=pairs,
         adamw_signature=start["native_adamw_signature_sha256"], projection=start["initial_projection_sha256"],

@@ -2,7 +2,17 @@
 
 2026-12-15 · 已执行 Windows TRAIN 元数据自检。未读取本轮正式训练日志，未生成正式验收结果。
 
-[formal_audit.py](formal_audit.py) 面向已还原的正式 PCSS 臂。原生 J0、J1 和 PCSS 三臂公平性仍由 [analysis.fairness](../analysis/fairness.py) 负责。本工具将 A0 的逐步选择追溯到来源、尺度、风险及监督预算，再将能独立还原的摘要与正式日志逐项比较。训练收益、评价结果、全量像素一致性均超出该证据范围。
+[formal_audit.py](formal_audit.py) 面向已还原的 A0 正式 PCSS 臂（J2）。本工具将逐步选择追溯到来源、尺度、风险及监督预算，再将能独立还原的摘要与正式日志逐项比较。三臂公平性、初始化与评价采用各自的完整入口，见 [原生双头](../analysis/fairness.py) 和 [Dense-only](../dense/FAIRNESS.md)。曝光核验不单独证明训练收益、评价结果、L1 通过或全量像素一致。
+
+## 两种训练头的合成检查
+
+仅用代码和内存夹具检查两种 J2 的兼容性，可单独运行以下命令。该检查无需任何实验文件。
+
+```powershell
+python -B -m scripts.pcss_phase6b.b04.check_formal_audit -v
+```
+
+[合成检查](check_formal_audit.py) 在两个种子和两种训练头上各构造 4,200 步，涵盖有监督和空监督批次。代码按相同曝光输入产生相同的九字段摘要和不同的训练协议摘要。它通过内存替身调用原版 [strict_receipts.check](../replay_s/strict_receipts.py)，模拟清单、日志、分片和回执读写。错选训练头、时钟变化、损失字段缺失、匹配漂移以及独立回放在静态缺口步发生漂移均应被拒绝。已通过上述合成检查，未验证真实正式归档、签名信任根或部署环境。
 
 ## 先验自检
 
@@ -33,15 +43,37 @@ python -B -m scripts.pcss_phase6b.b04.formal_audit --exp18 $X
 仅在相应 H200 正式 PCSS 臂封存、Windows 逐成员验真和 [analysis.prepare](../analysis/prepare.py) 还原完成后使用。下例为接口说明，未执行。每个 `--arm` 后依次填写种子、含 `REMOTE_INVENTORY.json` 与 `VERIFIED.json` 的归档目录、含 `RECOVERY.json` 的独立还原目录、外部已核实的归档 `VERIFIED.json` 文件 SHA256。
 
 ```powershell
-python -B -m scripts.pcss_phase6b.b04.formal_audit --exp18 $X --arm 42 $archive42 $recovered42 $receipt42 --arm 142 $archive142 $recovered142 $receipt142 --out results/pcss_phase6b/b04/a0_formal_01
+python -B -m scripts.pcss_phase6b.b04.formal_audit --exp18 $X --head native --arm 42 $archive42 $recovered42 $receipt42 --arm 142 $archive142 $recovered142 $receipt142 --out results/pcss_phase6b/b04/a0_formal_native_01
 ```
 
-单种子可省略另一组 `--arm`。即使只对照 Seed142，也需要原先的 Seed42 TRAIN 元数据。双种子汇总要求训练协议一致、任务编号互异。仅接受已封存的原生双头 A0 和严格计划，按每个种子独立绑定原生与计划清单。若 B03 有新回执则停止，需核对新的准入状态。每次另用尚不存在的 `a0_formal_` 前缀结果目录。
+如最终入选 Dense-only，使用对应的归档、恢复目录和外部凭证，并显式选择 `--head dense`。
+
+```powershell
+python -B -m scripts.pcss_phase6b.b04.formal_audit --exp18 $X --head dense --arm 42 $denseArchive42 $denseRecovered42 $denseReceipt42 --arm 142 $denseArchive142 $denseRecovered142 $denseReceipt142 --out results/pcss_phase6b/b04/a0_formal_dense_01
+```
+
+默认 `native` 只接受原生双头，检查两个分支的权重、损失分量与时钟。显式 `dense` 使用 [Dense 协议](../dense/fairness.py)，核对独立架构、目标、E000、已移除分支、单头损失和 TAL 时钟。程序在独立 Python 进程内临时切换公共时钟检查，退出时恢复。两条路线均验证相同的 A0 原生输入、严格计划、监督预算与配对摘要。任一路线的检查失败均直接停止。
+
+单种子可省略另一组 `--arm`。即使只对照 Seed142，也需要原先的 Seed42 TRAIN 元数据。双种子汇总要求训练头与协议一致、任务编号互异。仅接受已封存的 A0 严格计划，按每个种子独立绑定原生与计划清单。若 B03 有新回执则停止，需核对新的准入状态。每次另用尚不存在的 `a0_formal_` 前缀结果目录。
 
 1. 工具在读取正式日志前生成全部可核验的预期摘要，检查整个计划、未审快照和已冻结的来源风险约束。全程预期序列摘要已由独立 TRAIN 自检固定。
-2. 外部回执摘要绑定归档清单，清单按路径、长度与 SHA256 绑定还原的 `POLICY.json`、`START.json`、`DONE.json` 和 `steps.jsonl`。该步骤不重新打开归档中的检查点或预测。重用 [rotation.scope](../rotation/scope.py) 的完整时钟和 [analysis.fairness](../analysis/fairness.py) 的协议、逐步监督及分支检查。
+2. 外部回执摘要绑定归档清单，清单按路径、长度与 SHA256 绑定还原的 `POLICY.json`、`START.json`、`DONE.json` 和 `steps.jsonl`。该步骤不重新打开归档中的检查点或预测。重用 [rotation.scope](../rotation/scope.py) 的完整时钟及所选训练头的协议和逐步监督检查。
 3. 每步比较原生输入、轨迹、六类次数及 N 数。所有可独立还原的匹配、N 重放与 ROI 字节摘要必须逐步相等。额外拒绝旧闭合匹配摘要和换槽后重复的旧 N 摘要。每次只在完整核对后写入新目录，最后写 `AUDIT.json`。缺少该文件的目录不具备验收效力。
 4. 自检的字节摘要只对 Git 中已知换行约定的公开文本做 LF 或 CRLF 规范化。所有私有输入及还原文件均基于原始字节验真。
+
+## 补齐独立 CPU 回放证据
+
+两种 J2 均使用同一 strict 供包端，正式步日志均由 [Phase 5 runtime](../../../tools/pcss_phase5/runtime.py) 写入。对已封存、已另行验真的 CPU 分片，可使用同一个 [strict_receipts check](../replay_s/strict_receipts.py) 入口，按轮次依次提供每个 `--shard` 与文件 SHA256，并传入与上文对应的 `--recovered` 和 `--receipt-sha`。该工具逐字节绑定自身源码，Windows 代码与捕获时的服务器版本须相同，包括换行。它核对九个字段，无法单独区分模型头，也不重新核对 Windows 母包清单。
+
+同种子复核时，要求独立回放状态为 `PASS_FORMAL_STEP_IDENTITIES`、步数 `checked=4200`，并按下表逐项对应。完整九字段中 ROI 目标排在 N 重放之前，顺序与历史三摘要不同。
+
+| 独立回放 | 本工具 `AUDIT.json` 的同种子 `logs` 项 |
+|---|---|
+| `seed`、`manifest`、`plan` | `seed`、`native_sha256`、`plan_sha256` |
+| `done`、`receipt` | `done_sha256`、`receipt_sha256` |
+| `rows_sha256` | `rows_sha256`，顺序见顶层 `rows_keys` |
+
+本工具不自动读取独立回放回执，始终保留原静态覆盖范围。完整日志身份结论需单列独立回放证据。
 
 ## 读取结果
 

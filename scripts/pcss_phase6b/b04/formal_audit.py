@@ -1,6 +1,7 @@
 """Offline A0 PCSS provenance. Self-check only reads sealed TRAIN metadata and writes nothing."""
 import argparse
 from collections import Counter, defaultdict
+from contextlib import nullcontext
 import hashlib
 import json
 from pathlib import Path
@@ -9,7 +10,9 @@ import re
 from tools.exp18.common import digest, require, sha256, write_json_exclusive
 from tools.exp18.pairing import CandidateExposure
 from scripts.pcss_phase6b.analysis import fairness
+from scripts.pcss_phase6b.dense import fairness as dense_fairness
 from scripts.pcss_phase6b.p00.archive import exclusion, guarded, load_bytes
+from scripts.pcss_phase6b.replay_s import strict_receipts
 from scripts.pcss_phase6b.replay_s.ledger import read_manifest, read_member
 from scripts.pcss_phase6b.replay_s.produce import plan_rows
 from scripts.pcss_phase6b.rotation import scope, transfer
@@ -26,6 +29,7 @@ EXPECTED = {42: "985683b09759b2b863f3c7016bae13e7b58055c6a2d37fbd41b3a9ed651c5e0
             142: "74536f0a4d9b5058c5161809d23582097bf7e0d87ff1f584807c963faa3e234e"}
 SCREEN_CSV = "f6b5320da5320fa39f6930f91daabb0167a27bab893026d0b85a14d4e319482f"
 FIELDS = ("matching_sha256", "n_replay_sha256", "roi_target_sha256")
+HEADS = {"native": "yolo26n-seg", "dense": dense_fairness.ARCH}
 VARIABLE = {"a_row", "a_slot", "augmentation_sha256", "mask_sha256", "p3_cells",
             "native_post_format_ordinal", "has_real_crossgroup_B"}
 
@@ -289,7 +293,41 @@ def selfcheck(bundle):
                        {0}, {1}, [1,2]) is None, "Ambiguous new row was guessed")
 
 
-def formal_inputs(bundle, archive, recovered, receipt_sha):
+def audit_steps(head, start, policy, done, steps, refs):
+    """Check one head in isolation. Keep the CPU replay projection independent of the loss schema."""
+    b = start["bindings"]
+    require(head in HEADS and policy["architecture"] == HEADS[head] and b["prediction_view"] == "one_to_many"
+            and start["arm"] == "pcss" and start["recipe"] == "A0", "Unexpected J2 architecture, recipe or view")
+    tags = (start, policy["config"], b)
+    if head == "native":
+        require(all("objective" not in item for item in tags) and "architecture" not in b
+                and "end2end" not in start, "Dense binding in native J2")
+        context = nullcontext()
+    else:
+        require(all(item.get("objective") == dense_fairness.OBJECTIVE for item in tags)
+                and b.get("architecture") == HEADS[head] and start.get("end2end") is False,
+                "Missing independent Dense J2 policy")
+        # The wrapper temporarily sets gains() for the shared training validator.
+        # No collect(), evaluation or L1 check is called from this exposure-only entry point.
+        context = dense_fairness.dense_context({}, {})
+    actual, triplets = [], []
+    with context:
+        protocol = fairness.protocol(start, policy, done)
+        scope.verify_clock(steps, False, policy, done)
+        for line, ref in zip(steps.splitlines(), refs, strict=True):
+            row = json.loads(line)
+            fairness.training(row, ref["step"], start)
+            if head == "native":
+                dense_fairness.dual_parts(row, ref["step"])
+            compare(row, ref)
+            actual.append([row[k] for k in strict_receipts.KEYS])
+            triplets.append([row[k] for k in FIELDS])
+    strict_receipts.verify_rows(actual, 1, 4200)
+    return dict(head=head, architecture=HEADS[head], protocol_sha256=protocol, budget_steps_checked=len(actual),
+                rows_sha256=digest(actual), logged_triplets_sha256=digest(triplets))
+
+
+def formal_inputs(bundle, archive, recovered, receipt_sha, *, head):
     """Authenticate the four TRAIN inputs to the independently pinned Windows inventory."""
     archive, recovered = safe_dir(archive), safe_dir(recovered)
     receipt = json.loads(checked(archive/transfer.RECEIPT, receipt_sha))
@@ -331,18 +369,9 @@ def formal_inputs(bundle, archive, recovered, receipt_sha):
     for name in ("adapter.py","bridge.py"):
         require(policy["implementation"]["modules"]["scripts/pcss_phase6b/b04/"+name] == bundle["code"][name],
                 "Strict supplier differs from frozen ledger")
-    protocol = fairness.protocol(start, policy, done)
-    steps = fetch("steps.jsonl")
-    scope.verify_clock(steps, False, policy, done)
-    actual = []
-    for line, ref in zip(steps.splitlines(), bundle["refs"], strict=True):
-        row = json.loads(line)
-        fairness.training(row, ref["step"], start)
-        compare(row, ref)
-        actual.append([row[k] for k in FIELDS])
+    measured = audit_steps(head, start, policy, done, fetch("steps.jsonl"), bundle["refs"])
     return dict(task=task, seed=seed, receipt_sha256=receipt_sha, steps_sha256=done["steps_sha256"],
-                done_sha256=record["done_sha256"], policy_sha256=done["policy_sha256"], protocol_sha256=protocol,
-                logged_triplets_sha256=digest(actual), budget_steps_checked=len(actual),
+                done_sha256=record["done_sha256"], policy_sha256=done["policy_sha256"], **measured,
                 plan_sha256=info["manifest_sha256"], native_sha256=info["source_manifest_sha256"])
 
 
@@ -432,9 +461,12 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--exp18", type=Path, required=True)
     cli.add_argument("--arm", nargs=4, action="append", metavar=("SEED","ARCHIVE","RECOVERED","VERIFIED_SHA256"))
+    cli.add_argument("--head", choices=tuple(HEADS), default="native",
+                     help="One architecture for every --arm. Dense-only requires explicit selection.")
     cli.add_argument("--out", type=Path)
     args = cli.parse_args()
     root = safe_dir(args.exp18)
+    require(args.arm or args.head == "native", "TRAIN metadata self-check has no head or formal journal")
     require(root.name == "exp18" and bool(args.arm) == bool(args.out), "Use no outputs for metadata self-check")
     selected = {int(s):(a,r,p) for s,a,r,p in args.arm or ()}
     require(len(selected) == len(args.arm or ()) and set(selected) <= CHECKS.keys()
@@ -471,7 +503,7 @@ def main():
         print("SELF_CHECK_ONLY", "formal_journals=0", "writes=0", flush=True)
         return
     # No log content is available while expected identities or strata are being generated.
-    logs = [formal_inputs(b, *selected[b["seed"]]) for b in bundles]
+    logs = [formal_inputs(b, *selected[b["seed"]], head=args.head) for b in bundles]
     require(len(set(r["task"] for r in logs)) == len(logs)
             and len(set(r["protocol_sha256"] for r in logs)) == 1, "Incompatible formal arms")
     review_empty(root/ROUND)
@@ -483,6 +515,7 @@ def main():
     for name, rows in tables.items():
         output(out/name, rows)
     receipt = dict(status="BUDGET_MATCH_PARTIAL_STATIC_PROVENANCE", scope="A0_FORMAL_PCSS_TRAIN",
+                   head=args.head, architecture=HEADS[args.head], rows_keys=list(strict_receipts.KEYS),
                    full_byte_replay_proven=False, group_membership_basis="pinned strict plan",
                    review_sha256=REVIEW, review_status="UNREVIEWED", metadata=evidence, logs=logs,
                    tables={n:sha256(out/n) for n in tables}, script_sha256=sha256(__file__))

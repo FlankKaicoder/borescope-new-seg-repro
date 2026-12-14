@@ -22,6 +22,7 @@ def synthetic_reduction(inputs, public, private, recovery):
     done = json.loads(load_bytes(inputs/"DONE.json"))
     policy = json.loads(load_bytes(inputs/"POLICY.json"))
     proof = dict(stage="formal", arm=checks.ARM, seed=42, reduction="FORMAL_VERIFIED", updates=4200,
+                 architecture="yolo26n-seg", orders_sha256="1"*64,
                  pinned=True, policy_checked=True, all_archives_raster_checked=True, jobs=160, archives=80,
                  gt_sha256=GT_SHA, val_sha256=VAL_FILES_SHA, done_sha256=recovery["done_sha256"],
                  native_batches_and_traces=policy["native_sha256"], prediction_bytes=done["prediction_bytes"])
