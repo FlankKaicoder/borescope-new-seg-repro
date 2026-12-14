@@ -1,3 +1,11 @@
+# 当前交接 · 第三轮 AutoDL 存储治理
+
+2026-12-14 · PCSS-STORAGE-R3-20261214 · PASS。两批白名单共删除 3,138 项，实测释放 14.47 GiB。系统盘可用 20.26 GiB，数据盘可用 8.80 GiB。19,402 个保护文件无变化。Windows 增量归档 4 包、159 成员。未训练、推理或访问 TEST。Phase 5、Phase 6A 科研判断继续待审。
+
+[治理交接](pcss_storage_r3/STORAGE_R3_HANDOFF.md) · [清理验收](pcss_storage_r3/DELETION_ACCEPTANCE.md) · [容量预算](pcss_storage_r3/FUTURE_CAPACITY_PLAN.md) · [科研交接](pcss_phase6/PHASE6_HANDOFF.md)
+
+下方保留此前的科研交接。
+
 # 当前交接 · Phase 6A · 冻结数据质量审计与论文收敛
 
 2026-12-13。完成 822 张 TRAIN/VAL 图、1,562 个实例、721 个视觉组、4 臂 PCSS 账本与 2,262 份 VAL 回执复核。JSON 转换逐行一致。7 对跨划分画面需补来源核查。Phase 2–5 缺逐图预测，未计算配对 AP 区间。建议保留 V1，优先专家盲审和冻结模型补评。Phase 5 科研判断及 V2 变更均待独立授权。未训练、未推理、未访问 TEST。

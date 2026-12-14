@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-STORAGE-R3-20261214 · 存储维护通过
+
+已退役 TRAIN 扫描缓存须具备同一代次提交记录和退役回执，训练回放与原始标注继续保护。保留两次故障的 227 份缓存和全部关键端点。后续按臂归档、逐成员验真和轮转，P2 与 Small 须另行获准后以 Smoke 实测判定。[治理交接](pcss_storage_r3/STORAGE_R3_HANDOFF.md) · [清理验收](pcss_storage_r3/DELETION_ACCEPTANCE.md) · [容量预算](pcss_storage_r3/FUTURE_CAPACITY_PLAN.md)
+
 ## PCSS-PHASE6A-AUDIT-20261213 · 仅执行 CPU 审计
 
 本轮不更改冻结成员、标注、评价和 PCSS 资产。521 个可信候选在 Seed42 / Seed142 分别实际覆盖 497 / 495 个。YOLO26 同架构完整方法相对 J0 的 Best Mask +0.54 pp，去 Tip curl 为 −0.20 pp。现有证据不足以裁定普遍增益或触发重训。建议先核实来源、监督规则和逐图评价。独立科研 Gate 待定。 [交接](pcss_phase6/PHASE6_HANDOFF.md) · [数据](pcss_phase6/DATASET_QUALITY_AUDIT.md) · [评价](pcss_phase6/EVALUATION_RELIABILITY.md) · [版本建议](pcss_phase6/DATASET_V2_DECISION.md) · [论文逻辑](pcss_phase6/THESIS_RESEARCH_LOGIC.md)
