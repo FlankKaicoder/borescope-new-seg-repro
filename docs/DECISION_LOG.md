@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-D00-REPLAY01 · 双种子独立同源回放
+
+CPU_REPLAY_VERIFIED。严格同源日程继续用于 T05、T08。完整训练结束后再逐行核对九个字段，区分独立供包一致性和检测性能。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-D08-SMOKE01 · T08 J2 Seed142 B05 恢复与预测
 
 PASS_SMOKE。仅允许 T08 同策略正式训练，启动前重新核算存储。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

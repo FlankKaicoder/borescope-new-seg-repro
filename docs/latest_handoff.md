@@ -1,3 +1,9 @@
+# 当前交接 · 双种子独立同源回放
+
+PCSS-P6-D00-REPLAY01 · CPU_REPLAY_VERIFIED。两个种子的独立 TRAIN 回放均完成 200 轮。共核对 8,400 步原生增强与曝光预算，四个极值批次一致。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+---
+
 # 当前交接 · T08 J2 Seed142 B05 恢复与预测
 
 PCSS-P6-D08-SMOKE01 · PASS_SMOKE。105 步与独立 U106 恢复一致，四份评价和两份逐图深验通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
