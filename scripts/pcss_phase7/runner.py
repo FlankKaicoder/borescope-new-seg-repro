@@ -105,16 +105,39 @@ def record_job(job):
     return records[0]
 
 
+def remote_gate(task):
+    path=None
+    if task.startswith("S"):
+        path=OUT/"a02/calibration01/S_GATE.json"
+    elif task=="D01":
+        path=OUT/"a02/history01/D01_REVIEW.json"
+    elif task=="D03":
+        path=Path(os.environ["P7_ARCH"])/"d03/cal01/GATE.json"
+    if path is not None:
+        target=P7+"/"+("D03_GATE.json" if task=="D03" else path.name)
+        data=remote(f'set -eu; test "$(readlink -f {target})" = {target}; sha256sum {target}')
+        require(data.decode().split()[0]==digest(load_bytes(path)),"Deployment decision differs")
+
+
 def precheck(task,stage,job,target,tag,limit,gate=None):
     require(re.fullmatch("[a-z0-9_]+",job) and stage in ("l1","smoke","formal") and
             task in TAGS and tag==TAGS[task] and re.fullmatch(task+"/[a-z0-9_]+(?:/[a-z0-9_]+)?",target),
             "Bound operation only")
+    remote_gate(task)
+    data_check=""
+    if stage!="l1":
+        with dual.for_task(task):
+            vol=dual.DATA+"/"+target.split("/",1)[1]
+            data_check=f"test ! -e {vol} && test ! -L {vol} || exit 1"
     raw=remote(f"""set -eu
 cd {P7}
 test ! -e {task}/CLAIM.json
 test ! -e {task}/formal
 test ! -e {target}
+test ! -L {target}
+{data_check}
 test ! -e log_{job}
+test ! -L log_{job}
 test -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
 sha256sum {tag}/source.tgz
 df -B1 --output=avail . /root/autodl-tmp|tail -2
@@ -218,13 +241,20 @@ def compare(task,pin,home,private):
         source.rename(destination)
     if task in ("D01","D03") or task.startswith("S"):
         from .paired import arm_audit
-        if not exists(home/"aux01"):
-            arm_audit.execute(task,private,home/"aux01")
-        audit=read(home/"aux01/AUDIT.json")
+        aux=home/"aux01"
+        stage=aux
+        if not exists(aux):
+            stage=home/("aux"+str(uuid.uuid4().int))
+            arm_audit.execute(task,private,stage)
+        audit=read(stage/"AUDIT.json")
         require(audit["task"]==task and audit["status"]=="PASS_AUX_LEDGER" and
                 audit["sources"][task]["done"]==pin and
-                all(re.fullmatch("[a-z0-9_]+",key) and digest(load_bytes(home/"aux01"/(key+".csv")))==row["sha256"]
+                all(re.fullmatch("[a-z0-9_]+",key) and digest(load_bytes(stage/(key+".csv")))==row["sha256"]
                     for key,row in audit["tables"].items()),"Unresolved pairing")
+        if stage!=aux:
+            require(stage.parent==aux.parent==local(task) and stage.resolve(strict=True)==stage and
+                    aux.resolve()==aux and not exists(aux),"Pair publication target changed")
+            stage.rename(aux)
 
 
 def call(task,stage,number=1):

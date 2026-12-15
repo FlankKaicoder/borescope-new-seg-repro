@@ -77,6 +77,9 @@ def smoke(task,trial,pin):
         receipt=json.loads(load_bytes(dest/(ck+".receipt.json")))
         require(receipt["file"]==ck+".pt" and receipt["sha256"]==refs[ck+".pt"] and
                 receipt["step"]==e*21 and receipt["bytes"]==(dest/(ck+".pt")).stat().st_size,"State")
+    if task in ("D01","D03"):
+        from .paired.segments import smoke_children
+        smoke_children(task,folder,dest)
     seal(task.lower()+"-"+trial,[folder])
 
 

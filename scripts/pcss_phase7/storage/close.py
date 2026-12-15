@@ -98,6 +98,11 @@ def sessions(task,num,folder,inp):
         files.append(base+"ATTEMPT.json")
         if n==names[-1]:
             files.extend([base+"FINISHED.json",base+"in/POOL.json"])
+            if task in ("D01","D03"):
+                from ..paired.segments import segments
+                path=P7+"/"+base+"in/POOL.json"
+                doc=json.loads(remote(f'set -eu; test "$(readlink -f {path})" = {path}; cat {path}'))
+                files.extend(base+"in/"+suffix for suffix in segments(task,doc,False))
         elif remote(f"if test -f {P7}/{base}HOLD.json;then echo HOLD;fi").strip()==b"HOLD":
             files.append(base+"HOLD.json")
         if dual.enabled(task):
@@ -107,6 +112,9 @@ def sessions(task,num,folder,inp):
                 require(base+"HOLD.json" in files,"Missing prior session mount and interruption evidence")
     dest=folder/("sessions"+num)
     bundle(files,dest)
+    if task in ("D01","D03"):
+        from ..paired.segments import check
+        check(task,dest/stem/names[-1]/"in",False)
     result=json.loads(load_bytes(dest/stem/names[-1]/"FINISHED.json"))
     require(result["pool"]==digest(load_bytes(dest/stem/names[-1]/"in/POOL.json")) and
             json.loads(load_bytes(dest/task/"CLAIM.json"))["policy_sha256"]==
