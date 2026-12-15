@@ -34,6 +34,24 @@ def lease(job,task,stage):
                   start=local(b["utc_ns"]),finish=local(e["utc_ns"]),total_ns=e["total_ns"])
 
 
+def check_architecture(task,start):
+    if task not in ("B04","B05"):
+        return
+    from .architectures import SPEC,OFFLOAD,PREFIX
+    graph=start["architecture"]
+    require(graph["spec"]==SPEC[task] and graph["missing"]==SPEC[task]["transfer_misses"]
+            and graph["compatible"]+graph["missing"]==844 and start["activation_offload"]==OFFLOAD,
+            "Architecture topology or transfer drift")
+    if task=="B05":
+        require(graph["inherited_sha256"]==T02 and graph["extra_states"]==120 and start["prefix"]==dict(
+            transfer_sha256=PREFIX["sha256"],transferred_keys=126,retained_other_tensors=True,
+            source_prefix_sha256="d298bb37b403248a2d798318694dbc49a1bae82b377ff255f0779f0d95a770f7",
+            prefix_sha256="1e2ed5d08bc614582b6a2637948d9a0ec41516ed4e49c71c1e5e9df0f0777b98"),
+            "P2 must preserve every T02 inherited tensor and prefix")
+    else:
+        require(start["prefix"] is None,"Small must use COCO only")
+
+
 def audit_one(task,path,proof,pin):
     data=load_bytes(path/"L1.json")
     d=json.loads(data)
@@ -42,6 +60,7 @@ def audit_one(task,path,proof,pin):
             and u["step"]==u["ema_updates"]==u["adamw_calls"]==1 and u["amp_skips"]==0 and
             u["epoch"]==1 and u["batch_index"]==0 and u["images"]==32 and d["peak"]>0,"L1 check")
     seed=SLOTS[task]["seed"]
+    check_architecture(task,d["identity"])
     native=d["identity"]["initial_native_state_sha256"]
     require(seed==d["identity"]["seed"],"Seed mismatch")
     if task in ("B02","D01","D03","R02"):
@@ -91,6 +110,7 @@ def audit_smoke(task,path,proof,pin,first):
             policy["implementation"]["bundle"]==proof["source"] and policy["decision_sha256"]==first["sha256"] and
             start["initial_native_state_sha256"]==first["native"] and
             digest(load_bytes(path/"START.json"))==d["start_sha256"],"Initial or source identity")
+    check_architecture(task,start)
     u={k:v for k,v in rows[0].items() if k not in ("seconds","peak_allocated_bytes","peak_reserved_bytes")}
     require(first["input"]==u["native_batch_sha256"] and first["trace"]==u["trace_sha256"],"L1 supply drift")
     sizing=capacity(d,task)
