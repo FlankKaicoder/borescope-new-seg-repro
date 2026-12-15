@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-B04-COLD01** VERIFIED_COLD_HOLD。460 个远端文件及 2 份清单入索引，5 个状态 CPU 抽验，E145 再次从包内恢复校验。保留原认领和全部服务端文件。 [记录](pcss_phase7/HELD.md)
+
 - **PCSS-P7-B04-REPAIR01** PASS_TRAIN_REPLAY。确认 3 个值越过 FP16 有限范围，原 14 项一致，8 处梯度有限。该步仅用于修复验证。 [记录](pcss_phase7/B04_REPAIR.md)
 
 - **PCSS-P7-B05-SMOKE01** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/B05_SMOKE01.md)

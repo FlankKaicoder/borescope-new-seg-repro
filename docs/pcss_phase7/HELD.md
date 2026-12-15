@@ -34,3 +34,7 @@ python -B -m scripts.pcss_phase7.storage.held verify --receipt $coldReceiptSha
 私有目录 `B04/cold01` 包括原始成员、`REMOTE_INVENTORY.json` 和 `REMOTE_SHA256SUMS`，共 462 件。前者保存真实物理来源、路径、设备、inode、链接数、时间、分配字节及 SHA256。Windows 沿用 [local_archive.seal](../../scripts/pcss_phase7/local_archive.py) 的 `b04-cold01` 包与 LOCAL_ONLY 双表事务，保留未压缩副本。完整验证 TAR、压缩流、逐成员摘要及恢复抽验，再从归档额外恢复 E145 到内存并核对固定 SHA256 和序列化结构。Windows 不反序列化模型。私有物理清单只供后续单独核实依赖、占用和保护范围，不能直接据此删除任何文件。
 
 [本地自检](../../scripts/pcss_phase7/storage/check_held.py)使用合成成员、会话、内存压缩帧、PT 和 NPZ 容器覆盖正确路径及拒绝场景。另对四份已封存文件验证摘要和真实步轮前缀。只有实际归档命令返回 `VERIFIED_COLD_HOLD`，并经相应回执复核后，才能声明这份冷归档完成。
+
+## 2026-12-16 实际验收
+
+[冷归档回执](../../results/pcss_phase7/b04/cold_01.json)。核对 460 个远端文件，共 5,636,506,768 字节，加成员清单与散列清单后索引 462 件。压缩包 5,162,903,321 字节，SHA256 为 `42c19d292c2a2cfeec540b0b5eb235e981bc736d54ba33ea8aef913f63aeffd8`。已完成 5 个状态的 CPU 抽验、逐件副本核对、整包回读、索引及 E145 解包恢复。另起进程再次验真通过，E145 摘要与中断前一致。仍保留原服务器资产，无删除授权由此产生。后续按[数值补充协议](B04_REPAIR.md)分别标识两段实现。

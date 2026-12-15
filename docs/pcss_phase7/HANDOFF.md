@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-B04-COLD01 · Small 中断冷归档及独立恢复复验
+
+VERIFIED_COLD_HOLD。460 个远端文件及 2 份清单入索引，5 个状态 CPU 抽验，E145 再次从包内恢复校验。保留原认领和全部服务端文件。 [记录](HELD.md)
+
 ## PCSS-P7-B04-REPAIR01 · Small 语义溢出隔离重放
 
 PASS_TRAIN_REPLAY。确认 3 个值越过 FP16 有限范围，原 14 项一致，8 处梯度有限。该步仅用于修复验证。 [记录](B04_REPAIR.md)
