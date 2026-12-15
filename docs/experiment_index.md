@@ -1,5 +1,9 @@
 # Experiment index
 
+- **PCSS-P7-B04-INTERRUPT02** HOLD_REPRODUCED。E145 后 26 步重放一致。U3072 语义卷积 3 个非有限值扩散，AdamW 尚未更新，保留原精度失败。 [记录](pcss_phase7/B04_NUMERICAL.md)
+
+- **PCSS-P7-B05-L101** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/B05_L101.md)
+
 - **PCSS-P7-B04-INTERRUPT01** HOLD_RESUMED。U2418 停滞，首段 13,749.701 秒含全部等待。E115 原策略回载，三步重放验真后续写。 [记录](pcss_phase7/B04_RECOVERY01.md)
 
 - **PCSS-P7-POOL01** PASS_SCOPE_ONLY。以 B02 完整收益为据，冻结 R01 对 T06 与 R02 对 T02/B02。含 X 共 56,400 步，当前新增认领为零。 [记录](pcss_phase7/POOL_01.md)

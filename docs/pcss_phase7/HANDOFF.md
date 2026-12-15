@@ -1,5 +1,13 @@
 # Phase 7 执行交接
 
+## PCSS-P7-B04-INTERRUPT02 · Small U3072 语义卷积故障复现
+
+HOLD_REPRODUCED。E145 后 26 步重放一致。U3072 语义卷积 3 个非有限值扩散，AdamW 尚未更新，保留原精度失败。 [记录](B04_NUMERICAL.md)
+
+## PCSS-P7-B05-L101 · B05 P2-B05 L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](B05_L101.md)
+
 ## PCSS-P7-B04-INTERRUPT01 · Small E115 中断验真和原认领恢复
 
 HOLD_RESUMED。U2418 停滞，首段 13,749.701 秒含全部等待。E115 原策略回载，三步重放验真后续写。 [记录](B04_RECOVERY01.md)

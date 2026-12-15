@@ -1,0 +1,96 @@
+{
+  "TEST": 0,
+  "VAL": 0,
+  "adamw_calls": 0,
+  "attempted_step": 3072,
+  "bad": [
+    {
+      "bad": 3,
+      "dtype": "torch.float16",
+      "key": "model.23.proto.semseg.1.conv",
+      "shape": [
+        32,
+        128,
+        80,
+        80
+      ]
+    },
+    {
+      "bad": 204800,
+      "dtype": "torch.float16",
+      "key": "model.23.proto.semseg.1.bn",
+      "shape": [
+        32,
+        128,
+        80,
+        80
+      ]
+    },
+    {
+      "bad": 1433600,
+      "dtype": "torch.float16",
+      "key": "model.23.proto.semseg.2",
+      "shape": [
+        32,
+        7,
+        80,
+        80
+      ]
+    },
+    {
+      "bad": 1,
+      "dtype": "torch.float32",
+      "key": "loss.sem_loss",
+      "shape": []
+    },
+    {
+      "bad": 1,
+      "dtype": "torch.float32",
+      "key": "loss.o2m_sem_loss",
+      "shape": []
+    },
+    {
+      "bad": 1,
+      "dtype": "torch.float32",
+      "key": "loss.o2m_loss",
+      "shape": []
+    },
+    {
+      "bad": 1,
+      "dtype": "torch.float32",
+      "key": "loss.o2o_sem_loss",
+      "shape": []
+    },
+    {
+      "bad": 1,
+      "dtype": "torch.float32",
+      "key": "loss.o2o_loss",
+      "shape": []
+    },
+    {
+      "bad": 1,
+      "dtype": "torch.float32",
+      "key": "loss.yolo",
+      "shape": []
+    }
+  ],
+  "checkpoint": "746c5fc0f6de80b25859273436cc2e58178bb234c6302779c5f2bc638642e2d3",
+  "failure": "Nonfinite J1 yolo",
+  "first_bad": "model.23.proto.semseg.1.conv",
+  "formal_updates": 0,
+  "identity": {
+    "POLICY.json": "3ad98ec59f0574f3a2a77984ed6444bbaba327f3b11ea9f128b970543f82fabf",
+    "START.json": "9740a73fc8240c9428d50e14332c1c5fe7c4ab5cdcf7b27850201397e7d4b2ea",
+    "epochs.jsonl": "ff3085128bda47dc4c8919a734c54ee65c2d5bba0b08154f1fc55e179b046804",
+    "run/s02/HOLD.json": "3921965d1e607f98fe66a5408e4a4d861863dd57bcc2a959babb718d42fbdd0e",
+    "steps.jsonl": "2c5b7b6d26854cbfb2a11b04c157ac4b2ee3c0693f360e97c258f5daca27747d"
+  },
+  "last_committed_step": 3071,
+  "proto_same": true,
+  "sha256": "456cf4a81d6c125b30ddd5064272ae20ac6b13cc765fc41b1bc19533f66ce369",
+  "stage": "U3072_TRACE",
+  "status": "REPRODUCED",
+  "target_update": false,
+  "task": "B04",
+  "updates_verified": 26
+}
