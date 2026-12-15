@@ -22,14 +22,13 @@ def policy(cfg):
     doc=json.loads(check_path(stage["gate"],stage["sha256"]).read_bytes())
     require(task in ("D01","D03"),"Unexpected task")
     if task=="D01":
-        require(set(stage)=={"gate","sha256","qual"} and doc["schema"]=="P7_A02_GATE_V1"
-                and doc["kind"]=="history" and doc["status"]=="D01_WINDOW" and doc["observations"]==94
-                and doc["formal_updates"]==0 and doc["window"] in ([1,80],[41,120])
-                and len(doc["evidence"])==2 and all(x["enough"] for x in doc["evidence"])
-                and (all(x["mid_qualified"] for x in doc["evidence"]) if doc["window"]==[41,120]
-                     else not any(x["early_harm"] for x in doc["evidence"])), "D01 timing decision")
+        from .window_review import validate
+        require(set(stage)=={"gate","sha256","qual"} and digest(doc)==
+                "3a99886d4568fccb43bf993bbef032b33421b5239311265512b29df6c58d3788" and
+                doc["qualification"]==PIN,"Unreviewed D01 timing decision")
+        window=validate(doc)
         qual=Qualification(stage["qual"],42)
-        details=dict(arm="pcss",window=doc["window"],coefficient=24.,level="Q0")
+        details=dict(arm="pcss",window=window,coefficient=24.,level="Q0")
     else:
         require(set(stage)=={"gate","sha256","qual","support","support_sha"}
                 and stage["support_sha"]==calibrate.SUPPORT_SHA,"D03 support receipt")

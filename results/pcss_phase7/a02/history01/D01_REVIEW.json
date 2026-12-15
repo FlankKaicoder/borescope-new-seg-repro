@@ -1,0 +1,196 @@
+{
+  "bounds": [
+    {
+      "cells": 6,
+      "lower": 0,
+      "missing": [],
+      "parent": "T05/E005.pt",
+      "phase": "history",
+      "upper": 0
+    },
+    {
+      "cells": 6,
+      "lower": 3,
+      "missing": [
+        [
+          "proto_cv2",
+          932
+        ]
+      ],
+      "parent": "T05/E050.pt",
+      "phase": "history",
+      "upper": 4
+    },
+    {
+      "cells": 6,
+      "lower": 0,
+      "missing": [],
+      "parent": "T04/E005.pt",
+      "phase": "early_fresh",
+      "upper": 0
+    },
+    {
+      "cells": 6,
+      "lower": 1,
+      "missing": [],
+      "parent": "T04/E040.pt",
+      "phase": "mid_fresh",
+      "upper": 1
+    }
+  ],
+  "cautions": [
+    "POST_DIAGNOSTIC_REVIEW",
+    "MISSING_RATIO_UNCHANGED",
+    "MID_HARM_INSIDE_FIRST_WINDOW",
+    "STRESS_E005_3_OF_6",
+    "FLAGGED_EXPOSURES_745",
+    "NO_AP_SELECTION"
+  ],
+  "formal_updates": 0,
+  "history": {
+    "code": "c602a176a1863a446c0d4c191f7e726c568eb6d8bd72554c9408e01044aa341f",
+    "evidence": [
+      {
+        "early_harm": false,
+        "enough": false,
+        "family": "historical",
+        "mid_qualified": false,
+        "probes": [
+          {
+            "harm_fraction": 0.0,
+            "losses": {
+              "p3": [
+                0.07057847277455563,
+                0.19625000018319078,
+                0.1463449698095049
+              ],
+              "proto_cv2": [
+                -1.8953595109560377,
+                -0.007794265140749628,
+                0.06934368323838645
+              ]
+            },
+            "medians": {
+              "p3": 0.10846172129203027,
+              "proto_cv2": -0.9130079138588256
+            },
+            "parent": "T05/E005.pt",
+            "phase": "history"
+          },
+          {
+            "harm_fraction": 0.5,
+            "losses": {
+              "p3": [
+                0.7659848931597335,
+                0.2594823150069198,
+                0.07665100190477005
+              ],
+              "proto_cv2": [
+                1.683847427364291,
+                null,
+                0.11496215588036197
+              ]
+            },
+            "medians": {
+              "p3": 0.42131794753225177,
+              "proto_cv2": 0.8994047916223264
+            },
+            "parent": "T05/E050.pt",
+            "phase": "history"
+          }
+        ],
+        "valid_steps": [
+          378,
+          2060
+        ]
+      },
+      {
+        "early_harm": false,
+        "enough": true,
+        "family": "fresh",
+        "mid_qualified": false,
+        "probes": [
+          {
+            "harm_fraction": 0.0,
+            "losses": {
+              "p3": [
+                0.06889815410575409,
+                0.015429079714179427,
+                0.016788790651400713
+              ],
+              "proto_cv2": [
+                0.012665781527702454,
+                0.034407388639376216,
+                -0.28519174410472503
+              ]
+            },
+            "medians": {
+              "p3": 0.016788790651400713,
+              "proto_cv2": 0.012665781527702454
+            },
+            "parent": "T04/E005.pt",
+            "phase": "early_fresh"
+          },
+          {
+            "harm_fraction": 0.16666666666666666,
+            "losses": {
+              "p3": [
+                0.09652805445144615,
+                0.03311595652091248,
+                0.02326220897081374
+              ],
+              "proto_cv2": [
+                0.39449022727987254,
+                -0.004560220980681953,
+                -0.01091453341413382
+              ]
+            },
+            "medians": {
+              "p3": 0.03311595652091248,
+              "proto_cv2": -0.004560220980681953
+            },
+            "parent": "T04/E040.pt",
+            "phase": "mid_fresh"
+          }
+        ],
+        "valid_steps": [
+          378,
+          932,
+          2060
+        ]
+      }
+    ],
+    "formal_updates": 0,
+    "inputs": {
+      "142": {
+        "probes": "fd3a47f15da2f6fe4f5f3701e3ae252090e71b4eaa6d76d9e4180f236e643f06",
+        "receipt": "2428819758b969152d8a327a6fc1b6e17496af00544137b925e48b56945fce75",
+        "spec": "a4e61894c98c3cf4d952ec0f0d5ee53c6c0b155cdf365eedd810d5e89bd7fd6b"
+      },
+      "42": {
+        "probes": "ee006bccebabe2287ee9380612d573986161dc6c59f90fb4d66648ebad4a9a93",
+        "receipt": "5fe567a85456e6101e758920e71a99f607ef401514e02073d785c7109b067e04",
+        "spec": "a4e61894c98c3cf4d952ec0f0d5ee53c6c0b155cdf365eedd810d5e89bd7fd6b"
+      }
+    },
+    "kind": "history",
+    "observations": 94,
+    "quality_gate_required": true,
+    "reducer": "c50f780846ec905b84b22aa3096c8b9e8910fa483ebe11682d1c65700ec17a4d",
+    "schema": "P7_A02_GATE_V1",
+    "status": "HOLD_D01_REVIEW",
+    "window": null
+  },
+  "probes": "e8c27c022a02e9ddd1d522c4caadd7338ad9e2aeb689c33f4faecdbbe38b0b84",
+  "qualification": "d6d5dee5e3d1e7f9fdbed0d0ac039fe1876982ef1344f9665b11e0436ca1a0ab",
+  "quality_audit": "7eb9ad2aecbf0b8c4ab43e0df9c75e68f1bfd494f235ecdaa8d4d97f8e15e4ea",
+  "quality_ledger": "0eaff39af8eaa8f9cae59db384ec7670ba32c225435d6acf3db1ac4d9474f9c1",
+  "schema": "P7_D01_REVIEW_V1",
+  "source_digest": "09c6fc6463d41d6066ff073d099e920001b0ffc0e55007c8840dec4dc85afb6b",
+  "source_sha256": "7d7c47c73cb56d5d2648db464872c989b697521423a8fb7638e173da03d44a48",
+  "status": "PASS_D01_SEPARATE_REVIEW",
+  "window": [
+    1,
+    80
+  ]
+}

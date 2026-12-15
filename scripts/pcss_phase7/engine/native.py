@@ -24,7 +24,7 @@ def configure(task,cfg):
         gate=BASE/"S_GATE.json"
         cfg["p7_stage"]=dict(gate=str(gate),sha256=sha256(gate),checkpoint=str(BASE/"a02_states"/key_for(seed)))
     if task in ("D01","D03"):
-        gate=BASE/f"{task}_GATE.json"
+        gate=BASE/("D01_REVIEW.json" if task=="D01" else "D03_GATE.json")
         stage=dict(gate=str(gate),sha256=sha256(gate),qual=str(BASE/"a03_input"/"QUALIFICATION.json"))
         if task=="D03":
             support=BASE/"a03_q2_01"/"SUPPORT.json"

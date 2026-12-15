@@ -1,0 +1,79 @@
+{
+  "TEST": 0,
+  "TRAIN_only": true,
+  "VAL": 0,
+  "cautions": [
+    "CORRELATED_BATCH_DOMAINS",
+    "FIXED_TRAIN_PROBES",
+    "VIRTUAL_ADAMW_ONLY",
+    "NONPOSITIVE_REFERENCE_EXCLUDED_FROM_RELATIVE_LOSS",
+    "NO_AP_ESTIMATE",
+    "NO_CAUSAL_IDENTIFICATION"
+  ],
+  "code": "ff92ae435707300919cbe7dfeecc29163da28888229728893ae5372db7a2ac15",
+  "decision": {
+    "evidence": [
+      {
+        "early_fraction": 0.0,
+        "early_harm": false,
+        "enough": false,
+        "family": "historical",
+        "mid_qualified": false,
+        "middle_fraction": 0.5
+      },
+      {
+        "early_fraction": 0.0,
+        "early_harm": false,
+        "enough": true,
+        "family": "fresh",
+        "mid_qualified": false,
+        "middle_fraction": 0.16666666666666666
+      }
+    ],
+    "quality_gate_required": true,
+    "window": null
+  },
+  "formal_updates": 0,
+  "gate_digest": "09c6fc6463d41d6066ff073d099e920001b0ffc0e55007c8840dec4dc85afb6b",
+  "gate_status": "HOLD_D01_REVIEW",
+  "inputs": {
+    "142": {
+      "probes": "fd3a47f15da2f6fe4f5f3701e3ae252090e71b4eaa6d76d9e4180f236e643f06",
+      "receipt": "2428819758b969152d8a327a6fc1b6e17496af00544137b925e48b56945fce75",
+      "spec": "a4e61894c98c3cf4d952ec0f0d5ee53c6c0b155cdf365eedd810d5e89bd7fd6b"
+    },
+    "42": {
+      "probes": "ee006bccebabe2287ee9380612d573986161dc6c59f90fb4d66648ebad4a9a93",
+      "receipt": "5fe567a85456e6101e758920e71a99f607ef401514e02073d785c7109b067e04",
+      "spec": "a4e61894c98c3cf4d952ec0f0d5ee53c6c0b155cdf365eedd810d5e89bd7fd6b"
+    }
+  },
+  "kind": "history",
+  "observations": 94,
+  "probe_code": "c602a176a1863a446c0d4c191f7e726c568eb6d8bd72554c9408e01044aa341f",
+  "reducer": "c50f780846ec905b84b22aa3096c8b9e8910fa483ebe11682d1c65700ec17a4d",
+  "schema": "P7_A02_READOUT_V1",
+  "status": "PASS_A02_READOUT",
+  "tables": {
+    "domain_summary": {
+      "rows": 90,
+      "sha256": "7e484c7a23dba78f074cf4210d157312e1839cdf30791f22eef8a6fac0fe49b4"
+    },
+    "probes": {
+      "rows": 282,
+      "sha256": "e8c27c022a02e9ddd1d522c4caadd7338ad9e2aeb689c33f4faecdbbe38b0b84"
+    },
+    "same_batch": {
+      "rows": 186,
+      "sha256": "cba851c4c0aeb5d57239995eb82abd5086b11bfa82d27f93b1ce7f7b630081db"
+    },
+    "same_batch_summary": {
+      "rows": 60,
+      "sha256": "acb1e61b31ea4b167cf7732d275272e2aadc66495352cea7eee4d598020eeb09"
+    },
+    "u2060_classes": {
+      "rows": 144,
+      "sha256": "2e19d278c1e433ffec9a218d3211b0a1abdf81fe7c6ab7f0d3de64d24eb6c4f3"
+    }
+  }
+}

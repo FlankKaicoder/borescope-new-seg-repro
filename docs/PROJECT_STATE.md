@@ -1,5 +1,13 @@
 # Project state
 
+## PCSS-P7-A03-SPATIAL · 同源修复空间对照
+
+PASS_SPATIAL。521 条可信配对中 517 条可做来源组匹配。已知区域类读出增强，同源差分前背景分离下降。 [记录](pcss_phase7/A03_SPATIAL.md)
+
+## PCSS-P7-A02-HISTORY · 双种子历史梯度与窗口诊断
+
+PASS_DIAGNOSTIC_HOLD_WINDOW。94 个 TRAIN 探针已复算。T05 E050 U932 的 Proto 参考投影非正，原自动时窗判据暂停。 [记录](pcss_phase7/A02_HISTORY.md)
+
 ## PCSS-P7-A01-PROBE01 · 单 A 表征首次冻结读出
 
 HOLD_PCA。T06 E005 读出触发原投影检查，保留 237.310 秒监督记录。独立编号修正后完整重跑。 [记录](pcss_phase7/A01_HOLD01.md)

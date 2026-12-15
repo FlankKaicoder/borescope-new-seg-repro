@@ -15,7 +15,7 @@ from .local_archive import seal
 
 
 def lock(name,data):
-    require(name in ("S_GATE","D01_GATE","D03_GATE"),"Unknown decision")
+    require(name in ("S_GATE","D01_GATE","D03_GATE","D01_REVIEW"),"Unknown decision")
     target=f"{P7}/{name}.json"
     pin=digest(data)
     out=remote(f"set -euC; umask 077; test ! -L {target}; if ! test -e {target}; then cat > {target}; fi; "
