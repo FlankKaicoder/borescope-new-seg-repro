@@ -1,0 +1,270 @@
+{
+  "version": "1.1",
+  "origin": "834be4d4d259d20c7bed3767f2ee3e09820aed36",
+  "approval": "GO_WITH_REVISIONS",
+  "target": {
+    "H200": 9,
+    "F50": 4,
+    "P2000": 3,
+    "updates": 48000
+  },
+  "limit": {
+    "H200": 13,
+    "F50": 8,
+    "P2000": 3,
+    "updates": 69000,
+    "seconds": 162000
+  },
+  "updates": {
+    "H200": 4200,
+    "F50": 1050,
+    "P2000": 2000
+  },
+  "archive_planning_gib": 100,
+  "reserve_gib": 8,
+  "interval_fields": [
+    "planning_typical",
+    "low",
+    "high"
+  ],
+  "engineering_hours": [
+    3,
+    5
+  ],
+  "seed_pair": [
+    42,
+    142
+  ],
+  "diagnostics": [
+    "A01",
+    "A02",
+    "A03",
+    "A04"
+  ],
+  "slots": [
+    {
+      "id": "B01",
+      "name": "HP80",
+      "seed": 42,
+      "kind": "H200",
+      "arm": "j0",
+      "control": "T02",
+      "hours": [
+        1,
+        0.9,
+        1.2
+      ],
+      "planningGiB": 3
+    },
+    {
+      "id": "B02",
+      "name": "U32",
+      "seed": 42,
+      "kind": "H200",
+      "arm": "j0",
+      "control": "T02",
+      "hours": [
+        1.25,
+        1,
+        1.7
+      ],
+      "planningGiB": 3.5
+    },
+    {
+      "id": "S01",
+      "name": "S-CTRL",
+      "seed": 42,
+      "kind": "F50",
+      "arm": "j0",
+      "control": "T02-175",
+      "hours": [
+        0.3,
+        0.25,
+        0.38
+      ],
+      "planningGiB": 1
+    },
+    {
+      "id": "S02",
+      "name": "S-UP",
+      "seed": 42,
+      "kind": "F50",
+      "arm": "j1",
+      "control": "S01",
+      "hours": [
+        0.3,
+        0.25,
+        0.38
+      ],
+      "planningGiB": 1
+    },
+    {
+      "id": "S03",
+      "name": "S-CTRL",
+      "seed": 142,
+      "kind": "F50",
+      "arm": "j0",
+      "control": "T06-180",
+      "hours": [
+        0.3,
+        0.25,
+        0.38
+      ],
+      "planningGiB": 1
+    },
+    {
+      "id": "S04",
+      "name": "S-UP",
+      "seed": 142,
+      "kind": "F50",
+      "arm": "j1",
+      "control": "S03",
+      "hours": [
+        0.3,
+        0.25,
+        0.38
+      ],
+      "planningGiB": 1
+    },
+    {
+      "id": "B03P",
+      "name": "DINO-P3",
+      "seed": 42,
+      "kind": "P2000",
+      "arm": "pre",
+      "control": "B05",
+      "hours": [
+        0.35,
+        0.2,
+        0.6
+      ],
+      "planningGiB": 1.5
+    },
+    {
+      "id": "B03",
+      "name": "DINO-P3-J0",
+      "seed": 42,
+      "kind": "H200",
+      "arm": "j0",
+      "control": "T02",
+      "hours": [
+        0.95,
+        0.85,
+        1.15
+      ],
+      "planningGiB": 3
+    },
+    {
+      "id": "B04",
+      "name": "Small-COCO",
+      "seed": 42,
+      "kind": "H200",
+      "arm": "j0",
+      "control": "P5-J0",
+      "hours": [
+        4.5,
+        4,
+        6
+      ],
+      "planningGiB": 10
+    },
+    {
+      "id": "B05",
+      "name": "P2-B05",
+      "seed": 42,
+      "kind": "H200",
+      "arm": "j0",
+      "control": "T02",
+      "hours": [
+        4.8,
+        4.5,
+        6.5
+      ],
+      "planningGiB": 4
+    },
+    {
+      "id": "D01",
+      "name": "PCSS-W",
+      "seed": 42,
+      "kind": "H200",
+      "arm": "pcss",
+      "control": "T04/T05",
+      "hours": [
+        1.35,
+        1.15,
+        1.75
+      ],
+      "planningGiB": 3.5
+    },
+    {
+      "id": "D02AP",
+      "name": "A-only",
+      "seed": 42,
+      "kind": "P2000",
+      "arm": "pre",
+      "control": "T02-E0",
+      "hours": [
+        0.5,
+        0.35,
+        0.9
+      ],
+      "planningGiB": 1.5
+    },
+    {
+      "id": "D02NP",
+      "name": "AN",
+      "seed": 42,
+      "kind": "P2000",
+      "arm": "pre",
+      "control": "D02AP",
+      "hours": [
+        0.8,
+        0.55,
+        1.25
+      ],
+      "planningGiB": 1.5
+    },
+    {
+      "id": "D02A",
+      "name": "A-J0",
+      "seed": 42,
+      "kind": "H200",
+      "arm": "j0",
+      "control": "T02",
+      "hours": [
+        0.95,
+        0.85,
+        1.15
+      ],
+      "planningGiB": 3
+    },
+    {
+      "id": "D02N",
+      "name": "AN-J0",
+      "seed": 42,
+      "kind": "H200",
+      "arm": "j0",
+      "control": "D02A/T02",
+      "hours": [
+        0.95,
+        0.85,
+        1.15
+      ],
+      "planningGiB": 3
+    },
+    {
+      "id": "D03",
+      "name": "LOCAL-CF",
+      "seed": 42,
+      "kind": "H200",
+      "arm": "j0",
+      "control": "T02",
+      "hours": [
+        2.35,
+        1.7,
+        3.3
+      ],
+      "planningGiB": 4
+    }
+  ]
+}

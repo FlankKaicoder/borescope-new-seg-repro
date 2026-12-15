@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-P00** PASS_DEPENDENCIES。X 档 16 臂共 48,000 步。现场单卡 12 GiB，历史 19,402 文件、39 个在服状态和 800 轮回放通过。第四轮治理单独验收，尚未启动正式训练。 [记录](pcss_phase7/EXECUTION.md)
+
 - **PCSS-P6-E02-FINAL** COMPLETE_VAL_ONLY。下游 8/8、预训练 1/1，两个种子的六臂完成。MASTER 联合 Best Mask AP50–95 均值 J0 35.083%、J1 34.683%、J2 31.118%。交付 T02 MASTER E175。Windows 38 包、299 项轮转及保护清单核对通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
 
 - **PCSS-P6-E01-EXPORT** PASS_CPU_PARITY。T02 MASTER E175 已导出 FP32 ONNX。154 图全部通过，271 对掩膜在共用后处理下完全一致。Windows 独立恢复两个 J0 种子的四个 Best/Last 完整状态。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
