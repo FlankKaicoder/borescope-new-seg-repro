@@ -11,6 +11,7 @@ from statistics import median
 
 from scripts.pcss_phase6b.p00.archive import digest, encoded, guarded, load_bytes, require, save_once
 from scripts.pcss_phase7.storage.scope import BUDGET, PIN
+from scripts.pcss_phase7.replication import slots
 from tools.exp18.common import digest as identity
 from . import OFFLOAD, SPEC, dual
 
@@ -21,7 +22,8 @@ HISTORY_PIN = "0413e7bfeaca262ff90c45e722c8c1c63f69e5f4f1b5b594e06e7e1ffeeac9e9"
 ARCH = {"B04": "small05", "B05": "p205"}
 ENGINE = "scripts.pcss_phase7.engine.downstream"
 SCHEDULE = json.loads(load_bytes(BUDGET))
-SLOTS = {r["id"]: r for r in SCHEDULE["slots"]}
+SLOTS = slots.X | slots.SLOTS
+RESERVED = slots.capacity(SLOTS)
 CAP = SCHEDULE["limit"]["seconds"]
 HOUR = 3600
 JOBS = {"MASTER_STANDARD", "MASTER_FIXED", "EMA_STANDARD", "EMA_FIXED"}
@@ -71,7 +73,7 @@ def ledger(root):
         task = "B03P" if module.endswith(".kd.run") else option(args, "--task")
         require(task in SLOTS and task not in passed and row["seed"] == str(SLOTS[task]["seed"])
                 and (module == ENGINE) == (SLOTS[task]["arm"] != "pre")
-                and (args[5] == "formal" or task in pending), "Unresolved formal identity")
+                and (args[5] == "formal") == (task not in pending), "Unresolved formal identity")
         pending.add(task)
         if row["status"] == "PASS":
             require(row["exit"] == 0, "Incomplete formal lease")
@@ -251,6 +253,9 @@ def six(task, one, history):
                 total_H200=6, extra_H200=5, pool_H200=limits["H200"]-targets["H200"],
                 deficit_H200=targets["H200"]+5-limits["H200"], total_updates=6*4200,
                 extra_updates=5*4200, updates_with_X=targets["updates"]+5*4200,
+                assigned=dict(RESERVED), available_H200=limits["H200"]-RESERVED["H200"],
+                deficit_after_assignments_H200=RESERVED["H200"]+5-limits["H200"],
+                updates_with_assignments=RESERVED["updates"]+5*4200,
                 authorized_by_this_estimate=False)
 
 
@@ -258,7 +263,9 @@ def budget(task, book, one, set6):
     prior = book["passed"]
     require(task not in prior and task not in book["pending"], "Not a pre-formal estimate")
     used = book["elapsed_ns"]/1e9/HOUR
-    other = [k for k in SLOTS if k not in prior and k != task]
+    other = [k for k in slots.X if k not in prior and k != task]
+    reserved = [k for k in slots.SLOTS if k not in prior]
+    conditional = hours(*(sum(SLOTS[k]["hours"][i] for k in reserved) for i in range(3)))
     # For an interrupted slot retain its full residual allocation until closure.
     # Count its consumed lease as spent, without also charging a new slot.
     formal_h = sum(row["elapsed_ns"] for row in prior.values())/1e9/HOUR
@@ -269,6 +276,7 @@ def budget(task, book, one, set6):
     others = hours(*(sum(SLOTS[k]["hours"][i] for k in other) for i in range(3)))
     current = one["projected_h"]
     total = hours(*(used+eng[k]+others[k]+current[k] for k in ("typical", "low", "high")))
+    combined = hours(*(total[k]+conditional[k] for k in ("typical", "low", "high")))
     hard = CAP/HOUR
     spare = {k: hard-total[k] for k in total}
     debt = {k: spare[k]-set6["extra_five_h"][k] for k in total}
@@ -276,6 +284,10 @@ def budget(task, book, one, set6):
     return dict(cap_h=hard, elapsed_h=used, passed_formal_h=formal_h, other_spent_h=engineering,
                 remaining_engineering_h=eng, remaining_other_X=other, remaining_other_X_h=others,
                 X_with_candidate_h=total, headroom_h_by_cost=spare, headroom_after_extra_five_h_by_cost=debt,
+                remaining_conditional=reserved, remaining_conditional_h=conditional,
+                committed_h=combined, committed_headroom_h={k: hard-combined[k] for k in combined},
+                committed_headroom_after_extra_five_h={k: debt[k]-conditional[k] for k in combined},
+                conditional_pins=slots.PINS, stress_exceeds_committed_ceiling=combined["high"] > hard,
                 raw_unspent_h=hard-used, candidate_available_after_reserves_h={
                     k: hard-used-eng[k]-others[k] for k in total},
                 headroom_if_full_engineering_reserved_h=hard-used-others["high"]-current["high"]-hi,
@@ -306,7 +318,7 @@ def build(root, task, number=1, check=False):
     set6 = six(task, one, history)
     account = budget(task, book, one, set6)
     require(ledger(root) == book, "Accounting changed during projection")
-    return dict(schema="P7_ARCH_COST_V1", status="ESTIMATE_ONLY", task=task, trial=x["trial"],
+    return dict(schema="P7_ARCH_COST_V2", status="ESTIMATE_ONLY", task=task, trial=x["trial"],
                 budget=PIN, code=digest(load_bytes(Path(__file__).resolve())), smoke=x, hp80=ref, formal=one,
                 two_seed_three_arm=set6, accounting=account, claim=False, formal_updates=0)
 

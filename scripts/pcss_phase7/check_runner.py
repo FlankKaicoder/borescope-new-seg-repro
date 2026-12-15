@@ -1,9 +1,12 @@
 """In-memory dispatch tests. Never launch a process or publish a result."""
 from contextlib import ExitStack
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase,main
 from unittest.mock import patch
 from . import runner as r
+from .follow import follow as follow_job
 from .storage import close
 
 
@@ -29,7 +32,8 @@ class Dispatch(TestCase):
         ctx.enter_context(patch.object(r,"read",side_effect=lambda f:{
             "l1_01.json":self.first,"smoke_01.json":self.smoke,"CONTRAST.json":self.seal}[f.name]))
         self.cost=ctx.enter_context(patch.object(r,"arch_cost",return_value=dict(
-            accounting=dict(stress_exceeds_X_ceiling=False,candidate_high_within_lease_ceiling=True),
+            accounting=dict(stress_exceeds_X_ceiling=False,stress_exceeds_committed_ceiling=False,
+                            candidate_high_within_lease_ceiling=True),
             formal=dict(projected_h=dict(high=9.)))))
         ctx.enter_context(patch.object(r,"exists",return_value=False))
         self.follow=ctx.enter_context(patch.object(r.follow,"follow",return_value=dict(status="PASS",exit=0)))
@@ -72,6 +76,52 @@ class Dispatch(TestCase):
             r.call(self.task,"formal")
         self.cost.assert_called_once()
         self.launch.assert_not_called()
+
+    def test_replication_reserves(self):
+        self.remote.return_value=b""
+        self.cost.return_value["accounting"]["stress_exceeds_committed_ceiling"]=True
+        self.cost.return_value["formal"]["projected_h"]["high"]=5.
+        with self.assertRaisesRegex(ValueError,"Architecture estimate needs review"):
+            r.call(self.task,"formal")
+        self.cost.assert_called_once()
+        self.launch.assert_not_called()
+
+    def test_attach_only(self):
+        self.remote.return_value=b""
+        with self.assertRaises(ValueError):
+            r.call(self.task,"formal",attach_only=True)
+        self.cost.assert_not_called()
+        self.launch.assert_not_called()
+
+    def test_transient_transport(self):
+        end={"status":"PASS","elapsed_ns":3,"total_ns":5}
+        with patch.object(r.follow,"query",side_effect=[RuntimeError("Connection timed out")]*6+[end]), \
+                patch.object(r.follow.time,"sleep") as sleeping:
+            self.assertEqual(follow_job(self.job,3600),end)
+            self.assertEqual(sleeping.call_count,6)
+        with patch.object(r.follow,"query",side_effect=RuntimeError("Host key verification failed")):
+            with self.assertRaises(RuntimeError):
+                follow_job(self.job,3600)
+        self.launch.assert_not_called()
+
+    def test_resource_only_snapshot(self):
+        begin=json.dumps(dict(self.start,used_ns=1)).encode()
+        payload=dict(utc="2026-12-15T00:00:00+00:00",gpu_pct_used_mib_free_mib_power_w="98,512,8012,106",
+                     memory_bytes=234,anon_bytes=135,root_bytes_free=99,data_bytes_free=88,run_allocated_kib=2)
+        raw=begin+b"---\n---\n"+json.dumps(payload).encode()
+        with TemporaryDirectory() as home,patch.dict(r.os.environ,P7_ARCH=home),patch.object(r.follow,"remote") as fetch:
+            fetch.return_value=raw
+            self.assertIsNone(r.follow.query(self.job,snapshot=True))
+            self.assertFalse((Path(home)/"observations").exists())
+            fetch.return_value=raw+b"\n"
+            for _ in range(2):
+                self.assertIsNone(r.follow.query(self.job,snapshot=True))
+            record,=(Path(home)/"observations"/self.job).glob("*.json")
+            self.assertEqual(json.loads(record.read_bytes()),dict(job=self.job,begin=r.digest(begin),sample=payload))
+            fetch.return_value=begin+b"---\n"+json.dumps(dict(job=self.job,begin=r.digest(begin),
+                elapsed_ns=112,total_ns=299)).encode()+b"---\n"
+            with self.assertRaises(ValueError):
+                r.follow.query(self.job,snapshot=True)
 
     def test_gate_drift(self):
         self.remote.return_value=b""

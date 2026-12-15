@@ -143,8 +143,8 @@ def precheck(task,stage,job,target,tag,limit,gate=None):
     data_check=""
     if stage!="l1":
         with dual.for_task(task):
-            vol=dual.DATA+"/"+target.split("/",1)[1]
-            data_check=f"test ! -e {vol} && test ! -L {vol} || exit 1"
+            vol=dual.DATA+"/"+target.split("/")[1]
+            data_check=(f"test ! -L {dual.DATA} && test ! -e {vol} && test ! -L {vol} || exit 1")
     raw=remote(f"""set -eu
 cd {P7}
 test ! -e {task}/CLAIM.json
@@ -294,7 +294,7 @@ def treatment(task,trial,pin,smoke):
     return result
 
 
-def call(task,stage,number=1):
+def call(task,stage,number=1,*,attach_only=False):
     tag=sources(task)
     commit=RELEASES.get(tag,("deploy02",COMMIT))[1]
     spec=SLOTS[task]
@@ -327,6 +327,7 @@ def call(task,stage,number=1):
     limit=LIMITS[task][("l1","smoke","formal").index(stage)]
     ready=remote(f"set -eu;cd {P7}; if test -e log_{job};then cat log_{job}/BEGIN.json;fi")
     if not ready:
+        require(not attach_only,"No confirmed BEGIN. Attach-only mode never starts a process.")
         if stage=="formal":
             require(gate["identical_u1"] is True,"Review L1/Smoke first-step discrepancy")
             if task in slots.SLOTS:
@@ -336,6 +337,7 @@ def call(task,stage,number=1):
         if stage=="formal" and task in ("B04","B05"):
             report=arch_cost(task,number,False)
             require(not report["accounting"]["stress_exceeds_X_ceiling"] and
+                    not report["accounting"]["stress_exceeds_committed_ceiling"] and
                     report["accounting"]["candidate_high_within_lease_ceiling"] and
                     math.ceil(report["formal"]["projected_h"]["high"]*3600)<=limit,
                     "Architecture estimate needs review")
@@ -377,9 +379,10 @@ if __name__=="__main__":
     cli.add_argument("task",choices=sorted(TAGS))
     cli.add_argument("stage",choices=("gates","l1","smoke","formal","cost"))
     cli.add_argument("--number",type=int,choices=range(1,100),default=1)
+    cli.add_argument("--attach-only",action="store_true")
     args=cli.parse_args()
     for stage in (("l1","smoke") if args.stage=="gates" else (args.stage,)):
         if stage=="cost":
             arch_cost(args.task,args.number,True)
         else:
-            call(args.task,stage,args.number)
+            call(args.task,stage,args.number,attach_only=args.attach_only)
