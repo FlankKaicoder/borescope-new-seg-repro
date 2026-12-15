@@ -1,8 +1,6 @@
 """Metered Phase 7 entry to the original locked worker. Only explicitly implemented tasks can be claimed."""
 import argparse
-from functools import partial
 import json
-import os
 from pathlib import Path
 import re
 import shutil
@@ -15,7 +13,7 @@ from tools.pcss_phase5.run import source_sha256
 from scripts.pcss_phase6b.engine import worker, admission
 from scripts.pcss_phase7.stages.inputs import REPLAY,PREFIX,P6
 from .supervise import BASE,SRC,PLAN,PIN
-from .native import install, check_lease
+from .native import install, check_lease, configure
 
 BUDGET=json_read(PLAN)
 SLOTS={x["id"]:x for x in BUDGET["slots"]}
@@ -31,7 +29,7 @@ def sources():
 def parser():
     p=argparse.ArgumentParser()
     p.add_argument("stage",choices=("smoke","formal","resume"))
-    p.add_argument("--task",required=True,choices=["B01","B02"])
+    p.add_argument("--task",required=True,choices=["B01","B02","S01","S02","S03","S04","B04","B05"])
     p.add_argument("--trial",required=True)
     p.add_argument("--commit",required=True)
     p.add_argument("--decision",required=True)
@@ -48,6 +46,10 @@ def parser():
     args.root=P6/f"rs_a0_{seed}_merged01"
     args.manifest=REPLAY[seed][0]
     args.prefix,args.prefix_sha=Path(PREFIX["path"]),PREFIX["sha256"]
+    if args.task in ("B04","B05"):
+        args.workers=2
+    if args.task=="B04":
+        args.prefix=args.prefix_sha=None
     args.plan=None
     args.plan_sha=None
     return args
@@ -65,11 +67,18 @@ def prepare(args):
     cfg=policy["config"]
     require(cfg["seed"]==spec["seed"] and cfg["recipe"]=="A0" and policy["environment"]==
             "7e123028b75832b5f4e29fa3a0c4af5ae2032d91f91f6cb87acbb597ddf7f272","Environment or replay differs")
-    if args.task in ("B01","B02"):
+    if args.task in ("B01","B02","B04","B05"):
         require(policy["native_sha256"]=="2475663720738ad9d499a3a4564f2be7be4aaf0a5f1777a93a76a47610f07b1b",
                 "T02 replay drift")
     policy.update(assignment=spec,schedule=spec["kind"],architecture=spec["name"])
-    cfg.update(p7_task=args.task)
+    configure(args.task,cfg)
+    if spec["kind"]=="F50":
+        from scripts.pcss_phase7.stages.checks import SUPPLY
+        require(policy["native_sha256"]==SUPPLY[cfg["seed"]][4200],"Unexpected full A0 stream")
+        policy["native_sha256"]=SUPPLY[cfg["seed"]][1050]
+        from . import short
+        worker.execute=short.execute
+        worker.replay_start=short.replay_start
     install(cfg)
     if args.task=="B02":
         from scripts.pcss_phase7.baselines import u32
@@ -122,7 +131,10 @@ def claim(args,policy):
         verify_file(gate,job)
     from scripts.pcss_phase6b.engine.evaluation import verify_epoch
     require(verify_epoch(gate,5,deep=True)["status"]=="PASS","Smoke NPZ verification")
-    charge(args,policy,admission.budget(d))
+    capacity=admission.budget(d)
+    if policy["schedule"]=="F50":
+        capacity=10*2**30+768*2**20+(capacity-(10*2**30+768*2**20))//3
+    charge(args,policy,capacity)
     return d
 
 

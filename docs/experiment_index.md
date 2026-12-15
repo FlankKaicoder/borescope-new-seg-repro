@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-A03-Q2** PASS_GRID。459 项历史接受及 62 项新增接受有效。Q2 的 19,050 次曝光中有 13,657 次具备局部负监督格。Crack 仅保留 114 次，其中单格 51 次。 [记录](pcss_phase7/A03_PROTOCOL.md)
+
 - **PCSS-P7-B01-SMOKE01** PASS_SMOKE。105 步、四项评价、双角色完整预测及 U106 恢复通过。正式 B01 认领 1 H200。 [记录](pcss_phase7/HP80_SMOKE.md)
 
 - **PCSS-P7-A04** PASS_VAL_REPLAY。483 份历史预测复核通过。两种子 SupCon 主增量均值 −0.400 pp，PCSS 额外 −3.565 pp，去 Tip 后分别为 +0.252 和 −2.522 pp。 [记录](pcss_phase7/A04_HISTORY.md)

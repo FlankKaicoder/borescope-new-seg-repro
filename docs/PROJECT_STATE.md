@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P7-A03-Q2 · 配对身份与全程局部监督支持核查
+
+PASS_GRID。459 项历史接受及 62 项新增接受有效。Q2 的 19,050 次曝光中有 13,657 次具备局部负监督格。Crack 仅保留 114 次，其中单格 51 次。 [记录](pcss_phase7/A03_PROTOCOL.md)
+
 ## PCSS-P7-B01-SMOKE01 · HP80 完整链路验收
 
 PASS_SMOKE。105 步、四项评价、双角色完整预测及 U106 恢复通过。正式 B01 认领 1 H200。 [记录](pcss_phase7/HP80_SMOKE.md)

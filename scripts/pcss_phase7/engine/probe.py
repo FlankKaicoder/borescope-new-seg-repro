@@ -17,28 +17,36 @@ from .native import install,BASE
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("task",choices=["B01"])
+    p.add_argument("task",choices=["B01","B02","S01","S02","S03","S04","B04","B05"])
     p.add_argument("version",type=int,choices=range(1,100))
     args=p.parse_args()
-    cfg=dict(profile(),recipe="A0",prefix=PREFIX,p7_task=args.task)
+    from .native import configure
+    cfg=configure(args.task,dict(profile(),recipe="A0",prefix=PREFIX,p7_task=args.task))
     install(cfg)
     root=BASE/args.task/f"l1_{args.version:02d}"
     require(root.resolve()==root,"P7 only")
     root.mkdir(parents=True)
+    if args.task=="B02":
+        from scripts.pcss_phase7.baselines.u32 import probe
+        return probe(cfg,root)
     os.chdir(io.set_scratch(root)/"tmp")
     import torch
     import torchvision
     guard=train_io(root)
-    arm="j0"
+    arm="j1" if args.task in ("S02","S04") else "j0"
+    seed=cfg["seed"]
     with guard.scope():
         adapter,ident=initialize.initialize(arm,cfg)
-        with ReplayPool(P6/"rs_a0_42_merged01",REPLAY[42][0],root/"in",arm,probe=False,workers=1) as replay:
+        with ReplayPool(P6/f"rs_a0_{seed}_merged01",REPLAY[seed][0],root/"in",arm,probe=False,workers=1) as replay:
             check=snapshot(adapter,0)
             packet,selected=replay.first_batch(0)
             require(snapshot(adapter,0)==check,"Supply side effects")
             rt.enter_epoch(adapter,1)
             row=rt.update(adapter,packet,arm,cfg,1,selected,progress={},smoke=True)
             require(row["step"]==row["adamw_calls"]==row["ema_updates"]==1 and row["amp_skips"]==0,"Step")
+            if args.task.startswith("S"):
+                from scripts.pcss_phase7.stages.checks import verify_steps
+                verify_steps(args.task,[row],seed,ident["p7_stage_identity"]["calibration"])
             del packet
         require(not any(guard.train.events.values()),"Guard events")
         doc=dict(status="PASS_L1",task=args.task,update=row_identity(row),identity=ident,TEST=0,VAL=0,

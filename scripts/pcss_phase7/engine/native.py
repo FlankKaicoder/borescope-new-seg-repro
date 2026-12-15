@@ -1,7 +1,7 @@
 """Compose a Phase 7 initialization with the pinned Phase 6 A0 supply and Phase 5 model factory."""
 import os
 from pathlib import Path
-from unittest.mock import patch
+import json
 
 from tools.exp18.common import require,sha256
 from scripts.pcss_phase6b.engine import initialize as init6
@@ -13,6 +13,19 @@ def check_lease():
     lease=Path(os.environ["P7_LEASE"])
     require(lease.parent==BASE and lease.resolve(strict=True)==lease and not (lease/"END.json").exists() and
             sha256(lease/"BEGIN.json")==os.environ["P7_TOKEN"] and sha256(PLAN)==PIN,"Missing active GPU lease")
+
+
+def configure(task,cfg):
+    from scripts.pcss_phase7.stages.inputs import key_for
+    spec=next(i for i in json.loads(PLAN.read_bytes())["slots"] if i["id"]==task)
+    seed=spec["seed"]
+    cfg.update(seed=seed,decoder_seed=seed,p7_task=task)
+    if task.startswith("S"):
+        gate=BASE/"S_GATE.json"
+        cfg["p7_stage"]=dict(gate=str(gate),sha256=sha256(gate),checkpoint=str(BASE/"a02_states"/key_for(seed)))
+    if task=="B04":
+        cfg["prefix"]=None
+    return cfg
 
 
 def install(cfg):
@@ -32,5 +45,8 @@ def install(cfg):
     elif cfg["p7_task"].startswith("S"):
         from scripts.pcss_phase7.stages import finetune
         finetune.install(cfg)
+    elif cfg["p7_task"] in ("B04","B05"):
+        from scripts.pcss_phase7 import architectures
+        architectures.install(cfg)
     else:
         require(cfg["p7_task"]=="B02","Unimplemented model")

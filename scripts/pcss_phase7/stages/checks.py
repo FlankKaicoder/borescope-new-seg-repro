@@ -72,7 +72,7 @@ def pair(directories, gate_path):
         stage = start["p7_stage_identity"]
         require(start["arm"] == policy["arm"] == arm and start["seed"] == cfg["seed"] == seed
                 and cfg["p7_task"] == stage["task"] == task and policy["manifest"] == REPLAY[seed][0]
-                and policy["native_sha256"] == SUPPLY[seed][4200] and cfg["prefix"] == PREFIX
+                and policy["native_sha256"] == SUPPLY[seed][UPDATES] and cfg["prefix"] == PREFIX
                 and cfg["recipe"]=="A0" and cfg["test_authorized"] is False
                 and cfg["p7_stage"]["sha256"] == stage["gate"] == sha256(gate_path)
                 and stage["start"]["sha256"] == CHECKPOINTS[key_for(seed)] and stage["fresh_ema"]
