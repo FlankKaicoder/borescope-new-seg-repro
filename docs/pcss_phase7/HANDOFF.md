@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-B04-L101 · Small 首批锁页传输检查
+
+HOLD_FORWARD。在首次 TRAIN 前向拒绝保存张量，未认领 H200。保留失败记录并单列零字节张量。 [记录](B04_HOLD01.md)
+
 ## PCSS-P7-B02-FORMAL01 · B02 官方 U32 同更新预算对照
 
 PASS_REVIEW_POOL。MASTER Best 43.889%，对 T02 为 +7.779 pp，Last +9.245 pp，固定阈值 TP +38、FP −63。优先复验第二种子与配方桥接。 [记录](B02_RESULT.md)

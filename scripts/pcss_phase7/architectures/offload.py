@@ -10,6 +10,7 @@ class Capture:
     def __init__(self, model, step):
         self.predict = model.predict
         self.step = step
+        self.empty_out = self.empty_in = self.empty_unpinned = 0
         self.calls = self.packed = self.unpacked = self.bytes_out = self.bytes_in = 0
 
     def __call__(self, image, *args, **kwargs):
@@ -23,8 +24,14 @@ class Capture:
         def count_out(tensor):
             device, saved = pack(tensor)
             if device.type == "cuda":
-                require(saved.device.type == "cpu" and saved.is_pinned() and saved.dtype == tensor.dtype,
-                        "Expected lossless pinned tensor transport")
+                require(saved.device.type == "cpu" and saved.dtype == tensor.dtype and
+                        saved.shape == tensor.shape and saved.layout == tensor.layout,"Saved tensor mismatch")
+                # An empty cuDNN reserve has no payload or page to pin. Count it separately.
+                if not saved.numel():
+                    self.empty_out += 1
+                    self.empty_unpinned += int(not saved.is_pinned())
+                    return device, saved
+                require(saved.is_pinned(),f"Unpinned nonempty tensor: {tuple(saved.shape)} {saved.dtype}")
                 self.packed += 1
                 self.bytes_out += saved.numel() * saved.element_size()
             return device, saved
@@ -32,7 +39,11 @@ class Capture:
         def count_in(saved):
             value = unpack(saved)
             if saved[0].type == "cuda":
-                require(value.device == saved[0] and value.dtype == saved[1].dtype, "Saved tensor return device")
+                require(value.device == saved[0] and value.dtype == saved[1].dtype and
+                        value.layout == saved[1].layout and value.shape == saved[1].shape,"Saved tensor return")
+                if not value.numel():
+                    self.empty_in += 1
+                    return value
                 self.unpacked += 1
                 self.bytes_in += value.numel() * value.element_size()
             return value
@@ -45,4 +56,5 @@ class Capture:
         require(self.calls == 1 and min(self.packed, self.unpacked, self.bytes_out, self.bytes_in) > 0,
                 "No native forward saved-tensor round trip")
         return dict(scope="native_A_predict_only", pin_memory=True, calls=self.calls, packed=self.packed,
+                    empty_out=self.empty_out, empty_in=self.empty_in, empty_unpinned=self.empty_unpinned,
                     unpacked=self.unpacked, device_to_host_bytes=self.bytes_out, host_to_device_bytes=self.bytes_in)
