@@ -125,3 +125,7 @@ B01 已按原生评价摘要复现 J0 E200、J1 E195、J2 λ24 E200，[逐图验
 ## T04 · Seed42 J1 SupCon 完成
 
 [T04 独立验收](T04_RESULT.md)通过。Seed42 的 SupCon 相对 T02，MASTER Best Mask AP 降 1.230 pp 至 34.880%，Last 和末六点均降低。去 Tip 的 Best 高 0.222 pp，Box AP50–95 高 1.219 pp。125 TP 时误报 66→56。93 FP 上限内 TP 从 132 增至 138，Burn 21→22，corrosion 37→43。 这一种子支持等召回下减少误报。Burn 的 Mask AP 下降，tiny 仍为 3/31。93 FP 上限内总体命中组从 66 降至 63，收益并未覆盖更多组。保留两种方向的结果，T05 按冻结计划在此基础上加入严格同源 PCSS，第二种子独立复核。
+
+## T05 · Seed42 J2 SupCon 与 PCSS 完成
+
+[T05 独立验收](T05_RESULT.md)通过。Seed42 的 J2 联合 Best 和 Last 均为 E200，MASTER Mask AP 31.122%。J2 相对 J1 的 Best 为 −3.757 pp、去 Tip 为 −2.998 pp，末六点为 −3.971 pp。完整方法相对 J0 的 Best 为 −4.988 pp。 同为 125 TP，误报由 J1 的 56 增至 72。93 FP 上限内 J1→J2 总 TP 138→132，Burn 22→23，tiny Burn 仍为 3/31。corrosion 43→40，large 6→3，命中组从 14 降到 11。虽有局部收益，当前种子不支持额外加入 PCSS。独立回放 4,200 步一致，[三臂公平性](../../results/pcss_phase6b/d05/fairness01/FAIRNESS.json)通过。按原计划从 T06 开始 Seed142 的三臂，不据此重设系数或曝光。

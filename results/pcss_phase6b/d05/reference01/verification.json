@@ -1,0 +1,60 @@
+{
+  "gt_sha256": "3e69096ebfbd1383621480037d1ce2ed059d5db801525e5b9465f1ce8292abf1",
+  "pairs": [
+    [
+      "supcon",
+      "T02",
+      "T04"
+    ],
+    [
+      "pcss",
+      "T04",
+      "T05"
+    ],
+    [
+      "full",
+      "T02",
+      "T05"
+    ]
+  ],
+  "references": {
+    "T02": {
+      "arm": "j0",
+      "binding_sha256": "70aa8e42b0f7061213eab98e308ab9eaa9e8b1bdbd65071bd12f8363e80b1bb5",
+      "endpoints": [
+        "EMA_BEST",
+        "EMA_LAST",
+        "MASTER_BEST",
+        "MASTER_LAST"
+      ],
+      "legacy": false,
+      "seed": 42
+    },
+    "T04": {
+      "arm": "j1",
+      "binding_sha256": "87e97bfe9183aef1de5054925a6fbb7925aaf216a50341a85754ed73d4b818b4",
+      "endpoints": [
+        "EMA_BEST",
+        "EMA_LAST",
+        "MASTER_BEST",
+        "MASTER_LAST"
+      ],
+      "legacy": false,
+      "seed": 42
+    },
+    "T05": {
+      "arm": "pcss",
+      "binding_sha256": "8a49e7c1348f5ab2c077ebfdc36733a91fa080a31f04bff997258ee6a6aa89b5",
+      "endpoints": [
+        "EMA_BEST",
+        "EMA_LAST",
+        "MASTER_BEST",
+        "MASTER_LAST"
+      ],
+      "legacy": false,
+      "seed": 42
+    }
+  },
+  "roles": "MASTER & EMA",
+  "val_sha256": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467"
+}

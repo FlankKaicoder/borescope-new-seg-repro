@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-D05-H200 · T05 · Seed42 J2 SupCon 与 PCSS
+
+PASS_H200。同为 125 TP，误报由 J1 的 56 增至 72。93 FP 上限内 J1→J2 总 TP 138→132，Burn 22→23，tiny Burn 仍为 3/31。corrosion 43→40，large 6→3，命中组从 14 降到 11。虽有局部收益，当前种子不支持额外加入 PCSS。独立回放 4,200 步一致，[三臂公平性](../../results/pcss_phase6b/d05/fairness01/FAIRNESS.json)通过。按原计划从 T06 开始 Seed142 的三臂，不据此重设系数或曝光。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-D04-H200 · T04 · Seed42 J1 SupCon
 
 PASS_H200。这一种子支持等召回下减少误报。Burn 的 Mask AP 下降，tiny 仍为 3/31。93 FP 上限内总体命中组从 66 降至 63，收益并未覆盖更多组。保留两种方向的结果，T05 按冻结计划在此基础上加入严格同源 PCSS，第二种子独立复核。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
