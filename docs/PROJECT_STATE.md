@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P7-B01-SMOKE01 · HP80 完整链路验收
+
+PASS_SMOKE。105 步、四项评价、双角色完整预测及 U106 恢复通过。正式 B01 认领 1 H200。 [记录](pcss_phase7/HP80_SMOKE.md)
+
 ## PCSS-P7-A04 · 历史预测与来源组复核
 
 PASS_VAL_REPLAY。483 份历史预测复核通过。两种子 SupCon 主增量均值 −0.400 pp，PCSS 额外 −3.565 pp，去 Tip 后分别为 +0.252 和 −2.522 pp。 [记录](pcss_phase7/A04_HISTORY.md)
