@@ -133,3 +133,7 @@ B01 已按原生评价摘要复现 J0 E200、J1 E195、J2 λ24 E200，[逐图验
 ## T06 · Seed142 J0 完成
 
 [T06 独立验收](T06_RESULT.md)通过。Seed142 J0 的 MASTER 联合 Best 在 E180，Mask AP 34.055%。E200 为 34.184%，单独的 Mask 峰在 E190。与 Seed42 的同配置 J0 相比，联合 Best 相差约 2.05 pp，去 Tip 后只差约 0.20 pp。 本臂固定用作 Seed142 的 J0。125 TP 时误报 52 个，93 FP 上限内实际为 131 TP、85 FP，Burn 21/81，corrosion 38/109，其中 tiny Burn 3/31、large corrosion 2/19。跨种子差异只用来描述波动，T07 和 T08 分别按同种子比较。沿用联合 Best，不改用 E190 选模。
+
+## T07 · Seed142 J1 SupCon 完成
+
+[T07 独立验收](T07_RESULT.md)通过。Seed142 的 SupCon 相对 T06，MASTER Best 为 34.486%，变化 +0.431 pp。末六点 +0.568 pp，Last −0.448 pp。125 TP 时误报从 52 增至 85，93 FP 上限内总 TP 从 131 降至 127。 同一误报上限内 Burn 从 21 到 20，tiny 从 3 到 2。corrosion 从 38 到 36，large 从 2 到 4，腐蚀命中组数从 10 到 12。两个种子的 Best 和等召回误报变化方向相反。去掉 Tip 后两种子 Best 增量同向但较小。保持 T08 已通过 Smoke 的原配置，完成最后一次正式启动。

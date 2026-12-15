@@ -1,3 +1,9 @@
+# 当前交接 · T07 · Seed142 J1 SupCon
+
+PCSS-P6-D07-H200 · PASS_H200。Seed142 的 SupCon 相对 T06，MASTER Best 为 34.486%，变化 +0.431 pp。末六点 +0.568 pp，Last −0.448 pp。125 TP 时误报从 52 增至 85，93 FP 上限内总 TP 从 131 降至 127。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+---
+
 # 当前交接 · T06 · Seed142 J0
 
 PCSS-P6-D06-H200 · PASS_H200。Seed142 J0 的 MASTER 联合 Best 在 E180，Mask AP 34.055%。E200 为 34.184%，单独的 Mask 峰在 E190。与 Seed42 的同配置 J0 相比，联合 Best 相差约 2.05 pp，去 Tip 后只差约 0.20 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
