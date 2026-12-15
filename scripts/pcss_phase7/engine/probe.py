@@ -17,7 +17,7 @@ from .native import install,BASE
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("task",choices=["B01","B02","S01","S02","S03","S04","B04","B05"])
+    p.add_argument("task",choices=["B01","B02","S01","S02","S03","S04","B04","B05","B03","D02A","D02N"])
     p.add_argument("version",type=int,choices=range(1,100))
     args=p.parse_args()
     from .native import configure

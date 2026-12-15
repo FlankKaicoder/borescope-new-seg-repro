@@ -29,7 +29,7 @@ def sources():
 def parser():
     p=argparse.ArgumentParser()
     p.add_argument("stage",choices=("smoke","formal","resume"))
-    p.add_argument("--task",required=True,choices=["B01","B02","S01","S02","S03","S04","B04","B05"])
+    p.add_argument("--task",required=True,choices=["B01","B02","S01","S02","S03","S04","B04","B05","B03","D01","D02A","D02N","D03"])
     p.add_argument("--trial",required=True)
     p.add_argument("--commit",required=True)
     p.add_argument("--decision",required=True)
@@ -48,10 +48,13 @@ def parser():
     args.prefix,args.prefix_sha=Path(PREFIX["path"]),PREFIX["sha256"]
     if args.task in ("B04","B05"):
         args.workers=2
-    if args.task=="B04":
+    if args.task in ("B03","B04"):
         args.prefix=args.prefix_sha=None
     args.plan=None
     args.plan_sha=None
+    if args.task=="D01":
+        args.plan=P6/"rs_plan_a0_42_01"
+        args.plan_sha=REPLAY[seed][1]
     return args
 
 
@@ -67,7 +70,7 @@ def prepare(args):
     cfg=policy["config"]
     require(cfg["seed"]==spec["seed"] and cfg["recipe"]=="A0" and policy["environment"]==
             "7e123028b75832b5f4e29fa3a0c4af5ae2032d91f91f6cb87acbb597ddf7f272","Environment or replay differs")
-    if args.task in ("B01","B02","B04","B05"):
+    if spec["kind"]=="H200":
         require(policy["native_sha256"]=="2475663720738ad9d499a3a4564f2be7be4aaf0a5f1777a93a76a47610f07b1b",
                 "T02 replay drift")
     policy.update(assignment=spec,schedule=spec["kind"],architecture=spec["name"])
@@ -80,6 +83,12 @@ def prepare(args):
         worker.execute=short.execute
         worker.replay_start=short.replay_start
     install(cfg)
+    if args.task in ("D01","D03"):
+        require(doc["supervision"]==digest(cfg["p7_supervision"]),"Paired L1 mismatch")
+    if args.task in ("B03","D02A","D02N"):
+        require(doc["identity"]["prefix"] is not None,"Missing transfer")
+    if args.task in ("D02A","D02N"):
+        require(doc["identity"]["prefix"]["d02"]["sha256"]==cfg["p7_transfer"]["sha256"],"Prefix mismatch")
     if args.task=="B02":
         from scripts.pcss_phase7.baselines import u32
         worker.execute=u32.execute
@@ -126,12 +135,16 @@ def claim(args,policy):
             and sha256(gate/"RESUME.json")==d["resume_sha256"] and json_read(gate/"RESUME.json")["status"]=="PASS"
             and sha256(gate/"steps.jsonl")==d["steps_sha256"] and sha256(gate/"epochs.jsonl")==d["epochs_sha256"]
             and sha256(gate/"START.json")==d["start_sha256"],"Smoke or recovery gate failed")
-    verify_file(gate,d["endpoint"]["checkpoint"])
+    if args.task=="B04":
+        from scripts.pcss_phase7.architectures import dual
+        dual.verify_file(gate,d["endpoint"]["checkpoint"])
+    else:
+        verify_file(gate,d["endpoint"]["checkpoint"])
     for job in d["endpoint"]["val"].values():
         verify_file(gate,job)
     from scripts.pcss_phase6b.engine.evaluation import verify_epoch
     require(verify_epoch(gate,5,deep=True)["status"]=="PASS","Smoke NPZ verification")
-    capacity=admission.budget(d)
+    capacity=dual.budget(d) if args.task=="B04" else admission.budget(d)
     if policy["schedule"]=="F50":
         capacity=10*2**30+768*2**20+(capacity-(10*2**30+768*2**20))//3
     charge(args,policy,capacity)

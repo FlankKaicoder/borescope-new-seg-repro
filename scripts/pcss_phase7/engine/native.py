@@ -23,7 +23,14 @@ def configure(task,cfg):
     if task.startswith("S"):
         gate=BASE/"S_GATE.json"
         cfg["p7_stage"]=dict(gate=str(gate),sha256=sha256(gate),checkpoint=str(BASE/"a02_states"/key_for(seed)))
-    if task=="B04":
+    if task in ("D01","D03"):
+        gate=BASE/f"{task}_GATE.json"
+        stage=dict(gate=str(gate),sha256=sha256(gate),qual=str(BASE/"a03_input"/"QUALIFICATION.json"))
+        if task=="D03":
+            support=BASE/"a03_q2_01"/"SUPPORT.json"
+            stage.update(support=str(support),support_sha=sha256(support))
+        cfg["p7_stage"]=stage
+    if task in ("B03","B04"):
         cfg["prefix"]=None
     return cfg
 
@@ -39,6 +46,33 @@ def install(cfg):
             model,rng=original(arm,config,transfer)
             require(arm=="j0" and config["recipe"]=="A0" and transfer,"HP80 requires B05/A0 J0")
             transfer["hp80"]=apply(model,config["coco_path"],seed=config["seed"])
+            return model,rng
+
+        init6._build=build
+    elif cfg["p7_task"] in ("D01","D03"):
+        from scripts.pcss_phase7.paired.install import install as paired_install
+        paired_install(cfg)
+    elif cfg["p7_task"]=="B03":
+        from scripts.pcss_phase7.kd import prefix
+        prefix.install(cfg)
+    elif cfg["p7_task"] in ("D02A","D02N"):
+        from tools.exp18.common import digest
+        from scripts.pcss_phase7.d02.transfer import install as transplant
+        upstream=cfg["p7_task"]+"P"
+        folder=BASE/upstream
+        export=folder/"formal"/"prefix_final.pt"
+        done=json.loads((export.parent/"DONE.json").read_bytes())
+        claim=json.loads((folder/"CLAIM.json").read_bytes())
+        require(claim["task"]==upstream and claim["policy_sha256"]==done["policy"] and claim["budget"]==PIN
+                and sha256(export)==done["prefix"] and done["formal_updates"]==2000,"Unbound upstream")
+        cfg["p7_transfer"]=dict(source=upstream,sha256=done["prefix"],done=sha256(export.parent/"DONE.json"))
+        identity=digest(cfg)
+        original=init6._build
+
+        def build(arm,config,transfer):
+            require(arm=="j0" and identity==digest(config),"Prefix policy changed")
+            model,rng=original(arm,config,transfer)
+            transfer["d02"]=transplant(model,export,done["prefix"],upstream)
             return model,rng
 
         init6._build=build
