@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P7-POOL01 · 条件复验 U32 双种子与单臂桥接
+
+PASS_SCOPE_ONLY。以 B02 完整收益为据，冻结 R01 对 T06 与 R02 对 T02/B02。含 X 共 56,400 步，当前新增认领为零。 [记录](pcss_phase7/POOL_01.md)
+
 ## PCSS-P7-B04-SMOKE02 · B04 Small-COCO SMOKE 02
 
 PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/B04_SMOKE02.md)

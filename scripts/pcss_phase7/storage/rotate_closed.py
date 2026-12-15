@@ -10,7 +10,7 @@ from scripts.pcss_phase6b.rotation import indexing as ix
 from scripts.pcss_phase6b.rotation.transfer import PLAN
 from ..preflight import OUT,P7
 from ..publish import remote
-from ..runner import read,SOURCES,latest
+from ..runner import read,SOURCES,latest,storage_tag,slots,treatment
 from . import client,scope,retention
 
 
@@ -37,6 +37,9 @@ def checked(task,pin,keep):
         audit=read(home/"aux01/AUDIT.json")
         require(audit["status"]=="PASS_AUX_LEDGER" and audit["sources"][task]["done"]==result["done"],
                 "Training supervision ledger missing")
+    if task in slots.SLOTS:
+        require(read(home/"formal01/TREATMENT.json")==treatment(task,"smoke01",result["done"],False),
+                "Conditional training audit changed")
     if task=="B02":
         audit=read(home/"formal01/U32.json")
         require(audit["status"]=="PASS_U32_FULL_BUDGET" and audit["candidate"]==result["done"],
@@ -57,7 +60,7 @@ def execute(task,pin,keep,release):
     if exists(dest/ix.FINISH):
         require(read(dest/ix.PERMIT)["keep"]==sorted(keep),"Approved holds changed")
         return retention.readback(task)
-    source="src_store02" if task in ("B01","B02") else "src_store03"
+    source="src_store02" if task in ("B01","B02") else storage_tag(task)
     code="95d16136961cabc25539e2dc2d6811ce0013e19f6c39022cb8056c0a400e280d" if source=="src_store02" else SOURCES[source]
     def run(action,sha):
         r=remote(f'set -eu; cd {P7}; test -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"; '

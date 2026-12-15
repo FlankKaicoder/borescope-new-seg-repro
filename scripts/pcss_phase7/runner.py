@@ -21,10 +21,14 @@ from .architectures import dual
 from .preflight import HERE,OUT,PLAN,P7,budget
 from .publish import PY,launch,remote
 from .receive import SLOTS
+from .replication import slots
 
 COMMIT="d091e5378e5a953b07927f3a10115fd671d82639"
 # First immutable releases after A01, A02 and the physical route change.
 SOURCES={
+    "src_r0101":"458e36cabc60329e4a8f3ebf4531a774462ad607e70af60be99962fa1a57ca38",
+    "src_r0201":"ee21976e00c26b685af725a19d047103567e91c18bb7607ea9632016025d03ea",
+    "src_store04":"e2627e622115dc89b82ae9fbcb9365bc62dfa914df6aec4d22fb4e46912fd86c",
     "src_arch03":"899b791d645dc7f9672ea5cb5f58015da66290195f40729f88993786ef0325e2",
     "src_s02":"6eb9909d38b3cf7e61bce007aeae8256bd6be2cb84a64e1834a5031dea2b3575",
     "src_pair02":"e90bf0a332150564eedefdfe574f55159b3c764dcd6ad0a7667fd583c303c42f",
@@ -32,15 +36,20 @@ SOURCES={
     "src_d0202":"9356f4fdf372e6cb03a41c7197c873d265f6ef6ad04afe28f70fa72388612af1",
     "src_store03":"9ff98abca39d57552ae1168658392ffa6572d82cfcb6c5c46b552462f2c86513"}
 MODULES={
+    "src_r0101":("R01",),"src_r0201":("R02",),
     "src_arch03":("B04","B05"),"src_s02":("S01","S02","S03","S04"),
     "src_pair02":("D01","D03"),"src_kd02":("B03",),"src_d0202":("D02A","D02N")}
 RELEASES={"src_arch03":("deploy03","516dda5d0f228988548dd74f45873f6696965c23")}
+RELEASES.update({t:("deploy04","0c01d169cd922b2ac87ec50a18e273b0ab2dc4c2") for t in ("src_r0101","src_r0201","src_store04")})
 TAGS={task:tag for tag,tasks in MODULES.items() for task in tasks}
 LIMITS={
+    "R01":(600,1100,9700),"R02":(550,900,8200),
     "B04":(1100,2300,31500),"B05":(1300,2400,32200),"D01":(1400,1200,11000),
     "D03":(850,1500,18000), "B03":(540,780,8200),"D02A":(540,780,8200),"D02N":(540,780,8200),
     **{t:(500,810,3600) for t in MODULES["src_s02"]}}
-RESEARCH={"B04":["B04_SMALL","ARCH_COST","B01_RESULT"],"B05":["B05_P2","ARCH_COST","B01_RESULT"],
+RESEARCH={"R01":["POOL_01","OFFICIAL142","B02_RESULT","REPLICATION_EVAL"],
+          "R02":["POOL_01","BRIDGE","B02_RESULT","REPLICATION_EVAL"],
+          "B04":["B04_SMALL","ARCH_COST","B01_RESULT"],"B05":["B05_P2","ARCH_COST","B01_RESULT"],
           "D01":["D01_PROTOCOL","A02_HISTORY","A03_Q2","A03_SPATIAL"],
           "D03":["D03_PROTOCOL","A03_Q2","A03_SPATIAL"],"B03":["B03_PROTOCOL","B03_DIAG"],
           "D02A":["D02_PROTOCOL","A03_SPATIAL"],"D02N":["D02_PROTOCOL","A03_SPATIAL"],
@@ -55,10 +64,16 @@ def local(task):
     return OUT/task.lower()
 
 
+def storage_tag(task):
+    return "src_store04" if task in slots.SLOTS else "src_store03"
+
+
 def sources(task):
     tag=TAGS[task]
     private=Path(os.environ["P7_ARCH"])
-    for k in (tag,"src_store03"):
+    if task in slots.SLOTS:
+        slots.verify_evidence(task)
+    for k in (tag,storage_tag(task)):
         require(digest(load_bytes(private/"logs"/RELEASES.get(k,("deploy02",COMMIT))[0]/k/"source.tgz"))==SOURCES[k],"Unarchived bundle")
     require(task in SLOTS and dual.enabled(task) and budget()["sha256"]==account.PIN,"Unknown slot")
     docs=HERE/"docs"
@@ -258,6 +273,27 @@ def compare(task,pin,home,private):
             stage.rename(aux)
 
 
+def treatment(task,trial,pin,smoke):
+    path=Path(os.environ["P7_ARCH"])/task
+    root=path/trial/"j0" if smoke else path/"input01"
+    policy=read(root/"POLICY.json")
+    require(policy["replication_sha256"]==slots.PINS[task] and policy["assignment"]==slots.SLOTS[task]
+            and digest(load_bytes(root/"DONE.json"))==pin,"Conditional slot identity")
+    if task=="R01":
+        from .replication import official
+        result=official.compare(smoke=smoke)
+        require(result["candidate"]==pin and result["updates_each"]==(105 if smoke else 4200),"U32 repeat")
+    elif task=="R02":
+        from .replication import bridge
+        result=bridge.audit(root,pin)
+        require(result["updates"]==(105 if smoke else 4200),"R02 exposure")
+    else:
+        raise ValueError("Unknown conditional treatment")
+    if not smoke:
+        save_once(local(task)/"formal01/TREATMENT.json",encoded(result))
+    return result
+
+
 def call(task,stage,number=1):
     tag=sources(task)
     commit=RELEASES.get(tag,("deploy02",COMMIT))[1]
@@ -293,6 +329,8 @@ def call(task,stage,number=1):
     if not ready:
         if stage=="formal":
             require(gate["identical_u1"] is True,"Review L1/Smoke first-step discrepancy")
+            if task in slots.SLOTS:
+                treatment(task,trial,gate["gate"],True)
             if task.startswith("S"):
                 verify_f50(task,trial,gate["gate"])
         if stage=="formal" and task in ("B04","B05"):
@@ -315,8 +353,14 @@ def call(task,stage,number=1):
     pin=remote(f"sha256sum {P7}/{target}/{file}").decode().split()[0]
     if stage=="formal":
         from .storage import close
-        close.close(SimpleNamespace(task=task,source="src_store03",number="01",archive_only=False,done=pin))
-        compare(task,pin,home,Path(os.environ["P7_ARCH"]))
+        close.close(SimpleNamespace(task=task,source=storage_tag(task),number="01",archive_only=False,done=pin))
+        if task in slots.SLOTS:
+            from .replication.eval import activate
+            treatment(task,trial,pin,False)
+            with activate(slots.SLOTS[task]):
+                compare(task,pin,home,Path(os.environ["P7_ARCH"]))
+        else:
+            compare(task,pin,home,Path(os.environ["P7_ARCH"]))
         return
     with redirect_stdout(io.StringIO()):
         gates.verify(task,stage,job,pin,number,number)

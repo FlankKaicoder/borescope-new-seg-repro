@@ -82,6 +82,15 @@ def increment(contrast):
 
 
 def write(task,conclusion):
+    from .replication.slots import SLOTS
+    if task in SLOTS:
+        from .replication.eval import activate
+        with activate(SLOTS[task]):
+            return _write(task,conclusion)
+    return _write(task,conclusion)
+
+
+def _write(task,conclusion):
     num=task.lower()
     folder=OUT/num/"formal01"
     comparison=OUT/num/"contrast01"
