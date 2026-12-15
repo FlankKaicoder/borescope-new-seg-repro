@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-A04** PASS_VAL_REPLAY。483 份历史预测复核通过。两种子 SupCon 主增量均值 −0.400 pp，PCSS 额外 −3.565 pp，去 Tip 后分别为 +0.252 和 −2.522 pp。 [记录](pcss_phase7/A04_HISTORY.md)
+
 - **PCSS-P7-P00-R4** CONFIRMED。432 份已归档中间预测逐件核销，实测净增 1.198 GiB。39 个在服状态全部保留，历史保护及回放复验通过。 [记录](pcss_phase7/ROUND4.md)
 
 - **PCSS-P7-B01-L1** PASS_L1。与 T02 真实 U1 的输入与轨迹相同，一次 AdamW 与 EMA 更新通过。未使用 VAL，未保存新模型。 [记录](pcss_phase7/HP80_L1.md)
