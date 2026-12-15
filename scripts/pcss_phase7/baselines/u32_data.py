@@ -10,6 +10,12 @@ from tools.exp18.common import digest, require, write_json_exclusive
 AUG = {**data.AUGMENTATION, "mosaic": 1., "close_mosaic": 10}
 
 
+def train_order(ctx):
+    order = [ctx.index.source_for_image(p) for p in ctx.dataset.im_files]
+    require(len(order) == len(set(order)) == 668 and set(order) == set(ctx.index.train), "Incomplete TRAIN index")
+    return order
+
+
 def build(out):
     """Run before CUDA initialization. Only the pinned TRAIN list enters YOLODataset."""
     from tools.exp17.engineering import augmentation
@@ -24,8 +30,7 @@ def build(out):
             not any(p.exists() or p.is_symlink() for p in ds.npy_files), "Unexpected TRAIN .npy substitutes")
     ds.max_buffer_length = min(len(ds), 32 * 8, 1000)
     require(ds.max_buffer_length == 256 and not ds.cache, "U32 image buffer")
-    order = [ctx.index.source_for_image(p)["source_id"] for p in ds.im_files]
-    require(len(set(order)) == 668, "Incomplete TRAIN index")
+    order = train_order(ctx)
     write_json_exclusive(out / "POOL.json", dict(train_list_sha256=data.TRAIN_LIST_SHA256,
                          native_identity_sha256=data.NATIVE_IDENTITY_SHA256,
                          order_sha256=digest(order), workers=0, epoch_seed="exp14-a11-full:v1",

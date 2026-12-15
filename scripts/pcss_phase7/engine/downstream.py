@@ -42,7 +42,7 @@ def parser():
     spec=SLOTS[args.task]
     seed=spec["seed"]
     args.arm=spec["arm"]
-    args.workers=5
+    args.workers=0 if args.task=='B02' else 5
     args.root=P6/f"rs_a0_{seed}_merged01"
     args.manifest=REPLAY[seed][0]
     args.prefix,args.prefix_sha=Path(PREFIX["path"]),PREFIX["sha256"]

@@ -4,7 +4,41 @@ from copy import deepcopy
 from pathlib import Path
 
 
+def verify_train_order():
+    import sys
+    from .u32_data import train_order
+    idx=SimpleNamespace(train={str(i):{} for i in range(668)},source_for_image=str)
+    ctx=SimpleNamespace(index=idx,dataset=SimpleNamespace(im_files=list(range(668))))
+    assert train_order(ctx)==list(idx.train)
+    import tempfile
+    from unittest.mock import patch
+    from . import u32_data
+    class Probe:
+        cache = None
+        def __len__(self):
+            return 668
+    stub=SimpleNamespace(install_native_replay=lambda *_:None)
+    with tempfile.TemporaryDirectory() as root:
+        folder=Path(root)
+        ds=Probe()
+        ds.im_files=ctx.dataset.im_files
+        ds.npy_files=[folder/f"{i}.npy" for i in ds.im_files]
+        fake=SimpleNamespace(index=idx,dataset=ds)
+        with patch.dict(sys.modules,{"tools.exp17.engineering.augmentation":stub}),patch.object(
+                u32_data.data,"load_runtime_config",return_value={}),patch.object(
+                u32_data.data,"build_dataset",return_value=fake):
+            assert u32_data.build(folder) is fake and (folder/"POOL.json").exists()
+    for replacement in (0,700):
+        ctx.dataset.im_files[-1]=replacement
+        try:
+            train_order(ctx)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid TRAIN identity accepted")
+
+
 def check_u32():
+    verify_train_order()
     import torch
     import numpy as np
     from ultralytics.cfg import get_cfg
