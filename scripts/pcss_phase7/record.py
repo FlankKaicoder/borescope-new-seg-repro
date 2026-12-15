@@ -24,6 +24,7 @@ def record(key, name, status, start, command, receipt, summary, link, commit=Non
     sha=hashlib.sha256((ROOT/receipt).read_bytes()).hexdigest()
     reg=ROOT/"results/experiment_registry.csv"
     new={}
+    entries={}
     buffer=io.StringIO()
     csv.writer(buffer).writerow([ident,name,status,start,end,commit,"FROZEN_METADATA_OR_TRAIN_VAL",sha,command,receipt,summary])
     new[reg]=reg.read_bytes().rstrip(b"\r\n")+b"\r\n"+buffer.getvalue().encode()
@@ -35,10 +36,27 @@ def record(key, name, status, start, command, receipt, summary, link, commit=Non
         target=link if "/" in file else "pcss_phase7/"+link
         entry=(f"- **{ident}** " if file=="experiment_index" else f"## {ident} · {name}\n\n")
         entry+=f"{status}。{summary} [记录]({target})"
-        new[path]=head+2*nl+entry.encode().replace(b"\n",nl)+2*nl+rest
-    if any(ident.encode() in p.read_bytes() for p in new):
-        raise ValueError("Duplicate record")
+        entries[path]=entry.encode().replace(b"\n",nl)
+        new[path]=head+2*nl+entries[path]+2*nl+rest
+    # Retry only an exact publication. Check every existing entry before filling missing files.
+    pending={}
     for p,raw in new.items():
+        prior=p.read_bytes()
+        if p==reg:
+            matches=[r for r in prior.splitlines() if r.startswith(ident.encode()+b",")]
+            if matches and matches!=[buffer.getvalue().encode().rstrip(b"\r\n")]:
+                raise ValueError("Conflicting registry row")
+        else:
+            nl=b"\r\n" if b"\r\n" in prior else b"\n"
+            expected=entries[p]
+            tag=expected.split(ident.encode(),1)[0]+ident.encode()
+            tag+=b"** " if p.stem=="experiment_index" else " · ".encode()
+            matches=[r for r in prior.splitlines() if r.startswith(tag)]
+            if matches and (len(matches)!=1 or nl+nl+expected+nl+nl not in prior):
+                raise ValueError(f"Conflicting research log {p.name}")
+        if not matches:
+            pending[p]=raw
+    for p,raw in pending.items():
         p.write_bytes(raw)
 
 

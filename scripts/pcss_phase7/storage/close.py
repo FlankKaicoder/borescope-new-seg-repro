@@ -1,5 +1,6 @@
 """Pipeline for a completed formal arm. Never authorizes deletion or starts a new GPU job."""
 import argparse
+import csv
 import json
 import os
 from pathlib import Path
@@ -35,6 +36,18 @@ def collect(task,source,done,number,folder):
     return out
 
 
+def replay_pair(task,done,public,private):
+    from ..a04.bootstrap import verify
+    require(verify(public)["done"]=={task:done},"Publication mismatch")
+    with (public/"identities.csv").open(encoding="utf-8-sig",newline="") as f:
+        items={f"{task}_{r['role']}_{int(r['epoch']):03d}.npz":r["sample"]
+               for r in csv.DictReader(f) if r["task"]==task and r["sample"]}
+    require(items and private.resolve(strict=True)==private and
+            set(items)=={p.name for p in private.iterdir()} and
+            all(digest(load_bytes(private/key))==pin for key,pin in items.items()),"Unverified private samples")
+    return dict(replay=digest(load_bytes(public/"REPLAY.json")),samples=items)
+
+
 def project(task,num,done,folder,out):
     inp=folder/("input"+num)
     private=folder/("summary"+num)
@@ -42,22 +55,34 @@ def project(task,num,done,folder,out):
     gt=folder.parents[1]/"pcss-phase6a-audit-20261213"/"distribution"/"val_gt_instance_audit.csv"
     require(gt.resolve(strict=True)==gt and digest(load_bytes(inp/"DONE.json"))==done,"Formal input")
     if not (out/"REPLAY.json").exists():
-        attempt=uuid.uuid4().hex
+        pending=folder/("publish_"+num+".json")
+        if not pending.exists():
+            attempt=uuid.uuid4().hex
+            scratch=folder/("analysis_"+attempt)
+            staging=out.parent/("stage_"+attempt)
+            require(not out.exists() and not private.exists(),"Occupied output")
+            subprocess.run([sys.executable,"-B","-m","scripts.pcss_phase7.a04.run","--task",task,
+                            "--arm",str(inp),"--done-sha",done,"--orders",str(orders),"--gt",str(gt),
+                            "--private",str(scratch),"--out",str(staging),"--workers","1"],cwd=HERE,check=True)
+            save_once(pending,encoded(dict(task=task,done=done,attempt=attempt,
+                                          pair=replay_pair(task,done,staging,scratch))))
+        journal=json.loads(load_bytes(pending))
+        attempt=journal["attempt"]
+        require(journal["task"]==task and journal["done"]==done and re.fullmatch("[0-9a-f]{32}",attempt),
+                "Invalid replay transaction")
         scratch=folder/("analysis_"+attempt)
         staging=out.parent/("stage_"+attempt)
-        require(not out.exists() and not private.exists(),"Occupied output")
-        subprocess.run([sys.executable,"-B","-m","scripts.pcss_phase7.a04.run","--task",task,
-                        "--arm",str(inp),"--done-sha",done,"--orders",str(orders),"--gt",str(gt),
-                        "--private",str(scratch),"--out",str(staging),"--workers","1"],cwd=HERE,check=True)
-        from ..a04.bootstrap import verify
-        require(verify(staging)["done"]=={task:done},"Publication mismatch")
+        require(scratch.exists()!=private.exists() and journal["pair"]==
+                replay_pair(task,done,staging,private if private.exists() else scratch),"Replay transaction mismatch")
         for source,destination in ((scratch,private),(staging,out)):
+            if destination==private and private.exists():
+                continue
             require(source.parent==destination.parent and source.resolve(strict=True)==source and
                     destination.resolve()==destination and not destination.exists() and
                     (source.is_relative_to(Path(os.environ["P7_ARCH"])/task) or
                      source.is_relative_to(OUT/task.lower())),"Invalid new publication")
             source.rename(destination)
-    require(private.is_dir(),"Missing private evidence")
+    replay_pair(task,done,out,private)
     return inp
 
 
