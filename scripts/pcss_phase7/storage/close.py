@@ -38,6 +38,10 @@ def collect(task,source,done,number,folder):
 
 def replay_pair(task,done,public,private):
     from ..a04.bootstrap import verify
+    from ..replication.slots import SLOTS
+    if task in SLOTS:
+        from ..replication.eval import verify_replay
+        verify_replay(task,done,public)
     require(verify(public)["done"]=={task:done},"Publication mismatch")
     with (public/"identities.csv").open(encoding="utf-8-sig",newline="") as f:
         items={f"{task}_{r['role']}_{int(r['epoch']):03d}.npz":r["sample"]
@@ -61,7 +65,9 @@ def project(task,num,done,folder,out):
             scratch=folder/("analysis_"+attempt)
             staging=out.parent/("stage_"+attempt)
             require(not out.exists() and not private.exists(),"Occupied output")
-            subprocess.run([sys.executable,"-B","-m","scripts.pcss_phase7.a04.run","--task",task,
+            from ..replication.slots import SLOTS
+            module="replication.eval" if task in SLOTS else "a04.run"
+            subprocess.run([sys.executable,"-B","-m","scripts.pcss_phase7."+module,"--task",task,
                             "--arm",str(inp),"--done-sha",done,"--orders",str(orders),"--gt",str(gt),
                             "--private",str(scratch),"--out",str(staging),"--workers","1"],cwd=HERE,check=True)
             save_once(pending,encoded(dict(task=task,done=done,attempt=attempt,

@@ -44,8 +44,15 @@ def audit_one(task,path,proof,pin):
     seed=SLOTS[task]["seed"]
     native=d["identity"]["initial_native_state_sha256"]
     require(seed==d["identity"]["seed"],"Seed mismatch")
-    if task in ("B02","D01","D03"):
+    if task in ("B02","D01","D03","R02"):
         require(native==T02,"T02 native initialization changed")
+    if task=="R01":
+        from .replication import official
+        require(native==official.T06 and d["identity"]["r01"]==official.specification(),"U32 Seed142 identity")
+    if task=="R02":
+        from .replication import bridge
+        require(d["identity"]["p7_bridge"]==bridge.specification(),"Bridge identity")
+        bridge.verify_steps([u])
     return dict(task=task,status=d["status"],sha256=pin,seed=seed,formal_updates=0,TEST=0,VAL=0,steps=len(
         d.get("summary",{}).get("prefix",[u])),peak_allocated_bytes=d["peak"],native=native,
         first_update=identity(u),input=u["native_batch_sha256"],trace=u["trace_sha256"],lease=proof)

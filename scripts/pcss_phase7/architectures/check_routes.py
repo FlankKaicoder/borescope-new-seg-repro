@@ -247,7 +247,10 @@ def main():
                 lifecycle(task, root, capacity(task))
             assert (dual.ROOT, dual.DATA, dual.ARM, dual.STOP, dual.SEED) == initial
         assert "torch" not in sys.modules
-    assert counts.count(157) == 4 and counts.count(607) == 7
+    from ..replication.slots import SLOTS
+    assert len(tasks)==11+len(SLOTS) and counts==[157 if scope.horizon(t)==50 else 607 for t in tasks]
+    assert counts.count(157)==4+sum(r["kind"]=="F50" for r in SLOTS.values())
+    assert counts.count(607)==7+sum(r["kind"]=="H200" for r in SLOTS.values())
     print("PASS", dict(tasks=tasks, smoke=27*len(tasks), members=sum(counts), resume=len(tasks),
                        real_mounts=False, torch=False, network=False))
 

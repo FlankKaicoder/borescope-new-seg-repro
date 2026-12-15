@@ -14,7 +14,8 @@ SCHEMA="P7_DOWNSTREAM_V1"
 BUDGET=Path(__file__).resolve().parents[3]/"configs/pcss_phase7/budget.json"
 PIN="055ae705f55e749162e58d2ab07390618b8314bcfb40c2a767649edf1f304dca"
 require(digest(load_bytes(BUDGET))==PIN,"Budget pin")
-TASKS={s["id"]:s for s in json.loads(load_bytes(BUDGET))["slots"] if s["arm"]!="pre"}
+from scripts.pcss_phase7.replication import slots
+TASKS={t:s for t,s in (slots.X|slots.SLOTS).items() if s["arm"]!="pre"}
 
 
 def address(task,arm):
@@ -89,7 +90,7 @@ def verify_clock(raw, epochs, policy=None, done=None):
             require(row["decoder_updates"] == active, "Decoder credit mismatch")
     if not epochs:
         cfg = policy["config"]
-        require(semantic(native) == (done["observed_native_sha256"] if policy["task"]=="B02" else policy["native_sha256"]) and counts == cfg["frozen_class_exposures"]
+        require(semantic(native) == (done["observed_native_sha256"] if policy["task"] in ("B02","R01") else policy["native_sha256"]) and counts == cfg["frozen_class_exposures"]
                 == done["frozen_class_exposures"] == done["actual_class_exposures"]
                 and normal == cfg["frozen_normal_slots"] == done["normal_slots"]
                 and active == cfg["frozen_active_aux_steps"] == done["active"], "TRAIN totals mismatch")
@@ -114,6 +115,9 @@ def freeze(owned, task, arm, probe):
     policy = read("POLICY.json")
     claim_raw = load_bytes(owned.parents[1]/"CLAIM.json")
     claim = json.loads(claim_raw)
+    if task in slots.SLOTS:
+        require(policy["replication_sha256"]==claim["replication_sha256"]==slots.PINS[task],
+                "Replication receipt mismatch")
     require(claim["trial"] in [f"smoke{n:02d}" for n in range(1,100)],"Bad Smoke reference")
     require((claim["task"],claim["arm"],claim["assignment"],claim["budget"])==(task,arm,TASKS[task],PIN)
             and claim["gate"]==digest(load_bytes(owned.parents[1]/claim["trial"]/arm/"DONE.json"))

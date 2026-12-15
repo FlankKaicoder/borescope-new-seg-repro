@@ -17,7 +17,8 @@ def check_lease():
 
 def configure(task,cfg):
     from scripts.pcss_phase7.stages.inputs import key_for
-    spec=next(i for i in json.loads(PLAN.read_bytes())["slots"] if i["id"]==task)
+    from scripts.pcss_phase7.replication.slots import X,SLOTS
+    spec=(X|SLOTS)[task]
     seed=spec["seed"]
     cfg.update(seed=seed,decoder_seed=seed,p7_task=task)
     if task.startswith("S"):
@@ -38,7 +39,13 @@ def configure(task,cfg):
 def install(cfg):
     check_lease()
     stream.install()
-    if cfg["p7_task"]=="B01":
+    if cfg["p7_task"]=="R01":
+        from scripts.pcss_phase7.replication import official
+        official.install(cfg)
+    elif cfg["p7_task"]=="R02":
+        from scripts.pcss_phase7.replication import bridge
+        bridge.install(cfg)
+    elif cfg["p7_task"]=="B01":
         from scripts.pcss_phase7.baselines.hp80 import apply
         original=init6._build
 

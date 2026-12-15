@@ -17,7 +17,7 @@ from .native import install,BASE
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("task",choices=["B01","B02","S01","S02","S03","S04","B04","B05","B03","D02A","D02N"])
+    p.add_argument("task",choices=["B01","B02","S01","S02","S03","S04","B04","B05","B03","D02A","D02N","R01","R02"])
     p.add_argument("version",type=int,choices=range(1,100))
     args=p.parse_args()
     from .native import configure
@@ -26,6 +26,9 @@ def main():
     root=BASE/args.task/f"l1_{args.version:02d}"
     require(root.resolve()==root,"P7 only")
     root.mkdir(parents=True)
+    if args.task=="R01":
+        from scripts.pcss_phase7.replication import official
+        return official.probe(cfg,root)
     if args.task=="B02":
         from scripts.pcss_phase7.baselines.u32 import probe
         return probe(cfg,root)

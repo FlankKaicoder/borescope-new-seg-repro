@@ -15,7 +15,8 @@ from scripts.pcss_phase6b.p00.archive import guarded,save_once,encoded,require,l
 from .preflight import P7,PLAN
 from .local_archive import seal
 
-SLOTS={s["id"]:s for s in json.loads(PLAN.read_bytes())["slots"]}
+from .replication import slots
+SLOTS=slots.X|slots.SLOTS
 
 
 def receive(folder,out,files,pin_name,pin):

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "budget": "055ae705f55e749162e58d2ab07390618b8314bcfb40c2a767649edf1f304dca",
+  "trigger": "FULL_U32_PRIMARY_AND_APPLICATION_SIGNAL",
+  "evidence": {
+    "b02/formal01/RESULT.json": "ca758ffe6bc3bd04d951f0a03daee1ecfdd469a21955981cb56eedad1277e1ab",
+    "b02/formal01/U32.json": "15f1d8d6caeb11a278290d14b6fcb615e905f357b3252b16613a6b24c5262cce",
+    "b02/contrast01/CONTRAST.json": "726d7632c5362f73920bac22b523fda50067857d34b978e226fa6ff413eb3514"
+  },
+  "controls": {
+    "T02": "70aa8e42b0f7061213eab98e308ab9eaa9e8b1bdbd65071bd12f8363e80b1bb5",
+    "T06": "02320e4dc5657fb3c8c905f4bd5dd9a84deeeca24a47d51b999fafd3dd9e66a1",
+    "B02": "d220669608b6af6d8961f7ff1cc8b6d82b0f5126c291f79e112b7514714507df"
+  },
+  "slots": [
+    {"id": "R01", "name": "U32-142", "seed": 142, "kind": "H200", "arm": "j0", "control": "T06", "hours": [1.58, 1.35, 2.1], "planningGiB": 3},
+    {"id": "R02", "name": "A0-U32-OPT", "seed": 42, "kind": "H200", "arm": "j0", "control": "T02/B02", "hours": [0.98, 0.85, 1.3], "planningGiB": 3}
+  ]
+}

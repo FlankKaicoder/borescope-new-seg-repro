@@ -15,8 +15,9 @@ from scripts.pcss_phase7.stages.inputs import REPLAY,PREFIX,P6
 from .supervise import BASE,SRC,PLAN,PIN
 from .native import install, check_lease, configure
 
-BUDGET=json_read(PLAN)
-SLOTS={x["id"]:x for x in BUDGET["slots"]}
+from scripts.pcss_phase7.replication import slots
+
+SLOTS=slots.X|slots.SLOTS
 RUNTIME="4d0369be83cccbcdebb5be19694d16439bbd249f886b0c900bad0db348b5e072"
 
 
@@ -29,7 +30,7 @@ def sources():
 def parser():
     p=argparse.ArgumentParser()
     p.add_argument("stage",choices=("smoke","formal","resume"))
-    p.add_argument("--task",required=True,choices=["B01","B02","S01","S02","S03","S04","B04","B05","B03","D01","D02A","D02N","D03"])
+    p.add_argument("--task",required=True,choices=["B01","B02","S01","S02","S03","S04","B04","B05","B03","D01","D02A","D02N","D03","R01","R02"])
     p.add_argument("--trial",required=True)
     p.add_argument("--commit",required=True)
     p.add_argument("--decision",required=True)
@@ -42,7 +43,7 @@ def parser():
     spec=SLOTS[args.task]
     seed=spec["seed"]
     args.arm=spec["arm"]
-    args.workers=0 if args.task=='B02' else 5
+    args.workers=0 if args.task in ("B02","R01") else 5
     args.root=P6/f"rs_a0_{seed}_merged01"
     args.manifest=REPLAY[seed][0]
     args.prefix,args.prefix_sha=Path(PREFIX["path"]),PREFIX["sha256"]
@@ -70,7 +71,13 @@ def prepare(args):
     cfg=policy["config"]
     require(cfg["seed"]==spec["seed"] and cfg["recipe"]=="A0" and policy["environment"]==
             "7e123028b75832b5f4e29fa3a0c4af5ae2032d91f91f6cb87acbb597ddf7f272","Environment or replay differs")
-    if spec["kind"]=="H200":
+    if args.task in slots.SLOTS:
+        policy["replication_sha256"]=slots.PINS[args.task]
+    if args.task=="R01":
+        from scripts.pcss_phase7.replication import official
+        official.prepare_options(args,policy)
+        worker.execute=official.execute
+    elif spec["kind"]=="H200":
         require(policy["native_sha256"]=="2475663720738ad9d499a3a4564f2be7be4aaf0a5f1777a93a76a47610f07b1b",
                 "T02 replay drift")
     policy.update(assignment=spec,schedule=spec["kind"],architecture=spec["name"])
@@ -83,6 +90,8 @@ def prepare(args):
         worker.execute=short.execute
         worker.replay_start=short.replay_start
     install(cfg)
+    if args.task=="R02":
+        require(doc["identity"]["p7_bridge"]==cfg["p7_bridge"],"Bridge L1 changed")
     if args.task in ("D01","D03"):
         require(doc["supervision"]==digest(cfg["p7_supervision"]),"Paired L1 mismatch")
     if args.task in ("B03","D02A","D02N"):
@@ -99,14 +108,8 @@ def prepare(args):
     return policy
 
 
-def count(slots):
-    counts={k:0 for k in BUDGET["updates"]}
-    for task in slots:
-        counts[SLOTS[task]["kind"]]+=1
-    counts["updates"]=sum(BUDGET["updates"][k]*n for k,n in counts.items())
-    require(len(set(slots))==len(slots) and all(v<=BUDGET["target"][k]<=BUDGET["limit"][k]
-            for k,v in counts.items()),"Formal quota exceeded")
-    return counts
+def count(chosen):
+    return slots.capacity(chosen)
 
 
 def charge(args,policy,minimum):
@@ -114,17 +117,23 @@ def charge(args,policy,minimum):
     require(home.resolve(strict=True)==home and not (home/"formal").exists() and not (home/"CLAIM.json").exists(),
             "Duplicate execution")
     previous=[]
+    require(not any(p.parent.name not in SLOTS for p in BASE.glob("*/CLAIM.json")),"Unknown previous slot")
     for slot in SLOTS:
         path=BASE/slot/"CLAIM.json"
         if path.exists():
             prior=json_read(path)
             require(prior["task"]==slot and prior["assignment"]==SLOTS[slot] and prior["budget"]==PIN,"Unknown claim")
+            if slot in slots.SLOTS:
+                require(prior["replication_sha256"]==slots.PINS[slot],"Earlier replication decision")
             previous.append(slot)
     after=count(previous+[args.task])
     free=shutil.disk_usage(BASE).free
     require(free>=minimum,f"Need {minimum} bytes, available {free}")
     record=dict(task=args.task,arm=args.arm,trial=args.trial,gate=args.gate,policy_sha256=digest(policy),
                 budget=PIN,assignment=SLOTS[args.task],previous=previous,after=after,minimum_bytes=minimum,free_bytes=free)
+    if args.task in slots.SLOTS:
+        require(slots.PINS[args.task]==policy["replication_sha256"],"Unbound replication")
+        record["replication_sha256"]=slots.PINS[args.task]
     write_json_exclusive(home/"CLAIM.json",record)
     fsync_directory(home)
 

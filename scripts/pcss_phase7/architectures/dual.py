@@ -26,6 +26,8 @@ _ROUTES = {
     "S01": ("j0", 50, 42), "S02": ("j1", 50, 42), "S03": ("j0", 50, 142), "S04": ("j1", 50, 142),
     "D01": ("pcss", 200, 42), "D02A": ("j0", 200, 42), "D02N": ("j0", 200, 42), "D03": ("j0", 200, 42),
 }
+from scripts.pcss_phase7.replication.slots import SLOTS as REPLICATIONS
+_ROUTES.update({k:(v["arm"],50 if v["kind"]=="F50" else 200,v["seed"]) for k,v in REPLICATIONS.items()})
 _LOCK = RLock()
 _ACTIVE = None
 # B04 remains the default for the original B04-only caller and acceptance harness.

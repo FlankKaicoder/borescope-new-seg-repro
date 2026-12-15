@@ -9,7 +9,8 @@ from scripts.pcss_phase6b.p00 import archive
 from scripts.pcss_phase6b.p00.archive import require,load_bytes,save_once,encoded,digest,exists
 
 RUN="exp18/pcss-phase7-20261215"
-LABEL=re.compile(r"(?:[absd][0-9]{2}[anp]?|p00|round4|logs)(?:[-_][a-z0-9]+)*",re.I)
+from .replication.slots import SLOTS as REPLICATIONS
+LABEL=re.compile(r"(?:[absd][0-9]{2}[anp]?|p00|round4|logs|"+ "|".join(REPLICATIONS)+r")(?:[-_][a-z0-9]+)*",re.I)
 
 
 def allowed(name):
