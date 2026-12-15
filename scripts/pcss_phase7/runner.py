@@ -26,6 +26,8 @@ from .replication import slots
 COMMIT="d091e5378e5a953b07927f3a10115fd671d82639"
 # First immutable releases after A01, A02 and the physical route change.
 SOURCES={
+    "src_store05":"701860f629fb015aee0d0de43aad06d7cbfdc6027b6f84c3c301bfb381e117a4",
+    "src_repair01":"4b3c93104fbc0ec0347cad0753dbe5c285b2578b52b651fe4286732ea41d5ab9",
     "src_r0101":"458e36cabc60329e4a8f3ebf4531a774462ad607e70af60be99962fa1a57ca38",
     "src_r0201":"ee21976e00c26b685af725a19d047103567e91c18bb7607ea9632016025d03ea",
     "src_store04":"e2627e622115dc89b82ae9fbcb9365bc62dfa914df6aec4d22fb4e46912fd86c",
@@ -43,6 +45,7 @@ MODULES={
 RELEASES={"src_p202":("deploy06","f1317c70744261bee1cb75f796d43d50904f37d7"),
           "src_arch03":("deploy03","516dda5d0f228988548dd74f45873f6696965c23")}
 RELEASES.update({t:("deploy04","0c01d169cd922b2ac87ec50a18e273b0ab2dc4c2") for t in ("src_r0101","src_r0201","src_store04")})
+RELEASES.update({t:("deploy07","c5088b2729aea93d615e3df90dab3d0192422f2e") for t in ("src_repair01","src_store05")})
 TAGS={task:tag for tag,tasks in MODULES.items() for task in tasks}
 LIMITS={
     "R01":(600,1100,9700),"R02":(550,900,8200),
@@ -67,6 +70,8 @@ def local(task):
 
 
 def storage_tag(task):
+    if task=="B04":
+        return "src_store05"
     return "src_store04" if task in slots.SLOTS else "src_store03"
 
 
