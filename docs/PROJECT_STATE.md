@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P7-B05-SMOKE01 · B05 P2-B05 SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/B05_SMOKE01.md)
+
 ## PCSS-P7-B04-INTERRUPT02 · Small U3072 语义卷积故障复现
 
 HOLD_REPRODUCED。E145 后 26 步重放一致。U3072 语义卷积 3 个非有限值扩散，AdamW 尚未更新，保留原精度失败。 [记录](pcss_phase7/B04_NUMERICAL.md)
