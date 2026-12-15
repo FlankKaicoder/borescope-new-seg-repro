@@ -19,7 +19,7 @@ from tools.pcss_phase5.model import PARENTS, _validate_topology
 from scripts.pcss_phase6b.b05 import probe as ref, probe_backbones as nets
 from scripts.pcss_phase6b.distill import run as kd, prefix
 from scripts.pcss_phase7.engine.native import check_lease
-from . import inputs
+from . import inputs, rank
 
 MANIFEST = Path(__file__).with_name("manifest.json")
 PIN = "4ea218c04e9c1648561e0229d478133ab8791cef9fc21a21a59ac23d3265ec28"
@@ -183,8 +183,8 @@ def centered_gram(x):
     x -= x.mean(0)
     gram = x @ x.T
     norm = gram.norm()
-    require(norm > 0 and gram.isfinite().all(), "Degenerate feature similarity")
-    return gram/norm
+    require(gram.isfinite().all() and norm.isfinite(), "Nonfinite feature similarity")
+    return gram/norm if norm > 0 else None
 
 
 def foreground_teacher(images, coords, held_images, held_roi, mapping, fg):
@@ -205,7 +205,9 @@ def foreground_teacher(images, coords, held_images, held_roi, mapping, fg):
             values = torch.bmm(mask[:, None], sampled.flatten(2).transpose(1, 2).cpu())[:, 0]/mask.sum(1, keepdim=True)
             vectors.append(values)
     require(rows == torch.nonzero(held_roi).flatten().tolist(), "Teacher ROI order")
-    return centered_gram(torch.cat(vectors))
+    target = centered_gram(torch.cat(vectors))
+    require(target is not None, "Degenerate teacher similarity")
+    return target
 
 
 def gram(bank, info):
@@ -284,21 +286,26 @@ def evaluate(key, model, projection, info, out, references, state_pin, source_pi
         require(values.isfinite().all(), "Nonfinite ROI sampling")
         g = gram(values, info)
         grams[layer] = g
-        result, fit = ref.linear_readout(values, info["records"], info["gt"], info["valid"])
+        result, fit = rank.analyze(values, info["records"], info["gt"], info["valid"], layer, ref)
         del values
-        require(fit["fit_rois"] == 1016 and fit["holdout_rois"] == 248 and fit["pca_sample"] == 16384
-                and fit["fit_support"] == [232, 75, 102, 150, 35, 20, 402], "Readout population")
-        scores = ref.f1_score(result)
+        if fit["readout"] != rank.OK:
+            print("A01 spectrum", key, layer, fit["readout"], fit["effective_rank"], fit["lambda_64"], flush=True)
+        if fit["readout"] == rank.MISSING:
+            scores = dict(region_macro_f1=None, class_f1=None, confusion_true_by_pred=None, iou=None, dice=None)
+        else:
+            scores = dict(**ref.f1_score(result), iou=float(np.mean([r["iou"] for r in result])),
+                          dice=float(np.mean([r["dice"] for r in result])))
         if key == "COCO" and layer == "L6":
-            require(abs(scores["region_macro_f1"]-.7019350138734607) < 1e-12 and
-                    abs(float(np.mean([r["iou"] for r in result]))-.3889) < .0001, "COCO P4 B05 reproduction")
-        cka = {kind: float((g*other[layer]).sum()) for kind, other in references.items()}
-        cka["DINO"] = float((g*info["teacher_gram"]).sum())
+            require(scores["iou"] is not None and abs(scores["region_macro_f1"]-.7019350138734607) < 1e-12
+                    and abs(scores["iou"]-.3889) < .0001, "COCO P4 B05 reproduction")
+        refs = {kind: other[layer] for kind, other in references.items()}
+        refs["DINO"] = info["teacher_gram"]
         if key in ("COCO", "T02_E000"):
-            cka["COCO" if key == "COCO" else "B05"] = float((g*g).sum())
-        require(all(-1e-10 < v <= 1+1e-10 for v in cka.values()), "CKA range")
-        stats[layer] = dict(**fit, **scores, cka=cka, iou=float(np.mean([r["iou"] for r in result])),
-                            dice=float(np.mean([r["dice"] for r in result])))
+            require(g is not None, "Degenerate reference similarity")
+            refs["COCO" if key == "COCO" else "B05"] = g
+        cka = {k: float((g*v).sum()) if g is not None else None for k, v in refs.items()}
+        require(all(-1e-10 < v <= 1+1e-10 for v in cka.values() if v is not None), "CKA range")
+        stats[layer] = dict(**fit, **scores, cka=cka, cka_available=g is not None)
         held_rows.extend(dict(layer=layer, **r) for r in result)
     if key in ("COCO", "T02_E000"):
         references["COCO" if key == "COCO" else "B05"] = grams
@@ -308,9 +315,9 @@ def evaluate(key, model, projection, info, out, references, state_pin, source_pi
                   layers=stats, predictions=sha256(path), extraction_seconds=extract, seconds=time.monotonic()-start,
                   **architecture)
     proof = write_json_exclusive(out/(key+".json"), record)
+    display = {k: round(v["iou"], 5) if v["iou"] is not None else "NA" for k, v in stats.items()}
     print("A01", key, round(record["seconds"], 2), "s", "held_cos", round(architecture["held_cosine"], 5),
-          "L6", round(stats["L6"]["iou"], 5), "L16", round(stats["L16"]["iou"], 5),
-          "cv2", round(stats["cv2"]["iou"], 5), flush=True)
+          "L6", display["L6"], "L16", display["L16"], "cv2", display["cv2"], flush=True)
     return proof["sha256"]
 
 
@@ -359,7 +366,7 @@ def main():
                  manifest=PIN, layers=LAYERS, inputs=inputs.PROBE, teacher=TEACHER,
                  wall_seconds=elapsed, peak_allocated=torch.cuda.max_memory_allocated(),
                  peak_reserved=torch.cuda.max_memory_reserved(), bounds=info["bounds"],
-                 source=sha256(Path(__file__)), lease=os.environ["P7_TOKEN"])
+                 source=sha256(Path(__file__)), rank_code=sha256(Path(rank.__file__)), lease=os.environ["P7_TOKEN"])
     receipt = write_json_exclusive(out/"DONE.json", proof)
     print("PASS", len(reports), round(elapsed, 2), receipt["sha256"], flush=True)
 

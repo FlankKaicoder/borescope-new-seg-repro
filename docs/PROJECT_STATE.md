@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P7-A01-PROBE01 · 单 A 表征首次冻结读出
+
+HOLD_PCA。T06 E005 读出触发原投影检查，保留 237.310 秒监督记录。独立编号修正后完整重跑。 [记录](pcss_phase7/A01_HOLD01.md)
+
 ## PCSS-P7-B01-FORMAL01 · HP80 完整 J0 对照
 
 PASS_FULL_NO_RETEST。4,200 步完整完成。Best 34.863%，相对 T02 下降 1.247 pp，等 125 TP 少 16 FP。无 RESET 复验。 [记录](pcss_phase7/B01_RESULT.md)

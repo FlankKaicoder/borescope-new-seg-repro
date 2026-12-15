@@ -10,7 +10,7 @@ import re
 import numpy as np
 
 from tools.exp18.common import require, sha256, write_json_exclusive
-from . import inputs
+from . import inputs, rank
 
 MANIFEST = Path(__file__).with_name("manifest.json")
 MANIFEST_PIN = "4ea218c04e9c1648561e0229d478133ab8791cef9fc21a21a59ac23d3265ec28"
@@ -97,32 +97,54 @@ def groups(scores, roster, ids):
 
 
 def summarize(key, layer, detail, data, roster, population):
-    confusion, f1, vals = contribution(data, roster)
     note = detail["layers"][layer]
-    require(confusion.tolist() == note["confusion_true_by_pred"]
-            and abs(f1.mean()-note["region_macro_f1"]) < 1e-12
-            and all(abs(note["class_f1"][name]-value) < 1e-12 for name, value in zip(LABELS, f1, strict=True))
-            and all(abs(vals[k].mean()-note[k]) < 1e-12 for k in ("iou", "dice"))
-            and note["fit_rois"] == 1016 and note["holdout_rois"] == 248 and note["pca_sample"] == 16384
-            and 0 < note["pca_fraction"] <= 1.0000001, "Mismatched probe readout")
+    metric = rank.spectrum(note["eigenvalues"], note["pca_sample"], layer)
+    require(all(note[k] == value for k, value in metric.items())
+            and note["fit_rois"] == 1016 and note["holdout_rois"] == len(data) == len(roster) == 248
+            and note["fit_support"] == rank.SUPPORT, "Inconsistent rank or probe population")
     cka = note["cka"]
-    require(all(-1e-10 < value <= 1+1e-10 for value in cka.values()) and {"DINO", "COCO"} <= set(cka)
-            and (key == "COCO" or "B05" in cka), "CKA identities")
+    available = note["cka_available"]
+    require(set(cka) == ({"COCO", "DINO"} if key == "COCO" else {"COCO", "DINO", "B05"})
+            and isinstance(available, bool)
+            and all((-1e-10 < value <= 1+1e-10) if available else value is None for value in cka.values()),
+            "CKA identities")
     for ref, identity in (("COCO", "COCO"), ("T02_E000", "B05")):
         if key == ref:
-            require(abs(cka[identity]-1) < 1e-10, "Self CKA")
-    main = dict(state=key, layer=layer, macro_f1=f1.mean(), iou=vals["iou"].mean(),
-                group_iou=groups(vals["iou"], roster, population["all"]).mean(),
-                dice=vals["dice"].mean(), balanced=vals["balanced_fg_bg"].mean(),
-                pca_fraction=note["pca_fraction"], cka_coco=cka["COCO"],
-                cka_b05=cka.get("B05"), cka_dino=cka["DINO"])
+            require(available and abs(cka[identity]-1) < 1e-10, "Self CKA")
+    main = dict(state=key, layer=layer, **metric, pca_fraction=note["pca_fraction"],
+                cka_available=available, cka_coco=cka["COCO"], cka_b05=cka.get("B05"), cka_dino=cka["DINO"])
+    if metric["readout"] == rank.MISSING:
+        require((key, layer) != ("COCO", "L6") and all(note[k] is None for k in
+                ("pca_fraction", "confusion_true_by_pred", "class_f1", "region_macro_f1", "iou", "dice")),
+                "An unavailable readout must not contribute a score")
+        for row, gt in zip(data, roster, strict=True):
+            require(all(row[k] == v for k, v in gt.items()) and all(row[k] == "" for k in rank.OUTCOMES),
+                    "Missing prediction must retain exactly the original ROI identity")
+        main.update(macro_f1=None, iou=None, group_iou=None, dice=None, balanced=None)
+        vals, f1 = None, None
+    else:
+        confusion, f1, vals = contribution(data, roster)
+        eig = np.asarray(note["eigenvalues"])
+        require(confusion.tolist() == note["confusion_true_by_pred"]
+                and abs(f1.mean()-note["region_macro_f1"]) < 1e-12
+                and all(abs(note["class_f1"][name]-value) < 1e-12 for name, value in zip(LABELS, f1, strict=True))
+                and all(abs(vals[k].mean()-note[k]) < 1e-12 for k in ("iou", "dice"))
+                and 0 < note["pca_fraction"] <= 1.0000001
+                and abs(note["pca_fraction"]-eig[-rank.DIM:].sum()/eig.sum()) < 1e-12, "Mismatched probe readout")
+        main.update(macro_f1=f1.mean(), iou=vals["iou"].mean(),
+                    group_iou=groups(vals["iou"], roster, population["all"]).mean(),
+                    dice=vals["dice"].mean(), balanced=vals["balanced_fg_bg"].mean())
     stats = []
     for label, ids in population.items():
-        group_means = groups(vals["iou"], roster, ids)
-        stats.append(dict(state=key, layer=layer, subset=label, instances=len(ids), groups=len(group_means),
-                      images=len({roster[j]["image"] for j in ids}),
-                      class_f1=f1[LABELS.index(label)] if label in LABELS else None,
-                      group_iou=group_means.mean(), **{k: v[ids].mean() for k, v in vals.items()}))
+        stats.append(dict(state=key, layer=layer, readout=metric["readout"], effective_rank=metric["effective_rank"],
+                      subset=label, instances=len(ids), groups=len({roster[j]["group"] for j in ids}),
+                      images=len({roster[j]["image"] for j in ids}), scored=len(ids) if vals is not None else 0,
+                      class_f1=f1[LABELS.index(label)] if f1 is not None and label in LABELS else None,
+                      group_iou=groups(vals["iou"], roster, ids).mean() if vals is not None else None,
+                      **{k: vals[k][ids].mean() if vals is not None else None for k in
+                         ("iou", "dice", "sensitivity", "specificity", "balanced_fg_bg", "correct")}))
+    if vals is not None:
+        vals["readout"] = metric["readout"]
     return main, stats, vals
 
 
@@ -148,11 +170,19 @@ def paired(values, roster, population, plan):
             base, candidate = values[a, layer], values[b, layer]
             for subset in ("all", "Burn", "Crack", "corrosion", "Burn_tiny", "corrosion_large"):
                 ids = population[subset]
+                record = dict(reference=a, candidate=b, span=span, layer=layer, subset=subset, instances=len(ids),
+                              groups=len({roster[j]["group"] for j in ids}),
+                              reference_readout=base["readout"] if base is not None else rank.MISSING,
+                              candidate_readout=candidate["readout"] if candidate is not None else rank.MISSING)
+                if base is None or candidate is None:
+                    out.append(dict(**record, scored=0, iou_pp=None, group_mean_pp=None, group_median_pp=None,
+                                    groups_better=None, groups_worse=None, loo_min_pp=None, loo_max_pp=None,
+                                    class_hit_pp=None))
+                    continue
                 gap = candidate["iou"]-base["iou"]
                 means = groups(gap, roster, ids)
                 loo = (means.sum()-means)/(len(means)-1) if len(means) > 1 else None
-                out.append(dict(reference=a, candidate=b, span=span, layer=layer, subset=subset,
-                    instances=len(ids), groups=len(means), iou_pp=100*gap[ids].mean(), group_mean_pp=100*means.mean(),
+                out.append(dict(**record, scored=len(ids), iou_pp=100*gap[ids].mean(), group_mean_pp=100*means.mean(),
                     group_median_pp=100*np.median(means), groups_better=int((means > 1e-9).sum()),
                     groups_worse=int((means < -1e-9).sum()), loo_min_pp=100*loo.min() if loo is not None else None,
                     loo_max_pp=100*loo.max() if loo is not None else None,
@@ -165,7 +195,8 @@ def reduce(root, pin, out, reference):
     require(result["status"] == "PASS_TRAIN_FROZEN" and result["manifest"] == MANIFEST_PIN
             and result["split"] == "TRAIN" and result["updates"] == result["test"] == result["val"] == 0
             and result["inputs"] == inputs.PROBE and result["teacher"]["valid_patch_count"] == 731991
-            and set(result["layers"]) == set(LAYERS), "Frozen probe only")
+            and set(result["layers"]) == set(LAYERS)
+            and result["rank_code"] == sha256(Path(rank.__file__)), "Frozen probe only")
     spec = read(MANIFEST, MANIFEST_PIN)
     roster = split(root)
     nano = rows(reference/"private_nano.csv", NANO)
@@ -206,7 +237,13 @@ def reduce(root, pin, out, reference):
     hashes = {}
     for name, records in (("states", overall), ("probes", summary), ("subsets", subgroups), ("paired", diffs)):
         hashes[name] = write(out/(name+".csv"), records)
+    flags = {label: [f"{r['state']}/{r['layer']}" for r in summary if r["readout"] == label]
+             for label in (rank.MISSING, rank.WEAK)}
+    absent = len(flags[rank.MISSING])
     proof = dict(status="PASS_A01_FROZEN_TRAIN", source=pin, states=len(wanted), probes=len(summary),
+                 rank_code=result["rank_code"], flagged=flags, scored_probes=len(summary)-absent,
+                 scored_rows=248*(len(summary)-absent), missing_pairs=sum(r["scored"] == 0 for r in diffs),
+                 missing_cka=[f"{r['state']}/{r['layer']}" for r in summary if not r["cka_available"]],
                  manifest=MANIFEST_PIN, tables=hashes, held_rois=248, fit_rois=1016, held_groups=126, fit_groups=506,
                  sample_rows=248*len(summary), inputs=inputs.PROBE, bounds=result["bounds"], updates=0,
                  gpu_lease=result["lease"], peak_allocated=result["peak_allocated"],
