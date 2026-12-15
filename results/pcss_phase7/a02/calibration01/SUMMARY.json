@@ -1,0 +1,61 @@
+{
+  "TEST": 0,
+  "TRAIN_only": true,
+  "VAL": 0,
+  "cautions": [
+    "CORRELATED_BATCH_DOMAINS",
+    "FIXED_TRAIN_PROBES",
+    "VIRTUAL_ADAMW_ONLY",
+    "NONPOSITIVE_REFERENCE_EXCLUDED_FROM_RELATIVE_LOSS",
+    "NO_AP_ESTIMATE",
+    "NO_CAUSAL_IDENTIFICATION"
+  ],
+  "code": "ff92ae435707300919cbe7dfeecc29163da28888229728893ae5372db7a2ac15",
+  "decision": {
+    "R": 1.7944234407388056,
+    "lambda": 1.1145641293988857
+  },
+  "formal_updates": 0,
+  "gate_digest": "6548580c232356720e01af9ecefc7a6fc797c298657e7332dfc4f850a400591a",
+  "gate_status": "PASS_S_CALIBRATION",
+  "inputs": {
+    "142": {
+      "probes": "a4a7a4ae4302f363edc9245735b4f661c6bb19a1b47dbc376c6b02e06b1392a5",
+      "receipt": "e648c2ee822565d94cd0b3a71a406f470788fa5639504b6bdc36f84348d3eecf",
+      "spec": "a4e61894c98c3cf4d952ec0f0d5ee53c6c0b155cdf365eedd810d5e89bd7fd6b"
+    },
+    "42": {
+      "probes": "d9bc38fcfcad38b226fe368112027935234e5b912a944a814feb03fdf99f934c",
+      "receipt": "139742b1ab541d53798894e1d29c00a5bf8c505daab1dd7065192c5c62a0503e",
+      "spec": "a4e61894c98c3cf4d952ec0f0d5ee53c6c0b155cdf365eedd810d5e89bd7fd6b"
+    }
+  },
+  "kind": "calibration",
+  "observations": 20,
+  "probe_code": "c602a176a1863a446c0d4c191f7e726c568eb6d8bd72554c9408e01044aa341f",
+  "reducer": "c50f780846ec905b84b22aa3096c8b9e8910fa483ebe11682d1c65700ec17a4d",
+  "schema": "P7_A02_READOUT_V1",
+  "status": "PASS_A02_READOUT",
+  "tables": {
+    "calibration": {
+      "rows": 8,
+      "sha256": "5b1ab6b3e7f33b3f6969e429aab03396f27a831440ce8bfb63d86a77772a815e"
+    },
+    "domain_summary": {
+      "rows": 18,
+      "sha256": "eefae48830774fe37cc975396c59cbaed16e80b786391d5019c515e74ecfb421"
+    },
+    "probes": {
+      "rows": 60,
+      "sha256": "f3e2797186cee67505ece52170274965ce95613273671cb5891c68ccd1b33cbc"
+    },
+    "same_batch": {
+      "rows": 30,
+      "sha256": "f5c152e2fbc0563025ce0c8daa675aaae338869b43e8553a6e09ceb9ab4e34df"
+    },
+    "same_batch_summary": {
+      "rows": 9,
+      "sha256": "c97a84c0dccef4b45c4cc3bc62ea294fd1f376cccdaa3de5678ef4db9000c8cf"
+    }
+  }
+}

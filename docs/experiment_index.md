@@ -1,5 +1,11 @@
 # Experiment index
 
+- **PCSS-P7-B02-SMOKE01** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/B02_SMOKE01.md)
+
+- **PCSS-P7-A02-CAL** PASS_CALIBRATION。20 组 TRAIN 读数通过复核。两种子的末端时钟均放大 P3 相对梯度，唯一峰值系数冻结为 1.1145641293988857。 [记录](pcss_phase7/A02_CAL.md)
+
+- **PCSS-P7-B02-L101** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/B02_L101.md)
+
 - **PCSS-P7-R4-TRANSPORT** PASS_ISOLATED_TRANSFER。17 份真实 Smoke 成员恢复一致。续传、错误哈希、索引中断和重复发布测试通过。 [记录](pcss_phase7/ARCHIVE.md)
 
 - **PCSS-P7-A03-Q2** PASS_GRID。459 项历史接受及 62 项新增接受有效。Q2 的 19,050 次曝光中有 13,657 次具备局部负监督格。Crack 仅保留 114 次，其中单格 51 次。 [记录](pcss_phase7/A03_PROTOCOL.md)
