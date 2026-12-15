@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-ROTATION01** PASS_COMMITTED。Windows 638 个成员全部对账。逐件核销 133 个副本，净增约 3.04 GiB，保留关键端点、复审和 S 起点。 [记录](pcss_phase7/ROTATION_01.md)
+
 - **PCSS-P7-B03-DIAG** PASS_SELECT_560。1120 的留出读出只改善 Corrosion，Burn 和 Crack 下降。资源满足但多类增益未达准入，唯一选择 560。 [记录](pcss_phase7/B03_DIAG.md)
 
 - **PCSS-P7-A01-PROBE02** PASS_WITH_TWO_MISSING。30 个历史状态，240 项读出中 238 项可估计。全程 PCSS 提高原型层类别读出但位置 IoU 下降。 [记录](pcss_phase7/A01_RESULT.md)

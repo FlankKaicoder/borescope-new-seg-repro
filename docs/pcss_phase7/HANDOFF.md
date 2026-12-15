@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-ROTATION01 · 完整臂与阶段性诊断副本首次轮转
+
+PASS_COMMITTED。Windows 638 个成员全部对账。逐件核销 133 个副本，净增约 3.04 GiB，保留关键端点、复审和 S 起点。 [记录](ROTATION_01.md)
+
 ## PCSS-P7-B03-DIAG · DINO 教师分辨率冻结
 
 PASS_SELECT_560。1120 的留出读出只改善 Corrosion，Burn 和 Crack 下降。资源满足但多类增益未达准入，唯一选择 560。 [记录](B03_DIAG.md)
