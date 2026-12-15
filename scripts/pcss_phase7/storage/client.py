@@ -11,7 +11,7 @@ from scripts.pcss_phase6b.p00.archive import (BATCHES,COMMITTED,digest,encoded,e
                                              require,revisions,save_once,transaction)
 from scripts.pcss_phase6b.rotation import indexing,windows
 from scripts.pcss_phase6b.rotation.transfer import PLAN,RECEIPT
-from ..local_archive import RUN
+from ..local_archive import RUN,allowed
 from ..publish import env,PY
 from . import member,scope,pre
 
@@ -43,6 +43,60 @@ def replay_gate(task,plan,out,inp):
     require(len(native)==scope.horizon(task)//5*4 and all(row["task"]==task for row in native),
             "Native evaluation coverage")
     return digest(load_bytes(out/"REPLAY.json"))
+
+
+def closure(task,num,root,dest,plan,pin,keep):
+    """Bind both completed publications before issuing or exercising a release."""
+    require(len(num)==2 and num.isascii() and num.isdigit(),"Invalid publication number")
+    member.expected(plan,task,plan["arm"])
+    folder=root/RUN/task
+    out=Path(__file__).resolve().parents[3]/"results/pcss_phase7"/task.lower()/("formal"+num)
+    seal=load_bytes(out/"ARCHIVE.json")
+    raw=load_bytes(dest/RECEIPT)
+    receipt=json.loads(raw)
+    require(digest(raw)==pin and receipt["remote_inventory_sha256"]==digest(encoded(plan)),
+            "Formal receipt mismatch")
+    done=next(m["sha256"] for m in plan["members"] if m["relative"]=="DONE.json")
+    proof=replay_gate(task,plan,out,folder/("input"+num))
+    sessions=folder/("sessions"+num)
+    journal=digest(load_bytes(sessions/"SHA256SUMS"))
+    expected=dict(status="PASS_FORMAL_ARCHIVE",task=task,receipt_sha256=pin,done_sha256=done,
+                  replay_sha256=proof,archive_sha256=receipt["sha256"],protection=plan["protection"],
+                  sessions=journal,members=len(plan["members"]),archive_bytes=receipt["archive_bytes"],
+                  non_weight_readback=sum(not m["relative"].endswith(".pt") for m in plan["members"]),
+                  cpu_sample_epochs=plan["torch_cpu_epochs"])
+    require(seal==encoded(expected),"Formal closure does not match the verified archive and replay")
+
+    tag=task.lower()+"-val"+num
+    val=root/RUN/BATCHES/tag
+    sources=sorted(task+"/"+k+num for k in ("order","summary","sessions"))
+    val_pin=digest(load_bytes(val/p00.RECEIPT))
+    with patch.multiple(p00,RUN=RUN,allowed=allowed):
+        checked,inventory=p00.verify(root,tag,val_pin)
+        require(inventory["sources"]==sources and not inventory["exclusions"] and
+                inventory==p00.freeze(root/RUN,tag,sources),"Changed VAL sources")
+        package,items=p00.rows(root,val,inventory,checked)
+    marker=load_bytes(val/COMMITTED)
+    committed=json.loads(marker)
+    require(committed["status"]=="PUBLISHED" and committed["archive"]==package and
+            committed["verified_receipt_sha256"]==val_pin and
+            committed["indexed_source_files"]==len(inventory["members"]) and
+            load_bytes(val/p00.JOURNAL)==encoded(dict(committed,status="PREPARED")) and
+            all(a==b for a,b in revisions(root,package,items).values()),"Incomplete VAL index transaction")
+    refs={m["member"]:m["sha256"] for m in inventory["members"]}
+    prefix=task+"/sessions"+num+"/"
+    require(refs[prefix+"SHA256SUMS"]==journal and refs[prefix+task+"/CLAIM.json"]==plan["claim_sha256"],
+            "Training claim or sessions differ")
+    from scripts.pcss_phase6b.analysis import native_order
+    native_order.validate(folder/("order"+num),done,scope.horizon(task)//5)
+    samples={task+"/summary"+num+f"/{task}_{r}_{e:03d}.npz"
+             for k in ("best","last") for r,e in plan["protection"][k].items()}
+    with (out/"identities.csv").open(encoding="utf-8-sig",newline="") as f:
+        replay={task+"/summary"+num+f"/{task}_{r['role']}_{int(r['epoch']):03d}.npz":r["sample"]
+                for r in csv.DictReader(f) if r["sample"] and r["task"]==task}
+    require(samples==set(replay) and all(refs[n]==v for n,v in replay.items()),"Best/Last sample mismatch")
+    return encoded(dict(task=task,keep=sorted(set(keep)),replay_sha256=proof,closure_sha256=digest(seal),
+                        val_receipt_sha256=val_pin,val_publication_sha256=digest(marker)))
 
 
 def publish(root,dest,plan,receipt,pin):
@@ -85,15 +139,18 @@ def dispatch(args):
         return dict(verified=receipt["sha256"],protected=plan["protection"])
     with indexing.exclusive(root,dest):
         if args.action=="permit":
-            plan=json.loads(load_bytes(dest/PLAN))
-            out=Path(__file__).resolve().parents[3]/"results/pcss_phase7"/args.task.lower()/("formal"+args.number)
-            proof=replay_gate(args.task,plan,out,inp)
             require(args.dependencies_closed,"No release before dependency closure")
-            save_once(dest/"ANALYSIS.json",encoded(dict(task=args.task,replay_sha256=proof,keep=sorted(args.keep))))
+            plan=json.loads(load_bytes(dest/PLAN))
+            scope.choices(plan,args.keep)
+            proof=closure(args.task,args.number,root,dest,plan,args.pin,args.keep)
+            save_once(dest/"ANALYSIS.json",proof)
             return indexing.authorize(root,dest,args.task,args.arm,args.pin,args.keep,True)
         applying=args.action=="apply"
         args.permit_sha256=args.pin
         plan,permit,receipt=indexing.approved(root,dest,args.task,args.arm,args.pin,applying)
+        if applying:
+            proof=closure(args.task,args.number,root,dest,plan,permit["receipt_sha256"],permit["keep"])
+            require(load_bytes(dest/"ANALYSIS.json")==proof,"Release evidence changed since permit")
         event=windows.remote_check(args,dest,plan,permit,applying)
         if applying:
             if not exists(dest/indexing.PROOF):

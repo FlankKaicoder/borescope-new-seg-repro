@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-B01-FORMAL01 · HP80 完整 J0 对照
+
+PASS_FULL_NO_RETEST。4,200 步完整完成。Best 34.863%，相对 T02 下降 1.247 pp，等 125 TP 少 16 FP。无 RESET 复验。 [记录](B01_RESULT.md)
+
 ## PCSS-P7-B02-SMOKE01 · B02 U32 SMOKE 01
 
 PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](B02_SMOKE01.md)
