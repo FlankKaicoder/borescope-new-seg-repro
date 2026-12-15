@@ -1,7 +1,6 @@
 """D02 Q1 spatial pretraining. Entry through the Phase 7 GPU supervisor only."""
 
 import argparse
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -12,7 +11,7 @@ import time
 
 from scripts.pcss_phase7.stages.inputs import BASE, PREFIX
 from tools.exp18.common import digest, require, sha256, write_json_exclusive
-from . import plan, recovery, transfer
+from . import plan, recovery, transfer, volume
 
 ENVIRONMENT = "7e123028b75832b5f4e29fa3a0c4af5ae2032d91f91f6cb87acbb597ddf7f272"
 
@@ -51,6 +50,7 @@ def define(args):
             and sha256(PREFIX["path"]) == PREFIX["sha256"], "Environment or frozen resources")
     return dict(schema="P7_D02_TRAIN_V1", task=args.task, trial=args.trial, assignment=spec, seed=42,
                 commit=args.commit, implementation=downstream.sources(), environment=ENVIRONMENT,
+                storage=volume.route(args.task),
                 initial=plan.INITIAL, prefix=PREFIX["sha256"], weights=plan.WEIGHTS,
                 strategy="A_only" if args.task == "D02AP" else "A_minus_stopgrad_N",
                 selection="first 2000 nonempty strict Q1 steps", population=plan.PIN,
@@ -81,6 +81,7 @@ def gate(args, home, protocol):
             and recovery.pinned(l1/"POLICY.json", decision["document"]) == protocol, "L1 evidence")
     policy = dict(**protocol, l1=args.l1, identity=decision["identity"], stream=decision["population"])
     if args.stage == "smoke":
+        args.mounts = volume.preflight(smoke, 34*volume.MiB)
         return smoke, policy, None
     result = recovery.pinned(smoke/"DONE.json", args.gate)
     require(result["stage"] == "smoke" and result["status"] == "PASS_D02" and result["task"] == args.task
@@ -95,9 +96,13 @@ def gate(args, home, protocol):
     require(receipt["step"] == 3 and proof["status"] == "PASS"
             and proof["direct"] == proof["restored"] == receipt["state"] == result["first3_state"]
             and result["transfer"]["stage"] == "smoke" and result["smoke_rejected"], "Continuation proof")
+    weight = volume.allowance(receipt["bytes"])
     if args.stage == "formal":
-        minimum = 10*2**30 + (plan.N//100+2)*receipt["bytes"] + 256*2**20
-        downstream.charge(args, policy, minimum)
+        args.mounts = volume.preflight(formal, weight)
+        downstream.charge(args, policy, args.mounts["system_min"])
+    else:
+        prior, _ = recovery.latest(formal, args.resume_pin, digest(policy))
+        args.mounts = volume.preflight(formal, weight, prior["step"]//100+1, resume=True)
     claim = json.loads((home/"CLAIM.json").read_bytes())
     require(claim["budget"] == downstream.PIN and claim["gate"] == args.gate
             and claim["policy_sha256"] == digest(policy) and claim["task"] == args.task
@@ -115,14 +120,14 @@ def session_folder(args, out, policy):
             (out/"checkpoints").mkdir()
     else:
         require(not (out/"DONE.json").exists() and json.loads((out/"POLICY.json").read_bytes()) == policy
-                and shutil.disk_usage(BASE).free >= 10*2**30, "Resume scope")
-        recovery.latest(out, args.resume_pin, digest(policy))
+                and shutil.disk_usage(BASE).free >= volume.SYSTEM_MIN, "Resume scope")
     folders = sorted(out.glob("s[0-9][0-9]"))
     require(len(folders) < 99 and all(f.name == f"s{i:02d}" for i, f in enumerate(folders, 1)), "Session IDs")
     session = out/f"s{len(folders)+1:02d}"
     session.mkdir()
+    mounts = volume.open_session(out, session, args.mounts) if args.stage != "l1" else None
     write_json_exclusive(session/"START.json", dict(stage=args.stage, lease=os.environ["P7_TOKEN"],
-                         policy=digest(policy), resume=args.resume_pin, begin_ns=time.time_ns()))
+                         policy=digest(policy), resume=args.resume_pin, begin_ns=time.time_ns(), mounts=mounts))
     return session
 
 
@@ -293,6 +298,8 @@ def execute(args, home):
             and torchvision.__version__ == "0.23.0+cu128" and torch.cuda.device_count() == 1
             and torch.cuda.get_device_name() == "NVIDIA GeForce RTX 3080 Ti", "Pinned TRAIN environment")
     guard = train_io(out)
+    if args.stage != "l1":
+        volume.bind_guard(guard, session)
     with guard.scope():
         qualification, scheduled, population = feed.initialize()
         train = objective.make()
@@ -341,6 +348,7 @@ def execute(args, home):
 
 
 def main():
+    import fcntl
     args = parse()
     home = BASE/args.task
     require(home.resolve() == home and BASE.resolve(strict=True) == BASE, "Dedicated private run")

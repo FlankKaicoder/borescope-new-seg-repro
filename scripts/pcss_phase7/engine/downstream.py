@@ -92,6 +92,10 @@ def prepare(args):
     if args.task=="B02":
         from scripts.pcss_phase7.baselines import u32
         worker.execute=u32.execute
+    if args.task not in ("B01","B02","B04"):
+        from scripts.pcss_phase7.architectures import dual
+        require(dual.enabled(args.task),"Missing physical route")
+        worker.execute=dual.wrap_execute(worker.execute)
     return policy
 
 
@@ -135,18 +139,19 @@ def claim(args,policy):
             and sha256(gate/"RESUME.json")==d["resume_sha256"] and json_read(gate/"RESUME.json")["status"]=="PASS"
             and sha256(gate/"steps.jsonl")==d["steps_sha256"] and sha256(gate/"epochs.jsonl")==d["epochs_sha256"]
             and sha256(gate/"START.json")==d["start_sha256"],"Smoke or recovery gate failed")
-    if args.task=="B04":
+    if args.task not in ("B01","B02"):
         from scripts.pcss_phase7.architectures import dual
-        dual.verify_file(gate,d["endpoint"]["checkpoint"])
+        require(dual.enabled(args.task),"Not a dual volume arm")
+        with dual.for_task(args.task):
+            dual.verify_file(gate,d["endpoint"]["checkpoint"])
+            capacity=dual.budget(d)
     else:
         verify_file(gate,d["endpoint"]["checkpoint"])
+        capacity=admission.budget(d)
     for job in d["endpoint"]["val"].values():
         verify_file(gate,job)
     from scripts.pcss_phase6b.engine.evaluation import verify_epoch
     require(verify_epoch(gate,5,deep=True)["status"]=="PASS","Smoke NPZ verification")
-    capacity=dual.budget(d) if args.task=="B04" else admission.budget(d)
-    if policy["schedule"]=="F50":
-        capacity=10*2**30+768*2**20+(capacity-(10*2**30+768*2**20))//3
     charge(args,policy,capacity)
     return d
 

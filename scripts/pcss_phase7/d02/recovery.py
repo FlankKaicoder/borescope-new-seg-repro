@@ -6,7 +6,7 @@ from pathlib import Path
 
 from tools.exp18.common import digest, require, sha256, write_json_exclusive
 from tools.exp18.storage_journal import fsync_directory
-from . import plan
+from . import plan, volume
 
 
 def fixed(row):
@@ -72,13 +72,16 @@ def checkpoint(root, session, policy_sha, train, history, scheduled, previous):
     state = snap(model, opt, policy_sha, step)
     sig = kd.tree_hash(state)
     payload = dict(state=state, history=history, signature=sig, initial=digest(identity))
-    path = session/(name+".pt")
+    logical = (session/(name+".pt")).relative_to(root).as_posix()
+    path, origin = volume.locate(root, logical, step, policy_sha, writing=True)
     pin = kd.save(path, payload)
+    fsync_directory(path.parent)
+    require(volume.locate(root, logical, step, policy_sha) == (path, origin), "State mount changed")
     restored = torch.load(path, map_location="cpu", weights_only=True)
     require(restored["signature"] == sig == kd.tree_hash(restored["state"]) and restored["history"] == history
             and restored["initial"] == digest(identity), "Checkpoint round trip")
     receipt = dict(step=step, population=population, state=sig, previous=previous, history=digest(history),
-                   policy=policy_sha, file=path.relative_to(root).as_posix(), sha256=pin, bytes=path.stat().st_size)
+                   policy=policy_sha, file=logical, origin=origin, sha256=pin, bytes=path.stat().st_size)
     proof = session/(name+".json")
     receipt_sha = write_json_exclusive(proof, receipt)["sha256"]
     fsync_directory(session)
@@ -89,7 +92,8 @@ def checkpoint(root, session, policy_sha, train, history, scheduled, previous):
 
 def latest(root, pin, policy_sha, *, smoke=False):
     """Check the complete parent→child receipt chain. Never silently choose an older state."""
-    order = [0, 2, 3] if smoke else list(range(0, plan.N+1, 100))
+    order = volume.SMOKE if smoke else volume.FORMAL
+    require(volume.points(root.name) == order, "D02 stage mismatch")
     directory = root/"checkpoints"
     records = sorted(directory.glob("U*.json"))
     require(directory.resolve(strict=True) == directory and records
@@ -98,10 +102,9 @@ def latest(root, pin, policy_sha, *, smoke=False):
     previous = None
     for path, step in zip(records, order):
         entry = pinned(path, sha256(path))
-        data = root/entry["file"]
+        data, origin = volume.locate(root, entry["file"], step, policy_sha)
         require(entry["step"] == step and entry["previous"] == previous and entry["policy"] == policy_sha
-                and data.name == path.with_suffix(".pt").name and data.parent.parent == root
-                and data.resolve(strict=True) == data and data.is_file()
+                and entry["origin"] == origin and data.name == path.with_suffix(".pt").name
                 and data.stat().st_size == entry["bytes"] and sha256(data) == entry["sha256"], "State lineage")
         previous = sha256(path)
     return entry, data

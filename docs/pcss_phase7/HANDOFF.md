@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-D01-REVIEW · 阶段性 PCSS 独立时窗复审
+
+PASS_D01_SEPARATE_REVIEW。原 HOLD 保留。两组早期均 0/6，历史中期损害界 3/6 至 4/6。唯一冻结 E1～80，压力批风险保留。 [记录](D01_PROTOCOL.md)
+
 ## PCSS-P7-A03-SPATIAL · 同源修复空间对照
 
 PASS_SPATIAL。521 条可信配对中 517 条可做来源组匹配。已知区域类读出增强，同源差分前背景分离下降。 [记录](A03_SPATIAL.md)

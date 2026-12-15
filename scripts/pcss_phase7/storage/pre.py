@@ -148,6 +148,23 @@ def roster(task, trial, l1, execution):
     return sorted(names), protected
 
 
+def original_roots(plan):
+    """Physical roots for Windows publication. The archive uses POSIX paths on both hosts."""
+    task = plan["task"]
+    require(task in TASKS and plan["base"] == scope.ROOT+"/"+task and plan["arm"] == "pre", "Archive roots")
+    if task == "B03P":
+        return plan["base"]
+    from ..d02 import volume
+    return "|".join(volume.roots(task))
+
+
+def _base(task, name):
+    if task == "B03P":
+        return scope.ROOT+"/"+task
+    from ..d02 import volume
+    return volume.physical(task, name).removesuffix("/"+name)
+
+
 def expected(plan, task, arm):
     base = f"{scope.ROOT}/{task}"
     require(plan["type"] == "pre" and plan["schema"] == SCHEMA and plan["task"] == task
@@ -159,15 +176,48 @@ def expected(plan, task, arm):
     require([r["relative"] for r in rows] == names and plan["protection"] == protected
             and {r["relative"]: r["sha256"] for r in rows}["CLAIM.json"] == plan["claim_sha256"],
             "P2000 membership or protection changed")
-    seen = set()
+    seen, devices = set(), {}
     for m in rows:
+        path = _base(task, m["relative"])
         key = m["device"], m["inode"]
-        require(key not in seen and m["server_path"] == base+"/"+m["relative"] == "/"+m["member"]
+        require(devices.setdefault(path, m["device"]) == m["device"] and key not in seen
+                and m["server_path"] == path+"/"+m["relative"] == "/"+m["member"]
                 and scope.is_sha(m["sha256"]) and m["nlink"] == 1 and 0 <= int(m["mode"], 8) <= 0o777
                 and 0 <= m["bytes"] < LIMIT and (m["bytes"] > 0 or m["relative"].endswith(
                     ("/trace.jsonl", "/progress.jsonl"))), "Invalid upstream member identity")
         seen.add(key)
+    require(set(devices) == set(original_roots(plan).split("|")) and len(set(devices.values())) == len(devices),
+            "P2000 missing or overlapping devices")
     return names
+
+
+class _Physical:
+    """The existing P6 framed sender opens only owner / logical_name."""
+
+    def __init__(self, task):
+        self.task = task
+
+    def __truediv__(self, name):
+        target = Path(_base(self.task, name))/name
+        if self.task != "B03P" and target != Path(scope.ROOT)/self.task/name:
+            from scripts.pcss_phase6b.p00.archive import exists
+            require(not exists(Path(scope.ROOT)/self.task/name), "Shadow D02 state")
+        return target
+
+
+def stream(raw, owned, plan, start):
+    from scripts.pcss_phase6b.rotation.transfer import send
+    task = plan["task"]
+    expected(plan, task, "pre")
+    require(owned == Path(plan["base"]), "Wrong upstream stream root")
+    routed = _Physical(task)
+    send(raw, routed, plan["members"], start)
+    for m in plan["members"]:
+        name = m["relative"]
+        root = _base(task, name)
+        require(routed/name == Path(m["server_path"]) and
+                scope.entry(Path(root), name, root)[0] == m, "Upstream changed")
+
 
 class _Reader:
     """Only constant or regex-constrained names under one declared, immutable task root."""
@@ -191,7 +241,8 @@ class _Reader:
 
     def pin(self, name):
         if name not in self.rows:
-            self.rows[name], _ = scope.entry(self.root, name, self.base)
+            root = _base(self.task, name)
+            self.rows[name], _ = scope.entry(Path(root), name, root)
         return self.rows[name]["sha256"]
 
     def payload(self, name, pin, length=None):
@@ -365,6 +416,10 @@ def _d02_trace(r, folder, policy, smoke):
                 and d["file"] == f"{owner}/U{i:04d}.pt" and d["policy"] == done["policy"] and d["step"] == i
                 and d["previous"] == previous and d["history"] == semantic(rows[:i])
                 and d["population"] == _cohort(rows[:i]) and scope.is_sha(d["state"]), "D02 continuation chain")
+        from ..d02 import volume
+        path, origin = volume.locate(r.root/folder, d["file"], i, done["policy"])
+        require(origin == d["origin"] and path == _Physical(r.task)/(folder+"/"+d["file"]),
+                "D02 physical state mismatch")
         r.payload(folder+"/"+d["file"], d["sha256"], d["bytes"])
         previous = r.pin(pin_name)
         checkpoints[i] = d
@@ -373,7 +428,9 @@ def _d02_trace(r, folder, policy, smoke):
     return rows, done, checkpoints, owners
 
 def _d02(r, probe, trial, claim, policy, l1):
+    from ..d02 import volume
     base = r.doc(probe+"/POLICY.json")
+    require(policy["storage"] == volume.route(r.task), "D02 physical roots")
     require(l1["policy"] == semantic(base) and l1["document"] == r.pin(probe+"/POLICY.json")
             and l1["updates"] == 0 and [x["source"] for x in l1["rows"]] == [4, 21, 355, 2129]
             and not any(x["adamw_calls"] for x in l1["rows"]) and not any(l1["guard"].values())

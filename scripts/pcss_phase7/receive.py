@@ -62,11 +62,12 @@ def smoke(task,trial,pin):
     require(re.fullmatch("smoke[0-9]{2}",trial) and arm!="pre","Unknown trial")
     folder=f"{task}/{trial}/{arm}"
     dest=Path(os.environ["P7_ARCH"])/folder
-    get=receive
-    if task=="B04":
-        from scripts.pcss_phase7.architectures.dual import receive_smoke
-        get=receive_smoke
-    refs=get(folder,dest,expected(),"DONE.json",pin)
+    from .architectures import dual
+    if dual.enabled(task):
+        with dual.for_task(task):
+            refs=dual.receive_smoke(folder,dest,expected(),"DONE.json",pin)
+    else:
+        refs=receive(folder,dest,expected(),"DONE.json",pin)
     d=json.loads(load_bytes(dest/"DONE.json"))
     require(d["status"]=="TRAIN_COMPLETE" and d["stage"]=="smoke" and d["arm"]==arm and
             d["effective_updates"]==105 and d["val_passes"]==4 and d["resume_sha256"]==refs["RESUME.json"] and

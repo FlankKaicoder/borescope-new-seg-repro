@@ -101,6 +101,8 @@ def closure(task,num,root,dest,plan,pin,keep):
 
 def publish(root,dest,plan,receipt,pin):
     package,items=indexing.entries(root,dest,plan,receipt)
+    if plan["arm"]=="pre":
+        items[1][2][0]["original_roots"]=pre.original_roots(plan)
     indexing.conflicts(root,package,plan)
     transaction(root,dest,package,items,pin)
     require(all(a==b for a,b in revisions(root,package,items).values()),"Missing rows after index transaction")
@@ -162,9 +164,9 @@ def dispatch(args):
 
 
 def execute(args):
-    if args.task=="B04":
-        from scripts.pcss_phase7.architectures import dual
-        with dual.storage():
+    from scripts.pcss_phase7.architectures import dual
+    if dual.enabled(args.task):
+        with dual.for_task(args.task), dual.storage():
             return controlled(args)
     return controlled(args)
 

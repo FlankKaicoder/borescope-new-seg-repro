@@ -143,9 +143,7 @@ def main():
                 plan=json.loads(sys.stdin.buffer.readline(4*1024*1024))["plan"]
                 pre.expected(plan,task,arm)
                 require(plan["l1"]==args.l1 and plan["trial"]==args.trial,"Gate mismatch")
-                send(sys.stdout.buffer,owned,plan["members"],args.start)
-                for m in plan["members"]:
-                    require(scope.entry(owned,m["relative"],plan["base"])[0]==m,"Upstream changed")
+                pre.stream(sys.stdout.buffer,owned,plan,args.start)
         return
     owned=Path(scope.address(task,arm))
     require(os.name=="posix" and owned.resolve(strict=True)==owned,"Canonical Linux arm required")
@@ -171,8 +169,8 @@ def main():
                 fcntl.flock(gpu,fcntl.LOCK_EX|fcntl.LOCK_NB)
                 require(not r3.gpu(),"GPU busy")
                 r3.clear_uses()
-                if task=="B04":
-                    from scripts.pcss_phase7.architectures import dual
+                from scripts.pcss_phase7.architectures import dual
+                if dual.enabled(task):
                     owned=dual.routed(owned)
                 result=logical_action(task,arm,plan,request["permit"],args.permit_sha256,owned,
                         apply=args.action=="apply",remove=remove_one,ack=old.acknowledge,disk=r3.disk,sample=old.probe)
@@ -180,9 +178,9 @@ def main():
 
 
 if __name__=="__main__":
-    if sys.argv[1:2]==["B04"]:
-        from scripts.pcss_phase7.architectures import dual
-        with dual.storage(sys.modules[__name__]):
+    from scripts.pcss_phase7.architectures import dual
+    if len(sys.argv)>1 and dual.enabled(sys.argv[1]):
+        with dual.for_task(sys.argv[1]), dual.storage(sys.modules[__name__]):
             main()
     else:
         main()

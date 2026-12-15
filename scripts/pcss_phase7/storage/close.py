@@ -67,6 +67,7 @@ def sessions(task,num,folder,inp):
     names=remote(f"set -eu;cd {P7}/{stem};test \"$PWD\" = \"$(pwd -P)\";ls -1").decode().splitlines()
     require(names==[f"s{i:02d}" for i in range(1,len(names)+1)] and len(names)>0,"Session sequence")
     files=[task+"/CLAIM.json"]
+    from scripts.pcss_phase7.architectures import dual
     for n in names:
         base=stem+n+"/"
         files.append(base+"ATTEMPT.json")
@@ -74,8 +75,11 @@ def sessions(task,num,folder,inp):
             files.extend([base+"FINISHED.json",base+"in/POOL.json"])
         elif remote(f"if test -f {P7}/{base}HOLD.json;then echo HOLD;fi").strip()==b"HOLD":
             files.append(base+"HOLD.json")
-        if task=="B04":
-            files.append(base+"MOUNTS.json")
+        if dual.enabled(task):
+            if n==names[-1] or remote(f"if test -f {P7}/{base}MOUNTS.json;then echo OK;fi").strip()==b"OK":
+                files.append(base+"MOUNTS.json")
+            else:
+                require(base+"HOLD.json" in files,"Missing prior session mount and interruption evidence")
     dest=folder/("sessions"+num)
     bundle(files,dest)
     result=json.loads(load_bytes(dest/stem/names[-1]/"FINISHED.json"))

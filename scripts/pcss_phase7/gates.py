@@ -56,11 +56,13 @@ def capacity(d,task):
     pred=math.ceil(d["prediction_bytes"]*1.35/MIB)*MIB
     base=10*GIB+768*MIB
     extra=44*size+40*pred
-    if task=="B04":
-        from .architectures.dual import _capacity
-        return _capacity(50*GIB,50*GIB,d["prediction_bytes"],d["endpoint"]["checkpoint"]["bytes"],41)
-    if SLOTS[task]["kind"]=="F50":
-        extra//=3
+    from .architectures import dual
+    if dual.enabled(task):
+        with dual.for_task(task):
+            required=dual._capacity(50*GIB,50*GIB,d["prediction_bytes"],d["endpoint"]["checkpoint"]["bytes"],
+                                    1+dual.STOP//5)
+            return {k:required[k] for k in ("system_required","data_required")}
+    require(task in ("B01","B02"),"Unregistered physical route")
     return dict(system_required=base+extra,data_required=0)
 
 
