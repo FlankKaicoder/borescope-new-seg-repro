@@ -134,7 +134,7 @@ def inspect_target(adapter,packet,selected,cfg,hold):
                 first_bad=next((x["key"] for x in items if x["bad"]),None))
 
 
-def run(out):
+def run(out, inspector=inspect_target):
     require(out.parent==BASE and re.fullmatch("b04_trace[0-9]{2}",out.name) and out.resolve()==out,"Diagnostic only")
     policy,start,hold,saved,steps=inputs()
     cfg=policy["config"]
@@ -161,7 +161,7 @@ def run(out):
                     step=packet["source_step"]
                     require(step==3046+n,"Unexpected TRAIN order")
                     if step==TARGET:
-                        trace=inspect_target(adapter,packet,selected,cfg,hold)
+                        trace=inspector(adapter,packet,selected,cfg,hold)
                         break
                     row=rt.update(adapter,packet,"j0",cfg,step,selected,progress={},smoke=False)
                     require(digest(worker.row_identity(row))==digest(worker.row_identity(steps[step-1])),
@@ -173,7 +173,7 @@ def run(out):
                     print("REPLAY E146",n,flush=True)
         require(n==26 and not any(guard.train.events.values()),"Incomplete TRAIN diagnostic")
         doc=dict(task="B04",stage="U3072_TRACE",checkpoint=PIN,identity=BOUND,updates_verified=n,
-                 target_update=False,formal_updates=0,TEST=0,VAL=0,**trace)
+                 target_update=inspector is not inspect_target,formal_updates=0,TEST=0,VAL=0,**trace)
         print("TRACE",trace["status"],trace["first_bad"],write_json_exclusive(out/"TRACE.json",doc)["sha256"],flush=True)
 
 
