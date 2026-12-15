@@ -141,3 +141,7 @@ B01 已按原生评价摘要复现 J0 E200、J1 E195、J2 λ24 E200，[逐图验
 ## T08 · Seed142 J2 SupCon 与 PCSS 完成
 
 [T08 独立验收](T08_RESULT.md)通过。Seed142 的 J2 在 MASTER E195 取得联合 Best，Mask AP 31.114%。相对 J1，Best −3.372 pp，Last −2.618 pp，末六点 −3.639 pp。完整方法相对 J0 的 Best −2.942 pp。 93 FP 上限内 J1→J2 总 TP 127→118，Burn 20→23，tiny 2→3，corrosion 36→34。125 TP 时误报 85→124。[两种子三臂公平性](../../results/pcss_phase6b/d08/fairness01/FAIRNESS.json)与[全部八臂证据](../../results/pcss_phase6b/e00/evidence01/EVIDENCE.json)已核对。完整 PCSS 供包与独立 CPU 记录一致。八次下游名额已用完，正式训练结束，进入模型选择和交付。
+
+## 交付候选
+
+[选模冻结](E00_SELECTION.md)与[CPU 导出验收](E01_EXPORT.md)。T02 MASTER E175 已导出 FP32 ONNX。154 图全部通过，271 对掩膜在共用后处理下完全一致。Windows 独立恢复两个 J0 种子的四个 Best/Last 完整状态。仍待独立授权的端侧评估。

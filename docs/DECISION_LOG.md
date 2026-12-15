@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-E01-EXPORT · J0 联合 Best 导出与恢复
+
+PASS_CPU_PARITY。保持 T02 MASTER E175，T06 独立复现。仅报告静态 FP32 图和相同后处理的输出一致性。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-D08-H200 · T08 · Seed142 J2 SupCon 与 PCSS
 
 PASS_H200。93 FP 上限内 J1→J2 总 TP 127→118，Burn 20→23，tiny 2→3，corrosion 36→34。125 TP 时误报 85→124。[两种子三臂公平性](../../results/pcss_phase6b/d08/fairness01/FAIRNESS.json)与[全部八臂证据](../../results/pcss_phase6b/e00/evidence01/EVIDENCE.json)已核对。完整 PCSS 供包与独立 CPU 记录一致。八次下游名额已用完，正式训练结束，进入模型选择和交付。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

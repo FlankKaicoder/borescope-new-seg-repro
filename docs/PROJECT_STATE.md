@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P6-E01-EXPORT · J0 联合 Best 导出与恢复
+
+PASS_CPU_PARITY。T02 MASTER E175 已导出 FP32 ONNX。154 图全部通过，271 对掩膜在共用后处理下完全一致。Windows 独立恢复两个 J0 种子的四个 Best/Last 完整状态。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-D08-H200 · T08 · Seed142 J2 SupCon 与 PCSS
 
 PASS_H200。Seed142 的 J2 在 MASTER E195 取得联合 Best，Mask AP 31.114%。相对 J1，Best −3.372 pp，Last −2.618 pp，末六点 −3.639 pp。完整方法相对 J0 的 Best −2.942 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

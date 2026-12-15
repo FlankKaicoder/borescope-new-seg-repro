@@ -133,3 +133,8 @@
 /results/pcss_storage_r3/** -text
 /scripts/pcss_storage_r3/** whitespace=cr-at-eol
 /docs/pcss_storage_r3/** whitespace=cr-at-eol
+
+# Retain exact Phase 6B-6E scripts, decision pins and evidence on all platforms.
+/scripts/pcss_phase6b/** -text whitespace=cr-at-eol
+/docs/pcss_phase6b/** -text whitespace=cr-at-eol
+/results/pcss_phase6b/** -text whitespace=cr-at-eol

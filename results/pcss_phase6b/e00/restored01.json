@@ -1,0 +1,65 @@
+{
+  "evidence": "4b905ccf7f3ab21b09c844d1903fea5d2d8dcdc4e3f8c6e3123df6a8142408e9",
+  "format": "PCSS_PHASE5_FULL_CHECKPOINT_V1",
+  "members": [
+    {
+      "archive_sha": "b4763e90877b682e15367e6be9133f595f556a2e632a781a15e343d1e9eb80dc",
+      "arm": "j0",
+      "bytes": 50000590,
+      "checkpoint": "e0515af261312a974e078a4a04f5324890098313a5c02a53feae470a25927fbb",
+      "epoch": "175",
+      "file": "T02_seed42_MASTER_BEST_E175.pt",
+      "package": "c02-formal-01",
+      "role": "MASTER",
+      "seed": "42",
+      "span": "BEST",
+      "state": "9bb87aec04b3aac97c20412f09ce98b0079ef90f5f2fb3b35588bad7b6bfa4fc",
+      "task": "T02"
+    },
+    {
+      "archive_sha": "b4763e90877b682e15367e6be9133f595f556a2e632a781a15e343d1e9eb80dc",
+      "arm": "j0",
+      "bytes": 50000590,
+      "checkpoint": "074d0c2382b37b919e09872958cfdf4b828d82a2a1d2b438f71a568935662ea9",
+      "epoch": "200",
+      "file": "T02_seed42_MASTER_LAST_E200.pt",
+      "package": "c02-formal-01",
+      "role": "MASTER",
+      "seed": "42",
+      "span": "LAST",
+      "state": "f7b442d215686553877e2413cf1f4b19091bf3ae0fb311060d9b7b5f3333709c",
+      "task": "T02"
+    },
+    {
+      "archive_sha": "d4bb3e9c6449fec491778a409ba2c2d9466519713ea8d1fb589968a91055959d",
+      "arm": "j0",
+      "bytes": 50000654,
+      "checkpoint": "4f35083ac5e4e8e9029959fb18dae8936f03c79934e00a25008b1291e596c6fb",
+      "epoch": "180",
+      "file": "T06_seed142_MASTER_BEST_E180.pt",
+      "package": "d06-formal-01",
+      "role": "MASTER",
+      "seed": "142",
+      "span": "BEST",
+      "state": "bf7d0495aa30c0a632c3d3b4747d563f9c19c36c9525ce8d714871df54df2fea",
+      "task": "T06"
+    },
+    {
+      "archive_sha": "d4bb3e9c6449fec491778a409ba2c2d9466519713ea8d1fb589968a91055959d",
+      "arm": "j0",
+      "bytes": 50000654,
+      "checkpoint": "1387fc03d4f0bb7afcc3c8c6a51e13065899411360db94868b31253b9b9606ee",
+      "epoch": "200",
+      "file": "T06_seed142_MASTER_LAST_E200.pt",
+      "package": "d06-formal-01",
+      "role": "MASTER",
+      "seed": "142",
+      "span": "LAST",
+      "state": "01613feb88646d0ffd1d46c3de33df7cc6ea652e1545cfc5d290f0451ba7ceab",
+      "task": "T06"
+    }
+  ],
+  "prefix": "e485da55701013052c6a8c248e216355d73a5e4c7e1178510deb944eeb4baad6",
+  "role": "Use the MASTER state. Each full file also contains EMA.",
+  "status": "RESTORED_4_FULL_STATES"
+}

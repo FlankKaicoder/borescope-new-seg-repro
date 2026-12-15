@@ -1,0 +1,229 @@
+{
+  "start": "2026-12-15T14:22:29+08:00",
+  "end": "2026-12-15T14:23:10+08:00",
+  "receipt": "76a079561de03712223e9e07565bfdde816cb74e2eacbc055cdd13c7a461c8b3",
+  "status": "PASS",
+  "implementation_sha256": "6ad0752ce0c5e191408a51ae7ef876ade94f1e1a8a98e5d326d0ba3d0d232c76",
+  "phase5_export_sha256": "511928be7c7648c850b7fbe2cc4d036a57563e8299b488f1626ed780976387af",
+  "source": {
+    "architecture": "yolo26n-seg",
+    "arm": "j0",
+    "checkpoint_sha256": "e0515af261312a974e078a4a04f5324890098313a5c02a53feae470a25927fbb",
+    "code_commit": "42ada2463c88052d5ef864c1146ff5e9e298ada3",
+    "done_sha256": "70aa8e42b0f7061213eab98e308ab9eaa9e8b1bdbd65071bd12f8363e80b1bb5",
+    "epoch": 175,
+    "evaluator_sha256": "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c",
+    "policy_sha256": "f3f6e98154c2ec4ff978f846b5899853ca4c8ba2f7eeb78e5797c9c2afc380aa",
+    "prediction_view": "one_to_many",
+    "prefix_sha256": "e485da55701013052c6a8c248e216355d73a5e4c7e1178510deb944eeb4baad6",
+    "recipe": "A0",
+    "role": "MASTER",
+    "role_state_sha256": "9bb87aec04b3aac97c20412f09ce98b0079ef90f5f2fb3b35588bad7b6bfa4fc",
+    "seed": 42,
+    "selection": "BEST",
+    "task": "T02",
+    "val_jobs": 160,
+    "val_receipt_sha256": "ce7c149652e9fc640ae2e151c7124fc1e190c791f176b8b4b298140c8601a1fd"
+  },
+  "state": {
+    "native_export_state_sha256": "9bb87aec04b3aac97c20412f09ce98b0079ef90f5f2fb3b35588bad7b6bfa4fc",
+    "projection_and_decoder_counts": [
+      0,
+      0
+    ],
+    "runtime_sha256": "71a82147501b76e48b0d711c3c33863cf3c7e94881be14477ad315d9531bdb7a",
+    "training_only_tensor_count_omitted": 0
+  },
+  "graph": {
+    "bytes": 11030287,
+    "filename": "model.onnx",
+    "layout": {
+      "inputs": [
+        {
+          "dtype": "float32",
+          "name": "images",
+          "shape": [
+            1,
+            3,
+            640,
+            640
+          ]
+        }
+      ],
+      "metadata": {
+        "args": "{'nms': False}",
+        "batch": "1",
+        "channels": "3",
+        "end2end": "False",
+        "imgsz": "[640, 640]",
+        "names": "{0: 'Burn', 1: 'Crack', 2: 'Dent', 3: 'Material missing', 4: 'Tears', 5: 'Tip curl', 6: 'corrosion'}",
+        "quantize": "None",
+        "stride": "32",
+        "task": "segment"
+      },
+      "outputs": [
+        {
+          "name": "output0",
+          "shape": [
+            1,
+            43,
+            8400
+          ]
+        },
+        {
+          "name": "output1",
+          "shape": [
+            1,
+            32,
+            160,
+            160
+          ]
+        }
+      ]
+    },
+    "operators": {
+      "Add": 33,
+      "Concat": 24,
+      "Constant": 81,
+      "Conv": 117,
+      "ConvTranspose": 1,
+      "Div": 10,
+      "Gather": 9,
+      "MatMul": 4,
+      "MaxPool": 3,
+      "Mul": 120,
+      "Reshape": 15,
+      "Resize": 4,
+      "Shape": 9,
+      "Sigmoid": 100,
+      "Slice": 18,
+      "Softmax": 2,
+      "Split": 3,
+      "Sub": 2,
+      "Transpose": 4
+    },
+    "opset": 17,
+    "output_dtype": "float32",
+    "sha256": "bebedc41c2cea9d28404010c4434cf1d420bde271405c9a33004e3838b26ae0c"
+  },
+  "versions": {
+    "numpy": "2.3.2",
+    "onnx": "1.18.0",
+    "onnxruntime": "1.22.1",
+    "opencv": "5.0.0",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "ultralytics": "8.4.117"
+  },
+  "thresholds": {
+    "atol": 0.001,
+    "box_max_px": 0.1,
+    "confidence_max": 0.001,
+    "effective_mask_iou_min": 0.99,
+    "rtol": 0.001
+  },
+  "val": {
+    "below_iou": 0,
+    "classes": [
+      "Burn",
+      "Crack",
+      "Dent",
+      "Material missing",
+      "Tears",
+      "Tip curl",
+      "corrosion"
+    ],
+    "counts": {
+      "ort": [
+        54,
+        38,
+        40,
+        20,
+        11,
+        3,
+        105
+      ],
+      "ort_nonempty": [
+        54,
+        38,
+        40,
+        20,
+        11,
+        3,
+        105
+      ],
+      "torch": [
+        54,
+        38,
+        40,
+        20,
+        11,
+        3,
+        105
+      ],
+      "torch_nonempty": [
+        54,
+        38,
+        40,
+        20,
+        11,
+        3,
+        105
+      ]
+    },
+    "effective_pairs": 271,
+    "empty_both": 0,
+    "failed_images": 0,
+    "global_iou": 1,
+    "images": 154,
+    "max_box_px": 0.0001220703125,
+    "max_conf": 0.0000020265579223632812,
+    "mean_iou": 1,
+    "min_iou": 1,
+    "ok": true,
+    "post_checked": 154,
+    "post_failed_images": 0,
+    "raw": [
+      {
+        "failed_images": 0,
+        "max_abs": 0.000823974609375,
+        "outside_finite_elements": 0
+      },
+      {
+        "failed_images": 0,
+        "max_abs": 0.000010013580322265625,
+        "outside_finite_elements": 0
+      }
+    ],
+    "unequal_masks": 0,
+    "union": 165268,
+    "unpaired_images": 0,
+    "xor": 0
+  },
+  "postprocess": {
+    "agnostic": false,
+    "conf": 0.25,
+    "iou": 0.7,
+    "mask_shape": [
+      160,
+      160
+    ],
+    "max_det": 300,
+    "multi_label": true,
+    "pairing": "NMS order",
+    "upsample": false
+  },
+  "input": "centered 640x640 LetterBox, RGB NCHW FP32 /255",
+  "parity_sha256": "531adaab65f3e807466c90b5353728daad36165ff0b67decaf62fcf772aa3b10",
+  "TEST": 0,
+  "training": false,
+  "board": false,
+  "labels_read": 0,
+  "device": "cpu",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "synthetic_ok": true,
+  "package": "c728f9e84341952a0f3dabb9be8b9e344a26b757757fe9c04da7b069408f994c",
+  "archive_receipt": "2dd49c989218fabc5cf8060feab7189467f68adfe3d6b2bf069c0d81a047eac3"
+}

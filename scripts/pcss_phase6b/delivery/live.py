@@ -108,7 +108,7 @@ for name,pin in files.items():
         count+=1
 print(count)
 """
-    count = int(remote.remote(f"cd {ROOT} && /usr/bin/python3 -B -",
+    count = int(remote.remote(f"cd {ROOT} && CUDA_VISIBLE_DEVICES='' {windows.PYTHON} -B -",
                               ("files="+repr(files)+"\n"+script).encode()))
     require(count==800,"Incomplete TRAIN ledgers")
     return dict(epochs_verified=count,masters=len(files),prefix=PREFIX)

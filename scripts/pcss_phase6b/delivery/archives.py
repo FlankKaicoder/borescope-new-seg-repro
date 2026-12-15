@@ -22,7 +22,7 @@ EVIDENCE = OUTPUT/"evidence01/EVIDENCE.json"
 LABELS = {("c" if i <= 3 else "d")+f"{i:02}": (f"T{i:02}",seed,arm) for i,(seed,arm) in SLOTS.items()}
 FORMAL = {label+"-formal-01":v for label,v in LABELS.items()}
 LOCAL = {"b01-input-01","b04-a0-cpu-01","b04-a0-peak-01","b04-a0-strict-01","b04-s-strict-01","b06-logs-01",
-         "b06-research-01","c02-distill-01","c03-dense-l1-01","d00-pch-01","d00-resources-01","e00-resources-01",
+         "b06-research-01","c02-distill-01","c03-dense-l1-01","d00-pch-01","d00-resources-01","e00-resources-01","e00-inputs-01","e00-export-01",
          *(label+suffix for label in LABELS for suffix in ("-audit-01","-smoke-01"))}
 RETENTION = (indexing.PROOF, "AUDITED.json", indexing.PRIOR, indexing.FINISH, "files.csv.before_retention")
 TABLES = {"files.csv":"archive","index.csv":"package"}
@@ -156,7 +156,7 @@ def one(root, tag, ordinal, pins, partial):
         kind = "LOCAL"
     require(receipt["status"] == "VERIFIED" and load_bytes(batch/local.RECEIPT) == encoded(receipt),
             "Archive receipt changed")
-    label = tag if tag in FORMAL or tag in LOCAL or tag in {"e00-export-01","e00-export-02"} else f"local_{ordinal:03}"
+    label = tag if tag in FORMAL or tag in LOCAL or tag in {"e00-export-02","e00-handover-01"} else f"local_{ordinal:03}"
     return dict(package=label,kind=kind,members=receipt["member_count"],member_bytes=receipt["uncompressed_bytes"],
                 archive_bytes=receipt["archive_bytes"],archive_sha256=receipt["sha256"],verified_sha256=token,**fields)
 
