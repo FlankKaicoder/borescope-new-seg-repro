@@ -1,3 +1,9 @@
+# 当前交接 · T08 · Seed142 J2 SupCon 与 PCSS
+
+PCSS-P6-D08-H200 · PASS_H200。Seed142 的 J2 在 MASTER E195 取得联合 Best，Mask AP 31.114%。相对 J1，Best −3.372 pp，Last −2.618 pp，末六点 −3.639 pp。完整方法相对 J0 的 Best −2.942 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+---
+
 # 当前交接 · T07 · Seed142 J1 SupCon
 
 PCSS-P6-D07-H200 · PASS_H200。Seed142 的 SupCon 相对 T06，MASTER Best 为 34.486%，变化 +0.431 pp。末六点 +0.568 pp，Last −0.448 pp。125 TP 时误报从 52 增至 85，93 FP 上限内总 TP 从 131 降至 127。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
