@@ -1,4 +1,16 @@
-# Phase 6B–6E 工作交接
+# Phase 6B–6E 最终交接
+
+**2026-12-15 · PCSS-P6-E02-FINAL · COMPLETE_VAL_ONLY**。[科研总报告](FINAL_REPORT.md) · [验收与资源](E02_ACCEPTANCE.md) · [选模锁定](E00_SELECTION.md) · [导出及恢复](E01_EXPORT.md) · [证据索引](../../results/pcss_phase6b/e00/evidence01/EVIDENCE.json) · [最终回执](../../results/pcss_phase6b/e00/closure01.json)
+
+P00、B01～B06、Phase 6C 到 6E 均已收口。正式下游 8/8，预训练 1/1。双种子 MASTER 联合 Best Mask AP50–95 均值为 J0 35.083%、J1 34.683%、J2 31.118%。交付 A0、B05 的原生 J0，Seed42 T02 MASTER E175，Seed142 T06 E180 作复现。保留所有负向结果。没有下一次正式启动。B03 无专业回执，全部未审。历史边界和 TEST 冻结继续有效，未进行板卡部署。
+
+Windows 38 包验真，八臂恢复、双索引和在服保护清单核对完成。GPU 监督墙钟 10.291 小时，轮转 299 件，服务器无计算任务。收口摘要 SHA256 为 bb68c93f5839924927442e519c3d23c021dc8947bd2b394b0e2b543ab374f06d。
+
+---
+
+## 执行过程原始记录
+
+下文按当时进度保留，早期“进行中”、待验收和剩余名额均由上面的最终状态取代。
 
 2026-12-14 · 进行中。独立分支基于第三轮治理验收。见[执行口径](EXECUTION.md)与[历史边界](P00_HISTORY.md)。
 

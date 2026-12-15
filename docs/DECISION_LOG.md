@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-E02-FINAL · Phase 6E 最终收口
+
+COMPLETE_VAL_ONLY。按冻结口径选 J0。SupCon 跨种子主增量反向，PCSS 额外增量两次均负。保留负结果和去 Tip 对照，结束搜索。未审不判优，TEST 继续冻结，CPU 导出通过，未上板。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-E01-EXPORT · J0 联合 Best 导出与恢复
 
 PASS_CPU_PARITY。保持 T02 MASTER E175，T06 独立复现。仅报告静态 FP32 图和相同后处理的输出一致性。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
