@@ -34,13 +34,10 @@ def replay_gate(task,plan,out,inp):
     for n,row in ref.items():
         if not n.endswith(".pt"):
             require(digest(load_bytes(inp/n))==row["sha256"],"Restored evidence changed")
-    report=json.loads(load_bytes(out/"REPLAY.json"))
+    from ..a04.bootstrap import verify
+    report=verify(out)
     require(report["status"]=="PASS" and report["split"]=="VAL" and report["inputs"]==[task] and
             report["done"]=={task:ref["DONE.json"]["sha256"]},"Replay does not match formal arm")
-    require({"native.csv","aps.csv"}<=set(report["tables"]),"Missing tables")
-    for name,pin in report["tables"].items():
-        require(Path(name).name==name and name.endswith(".csv") and digest(load_bytes(out/name))==pin,
-                "Published analysis changed")
     with (out/"native.csv").open(encoding="utf-8-sig",newline="") as f:
         native=list(csv.DictReader(f))
     require(len(native)==scope.horizon(task)//5*4 and all(row["task"]==task for row in native),
