@@ -11,7 +11,7 @@ from .preflight import require,PLAN
 SPEC="a4e61894c98c3cf4d952ec0f0d5ee53c6c0b155cdf365eedd810d5e89bd7fd6b"
 PINS={
     "src_cal01":"dc32edc20e891a2aac2c89b30a99d4ab05029e9f8dccec6a974007b7e2f266af",
-    "src_u32_01":"67b18f1eaec563b90fbfea4770254b02bd06628400a4191c65e8b4af78d9fbd9",
+    "src_u32_02":"3c2e15e9a49a7753b4e540ec56c996eee6f132d157a4f382ab440c45cf88aa38",
     "src_a01_02":"f90e05ac8f7b626a7c503e781f9c3e8df36131fa6ddb49e538f1102e7545a4c6",
     "src_a03_01":"4ff4e4367244417e89980e422d0e60347b25b57bffa26d6cafbe487dc2d3e590",
     "src_kd01":"0cabe46b7ee280d7aab82344e2c0895ed99aacc779e5a98fa901109c0daa36a6",
@@ -20,7 +20,7 @@ QUAL=P7+"/a03_input/QUALIFICATION.json"
 QUEUE={
     "a02_cal142_01":("src_cal01",142,770,"stages.a02",
                      ["--spec",P7+"/a02_states/spec.json","--sha",SPEC,"--seed","142","--mode","calibration"]),
-    "b02_l101":("src_u32_01",42,480,"engine.probe",["B02","1"]),
+    "b02_l101":("src_u32_02",42,480,"engine.probe",["B02","1"]),
     "a01_probe_01":("src_a01_02",42,1400,"a01.probe",[]),
     "a03_spatial01":("src_a03_01",42,1800,"a03.spatial",["--qual",QUAL,"--states",P7+"/a02_states"]),
     "d03_cal_01":("src_a03_01",42,1250,"paired.calibrate",

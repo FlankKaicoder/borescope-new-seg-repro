@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import uuid
 import re
 from types import SimpleNamespace
 
@@ -13,6 +14,7 @@ from scripts.pcss_phase6b.rotation.transfer import RECEIPT,PLAN
 from ..preflight import OUT,HERE,P7
 from ..publish import env,PY,remote
 from ..receive import receive
+from ..account import bundle
 from ..local_archive import seal
 from . import client,scope
 
@@ -40,11 +42,47 @@ def project(task,num,done,folder,out):
     gt=folder.parents[1]/"pcss-phase6a-audit-20261213"/"distribution"/"val_gt_instance_audit.csv"
     require(gt.resolve(strict=True)==gt and digest(load_bytes(inp/"DONE.json"))==done,"Formal input")
     if not (out/"REPLAY.json").exists():
+        attempt=uuid.uuid4().hex
+        scratch=folder/("analysis_"+attempt)
+        staging=out.parent/("stage_"+attempt)
+        require(not out.exists() and not private.exists(),"Occupied output")
         subprocess.run([sys.executable,"-B","-m","scripts.pcss_phase7.a04.run","--task",task,
                         "--arm",str(inp),"--done-sha",done,"--orders",str(orders),"--gt",str(gt),
-                        "--private",str(private),"--out",str(out),"--workers","1"],cwd=HERE,check=True)
+                        "--private",str(scratch),"--out",str(staging),"--workers","1"],cwd=HERE,check=True)
+        from ..a04.bootstrap import verify
+        require(verify(staging)["done"]=={task:done},"Publication mismatch")
+        for source,destination in ((scratch,private),(staging,out)):
+            require(source.parent==destination.parent and source.resolve(strict=True)==source and
+                    destination.resolve()==destination and not destination.exists() and
+                    (source.is_relative_to(Path(os.environ["P7_ARCH"])/task) or
+                     source.is_relative_to(OUT/task.lower())),"Invalid new publication")
+            source.rename(destination)
     require(private.is_dir(),"Missing private evidence")
     return inp
+
+
+def sessions(task,num,folder,inp):
+    arm=scope.TASKS[task]["arm"]
+    stem=f"{task}/formal/{arm}/run/"
+    names=remote(f"set -eu;cd {P7}/{stem};test \"$PWD\" = \"$(pwd -P)\";ls -1").decode().splitlines()
+    require(names==[f"s{i:02d}" for i in range(1,len(names)+1)] and len(names)>0,"Session sequence")
+    files=[task+"/CLAIM.json"]
+    for n in names:
+        base=stem+n+"/"
+        files.append(base+"ATTEMPT.json")
+        if n==names[-1]:
+            files.extend([base+"FINISHED.json",base+"in/POOL.json"])
+        elif remote(f"if test -f {P7}/{base}HOLD.json;then echo HOLD;fi").strip()==b"HOLD":
+            files.append(base+"HOLD.json")
+        if task=="B04":
+            files.append(base+"MOUNTS.json")
+    dest=folder/("sessions"+num)
+    bundle(files,dest)
+    result=json.loads(load_bytes(dest/stem/names[-1]/"FINISHED.json"))
+    require(result["pool"]==digest(load_bytes(dest/stem/names[-1]/"in/POOL.json")) and
+            json.loads(load_bytes(dest/task/"CLAIM.json"))["policy_sha256"]==
+            json.loads(load_bytes(inp/"DONE.json"))["policy_sha256"],"Run log receipt")
+    return digest(load_bytes(dest/"SHA256SUMS"))
 
 
 def close(args):
@@ -64,10 +102,11 @@ def close(args):
     plan=json.loads(load_bytes(dest/PLAN))
     require(digest(receipt)==report["receipt_sha256"],"Archive binding")
     evidence=client.replay_gate(task,plan,out,inp)
-    seal(task.lower()+"-val"+num,[task+"/order"+num,task+"/summary"+num])
+    journal=sessions(task,num,folder,inp)
+    seal(task.lower()+"-val"+num,[task+"/order"+num,task+"/summary"+num,task+"/sessions"+num])
     meta=dict(status="PASS_FORMAL_ARCHIVE",task=task,receipt_sha256=digest(receipt),done_sha256=args.done,
               replay_sha256=evidence,archive_sha256=report["sha256"],protection=report["protection"],
-              members=report["members"],archive_bytes=report["archived_bytes"],
+              sessions=journal,members=report["members"],archive_bytes=report["archived_bytes"],
               non_weight_readback=report["restored"],cpu_sample_epochs=plan["torch_cpu_epochs"])
     save_once(out/"ARCHIVE.json",encoded(meta))
     print("CLOSED",json.dumps(meta),flush=True)
