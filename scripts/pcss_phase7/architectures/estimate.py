@@ -10,6 +10,7 @@ import re
 from statistics import median
 
 from scripts.pcss_phase6b.p00.archive import digest, encoded, guarded, load_bytes, require, save_once
+from scripts.pcss_phase7.storage import scope
 from scripts.pcss_phase7.storage.scope import BUDGET, PIN
 from scripts.pcss_phase7.replication import slots
 from tools.exp18.common import digest as identity
@@ -21,6 +22,15 @@ HISTORY = HERE/"results/pcss_phase6b/b06/planning.json"
 HISTORY_PIN = "0413e7bfeaca262ff90c45e722c8c1c63f69e5f4f1b5b594e06e7e1ffeeac9e9"
 ARCH = {"B04": "small05", "B05": "p205"}
 ENGINE = "scripts.pcss_phase7.engine.downstream"
+RECOVER = "scripts.pcss_phase7.architectures.recover"
+SMALL_JOBS = ("b04_formal01", "b04_resume01", "b04_resume02")
+# Immutable BEGIN and END digests from published batch011 and batch012.
+PARENT_ATTEMPTS = (
+    ("f6f87528023f1d3679a77ab089a4f8adf995197608d75412cd8c8d58fc39df2d",
+     "e123167c69adefabe72daa851fdd4b0009fc9b7b18d0cbc59019fbaa95ce2830"),
+    ("da01ceb8a552ce7ece510068ac4732f5adaea9985343c0db482bd9fdca2bb4e1",
+     "f8353cf9a02cf0ad044269147f98a8a3ac36a6485f6438c4a7d5a5fa5a1192f0"),
+)
 SCHEDULE = json.loads(load_bytes(BUDGET))
 SLOTS = slots.X | slots.SLOTS
 RESERVED = slots.capacity(SLOTS)
@@ -39,6 +49,57 @@ def read(path):
 def option(argv, flag):
     require(argv.count(flag) == 1 and argv.index(flag)+1 < len(argv), "Missing or repeated lease option")
     return argv[argv.index(flag)+1]
+
+
+def small_history(jobs, extension):
+    """Validate the sole permitted source change, including both original interruptions."""
+    from .lineage import validate
+    validate(extension)
+    require(tuple(j["job"] for j in jobs) == SMALL_JOBS
+            and [(j["status"],j["exit"]) for j in jobs] == [("HOLD",-15),("HOLD",1),("PASS",0)]
+            and [j["bundle"] for j in jobs] == [extension["parent_bundle"]]*2+[extension["bundle"]]
+            and tuple((j["begin"],j["receipt"]) for j in jobs[:2]) == PARENT_ATTEMPTS
+            and all(j["seed"]=="42" and scope.is_sha(j["begin"]) and scope.is_sha(j["receipt"])
+                    and 0 < j["elapsed_ns"] <= j["total_ns"] <= CAP*10**9 for j in jobs)
+            and all(b["total_ns"]-b["elapsed_ns"] >= a["total_ns"] for a,b in zip(jobs,jobs[1:])),
+            "Changed B04 execution order or source")
+    return [{k:j[k] for k in ("job","status","exit","bundle","begin","receipt","elapsed_ns","total_ns")}
+            for j in jobs]
+
+
+def small_lease(root, row, previous, jobs):
+    """Validate the repair invocation against the original claim and sealed E145 boundary."""
+    from ..preflight import PY
+    require(row["job"] == SMALL_JOBS[-1] and row["argv"][:6] == [PY,"-u","-B","-m",RECOVER,"resume"]
+            and tuple(previous["jobs"]) == SMALL_JOBS[:2] and previous["module"] == ENGINE,
+            "Only s03 can run the B04 repair")
+    private = root/"B04"
+    inp = private/"input01"
+    dest = private/"sessions01/B04"
+    done, _ = read(inp/"DONE.json")
+    extension = scope.recovery("B04",done)
+    scope.recovery_files(dest/"formal/j0",extension)
+    smoke,_ = read(PUBLIC/"b04/smoke_02.json")
+    policy,stamp = read(inp/"POLICY.json")
+    claim,token = read(dest/"CLAIM.json")
+    require(previous["bundle"] == policy["implementation"]["bundle"] == extension["parent_bundle"]
+            and policy["code_commit"] == extension["parent_commit"] == smoke["source_commit"]
+            and stamp == extension["journal"]["POLICY.json"] and token == scope.SMALL_CLAIM
+            and identity(policy) == done["policy_sha256"] == claim["policy_sha256"] == smoke["policy"] == scope.SMALL_POLICY
+            and claim["gate"] == smoke["gate"] and claim["trial"] == "smoke02"
+            and done["status"] == "TRAIN_COMPLETE" and done["stage"] == "formal"
+            and done["seed"] == 42 and done["arm"] == "j0" and done["start_sha256"] == extension["journal"]["START.json"]
+            and done["effective_updates"] == 4200 and done["val_passes"] == 160
+            and done["amp_skips"] == done["TEST"] == 0, "Changed B04 parent policy or authorization")
+    flags = {"--task":"B04", "--trial":"smoke02", "--l1":"2", "--commit":extension["code_commit"],
+             "--decision":smoke["decision"], "--gate":smoke["gate"], "--resume-pin":extension["checkpoint"],
+             "--repair-gate":extension["gate_sha256"], "--repair-reference":extension["reference_sha256"]}
+    args = row["argv"]
+    require(len(args) == 6+2*len(flags) and dict(zip(args[6::2],args[7::2],strict=True)) == flags,
+            "Changed B04 repair command")
+    history = [dict(j,bundle=j["source"],receipt=j["end"]) for j in (jobs[key] for key in SMALL_JOBS)]
+    small_history(history,extension)
+    return extension
 
 
 def ledger(root):
@@ -70,13 +131,23 @@ def ledger(root):
         if len(args) < 6 or args[5] not in ("formal", "resume"):
             continue
         module = args[4]
-        require(module in (ENGINE, "scripts.pcss_phase7.kd.run", "scripts.pcss_phase7.d02.run"), "Unknown arm")
+        require(module in (ENGINE, RECOVER, "scripts.pcss_phase7.kd.run", "scripts.pcss_phase7.d02.run"), "Unknown arm")
         task = "B03P" if module.endswith(".kd.run") else option(args, "--task")
         require(task in SLOTS and task not in passed and row["seed"] == str(SLOTS[task]["seed"])
-                and (module == ENGINE) == (SLOTS[task]["arm"] != "pre")
+                and (module in (ENGINE,RECOVER)) == (SLOTS[task]["arm"] != "pre")
                 and (args[5] == "formal") == (task not in pending), "Unresolved formal identity")
         first = attempts.setdefault(task,dict(bundle=row["source"],module=module,elapsed_ns=0,jobs=[]))
-        require(row["source"]==first["bundle"] and module==first["module"],"Changed resume implementation")
+        if module == RECOVER:
+            require(task == "B04", "Wrong recovery task")
+            extension = small_lease(root,row,first,jobs)
+            first.update(semantic_recovery=extension)
+            row = dict(row,semantic_recovery=extension,supervised_ns=first["elapsed_ns"]+row["elapsed_ns"])
+        else:
+            require(row["source"]==first["bundle"] and module==first["module"],"Changed resume implementation")
+            if task == "B04":
+                i = len(first["jobs"])
+                require(i < 2 and row["job"] == SMALL_JOBS[i] and row["status"] == "HOLD"
+                        and (row["begin"],row["end"]) == PARENT_ATTEMPTS[i], "Unknown B04 parent attempt")
         first["elapsed_ns"]+=row["elapsed_ns"]
         first["jobs"].append(row["job"])
         pending.add(task)
@@ -94,12 +165,20 @@ def measured(root, task, lease, pin, formal=False):
     cfg, _ = read(root/"POLICY.json")
     start, start_pin = read(root/"START.json")
     config = cfg["config"]
+    extension = scope.recovery(task,done) if formal else None
+    require(formal or "semantic_recovery" not in done, "Smoke cannot use recovery")
+    source = lease["source"]
+    if extension is not None:
+        require(lease["job"] == SMALL_JOBS[-1] and lease["semantic_recovery"] == extension
+                and lease["source"] == extension["bundle"] and done["policy_sha256"] == scope.SMALL_POLICY,
+                "Unexpected repair lease")
+        source = extension["parent_bundle"]
     require(stamp == pin and done["status"] == "TRAIN_COMPLETE" and done["TEST"] == done["amp_skips"] == 0
             and done["stage"] == ("formal" if formal else "smoke") and done["arm"] == cfg["arm"] == "j0"
             and done["seed"] == config["seed"] == 42 and done["effective_updates"] == n*21
             and done["val_passes"] == n//5*4 and start_pin == done["start_sha256"]
             and cfg["task"] == config["p7_task"] == start["bindings"]["execution_id"] == task
-            and cfg["implementation"]["bundle"] == lease["source"]
+            and cfg["implementation"]["bundle"] == source
             and identity(cfg) == done["policy_sha256"] == start["bindings"]["approval_sha256"]
             and cfg["assignment"] == SLOTS[task] and cfg["schedule"] == "H200"
             and (config["batch_size"], config["last_batch_size"], config["batches_per_epoch"]) == (32, 28, 21),
@@ -118,13 +197,19 @@ def measured(root, task, lease, pin, formal=False):
         u["step"] == i == u["ema_updates"] and u["epoch"] == (i-1)//21+1 and u["adamw_calls"] == 1
         and u["amp_skips"] == 0 and u["images"] == (28 if i%21 == 0 else 32)
         and math.isfinite(u["seconds"]) and u["seconds"] > 0 for i, u in enumerate(steps, 1)), "Step clock")
+    if extension is not None:
+        for row in steps:
+            scope.check_repair(row)
     for i, r in enumerate(ep, 1):
         require(r["epoch"] == i and r["step"] == 21*i and 0 < r["train_seconds"] <= r["input_and_train_seconds"]
                 and math.isfinite(r["seconds"]) and r["seconds"] >= r["input_and_train_seconds"]+r.get("val_seconds", 0)
-                and math.isclose(r["train_seconds"], sum(x["seconds"] for x in steps[21*i-21:21*i]))
+                # E116 and E147 replay 3 and 5 credited steps. Their original timings stay in steps.jsonl.
+                and (math.isclose(r["train_seconds"], sum(x["seconds"] for x in steps[21*i-21:21*i]))
+                     or extension is not None and i in (116,147) and
+                     r["train_seconds"] > sum(x["seconds"] for x in steps[{116:2418,147:3071}[i]:21*i]))
                 and (("val_seconds" not in r and "val" not in r) if i%5 else
                      (r["val_seconds"] > 0 and set(r["val"]) == JOBS)), "Epoch clock")
-    elapsed = lease["elapsed_ns"]/1e9
+    elapsed = lease["supervised_ns" if extension is not None else "elapsed_ns"]/1e9
     within = sum(t["seconds"] for t in steps)
     train = sum(r["input_and_train_seconds"] for r in ep)
     val = sum(r.get("val_seconds", 0) for r in ep)
@@ -134,6 +219,9 @@ def measured(root, task, lease, pin, formal=False):
                    val_s=val, boundary_and_other_s=wall-train-val, outside_epochs_s=elapsed-wall,
                    first_input_train_s=ep[0]["input_and_train_seconds"], workers=cfg["workers"],
                    gate=stamp, policy=done["policy_sha256"], epochs=done["epochs_sha256"], job=lease["job"])
+    if extension is not None:
+        actual = sum(r["train_seconds"] for r in ep)
+        details.update(input_and_other_s=train-actual,replayed_timing_delta_s=actual-within)
     if task in ARCH:
         items = [u["activation_offload"] for u in steps]
         require(all(x["calls"] == 1 and x["pin_memory"] is True and x["scope"] == OFFLOAD["scope"]

@@ -14,6 +14,21 @@ from ..runner import read,SOURCES,latest,storage_tag,slots,treatment
 from . import client,scope,retention
 
 
+def sources_match(task,plan,result,jobs):
+    if not jobs:
+        return False
+    extension=scope.recovery(task,plan)
+    if extension is None:
+        return "semantic_recovery" not in result and jobs[-1]["bundle"]==result["source"]
+    from ..architectures.estimate import small_history
+    return (scope.recovery(task,result)==extension and
+            result["source"]==extension["parent_bundle"] and result["policy"]==scope.SMALL_POLICY and
+            result["source_commit"]==extension["parent_commit"] and
+            plan["claim_sha256"]==scope.SMALL_CLAIM and plan["protection"]["semantic_boundaries"]==[145,150]
+            and result["semantic_repair"]["jobs"]==small_history(jobs,extension) and
+            sum(r["elapsed_ns"] for r in jobs)/1e9==result["supervision_s"])
+
+
 def checked(task,pin,keep):
     require(task in scope.TASKS and scope.is_sha(pin) and len(set(keep))==len(keep),"Unknown closure")
     home=OUT/task.lower()
@@ -31,8 +46,15 @@ def checked(task,pin,keep):
             result["assignment"]==scope.TASKS[task] and not result["TEST"] and not result["amp_skips"] and
             result["effective_updates"]==21*scope.horizon(task) and result["val_passes"]==4*scope.horizon(task)//5 and
             jobs and jobs[-1]["status"]=="PASS" and result["jobs"]==[r["job"] for r in jobs] and
-            jobs[-1]["bundle"]==result["source"] and plan["protection"]==archive["protection"],
+            sources_match(task,plan,result,jobs) and plan["protection"]==archive["protection"],
             "Unclosed evidence or unknown job")
+    if task=="B04":
+        from ..report import repair_evidence
+        folder=Path(os.environ["P7_ARCH"])/task
+        raw=load_bytes(folder/"input01/DONE.json")
+        require(digest(raw)==result["done"],"B04 DONE changed")
+        audit=repair_evidence(folder.parent,archive,read(folder/"input01/POLICY.json"),json.loads(raw),jobs)
+        require(all(result[k]==v for k,v in audit.items()),"B04 execution evidence changed")
     if task in ("D01","D03") or task.startswith("S"):
         audit=read(home/"aux01/AUDIT.json")
         require(audit["status"]=="PASS_AUX_LEDGER" and audit["sources"][task]["done"]==result["done"],

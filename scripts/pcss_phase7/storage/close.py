@@ -92,12 +92,56 @@ def project(task,num,done,folder,out):
     return inp
 
 
+def recovery_session(dest,inp,extension):
+    """The policy remains the claimed ancestor. Only s03 has the new execution identity."""
+    done=json.loads(load_bytes(inp/"DONE.json"))
+    require(scope.recovery("B04",done)==extension and done["policy_sha256"]==scope.SMALL_POLICY,
+            "B04 recovery differs from DONE")
+    claim=load_bytes(dest/"B04/CLAIM.json")
+    root=dest/"B04/formal/j0"
+    scope.recovery_files(root,extension)
+    run="B04/formal/j0/run/"
+    names={"B04/CLAIM.json",run+"s02/HOLD.json",run+"s03/EXTENSION.json",run+"s03/FINISHED.json",
+           run+"s03/in/POOL.json",*(run+n+"/"+k for n in ("s01","s02","s03")
+                                    for k in ("ATTEMPT.json","MOUNTS.json"))}
+    sums=load_bytes(dest/"SHA256SUMS").decode("ascii").splitlines()
+    require(len(sums)==len(names) and set(sums)=={digest(load_bytes(dest/k))+"  "+k for k in names},
+            "B04 session set or hashes changed")
+    original=json.loads(claim)
+    require(digest(claim)==scope.SMALL_CLAIM and original["policy_sha256"]==scope.SMALL_POLICY and
+            all(digest(load_bytes(inp/n))==extension["journal"][n] for n in ("START.json","POLICY.json")),
+            "Changed B04 parent")
+    for name,stage,pin,count in (("s01","formal",None,41),
+            ("s02","resume",json.loads(load_bytes(inp/"checkpoints/E115.receipt.json"))["sha256"],17),
+            ("s03","resume",extension["checkpoint"],11)):
+        base=root/"run"/name
+        attempt=json.loads(load_bytes(base/"ATTEMPT.json"))
+        mounts=json.loads(load_bytes(base/"MOUNTS.json"))
+        require((attempt["task"],attempt["arm"],attempt["stage"],attempt["resume"],attempt["gate"])==
+                ("B04","j0",stage,pin,original["gate"]) and mounts["stage"]==stage and
+                mounts["checkpoint_count"]==count and mounts["system_dev"]!=mounts["data_dev"],
+                "Unbound B04 session")
+    raw=load_bytes(root/"run/s03/in/POOL.json")
+    pool=json.loads(raw)
+    policy=json.loads(load_bytes(inp/"POLICY.json"))
+    require(json.loads(load_bytes(root/"run/s03/FINISHED.json"))["pool"]==digest(raw) and
+            (pool["arm"],pool["workers"],pool["seed"],pool["recipe"],pool["manifest"])==
+            ("j0",2,42,"A0",policy["manifest"]) and pool["cancelled"] is False and pool["last_epoch"]==200
+            and [r["epoch"] for r in pool["history"]]==list(range(146,201)) and
+            all(r["received"]==r["consumed"]==21 for r in pool["history"]),"Incomplete B04 recovery supply")
+
+
 def sessions(task,num,folder,inp):
     arm=scope.TASKS[task]["arm"]
+    done=json.loads(load_bytes(inp/"DONE.json"))
+    extension=scope.recovery(task,done)
     stem=f"{task}/formal/{arm}/run/"
     names=remote(f"set -eu;cd {P7}/{stem};test \"$PWD\" = \"$(pwd -P)\";ls -1").decode().splitlines()
     require(names==[f"s{i:02d}" for i in range(1,len(names)+1)] and len(names)>0,"Session sequence")
     files=[task+"/CLAIM.json"]
+    if extension is not None:
+        require(names==["s01","s02","s03"],"Unexpected B04 execution history")
+        files.append(stem+"s03/EXTENSION.json")
     from scripts.pcss_phase7.architectures import dual
     for n in names:
         base=stem+n+"/"
@@ -118,13 +162,15 @@ def sessions(task,num,folder,inp):
                 require(base+"HOLD.json" in files,"Missing prior session mount and interruption evidence")
     dest=folder/("sessions"+num)
     bundle(files,dest)
+    if extension is not None:
+        recovery_session(dest,inp,extension)
     if task in ("D01","D03"):
         from ..paired.segments import check
         check(task,dest/stem/names[-1]/"in",False)
     result=json.loads(load_bytes(dest/stem/names[-1]/"FINISHED.json"))
     require(result["pool"]==digest(load_bytes(dest/stem/names[-1]/"in/POOL.json")) and
             json.loads(load_bytes(dest/task/"CLAIM.json"))["policy_sha256"]==
-            json.loads(load_bytes(inp/"DONE.json"))["policy_sha256"],"Run log receipt")
+            done["policy_sha256"],"Run log receipt")
     return digest(load_bytes(dest/"SHA256SUMS"))
 
 
@@ -136,6 +182,18 @@ def close(args):
     collect(task,args.source,args.done,num,folder)
     report=client.execute(SimpleNamespace(task=task,number=num,source=args.source,action="archive"))
     print("ARCHIVED",json.dumps(report),flush=True)
+    if task=="B04":
+        plan=json.loads(load_bytes(folder.parent/BATCHES/("b04-formal"+num)/PLAN))
+        inp=folder/("input"+num)
+        raw=load_bytes(inp/"DONE.json")
+        done=json.loads(raw)
+        require(digest(raw)==args.done and scope.recovery(task,plan)==scope.recovery(task,done)
+                and done["policy_sha256"]==scope.SMALL_POLICY,"Unbound B04 inventory")
+        policy=json.loads(load_bytes(inp/"POLICY.json"))
+        for key in ("steps","epochs"):
+            ledger=load_bytes(inp/(key+".jsonl"))
+            require(digest(ledger)==done[key+"_sha256"],"B04 ledger changed")
+            scope.verify_clock(ledger,key=="epochs",policy,done)
     if args.archive_only:
         return
     inp=project(task,num,args.done,folder,out)

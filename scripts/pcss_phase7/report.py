@@ -10,6 +10,7 @@ from statistics import fmean
 from scripts.pcss_phase6b.p00.archive import digest,encoded,load_bytes,require,save_once
 from .account import report as usage
 from .preflight import HERE,OUT
+from .storage import scope
 from .storage.scope import TASKS,ROLES,horizon
 
 
@@ -90,6 +91,41 @@ def write(task,conclusion):
     return _write(task,conclusion)
 
 
+def repair_evidence(home, archive, policy, done, jobs):
+    """Reconcile the one B04 claim, its two HOLDs, and the E145 continuation."""
+    from .architectures import estimate
+    from .storage.close import recovery_session
+
+    extension = scope.recovery("B04",done)
+    sessions = home/"B04/sessions01"
+    inp = home/"B04/input01"
+    recovery_session(sessions, inp, extension)
+    require(digest(load_bytes(sessions/"SHA256SUMS")) == archive["sessions"]
+            and policy["code_commit"] == extension["parent_commit"]
+            and scope.semantic(policy) == done["policy_sha256"] == scope.SMALL_POLICY
+            and archive["protection"]["semantic_boundaries"] == [145,150]
+            and archive["cpu_sample_epochs"] == scope.samples(archive["protection"]), "B04 recovery binding")
+    history = estimate.small_history(jobs,extension)
+    # Cross-check the archived BEGIN commands, not only the aggregate job names.
+    book = estimate.ledger(home)
+    last = book["passed"]["B04"]
+    require(last["semantic_recovery"] == extension and last["supervised_ns"] == sum(j["elapsed_ns"] for j in jobs)
+            and all(book["jobs"][j["job"]]["end"] == j["receipt"] for j in jobs), "Unbound B04 supervision")
+    applied = []
+    for name in ("steps", "epochs"):
+        raw = load_bytes(inp/(name+".jsonl"))
+        require(digest(raw) == done[name+"_sha256"], "B04 committed journal")
+        records = scope.verify_clock(raw,name=="epochs",policy,done)
+        if name == "steps":
+            applied = [s["step"] for s in map(json.loads,raw.splitlines()) if scope.check_repair(s)]
+        else:
+            require(records[145]["checkpoint"]["sha256"] == extension["checkpoint"], "Wrong E145 state")
+    require(applied and applied[0] == 3072, "Missing B04 overflow retry")
+    detail = dict(applied_steps=applied, epochs_sha256=done["epochs_sha256"], steps_sha256=done["steps_sha256"],
+                  extension_sha256=digest(encoded(extension)), claim_sha256=scope.SMALL_CLAIM, jobs=history)
+    return dict(semantic_recovery=extension,semantic_repair=detail)
+
+
 def _write(task,conclusion):
     num=task.lower()
     folder=OUT/num/"formal01"
@@ -114,9 +150,18 @@ def _write(task,conclusion):
     writer.writeheader()
     writer.writerows(items)
     jobs=[j for j in usage(home/"logs") if j["job"].startswith((num+"_formal",num+"_resume"))]
-    require(jobs and jobs[-1]["status"]=="PASS" and len({j["bundle"] for j in jobs})==1,"Incomplete GPU accounting")
+    extension=scope.recovery(task,done)
+    require(jobs and jobs[-1]["status"]=="PASS" and
+            (extension is not None or len({j["bundle"] for j in jobs})==1),"Incomplete GPU accounting")
     policy=read(private/"POLICY.json")
     require(policy["implementation"]["bundle"]==jobs[0]["bundle"] and policy["task"]==task,"Package identity")
+    recovery=repair_evidence(home,archive,policy,done,jobs) if extension is not None else {}
+    if recovery:
+        count=len(recovery["semantic_repair"]["applied_steps"])
+        conclusion+=("\n\nB04 两次中断后从原认领的 E145 检查点续训。从第 3,072 次更新开始，"
+                     "仅在语义分支第二个卷积产生非有限值时局部重算 FP32，本轮实际触发 "
+                     f"{count} 次。E150 至 E200 检查点及评价绑定修复声明。"
+                     "完整训练仍计一次，监督时间包括三段作业。与其他架构比较时需保留这项数值处理差异。")
     elapsed=sum(j["elapsed_ns"] for j in jobs)/1e9
     save_once(folder/"endpoints.csv",perf.getvalue().encode())
     row=dict(task=task,assignment=spec,status="COMPLETE",done=pin,source_commit=policy["code_commit"],
@@ -126,7 +171,7 @@ def _write(task,conclusion):
              peak_allocated_bytes=done["peak_allocated_bytes"],peak_reserved_bytes=done["peak_reserved_bytes"],
              predictions_bytes=done["prediction_bytes"],amp_skips=done["amp_skips"],TEST=0,
              archive=archive["archive_sha256"],endpoints=digest(load_bytes(folder/"endpoints.csv")),
-             contrast=digest(load_bytes(comparison/"CONTRAST.json")))
+             contrast=digest(load_bytes(comparison/"CONTRAST.json")),**recovery)
     save_once(folder/"RESULT.json",encoded(row))
     link="../../results/pcss_phase7/"+num
     body=f"""# {task} · {spec['name']} · Seed{spec['seed']}

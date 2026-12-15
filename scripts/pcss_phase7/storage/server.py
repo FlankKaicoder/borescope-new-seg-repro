@@ -25,6 +25,10 @@ def assert_frozen(owned,plan,absent,deep=True):
     require(digest(done_raw)==refs["DONE.json"]["sha256"] and d["status"]=="TRAIN_COMPLETE"
             and (d["stage"],d["arm"],d["seed"],d["effective_updates"],d["val_passes"],d["TEST"],d["amp_skips"])
             ==("formal",owned.name,plan["seed"],21*stop,4*stop//5,0,0),"Invalid endpoint")
+    extension=scope.recovery(task,d)
+    require(extension==scope.recovery(task,plan),"Recovery not bound to inventory")
+    if extension is not None:
+        scope.recovery_files(owned,extension)
     endpoint=d["endpoint"]
     for role in scope.ROLES:
         target=endpoint["best"][role]
@@ -89,8 +93,10 @@ def logical_action(task, arm, plan, permit, pin, owned, *, apply, remove, ack, d
     require(apply or absent == approved, "Rotation is not fully committed")
     assert_frozen(owned, plan, absent)
     binding = json.loads(load_bytes(owned/"START.json"))["bindings"]
+    extension=scope.recovery(task,plan)
     for e in sorted(scope.retained(plan["protection"])):
-        sample(owned, binding, json.loads(load_bytes(owned/f"checkpoints/E{e:03d}.receipt.json")))
+        sample(owned, scope.epoch_binding(binding,extension,e),
+               json.loads(load_bytes(owned/f"checkpoints/E{e:03d}.receipt.json")))
     if apply:
         before = dest/"DISK_BEFORE.json"
         if not exists(before):

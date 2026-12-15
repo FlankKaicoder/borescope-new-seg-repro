@@ -111,6 +111,32 @@ class Matrix(TestCase):
         self.assertNotIn("burn_tp",row)
         self.assertIn("P5_MASTER_BEST_SAMPLES_ONLY",row["comparison"])
 
+    def test_b04_only_repair(self):
+        from .architectures import estimate
+        from .architectures.check_estimate import fixture
+        ext, jobs = fixture()
+        detail = dict(applied_steps=[3072,3110],steps_sha256="a"*64,epochs_sha256="b"*64,
+                      extension_sha256=m.scope.digest(m.scope.encoded(ext)),
+                      claim_sha256=m.scope.SMALL_CLAIM,jobs=estimate.small_history(jobs,ext))
+        doc = dict(semantic_recovery=ext,semantic_repair=detail,source=ext["parent_bundle"],
+                   source_commit=ext["parent_commit"],policy=m.scope.SMALL_POLICY,jobs=list(estimate.SMALL_JOBS),
+                   supervision_s=sum(r["elapsed_ns"] for r in jobs)/1e9)
+        archive = dict(protection=dict(semantic_boundaries=[145,150]))
+        with (patch.object(type(m.ct.PUBLIC),"glob",return_value=[m.ct.PUBLIC/"resources/batch011.csv"]),
+              patch.object(m.report,"rows",return_value=jobs)):
+            result = m.recovery_metadata("B04",doc,archive)
+            self.assertEqual(result["semantic_repair_count"],2)
+            self.assertEqual(result["semantic_recovery_bundle"],ext["bundle"])
+            for changed in (dict(doc,source=ext["bundle"]),dict(doc,jobs=doc["jobs"][:2]),
+                            dict(doc,supervision_s=1),dict(doc,semantic_repair=dict(detail,applied_steps=[3073])),
+                            dict(doc,semantic_recovery=dict(ext,reference_sha256="0"*64))):
+                with self.assertRaises(ValueError):
+                    m.recovery_metadata("B04",changed,archive)
+            with self.assertRaises(ValueError):
+                m.recovery_metadata("B05",doc,archive)
+            with self.assertRaises(ValueError):
+                m.recovery_metadata("B04",{},archive)
+
     def test_upstream(self):
         sha = "e"*64
         windows = [{"task":"D02AP","start":i-99,"end":i,"loss":0.3} for i in range(100,2001,100)]

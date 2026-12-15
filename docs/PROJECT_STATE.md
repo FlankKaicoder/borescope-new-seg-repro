@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P7-B04-REPAIR01 · Small 语义溢出隔离重放
+
+PASS_TRAIN_REPLAY。确认 3 个值越过 FP16 有限范围，原 14 项一致，8 处梯度有限。该步仅用于修复验证。 [记录](pcss_phase7/B04_REPAIR.md)
+
 ## PCSS-P7-B05-SMOKE01 · B05 P2-B05 SMOKE 01
 
 PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/B05_SMOKE01.md)

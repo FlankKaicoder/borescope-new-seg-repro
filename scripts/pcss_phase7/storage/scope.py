@@ -16,6 +16,69 @@ PIN="055ae705f55e749162e58d2ab07390618b8314bcfb40c2a767649edf1f304dca"
 require(digest(load_bytes(BUDGET))==PIN,"Budget pin")
 from scripts.pcss_phase7.replication import slots
 TASKS={t:s for t,s in (slots.X|slots.SLOTS).items() if s["arm"]!="pre"}
+SMALL_CLAIM="0c50a067daf610c5ea6c8b4de16bb8db92db30d0cfca669e4925057d12331bda"
+SMALL_POLICY="a16c8a0821d9cb91cabcca7cf01503823af2b9346b0aa0d0f1a08ce658b322f8"
+EXTENSION="run/s03/EXTENSION.json"
+
+
+def recovery(task, doc):
+    """A completed B04 must explain its interrupted parent. No other arm admits this extension."""
+    require(("semantic_recovery" in doc) == (task == "B04"), "Wrong recovery scope")
+    if task != "B04":
+        return None
+    from ..architectures import lineage
+    extension=doc["semantic_recovery"]
+    require(isinstance(extension,dict),"Missing B04 recovery identity")
+    return lineage.validate(extension)
+
+
+def epoch_binding(parent, extension, epoch):
+    require("semantic_recovery" not in parent and
+            (extension is None or parent["execution_id"]=="B04"), "Changed parent binding")
+    return dict(parent,semantic_recovery=extension) if extension is not None and epoch>=150 else parent
+
+
+def recovery_files(owned, extension):
+    require(load_bytes(owned/EXTENSION)==encoded(extension) and
+            digest(load_bytes(owned/"run/s02/HOLD.json"))==extension["journal"]["run/s02/HOLD.json"],
+            "B04 HOLD or extension changed")
+
+
+def check_val_binding(parent, extension, epoch, actual):
+    expected=epoch_binding(parent,extension,epoch)
+    if "semantic_recovery" in expected:
+        require(recovery("B04",actual)==extension,"Changed B04 VAL recovery")
+    require(("semantic_recovery" in actual)==("semantic_recovery" in expected) and
+            all(actual.get(k)==v and k in actual for k,v in expected.items()),"Wrong VAL lineage")
+
+
+def check_repair(row):
+    """Check the exact post-context receipt emitted by finite_semantic.protect, without importing Torch."""
+    step=row["step"]
+    require(type(step) is int and 1<=step<=4200 and
+            ("semantic_repair" in row)==(step>=3072), "Wrong repair window")
+    if step<3072:
+        return False
+    info=row["semantic_repair"]
+    require(isinstance(info,dict) and type(info.get("step")) is int and info["step"]==step and
+            type(info.get("applied")) is bool and type(info.get("bad")) is int, "Invalid repair receipt")
+    if not info["applied"]:
+        require(step!=3072 and info==dict(step=step,applied=False,bad=0,fp32_min=None,fp32_max=None),
+                "Missing first retry or unexpected native fields")
+        return False
+    require(set(info)=={"step","applied","bad","fp32_min","fp32_max","outside_fp16_range","bn_updates",
+                        "gradients","cast_gradients_equal"}, "Incomplete retry evidence")
+    lo,hi=info["fp32_min"],info["fp32_max"]
+    n=(28 if step%21==0 else 32)*128*80*80
+    outside=info["outside_fp16_range"]
+    require(0<info["bad"]<=n and (step!=3072 or info["bad"]==3) and
+            all(type(v) in (float,int) and math.isfinite(v) for v in (lo,hi)) and lo<=hi and
+            type(outside) is int and 0<=outside<=n and bool(outside)==(lo < -65504 or hi > 65504) and
+            (not (hi < -65504 or lo > 65504) or outside==n) and
+            type(info["bn_updates"]) is int and info["bn_updates"]==1 and
+            info["gradients"]==["activated","beta","conv","gamma","input","lifted","output","weight"] and
+            info["cast_gradients_equal"] is True, "Invalid FP32 retry, gradients or BN clock")
+    return True
 
 
 def address(task,arm):
@@ -37,17 +100,26 @@ def names(task):
 
 
 def retained(p):
-    return {0,*p["recovery"],*p["best"].values(),*p["last"].values()}
+    return {0,*p["recovery"],*p["best"].values(),*p["last"].values(),*p.get("semantic_boundaries",[])}
 
 
 def samples(p):
-    return sorted(retained(p)|{5})
+    # Every new-source checkpoint must carry the extension, not only the final and selected states.
+    return sorted(retained(p)|{5}|(set(range(150,201,5)) if "semantic_boundaries" in p else set()))
 
 
 def inventory_check(plan, task, arm):
     base=address(task,arm)
     stop=horizon(task)
     p=plan["protection"]
+    if "semantic_recovery" in plan or "semantic_boundaries" in p or plan["claim_sha256"]==SMALL_CLAIM:
+        extension=recovery(task,plan)
+        require(extension is not None and p.get("semantic_boundaries")==[145,150] and
+                plan["claim_sha256"]==SMALL_CLAIM, "Invalid protected B04 lineage")
+        pins={m["relative"]:m["sha256"] for m in plan["members"]}
+        require(pins.get(weight(145))==extension["checkpoint"] and
+                all(pins.get(k)==extension["journal"][k] for k in ("POLICY.json","START.json")),
+                "Changed B04 parent members")
     require(plan["schema"]==SCHEMA and plan["seed"]==TASKS[task]["seed"] and plan["base"]==base and
             is_sha(plan["claim_sha256"]) and not plan["e2e"] and p["initial"]==0 and
             p["recovery"]==[stop-5,stop] and p["last"]=={r:stop for r in ROLES} and set(p["best"])==set(ROLES)
@@ -68,16 +140,26 @@ def verify_clock(raw, epochs, policy=None, done=None):
     rows = raw.splitlines()
     stop=horizon(policy["task"])
     require(len(rows) == (stop if epochs else 21*stop), "Missing or duplicate ledger row")
+    extension=recovery(policy["task"],done or {})
+    if extension is not None:
+        name,count=("epochs.jsonl",146) if epochs else ("steps.jsonl",3071)
+        prefix=b"".join(raw.splitlines(keepends=True)[:count])
+        require(digest(prefix)==extension["journal"][name],"B04 prefix changed")
     result, native, counts, active, normal = {}, [], [0]*6, 0, 0
     for i, raw_row in enumerate(rows, 1):
         row = json.loads(raw_row)
         if epochs:
+            require("semantic_repair" not in row,"Repair evidence belongs to update rows")
             require(row["epoch"] == i and row["step"] == i*21, "Invalid epoch clock")
             if i in points(policy["task"]):
                 result[i] = row
             else:
                 require("checkpoint" not in row and "val" not in row, "Unexpected checkpoint beyond cadence")
         else:
+            if extension is not None:
+                check_repair(row)
+            else:
+                require("semantic_repair" not in row,"Unauthorized repair")
             require((row["step"], row["epoch"], row["batch_index"], row["adamw_calls"], row["amp_skips"],
                      row["ema_updates"]) == (i, (i-1)//21+1, (i-1)%21, 1, 0, i), "Invalid committed step")
             require(row["images"] == (28 if i%21 == 0 else 32)
@@ -115,6 +197,14 @@ def freeze(owned, task, arm, probe):
     policy = read("POLICY.json")
     claim_raw = load_bytes(owned.parents[1]/"CLAIM.json")
     claim = json.loads(claim_raw)
+    extension=recovery(task,done)
+    if extension is not None:
+        require(digest(claim_raw)==SMALL_CLAIM and semantic(policy)==SMALL_POLICY and
+                policy["implementation"]["bundle"]==extension["parent_bundle"] and
+                policy["code_commit"]==extension["parent_commit"] and
+                all(rows[k]["sha256"]==extension["journal"][k] for k in ("START.json","POLICY.json")),
+                "Changed original B04 policy, claim or START")
+        recovery_files(owned,extension)
     if task in slots.SLOTS:
         require(policy["replication_sha256"]==claim["replication_sha256"]==slots.PINS[task],
                 "Replication receipt mismatch")
@@ -144,6 +234,9 @@ def freeze(owned, task, arm, probe):
             and end["val"] == epochs[stop]["val"], "Endpoint identity mismatch")
     protection = dict(initial=0, recovery=[stop-5, stop], last={r: stop for r in ROLES},
                       best={r: end["best"][r]["epoch"] for r in ROLES})
+    if extension is not None:
+        require(epochs[145]["checkpoint"]["sha256"]==extension["checkpoint"],"B04 resume point changed")
+        protection["semantic_boundaries"]=[145,150]
     require(all(e in points(task)[1:] for e in protection["best"].values()), "Invalid best epoch")
     e2e = done.get("e2e_endpoints", {})
     require(not e2e, "Unexpected unscheduled runs")
@@ -175,7 +268,8 @@ def freeze(owned, task, arm, probe):
             result = read(path)
             verify_ref(val, path)
             b = result["binding"]
-            require(read("val/begin_"+tail) == b and all(b[k] == v for k,v in binding.items())
+            check_val_binding(binding,extension,e,b)
+            require(read("val/begin_"+tail) == b
                     and (b["epoch"], b["step"], b["role"], b["mode"], b["split"]) == (e, e*21, role, mode, "VAL")
                     and b["checkpoint_sha256"] == ref["sha256"]
                     and b["evaluation_state_sha256"] == ref["role_state_sha256"][role]
@@ -211,10 +305,12 @@ def freeze(owned, task, arm, probe):
     require(sum(r["predictions"]["bytes"] for r in epochs.values()) == done["prediction_bytes"]
             == sum(m["bytes"] for k,m in rows.items() if k.startswith("predictions/")), "Prediction size mismatch")
     for e in samples(protection):
-        probe(owned, binding, saved[e])
+        probe(owned, epoch_binding(binding,extension,e), saved[e])
     data = dict(schema=SCHEMA, base=base, seed=seed, claim_sha256=digest(claim_raw),
                 protection=protection, e2e=False,
                 torch_cpu_epochs=samples(protection), members=[rows[k] for k in sorted(rows)])
+    if extension is not None:
+        data["semantic_recovery"]=extension
     inventory_check(data, task, arm)
     return data
 

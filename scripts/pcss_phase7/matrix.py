@@ -39,7 +39,7 @@ HEAD = ("task","pool","name","kind","arm","seed","control","status","registry","
         "completed_slot","credited_updates","reason","role","span","first","last","reference","ref_seed",
         "ref_first","ref_last","comparison","mask_group_ci025_pp","mask_group_ci975_pp","valid_group_draws")
 TAIL = ("updates","supervision_s","supervision_scope","archive_bytes","receipt","receipt_sha256","done_sha256",
-        "decision_sha256")
+        "decision_sha256","semantic_recovery_bundle","semantic_recovery_commit","semantic_repair_count")
 COLUMNS = (*HEAD, *(f"{k}_pct" for k in FIELDS), *COUNTS, *OPERATING,
            *(f"ref_{k}_pct" for k in FIELDS), *("ref_"+k for k in (*COUNTS,*OPERATING)),
            *(f"delta_{k}_pp" for k in FIELDS), *("delta_"+k for k in (*COUNTS,*OPERATING)), *TAIL)
@@ -118,6 +118,34 @@ def upstream(task, doc, folder):
                  archive_bytes=archive["bytes"], done_sha256=doc["source"])]
 
 
+def recovery_metadata(task, doc, archive):
+    extension = scope.recovery(task,doc)
+    protected = archive["protection"]
+    if extension is None:
+        require("semantic_boundaries" not in protected and "semantic_repair" not in doc, "Unexpected repair")
+        return {}
+    from .architectures.estimate import SMALL_JOBS,small_history
+    require(doc["source"] == extension["parent_bundle"] and doc["source_commit"] == extension["parent_commit"]
+            and doc["policy"] == scope.SMALL_POLICY and tuple(doc["jobs"]) == SMALL_JOBS
+            and protected["semantic_boundaries"] == [145,150], "Wrong B04 source")
+    detail = doc["semantic_repair"]
+    applied = detail["applied_steps"]
+    require(applied and applied[0] == 3072 and all(type(i) is int and i <= 4200 for i in applied)
+            and sorted(set(applied)) == applied and detail["claim_sha256"] == scope.SMALL_CLAIM
+            and detail["extension_sha256"] == scope.digest(scope.encoded(extension))
+            and all(scope.is_sha(detail[k]) for k in ("steps_sha256","epochs_sha256")), "Invalid repair summary")
+    jobs = []
+    for path in sorted((ct.PUBLIC/"resources").glob("batch[0-9][0-9][0-9].csv")):
+        for row in report.rows(path):
+            if row["job"].startswith(("b04_formal","b04_resume")):
+                jobs.append(dict(row, **{k:int(row[k]) for k in ("elapsed_ns","total_ns","exit")}))
+    history = small_history(sorted(jobs,key=lambda j:j["total_ns"]),extension)
+    require(history == detail["jobs"] and doc["supervision_s"] == sum(j["elapsed_ns"] for j in history)/1e9,
+            "Cross-package supervision does not reconcile")
+    return dict(semantic_recovery_bundle=extension["bundle"], semantic_recovery_commit=extension["code_commit"],
+                semantic_repair_count=len(applied))
+
+
 def downstream(task, doc, folder):
     spec = PLAN[task]
     n = scope.horizon(task)
@@ -147,7 +175,8 @@ def downstream(task, doc, folder):
     # trajectory reads only A04 public tables. Its first argument is unused for public projection.
     model = ct.trajectory(ct.PUBLIC, task, proof)
     model["metadata"] = dict(updates=n*21, supervision_s=doc["supervision_s"], supervision_scope="FORMAL",
-                             archive_bytes=archive["archive_bytes"], done_sha256=doc["done"])
+                             archive_bytes=archive["archive_bytes"], done_sha256=doc["done"],
+                             **recovery_metadata(task,doc,archive))
     if task == "B02":
         official = c.read(folder/"U32.json")
         require(official["status"] == "PASS_U32_FULL_BUDGET" and official["candidate"] == doc["done"]
