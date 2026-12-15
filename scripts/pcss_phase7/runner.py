@@ -25,15 +25,16 @@ from .receive import SLOTS
 COMMIT="d091e5378e5a953b07927f3a10115fd671d82639"
 # First immutable releases after A01, A02 and the physical route change.
 SOURCES={
-    "src_arch02":"aa568d3647571d3022acd7e0e4923300666a9af27154c2f090e691d10219cc4f",
+    "src_arch03":"899b791d645dc7f9672ea5cb5f58015da66290195f40729f88993786ef0325e2",
     "src_s02":"6eb9909d38b3cf7e61bce007aeae8256bd6be2cb84a64e1834a5031dea2b3575",
     "src_pair02":"e90bf0a332150564eedefdfe574f55159b3c764dcd6ad0a7667fd583c303c42f",
     "src_kd02":"d8df40513a95092febdc15f304587bc6f2eb54470052accd043c1ac1a7eea3ad",
     "src_d0202":"9356f4fdf372e6cb03a41c7197c873d265f6ef6ad04afe28f70fa72388612af1",
     "src_store03":"9ff98abca39d57552ae1168658392ffa6572d82cfcb6c5c46b552462f2c86513"}
 MODULES={
-    "src_arch02":("B04","B05"),"src_s02":("S01","S02","S03","S04"),
+    "src_arch03":("B04","B05"),"src_s02":("S01","S02","S03","S04"),
     "src_pair02":("D01","D03"),"src_kd02":("B03",),"src_d0202":("D02A","D02N")}
+RELEASES={"src_arch03":("deploy03","516dda5d0f228988548dd74f45873f6696965c23")}
 TAGS={task:tag for tag,tasks in MODULES.items() for task in tasks}
 LIMITS={
     "B04":(1100,2300,31500),"B05":(1300,2400,32200),"D01":(1400,1200,11000),
@@ -58,7 +59,7 @@ def sources(task):
     tag=TAGS[task]
     private=Path(os.environ["P7_ARCH"])
     for k in (tag,"src_store03"):
-        require(digest(load_bytes(private/"logs/deploy02"/k/"source.tgz"))==SOURCES[k],"Unarchived bundle")
+        require(digest(load_bytes(private/"logs"/RELEASES.get(k,("deploy02",COMMIT))[0]/k/"source.tgz"))==SOURCES[k],"Unarchived bundle")
     require(task in SLOTS and dual.enabled(task) and budget()["sha256"]==account.PIN,"Unknown slot")
     docs=HERE/"docs"
     refs=[docs/(name+".md") for name in ["PROJECT_STATE","DECISION_LOG","HISTORICAL_METHODS"]]
@@ -259,6 +260,7 @@ def compare(task,pin,home,private):
 
 def call(task,stage,number=1):
     tag=sources(task)
+    commit=RELEASES.get(tag,("deploy02",COMMIT))[1]
     spec=SLOTS[task]
     home=local(task)
     num=f"{number:02d}"
@@ -275,12 +277,12 @@ def call(task,stage,number=1):
         require(first["status"]=="PASS_L1" and first["lease"]["source"]==SOURCES[tag] and
                 first["task"]==task and first["seed"]==spec["seed"],"L1 mismatch")
         module="engine.downstream"
-        argv=[stage,"--task",task,"--trial",trial,"--l1",str(number),"--commit",COMMIT,"--decision",first["sha256"]]
+        argv=[stage,"--task",task,"--trial",trial,"--l1",str(number),"--commit",commit,"--decision",first["sha256"]]
         target=f"{task}/{trial if stage=='smoke' else 'formal'}/{spec['arm']}"
         file="DONE.json"
         if stage=="formal":
             gate=read(home/f"smoke_{num}.json")
-            require(gate["status"]=="PASS_SMOKE" and gate["source_commit"]==COMMIT and
+            require(gate["status"]=="PASS_SMOKE" and gate["source_commit"]==commit and
                     gate["decision"]==first["sha256"] and gate["lease"]["source"]==SOURCES[tag] and
                     gate["task"]==task and gate["seed"]==spec["seed"] and gate["steps"]==105 and
                     gate["amp_skips"]==gate["TEST"]==0 and gate["val_passes"]==4,"No admitted Smoke")
@@ -318,7 +320,7 @@ def call(task,stage,number=1):
         return
     with redirect_stdout(io.StringIO()):
         gates.verify(task,stage,job,pin,number,number)
-    gate_record.write(task,stage,number,COMMIT)
+    gate_record.write(task,stage,number,commit)
     require((f"PCSS-P7-{task}-{stage.upper()}{num},").encode() in load_bytes(HERE/"results/experiment_registry.csv"),
             "Missing gate record")
     print("SEALED",task,stage,pin,flush=True)

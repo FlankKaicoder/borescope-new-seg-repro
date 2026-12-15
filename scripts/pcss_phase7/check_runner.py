@@ -17,12 +17,12 @@ class Dispatch(TestCase):
         self.pin=r.SOURCES[self.tag]
         self.task="B04"
         self.job="b04_formal01"
-        self.argv=["formal","--task",self.task,"--trial","smoke01","--l1","1","--commit",r.COMMIT,
+        self.argv=["formal","--task",self.task,"--trial","smoke01","--l1","1","--commit",r.RELEASES[self.tag][1],
                    "--decision","a"*64,"--gate","b"*64]
         self.start=dict(job=self.job,seed="42",source=self.pin,budget=r.account.PIN,limit_s=31500,
                         command=[r.PY,"-u","-B","-m","scripts.pcss_phase7.engine.downstream",*self.argv])
         self.first=dict(status="PASS_L1",task="B04",seed=42,lease={"source":self.pin},sha256="a"*64)
-        self.smoke=dict(status="PASS_SMOKE",task="B04",seed=42,lease={"source":self.pin},source_commit=r.COMMIT,
+        self.smoke=dict(status="PASS_SMOKE",task="B04",seed=42,lease={"source":self.pin},source_commit=r.RELEASES[self.tag][1],
                         decision="a"*64,gate="b"*64,steps=105,amp_skips=0,TEST=0,val_passes=4,identical_u1=True)
         self.seal=dict(status="PASS_CONTRAST",task=self.task)
         ctx.enter_context(patch.object(r,"sources",return_value=self.tag))

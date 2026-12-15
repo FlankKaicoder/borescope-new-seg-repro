@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-B04-L102** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/B04_L102.md)
+
 - **PCSS-P7-B04-L101** HOLD_FORWARD。在首次 TRAIN 前向拒绝保存张量，未认领 H200。保留失败记录并单列零字节张量。 [记录](pcss_phase7/B04_HOLD01.md)
 
 - **PCSS-P7-B02-FORMAL01** PASS_REVIEW_POOL。MASTER Best 43.889%，对 T02 为 +7.779 pp，Last +9.245 pp，固定阈值 TP +38、FP −63。优先复验第二种子与配方桥接。 [记录](pcss_phase7/B02_RESULT.md)
