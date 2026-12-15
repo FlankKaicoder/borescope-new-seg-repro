@@ -1,0 +1,95 @@
+{
+  "bounds": {
+    "L10": {
+      "border_holdout": 1068,
+      "border_train": 3227,
+      "cells_holdout": 60436,
+      "cells_train": 247466
+    },
+    "L16": {
+      "border_holdout": 0,
+      "border_train": 0,
+      "cells_holdout": 60436,
+      "cells_train": 247466
+    },
+    "L19": {
+      "border_holdout": 0,
+      "border_train": 0,
+      "cells_holdout": 60436,
+      "cells_train": 247466
+    },
+    "L2": {
+      "border_holdout": 0,
+      "border_train": 0,
+      "cells_holdout": 60436,
+      "cells_train": 247466
+    },
+    "L4": {
+      "border_holdout": 0,
+      "border_train": 0,
+      "cells_holdout": 60436,
+      "cells_train": 247466
+    },
+    "L6": {
+      "border_holdout": 0,
+      "border_train": 0,
+      "cells_holdout": 60436,
+      "cells_train": 247466
+    },
+    "cv2": {
+      "border_holdout": 0,
+      "border_train": 0,
+      "cells_holdout": 60436,
+      "cells_train": 247466
+    },
+    "fuse": {
+      "border_holdout": 0,
+      "border_train": 0,
+      "cells_holdout": 60436,
+      "cells_train": 247466
+    }
+  },
+  "fit_groups": 506,
+  "fit_rois": 1016,
+  "flagged": {
+    "NO_PCA64": [
+      "T06_E005/L16",
+      "T06_E005/fuse"
+    ],
+    "PCA64_NEAR_NULL": []
+  },
+  "gpu_lease": "6a13a0495c0ae1368487b9a13f5991eafd51cc141f6a8bc548402eb48cb52eb7",
+  "held_groups": 126,
+  "held_rois": 248,
+  "inputs": {
+    "coverage": "2f24c9171755ea29b75f7e73628a92d19c02bf636c723f333740be6ea007c1ed",
+    "kd_state": "0ad834947dc7382f86d8d2e409f68762f867d1f0a86d486e9197e4cbbbbc75c1",
+    "nano": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+    "prefix": "e485da55701013052c6a8c248e216355d73a5e4c7e1178510deb944eeb4baad6",
+    "split": "c0c3886a9229ba42276ced7b5ac592c85706de5ac78d0e7671072bcd7363630b",
+    "teacher": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+  },
+  "local_code": "1daba67825ad2573ee7a5c23c1cda4f1d7b0453c5da3f55730570af221c3846b",
+  "manifest": "4ea218c04e9c1648561e0229d478133ab8791cef9fc21a21a59ac23d3265ec28",
+  "missing_cka": [],
+  "missing_pairs": 12,
+  "peak_allocated": 454197760,
+  "peak_reserved": 1063256064,
+  "probes": 240,
+  "rank_code": "a3df3991f1a618d3921ff5e984515e9ec632562e2f7879d12d858086b13c03aa",
+  "sample_rows": 59520,
+  "scored_probes": 238,
+  "scored_rows": 59024,
+  "server_code": "b9cffefe74f8a11851fe9548782c49e96b3f5440357dcccfdf225733c2715214",
+  "source": "d3cb411b9ebc1b31972fd0d88b3e88a8ac5d9aa42a6109fbf9aa06a449fdd01c",
+  "states": 30,
+  "status": "PASS_A01_FROZEN_TRAIN",
+  "tables": {
+    "paired": "418e54246f7f736fa2ac0aa4e2392046d28e0eef783cc3a4b1b4160dde442f98",
+    "probes": "fb686047fd4376616c0a3da2e3294d1e85b232dcb262ec2d49da7574205f878c",
+    "states": "0e2fda0b18d042e9bd7c0bed80cac5bc998b5b14d04b2fe73ec06999c227cf9b",
+    "subsets": "578c337b3b4d926e2a7d5154b7cbd01fd73099656992300913b0911f334e4280"
+  },
+  "updates": 0,
+  "wall_seconds": 303.24468029662967
+}

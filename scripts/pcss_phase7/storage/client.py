@@ -101,7 +101,7 @@ def closure(task,num,root,dest,plan,pin,keep):
 
 def publish(root,dest,plan,receipt,pin):
     package,items=indexing.entries(root,dest,plan,receipt)
-    if plan["arm"]=="pre":
+    if plan.get("arm")=="pre":
         items[1][2][0]["original_roots"]=pre.original_roots(plan)
     indexing.conflicts(root,package,plan)
     transaction(root,dest,package,items,pin)

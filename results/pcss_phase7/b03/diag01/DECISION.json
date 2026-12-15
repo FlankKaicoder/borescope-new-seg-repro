@@ -1,0 +1,152 @@
+{
+  "TEST": 0,
+  "VAL": 0,
+  "code": {
+    "diagnose": "e3e2ac345f6807c148df5636e75a66bff7af63bf1b27be8a530e5307965b2187",
+    "roster": "d66eecc3f9e9523ce916c9d7abf4f8a4ea15a9bf1fd7d9b40a49ef3e288cf6d7",
+    "teacher": "ede98d238b58b558fff5d413c42d48f90b3123328f8a363042e25d921939111f"
+  },
+  "decision": {
+    "available_ram": 23720218624,
+    "benefit": false,
+    "changes": {
+      "canvas1120": {
+        "Burn": {
+          "delta_pp": -6.952564181414906,
+          "groups": 8,
+          "maximum_pp": -2.7748539389881413,
+          "minimum_pp": -10.898422105839794,
+          "positive_groups": 3
+        },
+        "Crack": {
+          "delta_pp": -4.997521839736164,
+          "groups": 8,
+          "maximum_pp": 2.7265993654841236,
+          "minimum_pp": -8.075971383134112,
+          "positive_groups": 3
+        },
+        "corrosion": {
+          "delta_pp": 7.177831047560655,
+          "groups": 8,
+          "maximum_pp": 10.02340815969626,
+          "minimum_pp": 4.378859728726147,
+          "positive_groups": 5
+        }
+      },
+      "derived1120": {
+        "Burn": {
+          "delta_pp": -8.15778368268383,
+          "groups": 8,
+          "maximum_pp": -4.033150822109239,
+          "minimum_pp": -12.389353274953445,
+          "positive_groups": 3
+        },
+        "Crack": {
+          "delta_pp": -5.7538420581670024,
+          "groups": 8,
+          "maximum_pp": 1.8622334015631654,
+          "minimum_pp": -8.410985923515867,
+          "positive_groups": 3
+        },
+        "corrosion": {
+          "delta_pp": 8.020859925941838,
+          "groups": 8,
+          "maximum_pp": 11.081365364566171,
+          "minimum_pp": 5.491693222098329,
+          "positive_groups": 5
+        }
+      }
+    },
+    "excluded": "derived1120",
+    "resources": true,
+    "scope": "TRAIN_diagnostic_only",
+    "selected": 560
+  },
+  "diagnostic": {
+    "canvas1120": {
+      "allocated_peak": 350290432,
+      "batch": 1,
+      "estimated_668_seconds": 74.83222260389556,
+      "free_after": 11695292416,
+      "inference_seconds": 5.377095978707075,
+      "iou": {
+        "Burn": 0.4228666188649418,
+        "Crack": 0.27751271229141156,
+        "corrosion": 0.342465140936898
+      },
+      "reserved_peak": 442499072,
+      "size": 1120,
+      "target_bytes": 6242476032,
+      "valid": true,
+      "verification": {
+        "explicit": {
+          "max_error": 0.0007462501525878906,
+          "min_cosine": 0.9999999999692633,
+          "n": 8
+        }
+      }
+    },
+    "canvas560": {
+      "allocated_peak": 369980928,
+      "batch": 4,
+      "estimated_668_seconds": 7.781596017324111,
+      "free_after": 11676418048,
+      "inference_seconds": 0.7718163747340441,
+      "iou": {
+        "Burn": 0.49239226067909087,
+        "Crack": 0.3274879306887732,
+        "corrosion": 0.27068683046129144
+      },
+      "reserved_peak": 461373440,
+      "size": 560,
+      "target_bytes": 1560619008,
+      "valid": true,
+      "verification": {
+        "explicit": {
+          "max_error": 0.00061798095703125,
+          "min_cosine": 0.9999999999864297,
+          "n": 8
+        },
+        "phase6": {
+          "max_error": 0.0005016326904296875,
+          "min_cosine": 0.9999999999947071,
+          "n": 8
+        }
+      }
+    },
+    "derived1120": {
+      "allocated_peak": 350990848,
+      "batch": 1,
+      "estimated_668_seconds": 74.25513091001739,
+      "free_after": 11672223744,
+      "inference_seconds": 5.334725603461266,
+      "iou": {
+        "Burn": 0.4108144238522526,
+        "Crack": 0.26994951010710316,
+        "corrosion": 0.35089542972070986
+      },
+      "reserved_peak": 465567744,
+      "size": 1120,
+      "target_bytes": 6242476032,
+      "valid": true,
+      "verification": {
+        "explicit": {
+          "max_error": 0.00067901611328125,
+          "min_cosine": 0.9999999999684464,
+          "n": 8
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 23.7304163351655,
+  "group_scores_sha256": "9374f437ff79c3df3ee6ef0b046791a76e615ab2f45faee717ea3944e01bac4c",
+  "implementation": "pinned P6 ViT-S/14 plus SDPA vs explicit all-key attention",
+  "lease": "04cca6224cde5b6f3a9f07611dd05255d9c1e32b86e29ba274e41e370b20cf8a",
+  "official_runtime_comparison": false,
+  "proof": "278e18215d7664bcba0cc8c9a44d4d91abbf46e9fd602a2cbdadc7b7990d3fd3",
+  "roster_sha256": "6d80d9e194a6ffa19a0ee6b3c5b72b0c7a4b237130457a83cc2c0d02035dc1a9",
+  "status": "PASS_DIAGNOSTIC",
+  "task": "B03P",
+  "teacher": "2885b915004a587a8361983e359db7811274d557beda84caf25a311160f70efb",
+  "updates": 0
+}

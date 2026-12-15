@@ -1,5 +1,9 @@
 # Experiment index
 
+- **PCSS-P7-B03-DIAG** PASS_SELECT_560。1120 的留出读出只改善 Corrosion，Burn 和 Crack 下降。资源满足但多类增益未达准入，唯一选择 560。 [记录](pcss_phase7/B03_DIAG.md)
+
+- **PCSS-P7-A01-PROBE02** PASS_WITH_TWO_MISSING。30 个历史状态，240 项读出中 238 项可估计。全程 PCSS 提高原型层类别读出但位置 IoU 下降。 [记录](pcss_phase7/A01_RESULT.md)
+
 - **PCSS-P7-D01-REVIEW** PASS_D01_SEPARATE_REVIEW。原 HOLD 保留。两组早期均 0/6，历史中期损害界 3/6 至 4/6。唯一冻结 E1～80，压力批风险保留。 [记录](pcss_phase7/D01_PROTOCOL.md)
 
 - **PCSS-P7-A03-SPATIAL** PASS_SPATIAL。521 条可信配对中 517 条可做来源组匹配。已知区域类读出增强，同源差分前背景分离下降。 [记录](pcss_phase7/A03_SPATIAL.md)
