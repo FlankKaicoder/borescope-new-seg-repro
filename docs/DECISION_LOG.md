@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P7-R4-TRANSPORT · 完整状态传输与隔离故障验证
+
+PASS_ISOLATED_TRANSFER。17 份真实 Smoke 成员恢复一致。续传、错误哈希、索引中断和重复发布测试通过。 [记录](pcss_phase7/ARCHIVE.md)
+
 ## PCSS-P7-A03-Q2 · 配对身份与全程局部监督支持核查
 
 PASS_GRID。459 项历史接受及 62 项新增接受有效。Q2 的 19,050 次曝光中有 13,657 次具备局部负监督格。Crack 仅保留 114 次，其中单格 51 次。 [记录](pcss_phase7/A03_PROTOCOL.md)

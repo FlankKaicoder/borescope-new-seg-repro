@@ -81,6 +81,10 @@ def install(cfg):
                 "A process may only host one sealed architecture")
         return
     _INSTALLED.update(config=digest(cfg), update=rt.update)
+    if cfg["p7_task"] == "B04":
+        from scripts.pcss_phase6b.engine import worker
+        from .dual import wrap_execute
+        worker.execute = wrap_execute(worker.execute)
     if cfg["p7_task"] == "B05":
         from tools.pcss_phase5 import eval as evaluator
 
