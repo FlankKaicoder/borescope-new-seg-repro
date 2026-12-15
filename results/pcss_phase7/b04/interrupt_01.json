@@ -1,0 +1,75 @@
+{
+  "archive": {
+    "bytes": 1844187,
+    "members": 8,
+    "receipt": "402c7692fcadef6a695ff132ea0212140acfa2437807040fe2288b504206d947",
+    "sha256": "d32a356b9082f79ca9f909bb27814833661f4fe84d22d548dfba2b025c4ce987"
+  },
+  "claim": "0c50a067daf610c5ea6c8b4de16bb8db92db30d0cfca669e4925057d12331bda",
+  "policy": "a16c8a0821d9cb91cabcca7cf01503823af2b9346b0aa0d0f1a08ce658b322f8",
+  "pre": {
+    "begin": "f6f87528023f1d3679a77ab089a4f8adf995197608d75412cd8c8d58fc39df2d",
+    "bundle": "899b791d645dc7f9672ea5cb5f58015da66290195f40729f88993786ef0325e2",
+    "elapsed_ns": 13749700781438,
+    "end": "2026-12-16T04:28:28+08:00",
+    "epochs_sha256": "8c2fa75ce1b23b53a00c73739dd0312293319e28efbb5f4174d7031865ca8094",
+    "exit": -15,
+    "job": "b04_formal01",
+    "limit": 31500,
+    "log": "6a0f05516abf9fdf714aec03a34aaa2d43ceb5ae3744f447227a09fdf239dfac",
+    "max_anon": 15797645312,
+    "max_mib": 8854.0,
+    "max_power": 191.12,
+    "min_data_free": 4843724800,
+    "min_root_free": 14636576768,
+    "receipt": "e123167c69adefabe72daa851fdd4b0009fc9b7b18d0cbc59019fbaa95ce2830",
+    "samples": 216,
+    "seconds": 13749.700781,
+    "seed": "42",
+    "start": "2026-12-16T00:39:18+08:00",
+    "status": "HOLD",
+    "steps_sha256": "cddd7d2430e8cc8ad2bf85db1065d10ed0d092a08a59d768a6376518cf6dad31",
+    "telemetry": "463a495f7d3c4cd7e0faa6a99eddda70fded6fc82741d5e177d5bc6a098f1edd",
+    "total_ns": 25674334356815
+  },
+  "recovery": {
+    "advance": true,
+    "checkpoint": "ef738563d74a18591c2684da345f0e2fa73c649c8462e589188d17489ff5ece9",
+    "credit_additional_slots": 0,
+    "epoch": 115,
+    "job": "b04_resume01",
+    "limit_s": 12000,
+    "logged": 2418,
+    "repeat_verified": 3,
+    "step": 2415
+  },
+  "resource_deltas_mib": {
+    "block": 5,
+    "epoch_start_anon": {
+      "high": 689.55859375,
+      "low": 216.72265625,
+      "mean": 404.43731398809524,
+      "n": 21
+    },
+    "epoch_start_shmem": {
+      "high": 0.0,
+      "low": 0.0,
+      "mean": 0.0,
+      "n": 21
+    },
+    "from_epoch": 6,
+    "step1_peak_allocated": {
+      "high": 183.97802734375,
+      "low": 172.162109375,
+      "mean": 178.34774925595238,
+      "n": 21
+    },
+    "to_epoch": 111
+  },
+  "seed": 42,
+  "smoke": "0162ba1584bde20674362abf1629fec0bd6b3400b87375db2490943c17d71c4d",
+  "source": "899b791d645dc7f9672ea5cb5f58015da66290195f40729f88993786ef0325e2",
+  "status": "HOLD_ORIGINAL_RESUME_ADMITTED",
+  "task": "B04",
+  "trial": "smoke02"
+}

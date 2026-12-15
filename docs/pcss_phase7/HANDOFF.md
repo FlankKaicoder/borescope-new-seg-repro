@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-B04-INTERRUPT01 · Small E115 中断验真和原认领恢复
+
+HOLD_RESUMED。U2418 停滞，首段 13,749.701 秒含全部等待。E115 原策略回载，三步重放验真后续写。 [记录](B04_RECOVERY01.md)
+
 ## PCSS-P7-POOL01 · 条件复验 U32 双种子与单臂桥接
 
 PASS_SCOPE_ONLY。以 B02 完整收益为据，冻结 R01 对 T06 与 R02 对 T02/B02。含 X 共 56,400 步，当前新增认领为零。 [记录](POOL_01.md)
