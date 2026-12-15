@@ -31,6 +31,18 @@ def gains(seed, closed):
     return dict(updates=closed,o2m=many,o2o=1.-many,o2m_copy=.8,final_o2m=.1,total=1.)
 
 
+def rate_matches(rates, step):
+    """Only allow the two adjacent binary64 cosine results across platforms."""
+    expected = stage_lr(step)
+    if rates == [expected]*3:
+        return True
+    if step <= 42 or step == UPDATES:
+        return False
+    value = math.cos(math.pi*(step-42)/(UPDATES-42))
+    return any(rates == [.00005 + .000225*(1.+math.nextafter(value, toward))]*3
+               for toward in (-math.inf, math.inf))
+
+
 def verify_steps(task, steps, seed, value):
     expected_seed,arm = SLOTS[task]
     require(seed == expected_seed and len(steps) in (1,105,UPDATES), "Unexpected F50 length or seed")
@@ -41,7 +53,8 @@ def verify_steps(task, steps, seed, value):
         closed = scheduled["epoch"]-1
         ctr = clocks(seed,arm,i,value)
         criterion = gains(seed,closed)
-        require(all(s[k]==scheduled[k] for k in ("step","epoch","batch_index","lr","images"))
+        require(all(s[k]==scheduled[k] for k in ("step","epoch","batch_index","images"))
+                and rate_matches(s["lr"],i)
                 and s["stage_clocks"] == dict(**ctr,absolute_closed=SEEDS[seed][1]+closed)
                 and s["criterion"] == criterion and s["loss_weights"] == dict(yolo=1.,supcon=ctr["aux"],pcss=0.)
                 and s["amp_scale"] == s["adamw_calls"] == 1 and s["ema_updates"] == i
@@ -72,7 +85,7 @@ def pair(directories, gate_path):
         stage = start["p7_stage_identity"]
         require(start["arm"] == policy["arm"] == arm and start["seed"] == cfg["seed"] == seed
                 and cfg["p7_task"] == stage["task"] == task and policy["manifest"] == REPLAY[seed][0]
-                and policy["native_sha256"] == SUPPLY[seed][UPDATES] and cfg["prefix"] == PREFIX
+                and policy["native_sha256"] == SUPPLY[seed][UPDATES] and cfg["prefix"] == dict(PREFIX,path=Path(PREFIX["path"]).as_posix())
                 and cfg["recipe"]=="A0" and cfg["test_authorized"] is False
                 and cfg["p7_stage"]["sha256"] == stage["gate"] == sha256(gate_path)
                 and stage["start"]["sha256"] == CHECKPOINTS[key_for(seed)] and stage["fresh_ema"]
@@ -99,7 +112,7 @@ def pair(directories, gate_path):
         fixed = dict(seed=seed,master=start["initial_native_state_sha256"],moments=stage["native_moments"],
                      rng=start["post_native_cpu_rng_sha256"],evaluator=start["evaluator_sha256"],
                      source=stage["start"]["sha256"],manifest=policy["manifest"],gate=stage["gate"],
-                     adamw=start["native_adamw_signature_sha256"])
+                     adamw=start["native_adamw_signature_sha256"],lr=digest([s["lr"] for s in steps]))
         if reference is None:
             reference = fixed
         require(fixed==reference,"Different native initialization, moments, data or evaluation protocol")
@@ -119,6 +132,10 @@ def synthetic():
         for step in range(1,UPDATES+1):
             p = point(step)
             ctr = clocks(seed,arm,step,4.)
+            require(rate_matches(p["lr"],step) and not rate_matches(p["lr"][:2],step)
+                    and not rate_matches([rates[step-1]+1e-12]*3,step)
+                    and not rate_matches([math.nextafter(rates[step-1],0.),*p["lr"][1:]],step),
+                    "Incorrectly accepted changed optimizer groups")
             require(len(set(p["lr"])) == 1 and ctr["native"] == (3675 if seed==42 else 3780)+step
                     and ctr["aux"] == (4.*min(1.,step/105) if arm=="j1" else 0.)
                     and ctr["projection"] == (step if arm=="j1" else None) and ctr["ema"]==step, "F50 clocks")
