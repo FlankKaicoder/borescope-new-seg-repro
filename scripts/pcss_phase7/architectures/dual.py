@@ -267,6 +267,15 @@ def wrap_execute(execute):
                 require(self.arm_root == owned, "Unexpected VAL root")
                 self.arm_root = routed(owned)
 
+            def run_epoch(self, adapter, *, epoch, checkpoint_path, role_state_sha256):
+                run = super().run_epoch
+                if TASK == "B05":
+                    from .boundary import evaluate
+                    return evaluate(run, adapter, epoch=epoch, checkpoint_path=checkpoint_path,
+                                    role_state_sha256=role_state_sha256)
+                return run(adapter, epoch=epoch, checkpoint_path=checkpoint_path,
+                           role_state_sha256=role_state_sha256)
+
         def sample(tag):
             values = original_sample(tag)
             threshold = DATA_MIN + (report["state_allowance"] if tag == "checkpoint" else 0)
