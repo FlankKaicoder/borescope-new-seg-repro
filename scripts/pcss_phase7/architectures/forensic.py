@@ -69,7 +69,10 @@ def inspect_target(adapter,packet,selected,cfg,hold):
         if s["bad"] or key.startswith(("model.23.","loss.","einsum.","criterion.")):
             items.append(dict(key=key,**s))
     def branch(name):
+        @torch.no_grad()
         def collect(layer,args,output):
+            if name.endswith(".bbox_loss") and len(args)>=9:
+                observe(name+".scaled_positive",(args[0]*args[8])[args[6]])
             for i,x in enumerate(args):
                 if isinstance(x,torch.Tensor) and x.is_floating_point():
                     items.append(dict(key=name+".input"+str(i),**summary(x)))
@@ -141,7 +144,12 @@ def run(out):
     import torch
     import torchvision
     guard=train_io(out)
-    with guard.scope():
+    from ultralytics.utils.tal import TaskAlignedAssigner
+    original=TaskAlignedAssigner._forward
+    def gpu_only(self,scores,*args):
+        require(scores.is_cuda,"No CPU TAL fallback")
+        return original(self,scores,*args)
+    with guard.scope(),patch.object(TaskAlignedAssigner,"_forward",gpu_only):
         adapter,ident=initialize.initialize("j0",cfg)
         require(all(start[k]==v for k,v in ident.items()),"Initialization drift")
         rt.restore(VOLUME,adapter,start["bindings"],saved)
