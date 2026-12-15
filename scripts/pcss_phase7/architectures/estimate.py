@@ -62,6 +62,7 @@ def ledger(root):
                     and b["seed"] == row["seed"], "Accounting row mismatch")
             jobs[job] = dict(**e, end=stop, source=b["source"], argv=b["command"], seed=b["seed"])
     total = 0
+    attempts = {}
     for row in sorted(jobs.values(), key=lambda r: r["total_ns"]):
         total += row["elapsed_ns"]
         require(total == row["total_ns"] <= CAP*10**9, "Missing or overlapping lease")
@@ -74,12 +75,16 @@ def ledger(root):
         require(task in SLOTS and task not in passed and row["seed"] == str(SLOTS[task]["seed"])
                 and (module == ENGINE) == (SLOTS[task]["arm"] != "pre")
                 and (args[5] == "formal") == (task not in pending), "Unresolved formal identity")
+        first = attempts.setdefault(task,dict(bundle=row["source"],module=module,elapsed_ns=0,jobs=[]))
+        require(row["source"]==first["bundle"] and module==first["module"],"Changed resume implementation")
+        first["elapsed_ns"]+=row["elapsed_ns"]
+        first["jobs"].append(row["job"])
         pending.add(task)
         if row["status"] == "PASS":
             require(row["exit"] == 0, "Incomplete formal lease")
             passed[task] = row
             pending.remove(task)
-    return dict(jobs=jobs, batches=batches, passed=passed, pending=sorted(pending), elapsed_ns=total)
+    return dict(jobs=jobs, batches=batches, passed=passed, attempts=attempts, pending=sorted(pending), elapsed_ns=total)
 
 
 def measured(root, task, lease, pin, formal=False):
@@ -268,8 +273,9 @@ def budget(task, book, one, set6):
     conditional = hours(*(sum(SLOTS[k]["hours"][i] for k in reserved) for i in range(3)))
     # For an interrupted slot retain its full residual allocation until closure.
     # Count its consumed lease as spent, without also charging a new slot.
-    formal_h = sum(row["elapsed_ns"] for row in prior.values())/1e9/HOUR
-    engineering = used-formal_h
+    formal_h = sum(book["attempts"][k]["elapsed_ns"] for k in prior)/1e9/HOUR
+    held_h = sum(book["attempts"][k]["elapsed_ns"] for k in book["pending"])/1e9/HOUR
+    engineering = used-formal_h-held_h
     lo, hi = SCHEDULE["engineering_hours"]
     remaining = [max(0, cost-engineering) for cost in ((lo+hi)/2, lo, hi)]
     eng = hours(*remaining)
@@ -281,7 +287,8 @@ def budget(task, book, one, set6):
     spare = {k: hard-total[k] for k in total}
     debt = {k: spare[k]-set6["extra_five_h"][k] for k in total}
     session = min(36000, (CAP*10**9-book["elapsed_ns"])//10**9-30)
-    return dict(cap_h=hard, elapsed_h=used, passed_formal_h=formal_h, other_spent_h=engineering,
+    return dict(cap_h=hard, elapsed_h=used, passed_formal_h=formal_h, pending_formal_h=held_h,
+                formal_sessions=book["attempts"], other_spent_h=engineering,
                 remaining_engineering_h=eng, remaining_other_X=other, remaining_other_X_h=others,
                 X_with_candidate_h=total, headroom_h_by_cost=spare, headroom_after_extra_five_h_by_cost=debt,
                 remaining_conditional=reserved, remaining_conditional_h=conditional,

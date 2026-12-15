@@ -29,6 +29,7 @@ SOURCES={
     "src_r0101":"458e36cabc60329e4a8f3ebf4531a774462ad607e70af60be99962fa1a57ca38",
     "src_r0201":"ee21976e00c26b685af725a19d047103567e91c18bb7607ea9632016025d03ea",
     "src_store04":"e2627e622115dc89b82ae9fbcb9365bc62dfa914df6aec4d22fb4e46912fd86c",
+    "src_p201":"acdc3bc786b4cb2246c1d2ed259d3b40b940cd02d5f3ba62e468460ab766f3c7",
     "src_arch03":"899b791d645dc7f9672ea5cb5f58015da66290195f40729f88993786ef0325e2",
     "src_s02":"6eb9909d38b3cf7e61bce007aeae8256bd6be2cb84a64e1834a5031dea2b3575",
     "src_pair02":"e90bf0a332150564eedefdfe574f55159b3c764dcd6ad0a7667fd583c303c42f",
@@ -37,9 +38,10 @@ SOURCES={
     "src_store03":"9ff98abca39d57552ae1168658392ffa6572d82cfcb6c5c46b552462f2c86513"}
 MODULES={
     "src_r0101":("R01",),"src_r0201":("R02",),
-    "src_arch03":("B04","B05"),"src_s02":("S01","S02","S03","S04"),
+    "src_arch03":("B04",),"src_p201":("B05",),"src_s02":("S01","S02","S03","S04"),
     "src_pair02":("D01","D03"),"src_kd02":("B03",),"src_d0202":("D02A","D02N")}
-RELEASES={"src_arch03":("deploy03","516dda5d0f228988548dd74f45873f6696965c23")}
+RELEASES={"src_p201":("deploy05","f1317c70744261bee1cb75f796d43d50904f37d7"),
+          "src_arch03":("deploy03","516dda5d0f228988548dd74f45873f6696965c23")}
 RELEASES.update({t:("deploy04","0c01d169cd922b2ac87ec50a18e273b0ab2dc4c2") for t in ("src_r0101","src_r0201","src_store04")})
 TAGS={task:tag for tag,tasks in MODULES.items() for task in tasks}
 LIMITS={
@@ -49,7 +51,7 @@ LIMITS={
     **{t:(500,810,3600) for t in MODULES["src_s02"]}}
 RESEARCH={"R01":["POOL_01","OFFICIAL142","B02_RESULT","REPLICATION_EVAL"],
           "R02":["POOL_01","BRIDGE","B02_RESULT","REPLICATION_EVAL"],
-          "B04":["B04_SMALL","ARCH_COST","B01_RESULT"],"B05":["B05_P2","ARCH_COST","B01_RESULT"],
+          "B04":["B04_SMALL","ARCH_COST","B01_RESULT"],"B05":["B05_P2","ARCH_COST","B01_RESULT","B04_RECOVERY01"],
           "D01":["D01_PROTOCOL","A02_HISTORY","A03_Q2","A03_SPATIAL"],
           "D03":["D03_PROTOCOL","A03_Q2","A03_SPATIAL"],"B03":["B03_PROTOCOL","B03_DIAG"],
           "D02A":["D02_PROTOCOL","A03_SPATIAL"],"D02N":["D02_PROTOCOL","A03_SPATIAL"],
