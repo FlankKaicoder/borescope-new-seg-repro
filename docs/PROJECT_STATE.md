@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P7-B04-SMOKE02 · B04 Small-COCO SMOKE 02
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/B04_SMOKE02.md)
+
 ## PCSS-P7-B04-L102 · B04 Small-COCO L1 02
 
 PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/B04_L102.md)

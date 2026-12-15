@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-B04-SMOKE02** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/B04_SMOKE02.md)
+
 - **PCSS-P7-B04-L102** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/B04_L102.md)
 
 - **PCSS-P7-B04-L101** HOLD_FORWARD。在首次 TRAIN 前向拒绝保存张量，未认领 H200。保留失败记录并单列零字节张量。 [记录](pcss_phase7/B04_HOLD01.md)
