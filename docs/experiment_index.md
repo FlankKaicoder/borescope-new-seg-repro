@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-D03-CAL01** PASS_D03_CALIBRATION。12 次 TRAIN 梯度探针确定唯一系数 0.0511636163。六批局部监督覆盖 33 个区域、4991 个有效格，其中 4 个区域仅有一格。 [记录](pcss_phase7/D03_CAL.md)
+
 - **PCSS-P7-ROTATION01** PASS_COMMITTED。Windows 638 个成员全部对账。逐件核销 133 个副本，净增约 3.04 GiB，保留关键端点、复审和 S 起点。 [记录](pcss_phase7/ROTATION_01.md)
 
 - **PCSS-P7-B03-DIAG** PASS_SELECT_560。1120 的留出读出只改善 Corrosion，Burn 和 Crack 下降。资源满足但多类增益未达准入，唯一选择 560。 [记录](pcss_phase7/B03_DIAG.md)
