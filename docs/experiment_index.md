@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-P00-R4** CONFIRMED。432 份已归档中间预测逐件核销，实测净增 1.198 GiB。39 个在服状态全部保留，历史保护及回放复验通过。 [记录](pcss_phase7/ROUND4.md)
+
 - **PCSS-P7-B01-L1** PASS_L1。与 T02 真实 U1 的输入与轨迹相同，一次 AdamW 与 EMA 更新通过。未使用 VAL，未保存新模型。 [记录](pcss_phase7/HP80_L1.md)
 
 - **PCSS-P7-P00** PASS_DEPENDENCIES。X 档 16 臂共 48,000 步。现场单卡 12 GiB，历史 19,402 文件、39 个在服状态和 800 轮回放通过。第四轮治理单独验收，尚未启动正式训练。 [记录](pcss_phase7/EXECUTION.md)
