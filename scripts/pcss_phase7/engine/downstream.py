@@ -1,0 +1,131 @@
+"""Metered Phase 7 entry to the original locked worker. Only explicitly implemented tasks can be claimed."""
+import argparse
+from functools import partial
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+from unittest.mock import patch
+
+from tools.exp18.common import digest, require, sha256, write_json_exclusive
+from tools.exp18.storage_journal import fsync_directory
+from tools.pcss_v04.pilot_run import json_read, verify_file
+from tools.pcss_phase5.run import source_sha256
+from scripts.pcss_phase6b.engine import worker, admission
+from scripts.pcss_phase7.stages.inputs import REPLAY,PREFIX,P6
+from .supervise import BASE,SRC,PLAN,PIN
+from .native import install, check_lease
+
+BUDGET=json_read(PLAN)
+SLOTS={x["id"]:x for x in BUDGET["slots"]}
+RUNTIME="4d0369be83cccbcdebb5be19694d16439bbd249f886b0c900bad0db348b5e072"
+
+
+def sources():
+    require(source_sha256()==RUNTIME and sha256(PLAN)==PIN,"Runtime changed")
+    modules={str(p.relative_to(SRC)):sha256(p) for p in sorted((SRC/"scripts").rglob("*.py"))}
+    return dict(runtime=RUNTIME,bundle=sha256(SRC/"source.tgz"),modules=modules,protocol=PIN)
+
+
+def parser():
+    p=argparse.ArgumentParser()
+    p.add_argument("stage",choices=("smoke","formal","resume"))
+    p.add_argument("--task",required=True,choices=["B01","B02"])
+    p.add_argument("--trial",required=True)
+    p.add_argument("--commit",required=True)
+    p.add_argument("--decision",required=True)
+    p.add_argument("--l1",type=int,choices=range(1,100),required=True)
+    p.add_argument("--gate")
+    p.add_argument("--resume-pin")
+    args=p.parse_args()
+    require(re.fullmatch("smoke[0-9]{2}",args.trial) and (args.stage=="smoke")== (args.gate is None)
+            and (args.stage=="resume")==bool(args.resume_pin), "Stage contract")
+    spec=SLOTS[args.task]
+    seed=spec["seed"]
+    args.arm=spec["arm"]
+    args.workers=5
+    args.root=P6/f"rs_a0_{seed}_merged01"
+    args.manifest=REPLAY[seed][0]
+    args.prefix,args.prefix_sha=Path(PREFIX["path"]),PREFIX["sha256"]
+    args.plan=None
+    args.plan_sha=None
+    return args
+
+
+def prepare(args):
+    check_lease()
+    spec=SLOTS[args.task]
+    path=BASE/args.task/f"l1_{args.l1:02d}"/"L1.json"
+    require(path.resolve(strict=True)==path and sha256(path)==args.decision,"Pinned L1 receipt")
+    doc=json_read(path)
+    require(doc["status"]=="PASS_L1" and doc["task"]==args.task and doc["TEST"]==doc["VAL"]==0,"Invalid L1")
+    with patch.object(admission,"SLOTS",tuple(SLOTS)),patch.object(admission,"sources",sources):
+        policy=admission.prepare(args)
+    cfg=policy["config"]
+    require(cfg["seed"]==spec["seed"] and cfg["recipe"]=="A0" and policy["environment"]==
+            "7e123028b75832b5f4e29fa3a0c4af5ae2032d91f91f6cb87acbb597ddf7f272","Environment or replay differs")
+    if args.task in ("B01","B02"):
+        require(policy["native_sha256"]=="2475663720738ad9d499a3a4564f2be7be4aaf0a5f1777a93a76a47610f07b1b",
+                "T02 replay drift")
+    policy.update(assignment=spec,schedule=spec["kind"],architecture=spec["name"])
+    cfg.update(p7_task=args.task)
+    install(cfg)
+    if args.task=="B02":
+        from scripts.pcss_phase7.baselines import u32
+        worker.execute=u32.execute
+    return policy
+
+
+def count(slots):
+    counts={k:0 for k in BUDGET["updates"]}
+    for task in slots:
+        counts[SLOTS[task]["kind"]]+=1
+    counts["updates"]=sum(BUDGET["updates"][k]*n for k,n in counts.items())
+    require(len(set(slots))==len(slots) and all(v<=BUDGET["target"][k]<=BUDGET["limit"][k]
+            for k,v in counts.items()),"Formal quota exceeded")
+    return counts
+
+
+def charge(args,policy,minimum):
+    home=BASE/args.task
+    require(home.resolve(strict=True)==home and not (home/"formal").exists() and not (home/"CLAIM.json").exists(),
+            "Duplicate execution")
+    previous=[]
+    for slot in SLOTS:
+        path=BASE/slot/"CLAIM.json"
+        if path.exists():
+            prior=json_read(path)
+            require(prior["task"]==slot and prior["assignment"]==SLOTS[slot] and prior["budget"]==PIN,"Unknown claim")
+            previous.append(slot)
+    after=count(previous+[args.task])
+    free=shutil.disk_usage(BASE).free
+    require(free>=minimum,f"Need {minimum} bytes, available {free}")
+    record=dict(task=args.task,arm=args.arm,trial=args.trial,gate=args.gate,policy_sha256=digest(policy),
+                budget=PIN,assignment=SLOTS[args.task],previous=previous,after=after,minimum_bytes=minimum,free_bytes=free)
+    write_json_exclusive(home/"CLAIM.json",record)
+    fsync_directory(home)
+
+
+def claim(args,policy):
+    gate=BASE/args.task/args.trial/args.arm
+    require(gate.resolve(strict=True)==gate and sha256(gate/"DONE.json")==args.gate,"Untrusted smoke")
+    d=json_read(gate/"DONE.json")
+    require(d["stage"]=="smoke" and d["status"]=="TRAIN_COMPLETE" and d["effective_updates"]==105
+            and d["val_passes"]==4 and d["TEST"]==d["amp_skips"]==0 and d["arm"]==args.arm
+            and d["policy_sha256"]==digest(policy) and json_read(gate/"POLICY.json")==policy
+            and sha256(gate/"RESUME.json")==d["resume_sha256"] and json_read(gate/"RESUME.json")["status"]=="PASS"
+            and sha256(gate/"steps.jsonl")==d["steps_sha256"] and sha256(gate/"epochs.jsonl")==d["epochs_sha256"]
+            and sha256(gate/"START.json")==d["start_sha256"],"Smoke or recovery gate failed")
+    verify_file(gate,d["endpoint"]["checkpoint"])
+    for job in d["endpoint"]["val"].values():
+        verify_file(gate,job)
+    from scripts.pcss_phase6b.engine.evaluation import verify_epoch
+    require(verify_epoch(gate,5,deep=True)["status"]=="PASS","Smoke NPZ verification")
+    charge(args,policy,admission.budget(d))
+    return d
+
+
+if __name__=="__main__":
+    with patch.multiple(worker,BASE=BASE,parser=parser,prepare=prepare,claim=claim):
+        worker.main()

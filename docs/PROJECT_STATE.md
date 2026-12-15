@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P7-B01-L1 · HP80 单步连通性
+
+PASS_L1。与 T02 真实 U1 的输入与轨迹相同，一次 AdamW 与 EMA 更新通过。未使用 VAL，未保存新模型。 [记录](pcss_phase7/HP80_L1.md)
+
 ## PCSS-P7-P00 · 协议和保护清单冻结
 
 PASS_DEPENDENCIES。X 档 16 臂共 48,000 步。现场单卡 12 GiB，历史 19,402 文件、39 个在服状态和 800 轮回放通过。第四轮治理单独验收，尚未启动正式训练。 [记录](pcss_phase7/EXECUTION.md)

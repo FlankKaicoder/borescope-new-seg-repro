@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-B01-L1** PASS_L1。与 T02 真实 U1 的输入与轨迹相同，一次 AdamW 与 EMA 更新通过。未使用 VAL，未保存新模型。 [记录](pcss_phase7/HP80_L1.md)
+
 - **PCSS-P7-P00** PASS_DEPENDENCIES。X 档 16 臂共 48,000 步。现场单卡 12 GiB，历史 19,402 文件、39 个在服状态和 800 轮回放通过。第四轮治理单独验收，尚未启动正式训练。 [记录](pcss_phase7/EXECUTION.md)
 
 - **PCSS-P6-E02-FINAL** COMPLETE_VAL_ONLY。下游 8/8、预训练 1/1，两个种子的六臂完成。MASTER 联合 Best Mask AP50–95 均值 J0 35.083%、J1 34.683%、J2 31.118%。交付 T02 MASTER E175。Windows 38 包、299 项轮转及保护清单核对通过。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
