@@ -68,7 +68,7 @@ def inspect_target(adapter,packet,selected,cfg,hold):
         s=summary(t)
         if s["bad"] or key.startswith(("model.23.","loss.","einsum.","criterion.")):
             items.append(dict(key=key,**s))
-    def branch(name):
+    def branch_hook(name):
         @torch.no_grad()
         def collect(layer,args,output):
             if name.endswith(".bbox_loss") and len(args)>=9:
@@ -116,7 +116,7 @@ def inspect_target(adapter,packet,selected,cfg,hold):
                 for k in field.split("."):
                     m=getattr(m,k,None)
                 if isinstance(m,torch.nn.Module):
-                    stack.callback(m.register_forward_hook(branch("criterion."+branch+"."+field)).remove)
+                    stack.callback(m.register_forward_hook(branch_hook("criterion."+branch+"."+field)).remove)
         stack.enter_context(patch.object(integration_cuda,"finite_loss",inspect))
         stack.enter_context(patch.object(torch,"einsum",dot))
         try:
