@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P6-D06-H200 · T06 · Seed142 J0
+
+PASS_H200。本臂固定用作 Seed142 的 J0。125 TP 时误报 52 个，93 FP 上限内实际为 131 TP、85 FP，Burn 21/81，corrosion 38/109，其中 tiny Burn 3/31、large corrosion 2/19。跨种子差异只用来描述波动，T07 和 T08 分别按同种子比较。沿用联合 Best，不改用 E190 选模。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 ## PCSS-P6-D05-H200 · T05 · Seed42 J2 SupCon 与 PCSS
 
 PASS_H200。同为 125 TP，误报由 J1 的 56 增至 72。93 FP 上限内 J1→J2 总 TP 138→132，Burn 22→23，tiny Burn 仍为 3/31。corrosion 43→40，large 6→3，命中组从 14 降到 11。虽有局部收益，当前种子不支持额外加入 PCSS。独立回放 4,200 步一致，[三臂公平性](../../results/pcss_phase6b/d05/fairness01/FAIRNESS.json)通过。按原计划从 T06 开始 Seed142 的三臂，不据此重设系数或曝光。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

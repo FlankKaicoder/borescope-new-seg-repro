@@ -1,3 +1,9 @@
+# 当前交接 · T06 · Seed142 J0
+
+PCSS-P6-D06-H200 · PASS_H200。Seed142 J0 的 MASTER 联合 Best 在 E180，Mask AP 34.055%。E200 为 34.184%，单独的 Mask 峰在 E190。与 Seed42 的同配置 J0 相比，联合 Best 相差约 2.05 pp，去 Tip 后只差约 0.20 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
+---
+
 # 当前交接 · T05 · Seed42 J2 SupCon 与 PCSS
 
 PCSS-P6-D05-H200 · PASS_H200。Seed42 的 J2 联合 Best 和 Last 均为 E200，MASTER Mask AP 31.122%。J2 相对 J1 的 Best 为 −3.757 pp、去 Tip 为 −2.998 pp，末六点为 −3.971 pp。完整方法相对 J0 的 Best 为 −4.988 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)

@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P6-D06-H200** PASS_H200。Seed142 J0 的 MASTER 联合 Best 在 E180，Mask AP 34.055%。E200 为 34.184%，单独的 Mask 峰在 E190。与 Seed42 的同配置 J0 相比，联合 Best 相差约 2.05 pp，去 Tip 后只差约 0.20 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
+
 - **PCSS-P6-D05-H200** PASS_H200。Seed42 的 J2 联合 Best 和 Last 均为 E200，MASTER Mask AP 31.122%。J2 相对 J1 的 Best 为 −3.757 pp、去 Tip 为 −2.998 pp，末六点为 −3.971 pp。完整方法相对 J0 的 Best 为 −4.988 pp。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
 
 - **PCSS-P6-D04-H200** PASS_H200。Seed42 的 SupCon 相对 T02，MASTER Best Mask AP 降 1.230 pp 至 34.880%，Last 和末六点均降低。去 Tip 的 Best 高 0.222 pp，Box AP50–95 高 1.219 pp。125 TP 时误报 66→56。93 FP 上限内 TP 从 132 增至 138，Burn 21→22，corrosion 37→43。 [执行与交接](pcss_phase6b/PHASE6_FINAL_HANDOFF.md)
