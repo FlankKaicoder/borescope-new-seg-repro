@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-R04-FORMAL01 · R04 AN 第二下游种子 H200
+
+PASS_FULL_PAIRED_NEGATIVE。AN 对 A-only 为 −4.867 pp，与首种子异向。相对原 J0 两种子均负，不推荐当前差分初始化。 [记录](R04_RESULT.md)
+
 ## PCSS-P7-R04-SMOKE01 · R04 D02N-142 SMOKE 01
 
 PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](R04_SMOKE01.md)
