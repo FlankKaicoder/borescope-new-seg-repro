@@ -1,0 +1,152 @@
+{
+  "caveats": [
+    "VAL_JOINT_BEST_SELECTION",
+    "CORRELATED_EPOCHS",
+    "LOSS_RATIO_IS_NOT_GRADIENT_RATIO",
+    "NO_RECOMPUTED_LOGITS_OR_OPTIMIZER_STATE",
+    "NOT_A_CAUSAL_OR_PROMOTION_GATE"
+  ],
+  "class_order": [
+    "Burn",
+    "Crack",
+    "Dent",
+    "Material missing",
+    "Tears",
+    "corrosion"
+  ],
+  "implementation": "58d8e0938d424d49d30d3fabbb18addd53ce74f23f18abc8f1ff13e5ff3253bd",
+  "protocol": "055ae705f55e749162e58d2ab07390618b8314bcfb40c2a767649edf1f304dca",
+  "schema": "P7_ARM_AUDIT_V1",
+  "seed": 42,
+  "sources": {
+    "D01": {
+      "done": "6d8ed038e452b3b8cddb91a708984d9db70c712ef9b69b1df6b19c20d9d8fbcc",
+      "epochs": "7915a0c507e7388756ca2164cb691da4cee3472321dcce85a22d6150fd74d4fb",
+      "horizon": 200,
+      "order": "d64c3bb8102c5dfd42fa26439c1bc96bd9ca4e4c3d4daa2959b26c85ce71e342",
+      "pin": "7fb7500f7debfcd870b78400678d1a8aa9a4c328f27c7e7865e98c81cf928665",
+      "policy": "b31f2c1f9e2e104c2d0dd6ae167f5c9bc2e1dba4011745bf0cdf4e2531a6ede6",
+      "sealed_best": {
+        "EMA": 175,
+        "MASTER": 175
+      },
+      "seed": 42,
+      "start": "713e998f335c2a1adcde2125b13c0f98ae3c28e4c2c541fe8935b48e7942910c",
+      "steps": "a3cbcd268b2051029a5d6ec9f2c5fb7c9663b314098bd12f1584312712efd75c"
+    },
+    "T04": {
+      "done": "87e97bfe9183aef1de5054925a6fbb7925aaf216a50341a85754ed73d4b818b4",
+      "epochs": "eccf1e3e49a697c7d20c54f7d873c10620a1463efa3c88383003c6d02d4a1e0a",
+      "horizon": 200,
+      "pin": "192569ef508090e689938a7c0312cbbced0520d7615c1475dbd65081b7b2fe04",
+      "policy": "ba923c404a73233fe9b5b70ecc569edaf1341b5da9333451c33c43cd3591dd13",
+      "seed": 42,
+      "start": "af2ac0e5b6ead5d581f079aca96fd0ae9e663dc3f0b2fd74f2208c3d92bacbb9",
+      "steps": "a41d22f64bc5ba356b0182aeeaa9c5310cba7d522ec6df4abb4adf92b97bb868"
+    },
+    "T05": {
+      "done": "8a49e7c1348f5ab2c077ebfdc36733a91fa080a31f04bff997258ee6a6aa89b5",
+      "epochs": "6a7c251121f50f359f7c322fbf9e222185ccb57797aeab66e089cbb70769eca5",
+      "horizon": 200,
+      "pin": "192569ef508090e689938a7c0312cbbced0520d7615c1475dbd65081b7b2fe04",
+      "policy": "701f244db4c2ee8eef5ad4d8c06e3d693abdb6edca50821193f95169f49e5883",
+      "seed": 42,
+      "start": "43838598d4791fac409a7d32d0fd3bcf87182111b474113555b1202fdde66ec1",
+      "steps": "5f669803dded307399a565efc33e1391370ccc6d91ae62568c8c47757f0115b2"
+    }
+  },
+  "status": "PASS_AUX_LEDGER",
+  "supervision": {
+    "T05_first60_exact_loss_steps": 1260,
+    "T05_first60_exact_role_states": 12,
+    "T05_first60_first_loss_difference": null,
+    "actual": {
+      "active": 1537,
+      "cells": 0,
+      "classes": [
+        658,
+        1225,
+        2120,
+        1882,
+        880,
+        2125
+      ],
+      "coefficient_times_roi": 187575.5999999999,
+      "n": 8112,
+      "peak_n": 16,
+      "peak_roi": 24,
+      "rois": 8890,
+      "single": 0,
+      "steps": 4200
+    },
+    "arm": "pcss",
+    "candidate_rois": 9014,
+    "coefficient": 24.0,
+    "cpu_n_supply_slots": 8112,
+    "decoder_nonzero_gradient_steps": 1537,
+    "dormant_steps": 2541,
+    "flagged": 745,
+    "full_T05": {
+      "active": 3901,
+      "classes": [
+        1701,
+        2968,
+        5373,
+        4747,
+        2160,
+        5488
+      ],
+      "n": 20470,
+      "roi": 22437,
+      "weight_x_roi": 538488
+    },
+    "gate": "bb40af27f6e665bd67eb3794f9f6c6fa7362efe4c37635d12ea45899b02c6493",
+    "groups": 327,
+    "inactive_fingerprints": 2663,
+    "level": "Q0",
+    "nonzero_weighted_loss_steps": 1537,
+    "original_status": "HOLD_D01_REVIEW",
+    "plan": "2e0230544cc6e958606a73f315af5fa39acf5be0ef7e72717ced207585c3d433",
+    "polygons": 518,
+    "positive_weight_empty_steps": 122,
+    "qualification": "d6d5dee5e3d1e7f9fdbed0d0ac039fe1876982ef1344f9665b11e0436ca1a0ab",
+    "review": "PASS_D01_SEPARATE_REVIEW",
+    "risk": [
+      "POST_DIAGNOSTIC_REVIEW",
+      "MISSING_RATIO_UNCHANGED",
+      "MID_HARM_INSIDE_FIRST_WINDOW",
+      "STRESS_E005_3_OF_6",
+      "FLAGGED_EXPOSURES_745",
+      "NO_AP_SELECTION"
+    ],
+    "scheduled_positive_steps": 1659,
+    "task": "D01",
+    "weight_sum_nonempty": 32439.6,
+    "weight_sum_scheduled": 35028.0,
+    "window": [
+      1,
+      80
+    ],
+    "zero_endpoint_candidates": 124
+  },
+  "tables": {
+    "exposure": {
+      "rows": 4200,
+      "sha256": "eca65e5226c0f7b7f7369a6a2c0027d4c7cda4d22bba9b1d2c9ab62b329441f1"
+    },
+    "periods": {
+      "rows": 21,
+      "sha256": "aaae29e408725473ae7da22f60c58b5e4fd2866a1642343a84d4ab183261b921"
+    },
+    "resources": {
+      "rows": 3,
+      "sha256": "6e3aec2ff45038b7cdb1ab31d7228b417f1c0ef9fa7f002c82d92700b4419d69"
+    },
+    "val_delta": {
+      "rows": 172,
+      "sha256": "39b30f01ce4b23818f1e2ad6616c7fff5285b6b32fd384ff685ccb51befe63f7"
+    }
+  },
+  "task": "D01",
+  "training_started": false
+}

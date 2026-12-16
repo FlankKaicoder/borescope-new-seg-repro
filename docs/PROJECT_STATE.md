@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P7-D01-FORMAL01 · D01 阶段性 PCSS J2 H200
+
+PASS_FULL_NO_RETEST。阶段性 PCSS 相对全程 T05 提升 3.243 pp，相对无 PCSS 的 T04 低 0.515 pp。实际介入 1537 步，窗口复验关闭。 [记录](pcss_phase7/D01_RESULT.md)
+
 ## PCSS-P7-B04-FORMAL01 · Small J0 H200 及局部精度例外
 
 PASS_REPAIRED_REVIEW_POOL。Small 在局部数值修复后相对历史 COCO Nano 高 1.757 pp，去 Tip 高 0.148 pp，Burn 低 5.558 pp。原精度失败单列。 [记录](pcss_phase7/B04_RESULT.md)
