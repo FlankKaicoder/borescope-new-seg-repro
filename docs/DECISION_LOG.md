@@ -1,5 +1,13 @@
 # Decision log
 
+## PCSS-P7-B03-SMOKE01 · B03 DINO-P3-J0 SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/B03_SMOKE01.md)
+
+## PCSS-P7-B03-L101 · B03 DINO-P3-J0 L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/B03_L101.md)
+
 ## PCSS-P7-B03P-FORMAL01 · B03P 融合 P3 蒸馏 FORMAL 01
 
 PASS_UPSTREAM_ARCHIVE。完成一次 P2000 和 21 个正式恢复状态验收。固定 560 教师，64,000 次图像曝光，迁移融合 P3 及前序层的 348 项原生状态。 [记录](pcss_phase7/B03P_FORMAL01.md)
