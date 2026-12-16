@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P7-B05-FORMAL01 · B05 P2 J0 H200
+
+PASS_FULL_NO_RETEST。P2 相对 T02 的 MASTER Best、Last、末六点分别为 −2.517、−1.618、−2.283 pp。Corrosion 局部改善，Burn 误报上升。关闭复验。 [记录](pcss_phase7/B05_RESULT.md)
+
 ## PCSS-P7-B04-REPAIR02 · Small 续训包重复验证
 
 PASS_TRAIN_REPLAY。续训包复现原 26 步、U3072 重算及修复后全部状态，回执逐字节相同。 [记录](pcss_phase7/B04_REPAIR.md)
