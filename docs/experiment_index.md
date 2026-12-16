@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-D02-PROBE01** PASS_D02_TRAIN_AUDIT。单图 A 读出完成 3 组配对。共 32 个状态与层组合，其中 0 个临界、0 个不可估计。未新增正式更新。 [记录](pcss_phase7/D02_PROBE01.md)
+
 - **PCSS-P7-D02NP-FORMAL01** PASS_UPSTREAM_ARCHIVE。完成一次 P2000 和 21 个正式恢复状态验收。Q1 共 10,736 次区域曝光，A 前向 63,640 图次，N 前向 9,844 图次。迁移 500 项原生状态。 [记录](pcss_phase7/D02NP_FORMAL01.md)
 
 - **PCSS-P7-D02NP-SMOKE01** PASS_SMOKE。完成 3 次 Smoke 更新，从 U2 恢复后重演 U3 一致。正式导入已拒绝 Smoke 前缀。 [记录](pcss_phase7/D02NP_SMOKE01.md)
