@@ -1,5 +1,13 @@
 # Phase 7 执行交接
 
+## PCSS-P7-D02AP-SMOKE01 · D02AP 异常图 A 空间预训练 SMOKE 01
+
+PASS_SMOKE。完成 3 次 Smoke 更新，从 U2 恢复后重演 U3 一致。正式导入已拒绝 Smoke 前缀。 [记录](D02AP_SMOKE01.md)
+
+## PCSS-P7-D02AP-L101 · D02AP 异常图 A 空间预训练 L1 01
+
+PASS_L1。U4、U21、U355、U2129 四个真实批次通过梯度和状态检查，AdamW 更新数为 0。 [记录](D02AP_L101.md)
+
 ## PCSS-P7-B03-SMOKE01 · B03 DINO-P3-J0 SMOKE 01
 
 PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](B03_SMOKE01.md)

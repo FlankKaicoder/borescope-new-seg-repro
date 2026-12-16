@@ -1,5 +1,9 @@
 # Experiment index
 
+- **PCSS-P7-D02AP-SMOKE01** PASS_SMOKE。完成 3 次 Smoke 更新，从 U2 恢复后重演 U3 一致。正式导入已拒绝 Smoke 前缀。 [记录](pcss_phase7/D02AP_SMOKE01.md)
+
+- **PCSS-P7-D02AP-L101** PASS_L1。U4、U21、U355、U2129 四个真实批次通过梯度和状态检查，AdamW 更新数为 0。 [记录](pcss_phase7/D02AP_L101.md)
+
 - **PCSS-P7-B03-SMOKE01** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/B03_SMOKE01.md)
 
 - **PCSS-P7-B03-L101** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/B03_L101.md)
