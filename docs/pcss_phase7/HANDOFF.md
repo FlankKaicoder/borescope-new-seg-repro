@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-S04-SMOKE01 · S04 S-UP SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](S04_SMOKE01.md)
+
 ## PCSS-P7-S03-SMOKE01 · S03 S-CTRL SMOKE 01
 
 PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](S03_SMOKE01.md)
