@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P7-D02N-FORMAL01 · D02N 配对差分空间预训练下游 H200
+
+PASS_REVIEW_POOL。D02N 对 D02A 的 Best +1.786 pp、Last +1.929 pp，整体对 T02 仍低 2.490 pp。保留第二种子匹配对照资格。 [记录](pcss_phase7/D02N_RESULT.md)
+
 ## PCSS-P7-D02N-SMOKE01 · D02N AN-J0 SMOKE 01
 
 PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/D02N_SMOKE01.md)
