@@ -1,5 +1,13 @@
 # Decision log
 
+## PCSS-P7-R01-SMOKE01 · R01 U32-142 SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/R01_SMOKE01.md)
+
+## PCSS-P7-R01-L101 · R01 U32-142 L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/R01_L101.md)
+
 ## PCSS-P7-D03-FORMAL01 · D03 可信局部语义负监督 H200
 
 PASS_FULL_NO_RETEST。局部负监督对 T02 的 Best −2.925 pp，Corrosion +5.654 pp，Burn −3.481 pp。3,574 步有效，未满足追加对照门槛。 [记录](pcss_phase7/D03_RESULT.md)
