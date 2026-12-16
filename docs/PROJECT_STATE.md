@@ -1,5 +1,13 @@
 # Project state
 
+## PCSS-P7-F01-SMOKE01 · F01 U32-CONT-42 SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/F01_SMOKE01.md)
+
+## PCSS-P7-F01-L101 · F01 U32-CONT-42 L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/F01_L101.md)
+
 ## PCSS-P7-R04-FORMAL01 · R04 AN 第二下游种子 H200
 
 PASS_FULL_PAIRED_NEGATIVE。AN 对 A-only 为 −4.867 pp，与首种子异向。相对原 J0 两种子均负，不推荐当前差分初始化。 [记录](pcss_phase7/R04_RESULT.md)
