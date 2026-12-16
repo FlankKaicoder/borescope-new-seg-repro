@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-B03-FORMAL01 · B03 融合 P3 蒸馏下游 H200
+
+PASS_FULL_NO_RETEST。融合 P3 蒸馏对 T02 的 Best −0.401 pp，Last +0.618 pp。125 TP 时 FP 由 66 增至 84。未达复验条件。 [记录](B03_RESULT.md)
+
 ## PCSS-P7-D02AP-SMOKE01 · D02AP 异常图 A 空间预训练 SMOKE 01
 
 PASS_SMOKE。完成 3 次 Smoke 更新，从 U2 恢复后重演 U3 一致。正式导入已拒绝 Smoke 前缀。 [记录](D02AP_SMOKE01.md)
