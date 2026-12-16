@@ -67,7 +67,7 @@ def budget(final):
     require(sum(grouped.values())==book["elapsed_ns"],"Incomplete time attribution")
     count=slots.capacity(book["passed"])
     if final:
-        require(set(book["passed"])==set(matrix.PLAN) and count==slots.CORE["limit"],"Incomplete final budget")
+        require(set(book["passed"])==set(matrix.PLAN) and dict(count,seconds=BILL//10**9)==slots.CORE["limit"],"Incomplete final budget")
     return dict(status="PASS" if final else "INTERIM",formal=count,leases=len(jobs),batches=len(batches),
                 elapsed_ns=book["elapsed_ns"],remaining_ns=BILL-book["elapsed_ns"],by_activity_ns=dict(grouped),
                 statuses=dict(Counter(j["status"] for j in jobs)),

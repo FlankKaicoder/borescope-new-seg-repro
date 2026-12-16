@@ -1,0 +1,265 @@
+{
+  "TEST": 0,
+  "after": {
+    "free": [
+      11903348736,
+      2420215808,
+      16106127360
+    ],
+    "gpu": [
+      "NVIDIA GeForce RTX 3080 Ti, 12288, 1, 0"
+    ],
+    "gpu_jobs": 0,
+    "memory": 32212254720,
+    "observed": "2026-12-17T06:48:18.520677+08:00",
+    "pins": {
+      "B05": "e485da55701013052c6a8c248e216355d73a5e4c7e1178510deb944eeb4baad6",
+      "Q0": "fe6a36601c6c8d90cfddfc19ab58335552c18653b66f3535e84c97b4c222dc22",
+      "environment": "7e123028b75832b5f4e29fa3a0c4af5ae2032d91f91f6cb87acbb597ddf7f272",
+      "nano": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+      "small": "3da1d83e31caec96f9300eb4064f4f62882c133c7c264d63dfe61a7c197837a4",
+      "teacher": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+    }
+  },
+  "before": {
+    "free": [
+      14843633664,
+      9452081152,
+      16106127360
+    ],
+    "gpu": [
+      "NVIDIA GeForce RTX 3080 Ti, 12288, 1, 0"
+    ],
+    "gpu_jobs": 0,
+    "memory": 32212254720,
+    "observed": "2026-12-15T20:52:03.360925+08:00",
+    "pins": {
+      "B05": "e485da55701013052c6a8c248e216355d73a5e4c7e1178510deb944eeb4baad6",
+      "Q0": "fe6a36601c6c8d90cfddfc19ab58335552c18653b66f3535e84c97b4c222dc22",
+      "environment": "7e123028b75832b5f4e29fa3a0c4af5ae2032d91f91f6cb87acbb597ddf7f272",
+      "nano": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+      "small": "3da1d83e31caec96f9300eb4064f4f62882c133c7c264d63dfe61a7c197837a4",
+      "teacher": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+    }
+  },
+  "coverage_sha256": "a751a1a16e2fd231aa4c65a500a9cc7f4fdb0e149704a4c8538ece1295f377c0",
+  "current": {
+    "B01": {
+      "absent": 108,
+      "bytes": 259387314,
+      "present": 499,
+      "pt": 5
+    },
+    "B02": {
+      "absent": 108,
+      "bytes": 256053706,
+      "present": 499,
+      "pt": 5
+    },
+    "B03": {
+      "absent": 111,
+      "bytes": 204319407,
+      "present": 496,
+      "pt": 4
+    },
+    "B03P": {
+      "absent": 0,
+      "bytes": 426526433,
+      "present": 60,
+      "pt": 24
+    },
+    "B04": {
+      "absent": 108,
+      "bytes": 864424862,
+      "present": 499,
+      "pt": 5
+    },
+    "B05": {
+      "absent": 114,
+      "bytes": 159693856,
+      "present": 493,
+      "pt": 3
+    },
+    "D01": {
+      "absent": 105,
+      "bytes": 328326609,
+      "present": 502,
+      "pt": 6
+    },
+    "D02A": {
+      "absent": 114,
+      "bytes": 152234379,
+      "present": 493,
+      "pt": 3
+    },
+    "D02AP": {
+      "absent": 0,
+      "bytes": 771112079,
+      "present": 93,
+      "pt": 26
+    },
+    "D02N": {
+      "absent": 114,
+      "bytes": 151502933,
+      "present": 493,
+      "pt": 3
+    },
+    "D02NP": {
+      "absent": 0,
+      "bytes": 771108145,
+      "present": 93,
+      "pt": 26
+    },
+    "D03": {
+      "absent": 111,
+      "bytes": 209026875,
+      "present": 496,
+      "pt": 4
+    },
+    "F01": {
+      "absent": 24,
+      "bytes": 158521513,
+      "present": 133,
+      "pt": 3
+    },
+    "F02": {
+      "absent": 21,
+      "bytes": 211571068,
+      "present": 136,
+      "pt": 4
+    },
+    "F03": {
+      "absent": 21,
+      "bytes": 210118564,
+      "present": 136,
+      "pt": 4
+    },
+    "F04": {
+      "absent": 21,
+      "bytes": 211546283,
+      "present": 136,
+      "pt": 4
+    },
+    "R01": {
+      "absent": 111,
+      "bytes": 204540546,
+      "present": 496,
+      "pt": 4
+    },
+    "R02": {
+      "absent": 111,
+      "bytes": 201406125,
+      "present": 496,
+      "pt": 4
+    },
+    "R03": {
+      "absent": 108,
+      "bytes": 257576871,
+      "present": 499,
+      "pt": 5
+    },
+    "R04": {
+      "absent": 111,
+      "bytes": 206485684,
+      "present": 496,
+      "pt": 4
+    },
+    "REPLICA": {
+      "absent": 25,
+      "bytes": 302227164,
+      "present": 6,
+      "pt": 6
+    },
+    "S01": {
+      "absent": 21,
+      "bytes": 213142832,
+      "present": 136,
+      "pt": 4
+    },
+    "S02": {
+      "absent": 21,
+      "bytes": 214644845,
+      "present": 136,
+      "pt": 4
+    },
+    "S03": {
+      "absent": 18,
+      "bytes": 267370215,
+      "present": 139,
+      "pt": 5
+    },
+    "S04": {
+      "absent": 18,
+      "bytes": 269245154,
+      "present": 139,
+      "pt": 5
+    },
+    "T01": {
+      "absent": 91,
+      "bytes": 257730721,
+      "present": 516,
+      "pt": 4
+    },
+    "T02": {
+      "absent": 91,
+      "bytes": 248372357,
+      "present": 516,
+      "pt": 4
+    },
+    "T03": {
+      "absent": 90,
+      "bytes": 280910581,
+      "present": 517,
+      "pt": 5
+    },
+    "T04": {
+      "absent": 89,
+      "bytes": 353482514,
+      "present": 518,
+      "pt": 6
+    },
+    "T05": {
+      "absent": 91,
+      "bytes": 263756175,
+      "present": 516,
+      "pt": 4
+    },
+    "T06": {
+      "absent": 89,
+      "bytes": 351526170,
+      "present": 518,
+      "pt": 6
+    },
+    "T07": {
+      "absent": 90,
+      "bytes": 305912131,
+      "present": 517,
+      "pt": 5
+    },
+    "T08": {
+      "absent": 90,
+      "bytes": 334698019,
+      "present": 517,
+      "pt": 5
+    }
+  },
+  "history": {
+    "differences": 0,
+    "protected_endpoint_count": 59,
+    "protected_file_count": 19402,
+    "roots": 93,
+    "snapshot_sha256": "249a8f67e61be6f3b79f2cfb8c8ced71ead40ace3ae63a3b29c8b1027cf49515"
+  },
+  "p6_checkpoints": 39,
+  "p6_prediction_rotation": 432,
+  "raw_data_scanned": false,
+  "ssh": true,
+  "status": "PASS_LIVE",
+  "train": {
+    "epochs_verified": 800,
+    "masters": 7,
+    "prefix": "e485da55701013052c6a8c248e216355d73a5e4c7e1178510deb944eeb4baad6"
+  },
+  "windows_free_bytes": 218461753344,
+  "windows_tree_bytes": 74222427682
+}
