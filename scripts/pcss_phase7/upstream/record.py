@@ -198,8 +198,8 @@ def describe(j,d,data):
                 "检查覆盖尾批以及最多 21 个 ROI 和 15 个同源 N 槽位。"
                 +("该臂仅用 A 做模型前向。" if j.task=="D02AP" else "该臂对 N 分支停止梯度。"))
     if j.stage=="smoke":
-        need = run.capacity(j,d)
-        data_need = "" if kd else f"、数据盘 {need['data_required']/2**30:.3f} GiB"
+        need = run.capacity(run.Job(j.task, "formal", j.number), d)
+        data_need = f"、数据盘 {need['data_required']/2**30:.3f} GiB"
         return ("完成 3 次 Smoke 更新，从 U2 恢复后重演 U3 一致。正式导入已拒绝 Smoke 前缀。",
                 f"恢复状态 {d['checkpoint_bytes']:,} 字节。正式启动时需重新核对系统盘 "
                 f"{need['system_required']/2**30:.3f} GiB{data_need} 的可用量。恢复证明为 `{d['recovery']}`。")
@@ -270,6 +270,19 @@ def publish(j,d,data,batch,pin):
             before = load_bytes(root/rel)
             tag = ident+b"," if rel==REG else b"- **"+ident+b"** " if rel.endswith("index.md") else b"## "+ident+b" "
             require(not any(x.startswith(tag) for x in before.splitlines()), "Prior record without matching Markdown")
+    # These two immutable reports predate the correction in UPSTREAM_AUDIT.md.
+    # A retry must verify both original hashes and the corrected formal calculation.
+    prior = {
+        "bb960d24b7fca7593b4a072c04e15c8e36b116ae8c8b4b0e9dc6667a07301581":
+            "65a3021f3bf970f9c918503cc0d8bd099e772a2f1e0491f376d2eed3ee44f202",
+        "185c63016b0c5623553668282db0b787cae104596c886b56b4a7462ef7e61729":
+            "98c8a17276c663d0497b87fc60dcdc9ae0c94e49a6e3018f9adb9eee5a691a4a",
+    }
+    if pin in prior:
+        raw = load_bytes(path)
+        require(j.stage=="smoke" and digest(raw)==prior[pin],"Original Smoke report changed")
+        erratum = (path.parent/"UPSTREAM_AUDIT.md").read_text(encoding="utf-8")
+        require(details in erratum,"Missing verified formal capacity correction")
     save_once(path,raw)
     registry.record(key,title,d["status"],start,command,receipt,summary,filename,commit=run.core.COMMIT,end=end)
     require(load_bytes(path)==raw and digest(load_bytes(j.result))==pin,"Readback changed")
@@ -364,6 +377,11 @@ def selfcheck():
                 reject(publish,j,d,data,batch,"b"*64)
                 if stage=="formal":
                     reject(publish,j,d,{"windows.csv":data["windows.csv"][:-1]},batch,digest(raw))
+                if stage=="smoke":
+                    need = run.capacity(run.Job(task,"formal",j.number),d)
+                    for key in ("system_required","data_required"):
+                        require(f"{need[key]/2**30:.3f} GiB".encode() in path.read_bytes(),"Incorrect formal capacity")
+                    reject(describe,j,dict(d,system_required=0),data)
                 if stage=="probe":
                     require(b"-0.52" in path.read_bytes(),"Dropped negative result")
                 require(before==[p.read_bytes() for p in files],"Conflict changed a record")
