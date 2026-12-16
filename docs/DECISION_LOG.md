@@ -1,5 +1,13 @@
 # Decision log
 
+## PCSS-P7-R03-SMOKE01 · R03 D02A-142 SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/R03_SMOKE01.md)
+
+## PCSS-P7-R03-L101 · R03 D02A-142 L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/R03_L101.md)
+
 ## PCSS-P7-POOL-02 · 第二批配对复验与最终预算冻结
 
 PASS_L0。补齐 D02 下游 Seed142 与 U32 起点的双种子 F50，合计预留 12,600 步。不追加预训练或超额复验。 [记录](pcss_phase7/POOL_02.md)
