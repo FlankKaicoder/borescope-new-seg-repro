@@ -1,5 +1,13 @@
 # Project state
 
+## PCSS-P7-D01-SMOKE01 · D01 PCSS-W SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/D01_SMOKE01.md)
+
+## PCSS-P7-D01-L101 · D01 PCSS-W L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/D01_L101.md)
+
 ## PCSS-P7-B05-FORMAL01 · B05 P2 J0 H200
 
 PASS_FULL_NO_RETEST。P2 相对 T02 的 MASTER Best、Last、末六点分别为 −2.517、−1.618、−2.283 pp。Corrosion 局部改善，Burn 误报上升。关闭复验。 [记录](pcss_phase7/B05_RESULT.md)
