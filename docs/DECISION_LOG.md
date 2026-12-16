@@ -1,5 +1,13 @@
 # Decision log
 
+## PCSS-P7-F04-SMOKE01 · F04 U32-SUPCON-142 SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/F04_SMOKE01.md)
+
+## PCSS-P7-F04-L101 · F04 U32-SUPCON-142 L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/F04_L101.md)
+
 ## PCSS-P7-F03-FORMAL01 · F03 Seed142 U32 纯微调 F50
 
 PASS_FULL_CONTROL。Seed142 纯微调 Best 43.902%，相对 R01 为 +1.726 pp，125 TP 下 FP 从 17 降至 10。 [记录](pcss_phase7/F03_RESULT.md)
