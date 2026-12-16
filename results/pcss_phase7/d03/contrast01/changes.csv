@@ -1,0 +1,193 @@
+reference,candidate,span,point,label,size,gt,shared,won,lost,groups,groups_won,groups_lost,groups_tp_up,groups_tp_down,groups_fp_up,groups_fp_down,mask_iou_shared_pp,bf1_r1_shared_pp,bf1_r2_shared_pp
+T02_MASTER_175,D03_MASTER_160,best,fixed,all,all,296,109,14,29,89,1,11,5,21,15,40,-0.8628383688970443,-0.569363702613665,-0.8496756288204457
+T02_MASTER_175,D03_MASTER_160,best,fixed,Burn,all,81,17,2,6,25,1,4,1,5,5,12,-6.805328060598935,-5.492746048372559,-5.408528864840738
+T02_MASTER_175,D03_MASTER_160,best,fixed,Crack,all,24,9,0,9,11,0,3,0,6,4,3,-2.460092306137085,-1.588664284863238,-0.8629973449815568
+T02_MASTER_175,D03_MASTER_160,best,fixed,Dent,all,37,28,2,3,14,0,0,2,2,1,5,-1.5713429876736233,0.2053577453658647,0.1778640148758995
+T02_MASTER_175,D03_MASTER_160,best,fixed,Material missing,all,32,14,0,3,19,0,2,0,2,2,1,1.1810647589819772,0.5068215026602422,-0.03825754810211238
+T02_MASTER_175,D03_MASTER_160,best,fixed,Tears,all,10,9,0,0,6,0,0,0,0,1,1,-2.3169868522220187,0.12987756151677798,-1.2547021742547035
+T02_MASTER_175,D03_MASTER_160,best,fixed,Tip curl,all,3,2,0,0,2,0,0,0,0,0,0,0.8566021919250488,-1.1912858964991169,-0.4064489906516755
+T02_MASTER_175,D03_MASTER_160,best,fixed,corrosion,all,109,30,10,8,28,0,3,2,6,3,20,3.0128133296966553,1.1327391211024254,0.4919318024066018
+T02_MASTER_175,D03_MASTER_160,best,fixed,Burn,tiny,31,2,0,1,7,0,0,0,1,,,-21.43518626689911,-1.1111111111111127,0.0
+T02_MASTER_175,D03_MASTER_160,best,fixed,corrosion,large,19,1,0,4,15,0,2,0,3,,,-4.579353332519531,-9.357873007528166,-5.930963106173481
+T02_MASTER_175,D03_MASTER_160,best,fixed,corrosion,medium,18,3,2,0,13,1,0,1,0,,,4.098333915074667,3.2780459990255215,5.0624806504974025
+T02_MASTER_175,D03_MASTER_160,best,fixed,Material missing,small,9,0,0,1,6,0,1,0,1,,,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,all,all,296,106,19,19,89,1,6,8,15,27,20,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,Burn,all,81,17,2,3,25,1,2,1,3,8,5,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,Crack,all,24,10,1,8,11,0,1,0,5,5,2,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,Dent,all,37,27,3,0,14,0,0,3,0,3,3,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,Material missing,all,32,14,0,2,19,0,2,0,2,2,1,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,Tears,all,10,7,2,0,6,2,0,2,0,1,1,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,Tip curl,all,3,2,0,0,2,0,0,0,0,1,0,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,corrosion,all,109,29,11,6,28,0,2,2,5,8,9,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,Burn,tiny,31,2,0,1,7,0,0,0,1,,,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,corrosion,large,19,1,0,4,15,0,2,0,3,,,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,corrosion,medium,18,3,2,0,13,1,0,1,0,,,,,
+T02_MASTER_175,D03_MASTER_160,best,nearest_125,Material missing,small,9,0,0,1,6,0,1,0,1,,,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,all,all,296,107,17,25,89,1,9,7,18,19,24,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,Burn,all,81,17,2,4,25,1,3,1,4,6,7,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,Crack,all,24,9,1,9,11,0,2,0,5,5,2,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,Dent,all,37,28,2,2,14,0,0,2,1,2,4,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,Material missing,all,32,14,0,3,19,0,2,0,2,2,1,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,Tears,all,10,7,2,0,6,2,0,2,0,1,1,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,Tip curl,all,3,2,0,0,2,0,0,0,0,1,0,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,corrosion,all,109,30,10,7,28,0,3,2,6,4,12,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,Burn,tiny,31,2,0,1,7,0,0,0,1,,,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,corrosion,large,19,1,0,4,15,0,2,0,3,,,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,corrosion,medium,18,3,2,0,13,1,0,1,0,,,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_93,Material missing,small,9,0,0,1,6,0,1,0,1,,,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,all,all,296,105,14,24,89,1,11,8,20,18,25,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,Burn,all,81,17,1,4,25,1,3,1,4,5,10,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,Crack,all,24,9,0,9,11,0,3,0,6,5,2,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,Dent,all,37,27,3,1,14,0,0,3,1,2,3,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,Material missing,all,32,14,0,2,19,0,2,0,2,2,1,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,Tears,all,10,7,2,0,6,2,0,2,0,1,1,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,Tip curl,all,3,2,0,0,2,0,0,0,0,0,0,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,corrosion,all,109,29,8,8,28,0,4,2,7,5,10,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,Burn,tiny,31,2,0,1,7,0,0,0,1,,,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,corrosion,large,19,1,0,4,15,0,2,0,3,,,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,corrosion,medium,18,3,2,0,13,1,0,1,0,,,,,
+T02_MASTER_175,D03_MASTER_160,best,max_tp_fp_le_70,Material missing,small,9,0,0,1,6,0,1,0,1,,,,,
+T02_MASTER_200,D03_MASTER_200,last,fixed,all,all,296,105,13,29,89,2,10,6,17,21,26,-1.2343524183545793,-1.0379261792446832,-1.4092795801947617
+T02_MASTER_200,D03_MASTER_200,last,fixed,Burn,all,81,18,2,5,25,2,2,2,4,9,6,-8.076061142815485,-8.69667981417597,-8.638942781770155
+T02_MASTER_200,D03_MASTER_200,last,fixed,Crack,all,24,5,2,10,11,0,3,0,5,5,2,-2.463330030441284,-1.3659837691256693,-0.8951246605100183
+T02_MASTER_200,D03_MASTER_200,last,fixed,Dent,all,37,27,2,3,14,0,0,2,1,3,2,-1.4157827253694888,0.22035450972819998,0.06071645415907718
+T02_MASTER_200,D03_MASTER_200,last,fixed,Material missing,all,32,14,0,4,19,0,2,0,2,1,4,0.060168334415980754,1.1825625209665316,-0.25975908245151136
+T02_MASTER_200,D03_MASTER_200,last,fixed,Tears,all,10,9,0,0,6,0,0,0,0,1,3,-0.26770035425821936,1.3217024565903246,-0.7845424094374411
+T02_MASTER_200,D03_MASTER_200,last,fixed,Tip curl,all,3,2,0,0,2,0,0,0,0,0,0,-0.9341031312942505,-0.9840105818601119,-0.2466172061444838
+T02_MASTER_200,D03_MASTER_200,last,fixed,corrosion,all,109,30,7,7,28,0,4,2,5,3,13,2.324667771657308,0.7318386226106172,0.7184545481071625
+T02_MASTER_200,D03_MASTER_200,last,fixed,Burn,tiny,31,2,0,2,7,0,1,0,2,,,-22.150248289108276,-1.1111111111111127,0.0
+T02_MASTER_200,D03_MASTER_200,last,fixed,corrosion,large,19,1,0,4,15,0,3,0,3,,,0.3444254398345947,-2.873359103766532,1.6722122498786463
+T02_MASTER_200,D03_MASTER_200,last,fixed,corrosion,medium,18,3,2,0,13,1,0,1,0,,,5.755464235941568,4.971806674572191,6.22183770951518
+T02_MASTER_200,D03_MASTER_200,last,fixed,Material missing,small,9,0,0,2,6,0,2,0,2,,,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,all,all,296,106,19,19,89,2,6,10,12,30,21,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,Burn,all,81,18,2,3,25,2,1,2,3,12,5,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,Crack,all,24,5,2,8,11,0,3,0,4,7,2,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,Dent,all,37,27,2,2,14,0,0,2,1,3,2,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,Material missing,all,32,14,0,4,19,0,2,0,2,2,1,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,Tears,all,10,8,1,0,6,1,0,1,0,1,2,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,Tip curl,all,3,2,0,0,2,0,0,0,0,0,0,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,corrosion,all,109,32,12,2,28,0,1,5,2,7,10,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,Burn,tiny,31,2,0,2,7,0,1,0,2,,,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,corrosion,large,19,3,2,1,15,0,1,1,1,,,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,corrosion,medium,18,2,3,0,13,2,0,2,0,,,,,
+T02_MASTER_200,D03_MASTER_200,last,nearest_125,Material missing,small,9,0,0,2,6,0,2,0,2,,,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,all,all,296,104,15,24,89,2,7,8,14,24,23,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,Burn,all,81,18,2,3,25,2,1,2,3,10,6,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,Crack,all,24,5,2,9,11,0,3,0,5,6,2,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,Dent,all,37,27,2,3,14,0,0,2,1,3,2,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,Material missing,all,32,14,0,4,19,0,2,0,2,1,2,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,Tears,all,10,8,1,0,6,1,0,1,0,1,2,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,Tip curl,all,3,2,0,0,2,0,0,0,0,0,0,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,corrosion,all,109,30,8,5,28,0,2,3,3,4,11,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,Burn,tiny,31,2,0,2,7,0,1,0,2,,,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,corrosion,large,19,1,0,3,15,0,2,0,2,,,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,corrosion,medium,18,2,3,0,13,2,0,2,0,,,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_93,Material missing,small,9,0,0,2,6,0,2,0,2,,,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,all,all,296,101,16,23,89,2,8,8,15,19,25,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,Burn,all,81,18,2,3,25,2,1,2,3,8,8,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,Crack,all,24,5,2,8,11,0,3,0,4,5,3,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,Dent,all,37,27,2,2,14,0,0,2,1,2,2,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,Material missing,all,32,14,0,4,19,0,2,0,2,0,1,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,Tears,all,10,8,1,0,6,1,0,1,0,1,2,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,Tip curl,all,3,2,0,0,2,0,0,0,0,0,0,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,corrosion,all,109,27,9,6,28,0,3,3,5,3,10,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,Burn,tiny,31,2,0,2,7,0,1,0,2,,,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,corrosion,large,19,0,0,4,15,0,3,0,3,,,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,corrosion,medium,18,2,3,0,13,2,0,2,0,,,,,
+T02_MASTER_200,D03_MASTER_200,last,max_tp_fp_le_70,Material missing,small,9,0,0,2,6,0,2,0,2,,,,,
+T02_EMA_175,D03_EMA_160,best,fixed,all,all,296,107,14,28,89,1,10,5,19,12,36,-1.1617933478310842,-0.8723994608657092,-1.0098292747884783
+T02_EMA_175,D03_EMA_160,best,fixed,Burn,all,81,17,3,5,25,1,3,1,4,4,11,-6.257785418454338,-4.942649063617183,-4.829540760735639
+T02_EMA_175,D03_EMA_160,best,fixed,Crack,all,24,8,1,9,11,0,2,0,5,4,2,-3.7465550005435944,-2.8647915041535574,-2.361460275816933
+T02_EMA_175,D03_EMA_160,best,fixed,Dent,all,37,28,2,2,14,0,0,2,1,1,5,-1.7175538199288503,-0.37459875545812404,0.06265664160401022
+T02_EMA_175,D03_EMA_160,best,fixed,Material missing,all,32,14,0,2,19,0,2,0,2,1,1,-0.48194144453321186,-1.0844054464264983,-0.6629971791279372
+T02_EMA_175,D03_EMA_160,best,fixed,Tears,all,10,9,0,0,6,0,0,0,0,1,1,-2.046178446875678,0.8488726847774365,-1.4165365763168478
+T02_EMA_175,D03_EMA_160,best,fixed,Tip curl,all,3,2,0,0,2,0,0,0,0,1,0,1.469549536705017,-0.7923426930154243,0.0
+T02_EMA_175,D03_EMA_160,best,fixed,corrosion,all,109,29,8,10,28,0,4,2,7,1,18,2.8399344148307013,1.1452378078593803,0.45581194711740003
+T02_EMA_175,D03_EMA_160,best,fixed,Burn,tiny,31,2,0,1,7,0,0,0,1,,,-18.518519401550293,-1.1111111111111127,0.0
+T02_EMA_175,D03_EMA_160,best,fixed,corrosion,large,19,0,1,5,15,0,2,0,3,,,,,
+T02_EMA_175,D03_EMA_160,best,fixed,corrosion,medium,18,3,2,0,13,1,0,1,0,,,3.4937461217244468,3.3374145938598443,4.789087062758146
+T02_EMA_175,D03_EMA_160,best,fixed,Material missing,small,9,0,0,1,6,0,1,0,1,,,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,all,all,296,104,21,21,89,1,6,8,14,25,18,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,Burn,all,81,17,3,3,25,1,2,1,3,7,7,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,Crack,all,24,8,2,9,11,0,1,0,4,5,2,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,Dent,all,37,26,4,1,14,0,0,3,1,3,2,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,Material missing,all,32,14,0,2,19,0,2,0,2,2,0,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,Tears,all,10,7,2,0,6,2,0,2,0,1,1,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,Tip curl,all,3,2,0,0,2,0,0,0,0,1,0,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,corrosion,all,109,30,10,6,28,0,2,2,4,8,7,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,Burn,tiny,31,2,0,1,7,0,0,0,1,,,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,corrosion,large,19,1,1,4,15,0,2,0,2,,,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,corrosion,medium,18,3,2,0,13,1,0,1,0,,,,,
+T02_EMA_175,D03_EMA_160,best,nearest_125,Material missing,small,9,0,0,1,6,0,1,0,1,,,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,all,all,296,106,17,23,89,1,8,7,16,19,23,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,Burn,all,81,17,3,3,25,1,2,1,3,5,8,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,Crack,all,24,8,1,9,11,0,2,0,5,5,2,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,Dent,all,37,28,2,2,14,0,0,2,1,2,2,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,Material missing,all,32,14,0,2,19,0,2,0,2,2,0,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,Tears,all,10,7,2,0,6,2,0,2,0,1,1,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,Tip curl,all,3,2,0,0,2,0,0,0,0,1,0,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,corrosion,all,109,30,9,7,28,0,3,2,5,5,11,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,Burn,tiny,31,2,0,1,7,0,0,0,1,,,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,corrosion,large,19,1,1,4,15,0,2,0,2,,,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,corrosion,medium,18,3,2,0,13,1,0,1,0,,,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_93,Material missing,small,9,0,0,1,6,0,1,0,1,,,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,all,all,296,102,17,23,89,1,9,8,18,18,24,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,Burn,all,81,17,2,3,25,1,2,1,3,6,10,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,Crack,all,24,8,0,9,11,0,3,0,6,5,2,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,Dent,all,37,26,4,1,14,0,0,3,1,2,4,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,Material missing,all,32,14,0,2,19,0,2,0,2,1,0,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,Tears,all,10,7,2,0,6,2,0,2,0,1,1,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,Tip curl,all,3,2,0,0,2,0,0,0,0,0,0,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,corrosion,all,109,28,9,8,28,0,3,2,6,4,9,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,Burn,tiny,31,2,0,1,7,0,0,0,1,,,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,corrosion,large,19,0,1,5,15,0,2,0,3,,,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,corrosion,medium,18,3,2,0,13,1,0,1,0,,,,,
+T02_EMA_175,D03_EMA_160,best,max_tp_fp_le_70,Material missing,small,9,0,0,1,6,0,1,0,1,,,,,
+T02_EMA_200,D03_EMA_200,last,fixed,all,all,296,105,13,28,89,2,9,6,16,20,27,-1.2713765530359178,-1.0116170011433292,-1.3585805515289453
+T02_EMA_200,D03_EMA_200,last,fixed,Burn,all,81,18,2,4,25,2,1,2,3,8,6,-7.958092292149861,-8.499103122087345,-8.341084570874207
+T02_EMA_200,D03_EMA_200,last,fixed,Crack,all,24,5,2,10,11,0,3,0,5,5,2,-2.2715210914611816,-1.3516144085568516,-0.8810602799062428
+T02_EMA_200,D03_EMA_200,last,fixed,Dent,all,37,27,2,3,14,0,0,2,1,3,2,-1.4205923786869756,0.15537725176848566,0.06071645415907718
+T02_EMA_200,D03_EMA_200,last,fixed,Material missing,all,32,14,0,4,19,0,2,0,2,1,4,0.2856527056012835,1.1825625209665316,-0.25975908245151136
+T02_EMA_200,D03_EMA_200,last,fixed,Tears,all,10,9,0,0,6,0,0,0,0,1,3,-0.38710435231526696,1.3217024565903246,-0.7845424094374411
+T02_EMA_200,D03_EMA_200,last,fixed,Tip curl,all,3,2,0,0,2,0,0,0,0,0,0,-0.6134837865829468,-0.5416038894534292,-0.2466172061444838
+T02_EMA_200,D03_EMA_200,last,fixed,corrosion,all,109,30,7,7,28,0,4,2,5,3,14,2.0058830579121905,0.7319655899540086,0.7148421584659902
+T02_EMA_200,D03_EMA_200,last,fixed,Burn,tiny,31,2,0,2,7,0,1,0,2,,,-21.092048287391663,-1.1111111111111127,0.0
+T02_EMA_200,D03_EMA_200,last,fixed,corrosion,large,19,1,0,4,15,0,3,0,3,,,0.39833784103393555,-2.475915403134199,2.124527559515549
+T02_EMA_200,D03_EMA_200,last,fixed,corrosion,medium,18,3,2,0,13,1,0,1,0,,,5.581627289454142,4.905762921565286,6.03494204322449
+T02_EMA_200,D03_EMA_200,last,fixed,Material missing,small,9,0,0,2,6,0,2,0,2,,,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,all,all,296,108,17,17,89,2,5,9,11,32,17,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,Burn,all,81,19,2,2,25,2,1,2,2,14,5,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,Crack,all,24,6,2,7,11,0,2,0,4,7,2,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,Dent,all,37,27,2,2,14,0,0,2,1,3,1,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,Material missing,all,32,14,0,4,19,0,2,0,2,2,2,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,Tears,all,10,8,1,0,6,1,0,1,0,1,2,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,Tip curl,all,3,2,0,0,2,0,0,0,0,0,0,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,corrosion,all,109,32,10,2,28,0,1,4,2,7,8,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,Burn,tiny,31,3,0,1,7,0,0,0,1,,,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,corrosion,large,19,3,0,1,15,0,1,0,1,,,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,corrosion,medium,18,2,3,0,13,2,0,2,0,,,,,
+T02_EMA_200,D03_EMA_200,last,nearest_125,Material missing,small,9,0,0,2,6,0,2,0,2,,,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,all,all,296,103,15,25,89,2,8,8,15,22,28,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,Burn,all,81,18,2,3,25,2,1,2,3,10,8,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,Crack,all,24,5,2,9,11,0,3,0,5,6,3,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,Dent,all,37,27,2,3,14,0,0,2,1,2,2,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,Material missing,all,32,14,0,4,19,0,2,0,2,1,2,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,Tears,all,10,8,1,0,6,1,0,1,0,1,2,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,Tip curl,all,3,2,0,0,2,0,0,0,0,0,0,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,corrosion,all,109,29,8,6,28,0,3,3,4,3,13,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,Burn,tiny,31,2,0,2,7,0,1,0,2,,,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,corrosion,large,19,1,0,3,15,0,2,0,2,,,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,corrosion,medium,18,2,3,0,13,2,0,2,0,,,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_93,Material missing,small,9,0,0,2,6,0,2,0,2,,,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,all,all,296,101,16,23,89,2,8,8,15,20,25,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,Burn,all,81,18,2,3,25,2,1,2,3,8,8,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,Crack,all,24,5,2,8,11,0,3,0,4,5,3,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,Dent,all,37,27,2,2,14,0,0,2,1,2,2,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,Material missing,all,32,14,0,4,19,0,2,0,2,0,1,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,Tears,all,10,8,1,0,6,1,0,1,0,1,2,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,Tip curl,all,3,2,0,0,2,0,0,0,0,0,0,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,corrosion,all,109,27,9,6,28,0,3,3,5,4,10,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,Burn,tiny,31,2,0,2,7,0,1,0,2,,,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,corrosion,large,19,0,0,4,15,0,3,0,3,,,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,corrosion,medium,18,2,3,0,13,2,0,2,0,,,,,
+T02_EMA_200,D03_EMA_200,last,max_tp_fp_le_70,Material missing,small,9,0,0,2,6,0,2,0,2,,,,,

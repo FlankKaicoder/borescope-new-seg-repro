@@ -1,0 +1,151 @@
+{
+  "caveats": [
+    "VAL_JOINT_BEST_SELECTION",
+    "CORRELATED_EPOCHS",
+    "LOSS_RATIO_IS_NOT_GRADIENT_RATIO",
+    "NO_RECOMPUTED_LOGITS_OR_OPTIMIZER_STATE",
+    "NOT_A_CAUSAL_OR_PROMOTION_GATE"
+  ],
+  "class_order": [
+    "Burn",
+    "Crack",
+    "Dent",
+    "Material missing",
+    "Tears",
+    "corrosion"
+  ],
+  "implementation": "58d8e0938d424d49d30d3fabbb18addd53ce74f23f18abc8f1ff13e5ff3253bd",
+  "protocol": "055ae705f55e749162e58d2ab07390618b8314bcfb40c2a767649edf1f304dca",
+  "schema": "P7_ARM_AUDIT_V1",
+  "seed": 42,
+  "sources": {
+    "D03": {
+      "done": "4f40bdaa37c86f8223e3fc9ce55668a5920d9961169d5639b8e48b1286dc6b6e",
+      "epochs": "547a9fcc7e81ca32054464672eb78e8946b841d23755e26584d335323d0de531",
+      "horizon": 200,
+      "order": "0fa6638b2308f0c0746bdda605ecab2ee7f5d3c3627094fa637ccc58046db442",
+      "pin": "3ec101db96eb328286251bec9f422729ed008f9a19c0402ecf1440439821c371",
+      "policy": "810b14affbd0b0db9c90815382f4d78e2bcf42bd94c8d2688cc5b3518de024a3",
+      "sealed_best": {
+        "EMA": 160,
+        "MASTER": 160
+      },
+      "seed": 42,
+      "start": "ba99b71a552e0ec8e310ca6723782dc38a16eb9318762dac3b00a5069d5c4b7c",
+      "steps": "2e35689c36647e4ad46f651df8e9dc94e123c428d067e05614142d0f150fbd75"
+    },
+    "T02": {
+      "done": "70aa8e42b0f7061213eab98e308ab9eaa9e8b1bdbd65071bd12f8363e80b1bb5",
+      "epochs": "4071ba128d8a5aaedd84e4e3ff3c4e946128108ff1097fb9605dab0ee3e72a0f",
+      "horizon": 200,
+      "pin": "192569ef508090e689938a7c0312cbbced0520d7615c1475dbd65081b7b2fe04",
+      "policy": "f3f6e98154c2ec4ff978f846b5899853ca4c8ba2f7eeb78e5797c9c2afc380aa",
+      "seed": 42,
+      "start": "fe99529f12d2f601b77c2c8aed286ecd1356a7f66e449e84c00fcb7d26f42e11",
+      "steps": "62a5541fab7af44c624ba6af68e0577c7ee50665418de4ed001f27e3ff86dc5d"
+    }
+  },
+  "status": "PASS_AUX_LEDGER",
+  "supervision": {
+    "actual": {
+      "active": 3574,
+      "cells": 815900,
+      "classes": [
+        1292,
+        114,
+        2827,
+        4543,
+        1810,
+        3071
+      ],
+      "coefficient_times_roi": 691.0172640827287,
+      "n": 13051,
+      "peak_n": 13,
+      "peak_roi": 15,
+      "rois": 13657,
+      "single": 1252,
+      "steps": 4200
+    },
+    "arm": "j0",
+    "background_control_verified": false,
+    "candidate_rois": 19050,
+    "coefficient": 0.051163616338300945,
+    "cpu_n_supply_slots": 20470,
+    "denominator": "MEAN_OF_NONEMPTY_POLYGON_MEANS_PER_UPDATE",
+    "flagged": 0,
+    "gate": "16d91b4bc9a661f65ef542845632aafe7646b8ccbc415b4e5f052d2573307d7e",
+    "groups": 261,
+    "level": "Q2",
+    "local_empty_steps": 626,
+    "logits_recomputed": false,
+    "nonzero_weighted_loss_steps": 3574,
+    "plan": "2e0230544cc6e958606a73f315af5fa39acf5be0ef7e72717ced207585c3d433",
+    "polygons": 354,
+    "positive_weight_empty_steps": 626,
+    "qualification": "d6d5dee5e3d1e7f9fdbed0d0ac039fe1876982ef1344f9665b11e0436ca1a0ab",
+    "scheduled_positive_steps": 4200,
+    "start": "2e972d1055f7ab703d9cd428e2c25faf81f98f04be1023bed7723e000777d71f",
+    "support": "f7cab610119861277e5ba48792e4cbefce8a63b5221b4bdbcbdd3794231aba82",
+    "support_counts": {
+      "candidates": 19050,
+      "cells": {
+        "changed": 815900,
+        "common": 1128324,
+        "geometric": 876723,
+        "inside": 878053,
+        "native160": 5235436,
+        "native80": 1308969,
+        "other_excluded": 1330,
+        "owned": 1128324
+      },
+      "observations": {
+        "changed": {
+          "groups": 261,
+          "instances": 13657,
+          "polygons": 354,
+          "single": 1252,
+          "zero": 5393
+        },
+        "geometric": {
+          "groups": 261,
+          "instances": 13723,
+          "polygons": 355,
+          "single": 1235,
+          "zero": 5327
+        },
+        "native80": {
+          "groups": 288,
+          "instances": 18999,
+          "polygons": 403,
+          "single": 117,
+          "zero": 51
+        }
+      }
+    },
+    "task": "D03",
+    "unit_R": 1.954513913535472,
+    "weight_sum_nonempty": 180.79078014794712,
+    "weight_sum_scheduled": 212.2266805712723,
+    "window": null
+  },
+  "tables": {
+    "exposure": {
+      "rows": 4200,
+      "sha256": "800feab4b2f87566a6845fdd268f1ad34902329f9e3cb39d95926b9cfc392e28"
+    },
+    "periods": {
+      "rows": 14,
+      "sha256": "4051640205bf5c049a199548e3412845e3da94dbaf89e105e959e4d1ab1d374b"
+    },
+    "resources": {
+      "rows": 2,
+      "sha256": "4641f39948c9ad575f13ee083d60570b9de9aeaa3bc6535f8e3f09cf161ef8de"
+    },
+    "val_delta": {
+      "rows": 86,
+      "sha256": "e59a76c8767e0c971b8b9c7ad87048c0f3fce3f435a10cb00518b96a54625395"
+    }
+  },
+  "task": "D03",
+  "training_started": false
+}
