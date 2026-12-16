@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "budget": "055ae705f55e749162e58d2ab07390618b8314bcfb40c2a767649edf1f304dca",
+  "trigger": "D02_MATCHED_NET_AND_U32_TWO_SEED",
+  "evidence": {
+    "d02ap/formal01/AUDIT.json": "183a95c20487e58fc8e2cf7c20c99ec75d48975b6503d52b3b92111ca17b188b",
+    "d02np/formal01/AUDIT.json": "3fdea79297aaeff1e2b1f90c01fc2b5b2aeabb119159e7f9dd87674d7c67234e",
+    "b02/formal01/U32.json": "15f1d8d6caeb11a278290d14b6fcb615e905f357b3252b16613a6b24c5262cce",
+    "r01/formal01/TREATMENT.json": "7b5c2c61efeb2cd5246406014b93cc58a6d3586bbdc80790b71173e640dc8cda",
+    "a02/calibration01/S_GATE.json": "496d535d941524d667afada41103366c0ed91310ac106211b463cc270e1b820c",
+    "b02/formal01/RESULT.json": "ca758ffe6bc3bd04d951f0a03daee1ecfdd469a21955981cb56eedad1277e1ab",
+    "b02/contrast01/CONTRAST.json": "726d7632c5362f73920bac22b523fda50067857d34b978e226fa6ff413eb3514",
+    "r01/formal01/RESULT.json": "e7fc284f65313b6ca6bc524f63d80b7a5c48f1a4282eb8d3e4c201985c787338",
+    "r01/contrast01/CONTRAST.json": "71d445610eb2708f6a9e2896ec75605d2fdffe4426263523ffb0aa4b3c528861",
+    "r02/formal01/RESULT.json": "72eaf05cc36fad6663a9ff6005e1afb1f695f8e378cd70990acb91f4e6690d08",
+    "r02/contrast01/CONTRAST.json": "951dfb593a5a0aebb8068c2a2b990a0780042b66c62dd6b040acda52bc0bd879",
+    "s01/formal01/RESULT.json": "b673ca53914448336b5806275fa336eeb27c8d79338f362037cb279d3812f048",
+    "s01/contrast01/CONTRAST.json": "1e2be5d2158ea33041f9080fc15d529ee811de9977b550c70f68c9b1c9713b5f",
+    "s02/formal01/RESULT.json": "7db607133407538f6e8136047736547ba7236687ff3e2d81a5cd791b2575907f",
+    "s02/contrast01/CONTRAST.json": "6a437c089302e7ebaa5336195ab0552a90544645ccda98642b7d69a71aca6542",
+    "s03/formal01/RESULT.json": "e5d4ef519d8d285c5bae23adb623bf7d1c9ad8f5276522d6f61457c47533f821",
+    "s03/contrast01/CONTRAST.json": "bdb8fcb11a64c953e8bbceb6c4a23095a125bf19769b4ad0818ec38fb94b7c33",
+    "s04/formal01/RESULT.json": "433dbc2cd615a08bb869d03416f33ec1c00736b768bdc26f5748682470a8a107",
+    "s04/contrast01/CONTRAST.json": "a29db393d9f21087876b10d8d0d2b78033b4365a90a017969303b0bedb32173e",
+    "d02a/formal01/RESULT.json": "cc0c0d29ee999a0ba3861f64c03fcb768b585cf1de98b1dd3e64e5545a7f6cfe",
+    "d02a/contrast01/CONTRAST.json": "53994156ad7f5c019ee4aa6af7a8ea1560dbd24b536ddc5fd7060533b4f72702",
+    "d02n/formal01/RESULT.json": "5b349c88ef3bbb34a481223e5eb547abe67beb89a18cc4b638be129cc234f521",
+    "d02n/contrast01/CONTRAST.json": "06d29bae6dc1d5c9243aa1c630528bbfcc49e4462b569e1a709c7ebfeb9c8dee"
+  },
+  "controls": {
+    "T02": "70aa8e42b0f7061213eab98e308ab9eaa9e8b1bdbd65071bd12f8363e80b1bb5",
+    "T06": "02320e4dc5657fb3c8c905f4bd5dd9a84deeeca24a47d51b999fafd3dd9e66a1",
+    "B02": "d220669608b6af6d8961f7ff1cc8b6d82b0f5126c291f79e112b7514714507df",
+    "R01": "5814e693eb4f4b656d1dbb47b8a4872ea057e6582ec9d1eff41cd5ee5de351df",
+    "D02A": "fc84659a746ca7ba28f253bd3a019cd9af66d9ce54bbf3450c3297cae2c40aad",
+    "D02N": "4a78e9ad8a4df5990551b483ba6df73d89490fd5ef1e8c14743b5e84a37cbbbd"
+  },
+  "paired": {
+    "R04": "R03",
+    "F02": "F01",
+    "F04": "F03"
+  },
+  "starts": {
+    "42": {
+      "parent": "B02/E170.pt",
+      "sha256": "761d898df1dd0a401b3e31bd8c635f67c69b6d26eab36f246ad2c218661b4af6",
+      "step": 3570,
+      "epoch": 170,
+      "source_master": "579ad68fb4736c0ebfa4de3cca50ff16c9b11f7cdd8121789abf5a68a58807a7",
+      "prior_lr": [
+        0.00014857605000000003,
+        0.00014857605000000003,
+        0.00014857605000000003
+      ]
+    },
+    "142": {
+      "parent": "R01/E175.pt",
+      "sha256": "b89d6079acc7f7b9d88f403f6986eaf7913af1033374f403dd299e62b60e825f",
+      "step": 3675,
+      "epoch": 175,
+      "source_master": "74f23b16fa7cfd24cf03780d8f6997ed9aafa8bd0d0af2b707edda673002f326",
+      "prior_lr": [
+        0.0001260783,
+        0.0001260783,
+        0.0001260783
+      ]
+    }
+  },
+  "slots": [
+    {
+      "id": "R03",
+      "name": "D02A-142",
+      "seed": 142,
+      "kind": "H200",
+      "arm": "j0",
+      "control": "T06",
+      "hours": [
+        0.9,
+        0.8,
+        1.23
+      ],
+      "planningGiB": 3
+    },
+    {
+      "id": "R04",
+      "name": "D02N-142",
+      "seed": 142,
+      "kind": "H200",
+      "arm": "j0",
+      "control": "R03/T06",
+      "hours": [
+        0.9,
+        0.8,
+        1.23
+      ],
+      "planningGiB": 3
+    },
+    {
+      "id": "F01",
+      "name": "U32-CONT-42",
+      "seed": 42,
+      "kind": "F50",
+      "arm": "j0",
+      "control": "B02",
+      "hours": [
+        0.23,
+        0.2,
+        0.36
+      ],
+      "planningGiB": 1
+    },
+    {
+      "id": "F02",
+      "name": "U32-SUPCON-42",
+      "seed": 42,
+      "kind": "F50",
+      "arm": "j1",
+      "control": "F01/B02",
+      "hours": [
+        0.23,
+        0.2,
+        0.36
+      ],
+      "planningGiB": 1
+    },
+    {
+      "id": "F03",
+      "name": "U32-CONT-142",
+      "seed": 142,
+      "kind": "F50",
+      "arm": "j0",
+      "control": "R01",
+      "hours": [
+        0.23,
+        0.2,
+        0.36
+      ],
+      "planningGiB": 1
+    },
+    {
+      "id": "F04",
+      "name": "U32-SUPCON-142",
+      "seed": 142,
+      "kind": "F50",
+      "arm": "j1",
+      "control": "F03/R01",
+      "hours": [
+        0.23,
+        0.2,
+        0.36
+      ],
+      "planningGiB": 1
+    }
+  ]
+}

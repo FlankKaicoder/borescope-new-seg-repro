@@ -30,7 +30,7 @@ def sources():
 def parser():
     p=argparse.ArgumentParser()
     p.add_argument("stage",choices=("smoke","formal","resume"))
-    p.add_argument("--task",required=True,choices=["B01","B02","S01","S02","S03","S04","B04","B05","B03","D01","D02A","D02N","D03","R01","R02"])
+    p.add_argument("--task",required=True,choices=["B01","B02","S01","S02","S03","S04","B04","B05","B03","D01","D02A","D02N","D03","R01","R02","R03","R04","F01","F02","F03","F04"])
     p.add_argument("--trial",required=True)
     p.add_argument("--commit",required=True)
     p.add_argument("--decision",required=True)
@@ -78,8 +78,9 @@ def prepare(args):
         official.prepare_options(args,policy)
         worker.execute=official.execute
     elif spec["kind"]=="H200":
-        require(policy["native_sha256"]=="2475663720738ad9d499a3a4564f2be7be4aaf0a5f1777a93a76a47610f07b1b",
-                "T02 replay drift")
+        require(policy["native_sha256"]=={42:"2475663720738ad9d499a3a4564f2be7be4aaf0a5f1777a93a76a47610f07b1b",
+               142:"609c4312261fcd692424e3c973d4c591c72a72ade720245a7c6ef0d5c68c033c"}[cfg["seed"]],
+                "T02/T06 replay drift")
     policy.update(assignment=spec,schedule=spec["kind"],architecture=spec["name"])
     configure(args.task,cfg)
     if spec["kind"]=="F50":
@@ -94,14 +95,14 @@ def prepare(args):
         require(doc["identity"]["p7_bridge"]==cfg["p7_bridge"],"Bridge L1 changed")
     if args.task in ("D01","D03"):
         require(doc["supervision"]==digest(cfg["p7_supervision"]),"Paired L1 mismatch")
-    if args.task in ("B03","D02A","D02N"):
+    if args.task in ("B03","D02A","D02N","R03","R04"):
         require(doc["identity"]["prefix"] is not None,"Missing transfer")
-    if args.task in ("D02A","D02N"):
+    if args.task in ("D02A","D02N","R03","R04"):
         require(doc["identity"]["prefix"]["d02"]["sha256"]==cfg["p7_transfer"]["sha256"],"Prefix mismatch")
     if args.task=="B02":
         from scripts.pcss_phase7.baselines import u32
         worker.execute=u32.execute
-    if args.task not in ("B01","B02","B04"):
+    if args.task not in ("B01","B02","B04") and args.task not in slots.SYSTEM_ONLY:
         from scripts.pcss_phase7.architectures import dual
         require(dual.enabled(args.task),"Missing physical route")
         worker.execute=dual.wrap_execute(worker.execute)
@@ -148,7 +149,7 @@ def claim(args,policy):
             and sha256(gate/"RESUME.json")==d["resume_sha256"] and json_read(gate/"RESUME.json")["status"]=="PASS"
             and sha256(gate/"steps.jsonl")==d["steps_sha256"] and sha256(gate/"epochs.jsonl")==d["epochs_sha256"]
             and sha256(gate/"START.json")==d["start_sha256"],"Smoke or recovery gate failed")
-    if args.task not in ("B01","B02"):
+    if args.task not in ("B01","B02") and args.task not in slots.SYSTEM_ONLY:
         from scripts.pcss_phase7.architectures import dual
         require(dual.enabled(args.task),"Not a dual volume arm")
         with dual.for_task(args.task):
@@ -156,7 +157,12 @@ def claim(args,policy):
             capacity=dual.budget(d)
     else:
         verify_file(gate,d["endpoint"]["checkpoint"])
-        capacity=admission.budget(d)
+        if args.task in slots.SYSTEM_ONLY:
+            sizes=slots.nano_capacity(d)
+            require(shutil.disk_usage("/root/autodl-tmp").free>=sizes["data_required"],"Data reserve")
+            capacity=sizes["system_required"]
+        else:
+            capacity=admission.budget(d)
     for job in d["endpoint"]["val"].values():
         verify_file(gate,job)
     from scripts.pcss_phase6b.engine.evaluation import verify_epoch

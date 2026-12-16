@@ -17,7 +17,7 @@ from .native import install,BASE
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("task",choices=["B01","B02","S01","S02","S03","S04","B04","B05","B03","D02A","D02N","R01","R02"])
+    p.add_argument("task",choices=["B01","B02","S01","S02","S03","S04","B04","B05","B03","D02A","D02N","R01","R02","R03","R04","F01","F02","F03","F04"])
     p.add_argument("version",type=int,choices=range(1,100))
     args=p.parse_args()
     from .native import configure
@@ -36,7 +36,7 @@ def main():
     import torch
     import torchvision
     guard=train_io(root)
-    arm="j1" if args.task in ("S02","S04") else "j0"
+    arm="j1" if args.task in ("S02","S04","F02","F04") else "j0"
     seed=cfg["seed"]
     with guard.scope():
         adapter,ident=initialize.initialize(arm,cfg)
@@ -47,7 +47,7 @@ def main():
             rt.enter_epoch(adapter,1)
             row=rt.update(adapter,packet,arm,cfg,1,selected,progress={},smoke=True)
             require(row["step"]==row["adamw_calls"]==row["ema_updates"]==1 and row["amp_skips"]==0,"Step")
-            if args.task.startswith("S"):
+            if args.task.startswith(("S","F")):
                 from scripts.pcss_phase7.stages.checks import verify_steps
                 verify_steps(args.task,[row],seed,ident["p7_stage_identity"]["calibration"])
             del packet

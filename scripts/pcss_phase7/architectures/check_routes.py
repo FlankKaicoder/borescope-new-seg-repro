@@ -118,7 +118,7 @@ def publication(task, local):
 def capacity(task):
     stop = dual.STOP
     size = {"B04": forecast.SMALL, "B05": forecast.P2, "D01": forecast.PCSS,
-            "S02": forecast.J1, "S04": forecast.J1}.get(task, forecast.NANO)
+            "S02": forecast.J1, "S04": forecast.J1, "F02": forecast.J1, "F04": forecast.J1}.get(task, forecast.NANO)
     gate = dict(stage="smoke", status="TRAIN_COMPLETE", TEST=0, effective_updates=105,
                 arm=dual.ARM, seed=dual.SEED, prediction_bytes=forecast.PRED[1],
                 endpoint=dict(checkpoint=dict(bytes=size)))
@@ -221,7 +221,7 @@ def lifecycle(task, temp, gate):
 
 def main():
     assert __debug__ and "torch" not in sys.modules
-    tasks = sorted(set(scope.TASKS)-{"B01", "B02"})
+    tasks = sorted(set(scope.TASKS)-{"B01", "B02"}-dual.SYSTEM_ONLY)
     assert tasks == sorted(dual._ROUTES)
     for key in ("B01", "B02", "B03P", "D02AP", "D02NP", "R1", "F1", "../S01", "s02", "S05", None, []):
         assert not dual.enabled(key)
@@ -248,9 +248,9 @@ def main():
             assert (dual.ROOT, dual.DATA, dual.ARM, dual.STOP, dual.SEED) == initial
         assert "torch" not in sys.modules
     from ..replication.slots import SLOTS
-    assert len(tasks)==11+len(SLOTS) and counts==[157 if scope.horizon(t)==50 else 607 for t in tasks]
+    assert len(tasks)==11+len(SLOTS)-len(dual.SYSTEM_ONLY) and counts==[157 if scope.horizon(t)==50 else 607 for t in tasks]
     assert counts.count(157)==4+sum(r["kind"]=="F50" for r in SLOTS.values())
-    assert counts.count(607)==7+sum(r["kind"]=="H200" for r in SLOTS.values())
+    assert counts.count(607)==7+sum(r["kind"]=="H200" for r in SLOTS.values())-len(dual.SYSTEM_ONLY)
     print("PASS", dict(tasks=tasks, smoke=27*len(tasks), members=sum(counts), resume=len(tasks),
                        real_mounts=False, torch=False, network=False))
 

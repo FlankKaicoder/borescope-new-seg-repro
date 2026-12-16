@@ -21,6 +21,10 @@ def configure(task,cfg):
     spec=(X|SLOTS)[task]
     seed=spec["seed"]
     cfg.update(seed=seed,decoder_seed=seed,p7_task=task)
+    if task.startswith("F"):
+        from scripts.pcss_phase7.replication.new_stage import location
+        gate=BASE/"S_GATE.json"
+        cfg["p7_stage"]=dict(gate=str(gate),sha256=sha256(gate),checkpoint=str(location(seed)))
     if task.startswith("S"):
         gate=BASE/"S_GATE.json"
         cfg["p7_stage"]=dict(gate=str(gate),sha256=sha256(gate),checkpoint=str(BASE/"a02_states"/key_for(seed)))
@@ -62,10 +66,10 @@ def install(cfg):
     elif cfg["p7_task"]=="B03":
         from scripts.pcss_phase7.kd import prefix
         prefix.install(cfg)
-    elif cfg["p7_task"] in ("D02A","D02N"):
+    elif cfg["p7_task"] in ("D02A","D02N","R03","R04"):
         from tools.exp18.common import digest
         from scripts.pcss_phase7.d02.transfer import install as transplant
-        upstream=cfg["p7_task"]+"P"
+        upstream={"R03":"D02AP","R04":"D02NP"}.get(cfg["p7_task"],cfg["p7_task"]+"P")
         folder=BASE/upstream
         export=folder/"formal"/"prefix_final.pt"
         done=json.loads((export.parent/"DONE.json").read_bytes())
@@ -83,6 +87,9 @@ def install(cfg):
             return model,rng
 
         init6._build=build
+    elif cfg["p7_task"].startswith("F"):
+        from scripts.pcss_phase7.replication import new_stage
+        new_stage.install(cfg)
     elif cfg["p7_task"].startswith("S"):
         from scripts.pcss_phase7.stages import finetune
         finetune.install(cfg)

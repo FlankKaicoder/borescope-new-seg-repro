@@ -61,7 +61,7 @@ def downstream(name, high, data):
     small = name == "B04"
     if small and not data:
         raise ValueError("Small is dual-only")
-    w = {"B04": SMALL, "B05": P2, "D01": PCSS, "S02": J1, "S04": J1}.get(name, NANO)
+    w = {"B04": SMALL, "B05": P2, "D01": PCSS, "S02": J1, "S04": J1, "F02": J1, "F04": J1}.get(name, NANO)
     if name in REPEAT:
         w = P2 if high else NANO
     cold = w if short else math.ceil(w*.51)

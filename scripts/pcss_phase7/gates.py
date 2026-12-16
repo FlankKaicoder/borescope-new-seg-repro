@@ -88,6 +88,9 @@ def capacity(d,task):
             required=dual._capacity(50*GIB,50*GIB,d["prediction_bytes"],d["endpoint"]["checkpoint"]["bytes"],
                                     1+dual.STOP//5)
             return {k:required[k] for k in ("system_required","data_required")}
+    from .replication import slots
+    if task in slots.SYSTEM_ONLY:
+        return slots.nano_capacity(d)
     require(task in ("B01","B02"),"Unregistered physical route")
     return dict(system_required=base+extra,data_required=0)
 
