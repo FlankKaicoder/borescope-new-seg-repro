@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-F04-FORMAL01 · F04 Seed142 U32 阶段式 SupCon F50
+
+PASS_FULL_PAIRED_MIXED。阶段式 SupCon 第二种子 Best/Last 为 −0.163/−0.028 pp，93 FP 内两个种子均多 4 TP，主指标无稳定改善。 [记录](F04_RESULT.md)
+
 ## PCSS-P7-F04-SMOKE01 · F04 U32-SUPCON-142 SMOKE 01
 
 PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](F04_SMOKE01.md)
