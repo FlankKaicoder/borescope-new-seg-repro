@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P7-POOL-02 · 第二批配对复验与最终预算冻结
+
+PASS_L0。补齐 D02 下游 Seed142 与 U32 起点的双种子 F50，合计预留 12,600 步。不追加预训练或超额复验。 [记录](pcss_phase7/POOL_02.md)
+
 ## PCSS-P7-R02-FORMAL01 · R02 配方桥接 H200
 
 PASS_FULL_BRIDGE。R02 对 T02 的 Best/Last 为 +5.939/+6.447 pp，固定阈值 FP 由 131 降至 76。Best 仍低于完整 U32 1.840 pp。 [记录](pcss_phase7/R02_RESULT.md)

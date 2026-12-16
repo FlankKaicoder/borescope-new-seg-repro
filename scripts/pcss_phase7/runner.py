@@ -26,6 +26,8 @@ from .replication import slots
 COMMIT="d091e5378e5a953b07927f3a10115fd671d82639"
 # First immutable releases after A01, A02 and the physical route change.
 SOURCES={
+    "src_final02":"bb8e834267d415e535a0cd506ef1785b2a321743ba9a74eb91f04c5da86eca1c",
+    "src_store07":"fad43108f794b6f699cae71dfdff5b639b5d3b2f1c9baeb602f4f2f4d6c7ce81",
     "src_store05":"701860f629fb015aee0d0de43aad06d7cbfdc6027b6f84c3c301bfb381e117a4",
     "src_repair01":"4b3c93104fbc0ec0347cad0753dbe5c285b2578b52b651fe4286732ea41d5ab9",
     "src_r0101":"458e36cabc60329e4a8f3ebf4531a774462ad607e70af60be99962fa1a57ca38",
@@ -39,6 +41,7 @@ SOURCES={
     "src_d0202":"9356f4fdf372e6cb03a41c7197c873d265f6ef6ad04afe28f70fa72388612af1",
     "src_store03":"9ff98abca39d57552ae1168658392ffa6572d82cfcb6c5c46b552462f2c86513"}
 MODULES={
+    "src_final02":("R03","R04","F01","F02","F03","F04"),
     "src_r0101":("R01",),"src_r0201":("R02",),
     "src_arch03":("B04",),"src_p202":("B05",),"src_s02":("S01","S02","S03","S04"),
     "src_pair02":("D01","D03"),"src_kd02":("B03",),"src_d0202":("D02A","D02N")}
@@ -46,13 +49,20 @@ RELEASES={"src_p202":("deploy06","f1317c70744261bee1cb75f796d43d50904f37d7"),
           "src_arch03":("deploy03","516dda5d0f228988548dd74f45873f6696965c23")}
 RELEASES.update({t:("deploy04","0c01d169cd922b2ac87ec50a18e273b0ab2dc4c2") for t in ("src_r0101","src_r0201","src_store04")})
 RELEASES.update({t:("deploy07","c5088b2729aea93d615e3df90dab3d0192422f2e") for t in ("src_repair01","src_store05")})
+RELEASES.update({t:("deploy09","b3838ba55a0fc7bb70a078961cf8c18b6667adc3") for t in ("src_final02","src_store07")})
 TAGS={task:tag for tag,tasks in MODULES.items() for task in tasks}
 LIMITS={
+    "R03":(540,780,8200),"R04":(540,780,8200),
+    **{t:(500,810,3600) for t in ("F01","F02","F03","F04")},
     "R01":(600,1100,9700),"R02":(550,900,8200),
     "B04":(1100,2300,31500),"B05":(1300,2400,32200),"D01":(1400,1200,11000),
     "D03":(850,1500,18000), "B03":(540,780,8200),"D02A":(540,780,8200),"D02N":(540,780,8200),
     **{t:(500,810,3600) for t in MODULES["src_s02"]}}
-RESEARCH={"R01":["POOL_01","OFFICIAL142","B02_RESULT","REPLICATION_EVAL"],
+RESEARCH={**{t:["POOL_02","D02_PROTOCOL","D02A_RESULT","D02N_RESULT","REPLICATION_EVAL"]
+             for t in ("R03","R04")},
+          **{t:["POOL_02","S_PROTOCOL","A02_CAL","S02_RESULT","S04_RESULT","B02_RESULT","R01_RESULT"]
+             for t in ("F01","F02","F03","F04")},
+          "R01":["POOL_01","OFFICIAL142","B02_RESULT","REPLICATION_EVAL"],
           "R02":["POOL_01","BRIDGE","B02_RESULT","REPLICATION_EVAL"],
           "B04":["B04_SMALL","ARCH_COST","B01_RESULT"],"B05":["B05_P2","ARCH_COST","B01_RESULT","B04_RECOVERY01"],
           "D01":["D01_PROTOCOL","A02_HISTORY","A03_Q2","A03_SPATIAL"],
@@ -70,6 +80,8 @@ def local(task):
 
 
 def storage_tag(task):
+    if task in MODULES["src_final02"]:
+        return "src_store07"
     if task=="B04":
         return "src_store05"
     return "src_store04" if task in slots.SLOTS else "src_store03"
@@ -82,12 +94,12 @@ def sources(task):
         slots.verify_evidence(task)
     for k in (tag,storage_tag(task)):
         require(digest(load_bytes(private/"logs"/RELEASES.get(k,("deploy02",COMMIT))[0]/k/"source.tgz"))==SOURCES[k],"Unarchived bundle")
-    require(task in SLOTS and dual.enabled(task) and budget()["sha256"]==account.PIN,"Unknown slot")
+    require(task in SLOTS and (dual.enabled(task) or task in slots.SYSTEM_ONLY) and budget()["sha256"]==account.PIN,"Unknown slot")
     docs=HERE/"docs"
     refs=[docs/(name+".md") for name in ["PROJECT_STATE","DECISION_LOG","HISTORICAL_METHODS"]]
     refs.extend(docs/"pcss_phase7"/(name+".md") for name in ("EXECUTION","HANDOFF",*RESEARCH[task]))
     require(all(load_bytes(p).decode("utf-8-sig").strip() for p in refs),"Missing protocol")
-    if task.startswith("S"):
+    if task.startswith(("S","F")):
         require(read(OUT/"a02/calibration01/S_GATE.json")["lambda"]==1.1145641293988857,"Unbound S gate")
     if task=="D01":
         from .paired.window_review import validate
@@ -130,7 +142,7 @@ def record_job(job):
 
 def remote_gate(task):
     path=None
-    if task.startswith("S"):
+    if task.startswith(("S","F")):
         path=OUT/"a02/calibration01/S_GATE.json"
     elif task=="D01":
         path=OUT/"a02/history01/D01_REVIEW.json"
@@ -148,7 +160,7 @@ def precheck(task,stage,job,target,tag,limit,gate=None):
             "Bound operation only")
     remote_gate(task)
     data_check=""
-    if stage!="l1":
+    if stage!="l1" and dual.enabled(task):
         with dual.for_task(task):
             vol=dual.DATA+"/"+target.split("/")[1]
             data_check=(f"test ! -L {dual.DATA} && test ! -e {vol} && test ! -L {vol} || exit 1")
@@ -173,7 +185,7 @@ for i in log_*/BEGIN.json; do test -f "${{i%/*}}/END.json";sha256sum "${{i%/*}}/
     require(used+(limit+30)*10**9<=162000*10**9,"Supervision time remaining")
     if gate:
         require(gate["system_required"]<=free and gate["data_required"]<=data,"Insufficient capacity")
-    elif stage=="smoke":
+    elif stage=="smoke" and dual.enabled(task):
         with dual.for_task(task):
             dual._capacity(free,data,32*dual.MiB,184316623 if task=="B04" else 64*dual.MiB,2,smoke=True)
     else:
@@ -282,7 +294,7 @@ def compare(task,pin,home,private):
 
 def treatment(task,trial,pin,smoke):
     path=Path(os.environ["P7_ARCH"])/task
-    root=path/trial/"j0" if smoke else path/"input01"
+    root=path/trial/SLOTS[task]["arm"] if smoke else path/"input01"
     policy=read(root/"POLICY.json")
     require(policy["replication_sha256"]==slots.PINS[task] and policy["assignment"]==slots.SLOTS[task]
             and digest(load_bytes(root/"DONE.json"))==pin,"Conditional slot identity")
@@ -295,7 +307,8 @@ def treatment(task,trial,pin,smoke):
         result=bridge.audit(root,pin)
         require(result["updates"]==(105 if smoke else 4200),"R02 exposure")
     else:
-        raise ValueError("Unknown conditional treatment")
+        from .replication import matched
+        result=matched.audit(task,root,pin,smoke)
     if not smoke:
         save_once(local(task)/"formal01/TREATMENT.json",encoded(result))
     return result
