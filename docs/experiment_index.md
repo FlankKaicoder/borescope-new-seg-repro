@@ -1,5 +1,9 @@
 # Experiment index
 
+- **PCSS-P7-B03P-SMOKE01** PASS_SMOKE。完成 3 次 Smoke 更新，从 U2 恢复后重演 U3 一致。正式导入已拒绝 Smoke 前缀。 [记录](pcss_phase7/B03P_SMOKE01.md)
+
+- **PCSS-P7-B03P-L101** PASS_L1。使用固定 560 教师与 32 张 TRAIN 图像，验证单步更新和梯度。未占用正式名额。 [记录](pcss_phase7/B03P_L101.md)
+
 - **PCSS-P7-S04-FORMAL01** PASS_FULL_MATCHED_F50。Seed142 配对 Best、Last、末六点分别 −0.373、−0.387、−0.560 pp。双种子平均 Best −0.058 pp，末六点接近零。 [记录](pcss_phase7/S04_RESULT.md)
 
 - **PCSS-P7-S03-FORMAL01** PASS_FULL_MATCHED_CONTROL。Seed142 无辅助微调 Best 35.404%，Last 34.290%。保留完整配方与原生时钟，作为 S04 对照。 [记录](pcss_phase7/S03_RESULT.md)

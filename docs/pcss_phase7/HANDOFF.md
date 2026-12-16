@@ -1,5 +1,13 @@
 # Phase 7 执行交接
 
+## PCSS-P7-B03P-SMOKE01 · B03P 融合 P3 蒸馏 SMOKE 01
+
+PASS_SMOKE。完成 3 次 Smoke 更新，从 U2 恢复后重演 U3 一致。正式导入已拒绝 Smoke 前缀。 [记录](B03P_SMOKE01.md)
+
+## PCSS-P7-B03P-L101 · B03P 融合 P3 蒸馏 L1 01
+
+PASS_L1。使用固定 560 教师与 32 张 TRAIN 图像，验证单步更新和梯度。未占用正式名额。 [记录](B03P_L101.md)
+
 ## PCSS-P7-S04-FORMAL01 · S04 Seed142 阶段式 SupCon F50
 
 PASS_FULL_MATCHED_F50。Seed142 配对 Best、Last、末六点分别 −0.373、−0.387、−0.560 pp。双种子平均 Best −0.058 pp，末六点接近零。 [记录](S04_RESULT.md)
