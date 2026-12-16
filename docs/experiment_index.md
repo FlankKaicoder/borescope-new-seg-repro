@@ -1,5 +1,9 @@
 # Experiment index
 
+- **PCSS-P7-F02-SMOKE01** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/F02_SMOKE01.md)
+
+- **PCSS-P7-F02-L101** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/F02_L101.md)
+
 - **PCSS-P7-F01-FORMAL01** PASS_FULL_CONTROL。U32 Seed42 的纯微调 Best 45.181%，相对 B02 为 +1.292 pp，AP75 提高而固定阈值少 3 个 TP。 [记录](pcss_phase7/F01_RESULT.md)
 
 - **PCSS-P7-F01-SMOKE01** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/F01_SMOKE01.md)

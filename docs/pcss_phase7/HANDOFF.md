@@ -1,5 +1,13 @@
 # Phase 7 执行交接
 
+## PCSS-P7-F02-SMOKE01 · F02 U32-SUPCON-42 SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](F02_SMOKE01.md)
+
+## PCSS-P7-F02-L101 · F02 U32-SUPCON-42 L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](F02_L101.md)
+
 ## PCSS-P7-F01-FORMAL01 · F01 Seed42 U32 纯微调 F50
 
 PASS_FULL_CONTROL。U32 Seed42 的纯微调 Best 45.181%，相对 B02 为 +1.292 pp，AP75 提高而固定阈值少 3 个 TP。 [记录](F01_RESULT.md)
