@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P7-FINAL · Phase 7 科研交付及最终验收
+
+PASS_PHASE7_COMPLETE。24 个正式任务共 69,000 步，监督 28.072 小时。推荐 U32 纯微调，双种子 VAL Best 44.541%。阶段式 SupCon 保留检出工作点价值，三条修复路线未显示稳定主增益。210 个归档包和在服保护验收通过，正式名额用完。 [记录](pcss_phase7/FINAL_REPORT.md)
+
 ## PCSS-P7-F04-FORMAL01 · F04 Seed142 U32 阶段式 SupCon F50
 
 PASS_FULL_PAIRED_MIXED。阶段式 SupCon 第二种子 Best/Last 为 −0.163/−0.028 pp，93 FP 内两个种子均多 4 TP，主指标无稳定改善。 [记录](pcss_phase7/F04_RESULT.md)
