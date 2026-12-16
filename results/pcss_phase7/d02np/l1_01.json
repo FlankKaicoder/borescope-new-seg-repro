@@ -1,0 +1,75 @@
+{
+  "TEST": 0,
+  "VAL": 0,
+  "archive": {
+    "bytes": 11771,
+    "members": 13,
+    "package": "_packages/d02-np-l1-01/RESULTS.tar.gz",
+    "receipt_sha256": "edd80d62d2522ddc2815f7dfd1f23923ede52e5debffc67f4fc912bc494f249b",
+    "sha256": "e4e6fdbc7f6a798ae3d0bf37457b603706eccf03cc14e590bbd792e69d70cf92"
+  },
+  "budget": "055ae705f55e749162e58d2ab07390618b8314bcfb40c2a767649edf1f304dca",
+  "collector": "ba0d6c04dbbdc47c5dee8991adfedf23d50a894f678bc5322c79561639c3fb11",
+  "decision": null,
+  "disposable_steps": 0,
+  "formal_updates": 0,
+  "gate": null,
+  "identity": "1de5211d46467e2fdd1a8c7a972f1de2696f862e9216bd45e594635ee9584788",
+  "lease": {
+    "begin": "309c9b183fd01b4e39bbde62466faf3aad4bb9921c05caf09ca19ff1c49c46be",
+    "bundle": "9356f4fdf372e6cb03a41c7197c873d265f6ef6ad04afe28f70fa72388612af1",
+    "elapsed_ns": 219897129591,
+    "end": "2026-12-16T17:13:45+08:00",
+    "exit": 0,
+    "job": "d02np_l101",
+    "limit": 600,
+    "log": "61309b137841c6de9bee854c7433c644e07abb6238462b0d30ee633436b23be0",
+    "max_anon": 2392678400,
+    "max_mib": 6882.0,
+    "max_power": 99.49,
+    "min_data_free": 4170551296,
+    "min_root_free": 13219872768,
+    "receipt": "a9077eea63f8de059e52cfb22a9464f796dad9a3fc68b5a2e9a0c8412b44a87a",
+    "samples": 5,
+    "seconds": 219.89713,
+    "seed": "42",
+    "start": "2026-12-16T17:10:05+08:00",
+    "status": "PASS",
+    "telemetry": "1ad556637792783774965dfc63d05427aabd2acd229a6b90779238982c3a73b2",
+    "total_ns": 64759760178752
+  },
+  "measurements": [
+    {
+      "rois": 5,
+      "sources": 5,
+      "step": 4
+    },
+    {
+      "rois": 5,
+      "sources": 5,
+      "step": 21
+    },
+    {
+      "rois": 17,
+      "sources": 15,
+      "step": 355
+    },
+    {
+      "rois": 21,
+      "sources": 13,
+      "step": 2129
+    }
+  ],
+  "peak_allocated": 7373737984,
+  "peak_reserved": 10015997952,
+  "policy": "89e0fc90b7583ff2c0985289c74254b0436aee9a3ce8c6cca3db7f6e2247b45c",
+  "reviewer": "ed9ab1e76db34d8e282adce85e2215fabe69b3737ef89e334230905b832a5e4e",
+  "seed": 42,
+  "source": "335ff1bd371123dce788ca55ace0bfa7f25fb3d23ffef75b83e3751d4415285d",
+  "stage": "l1",
+  "status": "PASS_L1",
+  "strategy": "A_minus_stopgrad_N",
+  "stream": "9ddcbc7f4d9598ebf1e5c5512f2ee844dbcd19ed5b3fc882997b4f853263513f",
+  "tables": {},
+  "task": "D02NP"
+}
