@@ -1,5 +1,9 @@
 # Experiment index
 
+- **PCSS-P7-D02N-SMOKE01** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/D02N_SMOKE01.md)
+
+- **PCSS-P7-D02N-L101** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/D02N_L101.md)
+
 - **PCSS-P7-D02A-FORMAL01** PASS_MATCHED_CONTROL。A-only 对 T02 的 Best −4.276 pp，去 Tip −1.801 pp，末六点 −3.314 pp。保留为 D02N 匹配对照。 [记录](pcss_phase7/D02A_RESULT.md)
 
 - **PCSS-P7-D02A-SMOKE01** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/D02A_SMOKE01.md)
