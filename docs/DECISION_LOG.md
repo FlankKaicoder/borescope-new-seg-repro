@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P7-B04-REPAIR02 · Small 续训包重复验证
+
+PASS_TRAIN_REPLAY。续训包复现原 26 步、U3072 重算及修复后全部状态，回执逐字节相同。 [记录](pcss_phase7/B04_REPAIR.md)
+
 ## PCSS-P7-B04-COLD01 · Small 中断冷归档及独立恢复复验
 
 VERIFIED_COLD_HOLD。460 个远端文件及 2 份清单入索引，5 个状态 CPU 抽验，E145 再次从包内恢复校验。保留原认领和全部服务端文件。 [记录](pcss_phase7/HELD.md)

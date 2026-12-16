@@ -1,0 +1,42 @@
+{
+  "TEST": 0,
+  "VAL": 0,
+  "formal_updates": 0,
+  "job": "b04_trace05",
+  "lease": "cbd733a9d27e902ee897ab66c7ed2b89d1804890168592a1b201b70902ca2095",
+  "matches": 14,
+  "postclip": 10.0,
+  "preclip": 44.76106643676758,
+  "receipt": "451996b8602fedde4aa59186fdbfc0e7fe1782a5a443e801138ed37a19bd2bfd",
+  "reference": "456cf4a81d6c125b30ddd5064272ae20ac6b13cc765fc41b1bc19533f66ce369",
+  "repair": {
+    "applied": true,
+    "bad": 3,
+    "bn_updates": 1,
+    "cast_gradients_equal": true,
+    "fp32_max": 51152.01171875,
+    "fp32_min": -67487.1796875,
+    "gradients": [
+      "activated",
+      "beta",
+      "conv",
+      "gamma",
+      "input",
+      "lifted",
+      "output",
+      "weight"
+    ],
+    "outside_fp16_range": 3,
+    "step": 3072
+  },
+  "semantic": 0.6319431662559509,
+  "source": "4b3c93104fbc0ec0347cad0753dbe5c285b2578b52b651fe4286732ea41d5ab9",
+  "source_commit": "c5088b2729aea93d615e3df90dab3d0192422f2e",
+  "stage": "TRAIN_REPAIR_REPLAY02",
+  "state_digest": "8a00a87b2759cb7eaed0680d82474830d015843cb845091fd53d8b2fb1dbaed8",
+  "status": "PASS_REPAIR_U3072",
+  "step_digest": "4b97fc0f772b589c89ce8da7377de1b61b23c42a293ec1b100a20df418efd0d9",
+  "task": "B04",
+  "verified": 26,
+  "yolo": 194.454345703125
+}
