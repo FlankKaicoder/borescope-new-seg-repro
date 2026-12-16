@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P7-B04-FORMAL01 · Small J0 H200 及局部精度例外
+
+PASS_REPAIRED_REVIEW_POOL。Small 在局部数值修复后相对历史 COCO Nano 高 1.757 pp，去 Tip 高 0.148 pp，Burn 低 5.558 pp。原精度失败单列。 [记录](pcss_phase7/B04_RESULT.md)
+
 ## PCSS-P7-S04-L101 · S04 S-UP L1 01
 
 PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/S04_L101.md)

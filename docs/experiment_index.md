@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-B04-FORMAL01** PASS_REPAIRED_REVIEW_POOL。Small 在局部数值修复后相对历史 COCO Nano 高 1.757 pp，去 Tip 高 0.148 pp，Burn 低 5.558 pp。原精度失败单列。 [记录](pcss_phase7/B04_RESULT.md)
+
 - **PCSS-P7-S04-L101** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/S04_L101.md)
 
 - **PCSS-P7-S03-L101** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/S03_L101.md)

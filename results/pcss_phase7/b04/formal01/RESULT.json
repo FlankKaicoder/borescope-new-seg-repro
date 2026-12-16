@@ -1,0 +1,130 @@
+{
+  "TEST": 0,
+  "amp_skips": 0,
+  "archive": "699ae3f39204d4eda56797d89390e22693ffed817e387ad44fdb931da20de953",
+  "assignment": {
+    "arm": "j0",
+    "control": "P5-J0",
+    "hours": [
+      4.5,
+      4,
+      6
+    ],
+    "id": "B04",
+    "kind": "H200",
+    "name": "Small-COCO",
+    "planningGiB": 10,
+    "seed": 42
+  },
+  "contrast": "c057ffc237e88dcc50392a41de8aaf5f55a8b76bf24c7ec34b06ea3429d6390e",
+  "done": "621e63a8cb46b10085a7b76e9c1de13e888a55762558891e8c163febb7db655f",
+  "effective_updates": 4200,
+  "endpoints": "0872a7edf22e6c565041ced49aad67d09ddf20e8f1159bcae212389497d95761",
+  "jobs": [
+    "b04_formal01",
+    "b04_resume01",
+    "b04_resume02"
+  ],
+  "logged_s": 15146.068631965667,
+  "peak_allocated_bytes": 6976994816,
+  "peak_reserved_bytes": 8845787136,
+  "policy": "a16c8a0821d9cb91cabcca7cf01503823af2b9346b0aa0d0f1a08ce658b322f8",
+  "predictions_bytes": 218562877,
+  "semantic_recovery": {
+    "begin": 3072,
+    "bundle": "4b3c93104fbc0ec0347cad0753dbe5c285b2578b52b651fe4286732ea41d5ab9",
+    "checkpoint": "746c5fc0f6de80b25859273436cc2e58178bb234c6302779c5f2bc638642e2d3",
+    "code_commit": "c5088b2729aea93d615e3df90dab3d0192422f2e",
+    "gate_sha256": "451996b8602fedde4aa59186fdbfc0e7fe1782a5a443e801138ed37a19bd2bfd",
+    "implementation_sha256": "c51f1077fa489c343ee4d4abb6f6e114b0df9927664c37df513eb5483f1261ac",
+    "journal": {
+      "POLICY.json": "3ad98ec59f0574f3a2a77984ed6444bbaba327f3b11ea9f128b970543f82fabf",
+      "START.json": "9740a73fc8240c9428d50e14332c1c5fe7c4ab5cdcf7b27850201397e7d4b2ea",
+      "epochs.jsonl": "ff3085128bda47dc4c8919a734c54ee65c2d5bba0b08154f1fc55e179b046804",
+      "run/s02/HOLD.json": "3921965d1e607f98fe66a5408e4a4d861863dd57bcc2a959babb718d42fbdd0e",
+      "steps.jsonl": "2c5b7b6d26854cbfb2a11b04c157ac4b2ee3c0693f360e97c258f5daca27747d"
+    },
+    "parent_bundle": "899b791d645dc7f9672ea5cb5f58015da66290195f40729f88993786ef0325e2",
+    "parent_commit": "516dda5d0f228988548dd74f45873f6696965c23",
+    "reference_sha256": "451996b8602fedde4aa59186fdbfc0e7fe1782a5a443e801138ed37a19bd2bfd",
+    "until": 4200,
+    "version": 1
+  },
+  "semantic_repair": {
+    "applied_steps": [
+      3072,
+      3292,
+      3313,
+      3467,
+      3494,
+      3495,
+      3620,
+      3642,
+      3645,
+      3740,
+      3741,
+      3769,
+      3773,
+      3795,
+      3804,
+      3821,
+      3858,
+      3887,
+      3919,
+      3936,
+      3965,
+      3969,
+      4045,
+      4051,
+      4064,
+      4087,
+      4131,
+      4156,
+      4170,
+      4199
+    ],
+    "claim_sha256": "0c50a067daf610c5ea6c8b4de16bb8db92db30d0cfca669e4925057d12331bda",
+    "epochs_sha256": "667bfd363eb53dc9b6d798b03def0ba963a9bfa0b50e27c1c93f8e70ba4448bc",
+    "extension_sha256": "546da2531766d61ae9db61cfe0e9d2fbc2024a033fde4bd1fc704f84812a4f5a",
+    "jobs": [
+      {
+        "begin": "f6f87528023f1d3679a77ab089a4f8adf995197608d75412cd8c8d58fc39df2d",
+        "bundle": "899b791d645dc7f9672ea5cb5f58015da66290195f40729f88993786ef0325e2",
+        "elapsed_ns": 13749700781438,
+        "exit": -15,
+        "job": "b04_formal01",
+        "receipt": "e123167c69adefabe72daa851fdd4b0009fc9b7b18d0cbc59019fbaa95ce2830",
+        "status": "HOLD",
+        "total_ns": 25674334356815
+      },
+      {
+        "begin": "da01ceb8a552ce7ece510068ac4732f5adaea9985343c0db482bd9fdca2bb4e1",
+        "bundle": "899b791d645dc7f9672ea5cb5f58015da66290195f40729f88993786ef0325e2",
+        "elapsed_ns": 2478557895277,
+        "exit": 1,
+        "job": "b04_resume01",
+        "receipt": "f8353cf9a02cf0ad044269147f98a8a3ac36a6485f6438c4a7d5a5fa5a1192f0",
+        "status": "HOLD",
+        "total_ns": 28152892252092
+      },
+      {
+        "begin": "dbbb7ad44658e78c157ec6ceba0fa22928768c6951f142cd4a447b492855d09c",
+        "bundle": "4b3c93104fbc0ec0347cad0753dbe5c285b2578b52b651fe4286732ea41d5ab9",
+        "elapsed_ns": 4203574920978,
+        "exit": 0,
+        "job": "b04_resume02",
+        "receipt": "47214670bc65c2d124266184025b560370d7be7d8d93bfef9e5259edf7320a79",
+        "status": "PASS",
+        "total_ns": 48255311543195
+      }
+    ],
+    "steps_sha256": "7bea23dc917266a92cc4746270b436de2d181f1846155603746dcc04a45d6802"
+  },
+  "source": "899b791d645dc7f9672ea5cb5f58015da66290195f40729f88993786ef0325e2",
+  "source_commit": "516dda5d0f228988548dd74f45873f6696965c23",
+  "status": "COMPLETE",
+  "supervision_s": 20431.833597693,
+  "task": "B04",
+  "training_step_s": 13823.700492596254,
+  "val_passes": 160
+}

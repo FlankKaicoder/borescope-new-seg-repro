@@ -1,0 +1,259 @@
+{
+  "TEST": 0,
+  "bootstrap_seed": 20261213,
+  "caveats": [
+    "VAL_SELECTED_JOINT_BEST",
+    "CORRELATED_CHECKPOINTS",
+    "PROXY_GROUPS_NOT_EQUIPMENT",
+    "CONDITIONAL_GROUP_INTERVALS",
+    "MULTIPLE_COMPARISONS",
+    "HUMAN_PRIORITY_REVIEW"
+  ],
+  "code": {
+    "bootstrap.py": "7563581250ed451e4408539c14d4edb69b370e5e1ae927b19c320dd3fabdcf6c",
+    "check.py": "dc6f3e1c7298bd5d83b7f7772a09b7a407088032b4f529dce76e4248787198ca",
+    "common.py": "17595387d2c30020113b0471f73b98aa164ba4684afcd43018bb7b35c3eb52f8",
+    "contrast.py": "3391194d6a2c1f87e0d0ab7f2bd53d999934ba37872f63e666e56851440f9223",
+    "run.py": "cc1ca67793b5c0fbd180860a199d485efa77db41f9876ce17ebe38b6d20d94be",
+    "stats.py": "3bee8b881fa20c777758865b3d5eb24c8677aef7f604d37a480cbcf4ef485355"
+  },
+  "draws": 2000,
+  "groups": 89,
+  "gt": "3e69096ebfbd1383621480037d1ce2ed059d5db801525e5b9465f1ce8292abf1",
+  "historical_check": false,
+  "numpy": "2.5.5",
+  "pins": {
+    "bootstrap": "1ec7db1d6645591bcf1b2849e3e5b35feb421be3c096a3e6b3443d3c25678664",
+    "budget": "055ae705f55e749162e58d2ab07390618b8314bcfb40c2a767649edf1f304dca",
+    "replay": "192569ef508090e689938a7c0312cbbced0520d7615c1475dbd65081b7b2fe04"
+  },
+  "protocol": "1.1",
+  "references": [
+    "P5J0"
+  ],
+  "replication_authorized": false,
+  "review": [
+    {
+      "application_floor": true,
+      "best_ap50_pp": 5.062060647106681,
+      "best_ap75_pp": 2.170067240173823,
+      "best_met": true,
+      "best_no_tip_pp": 0.14840559848699475,
+      "best_pp": 1.757285281600518,
+      "best_threshold_pp": 1.0,
+      "candidate": "B04",
+      "comparable_125": true,
+      "critical": {
+        "Burn": {
+          "best_pp": -5.557633107222271,
+          "fixed": {
+            "bf1_r1_shared_pp": -1.8661336820265395,
+            "bf1_r2_shared_pp": -2.9620327482620565,
+            "candidate": "B04_MASTER_200",
+            "groups": 25,
+            "groups_fp_down": 9,
+            "groups_fp_up": 10,
+            "groups_lost": 0,
+            "groups_tp_down": 2,
+            "groups_tp_up": 1,
+            "groups_won": 1,
+            "gt": 81,
+            "label": "Burn",
+            "lost": 2,
+            "mask_iou_shared_pp": -0.44723493712289,
+            "point": "fixed",
+            "reference": "P5J0_MASTER_200",
+            "shared": 21,
+            "size": "all",
+            "span": "best",
+            "won": 2
+          },
+          "group_interval": {
+            "candidate": "B04_MASTER_200",
+            "domain": "mask",
+            "draws": 2000,
+            "fraction_positive": 0.0,
+            "label": "Burn",
+            "loo_max_pp": -3.7640999870533545,
+            "loo_min_pp": -8.038912940076942,
+            "loo_valid": 89,
+            "metric": "AP50_95",
+            "observed_pp": -5.557633107222269,
+            "q025_pp": -11.38402788991033,
+            "q975_pp": -1.6311133745346846,
+            "reference": "P5J0_MASTER_200",
+            "reversed_ties_pp": -5.557633107222269,
+            "span": "best",
+            "valid": 2000
+          },
+          "last_pp": -5.557633107222271,
+          "needs_proxy_group_review": false,
+          "passes_main_floor": true,
+          "tail6_pp": -4.718667886364844,
+          "up_three_pp": false
+        },
+        "corrosion": {
+          "best_pp": 0.12359713952540263,
+          "fixed": {
+            "bf1_r1_shared_pp": -0.5609968664878786,
+            "bf1_r2_shared_pp": -0.26978258688578777,
+            "candidate": "B04_MASTER_200",
+            "groups": 28,
+            "groups_fp_down": 11,
+            "groups_fp_up": 9,
+            "groups_lost": 2,
+            "groups_tp_down": 5,
+            "groups_tp_up": 5,
+            "groups_won": 2,
+            "gt": 109,
+            "label": "corrosion",
+            "lost": 6,
+            "mask_iou_shared_pp": -1.7320130552564348,
+            "point": "fixed",
+            "reference": "P5J0_MASTER_200",
+            "shared": 28,
+            "size": "all",
+            "span": "best",
+            "won": 11
+          },
+          "group_interval": {
+            "candidate": "B04_MASTER_200",
+            "domain": "mask",
+            "draws": 2000,
+            "fraction_positive": 0.438,
+            "label": "corrosion",
+            "loo_max_pp": 0.8736703678575264,
+            "loo_min_pp": -1.4484468245425903,
+            "loo_valid": 89,
+            "metric": "AP50_95",
+            "observed_pp": 0.12359713952540263,
+            "q025_pp": -3.6513513722903284,
+            "q975_pp": 2.1860687878947482,
+            "reference": "P5J0_MASTER_200",
+            "reversed_ties_pp": 0.12359713952540263,
+            "span": "best",
+            "valid": 2000
+          },
+          "last_pp": 0.12359713952540263,
+          "needs_proxy_group_review": false,
+          "passes_main_floor": true,
+          "tail6_pp": -0.2618294229367879,
+          "up_three_pp": false
+        }
+      },
+      "critical_any_without_floor": false,
+      "critical_numeric": false,
+      "fixed": {
+        "bf1_r1_shared_pp": -0.9263384020847861,
+        "bf1_r2_shared_pp": -0.7419260900306218,
+        "candidate": "B04_MASTER_200",
+        "groups": 89,
+        "groups_fp_down": 28,
+        "groups_fp_up": 21,
+        "groups_lost": 3,
+        "groups_tp_down": 11,
+        "groups_tp_up": 14,
+        "groups_won": 5,
+        "gt": 296,
+        "label": "all",
+        "lost": 15,
+        "mask_iou_shared_pp": -0.19524736837907272,
+        "point": "fixed",
+        "reference": "P5J0_MASTER_200",
+        "shared": 110,
+        "size": "all",
+        "span": "best",
+        "won": 24
+      },
+      "flags": [
+        "GROUP_INTERVAL_INCLUDES_ZERO",
+        "LEAVE_ONE_GROUP_SIGN_CHANGE",
+        "MISSING_CLASSES_IN_SOME_DRAWS",
+        "P5_ONLY_MASTER_BEST_HAS_SAMPLES",
+        "P5_COCO_REFERENCE_CHECK_TRAINING_RECIPE",
+        "BURN_AP_OR_FIXED_TP_DOWN"
+      ],
+      "fp_reduction_125_pct": 19.17808219178082,
+      "group_interval": {
+        "candidate": "B04_MASTER_200",
+        "domain": "mask",
+        "draws": 2000,
+        "fraction_positive": 0.743103448275862,
+        "label": "macro7",
+        "loo_max_pp": 6.496420292402899,
+        "loo_min_pp": -0.5884790743601487,
+        "loo_valid": 89,
+        "metric": "AP50_95",
+        "observed_pp": 1.7572852816005124,
+        "q025_pp": -2.5600791026471454,
+        "q975_pp": 7.853393347815037,
+        "reference": "P5J0_MASTER_200",
+        "reversed_ties_pp": 1.7572852816005124,
+        "span": "best",
+        "valid": 1740
+      },
+      "last_pp": 1.757285281600518,
+      "main_numeric": true,
+      "nonnegative_without_tip": true,
+      "positive_last_or_tail": true,
+      "practical_numeric": true,
+      "reference": "P5J0",
+      "replication_authorized": false,
+      "role": "MASTER",
+      "status": "REVIEW_NUMERIC_SIGNAL",
+      "tail6_pp": 1.9292705386023845,
+      "tp_change_70": 5,
+      "tp_change_93": 13
+    }
+  ],
+  "schedule": 200,
+  "sources": {
+    "B04": {
+      "best": {
+        "EMA": 195,
+        "MASTER": 200
+      },
+      "done": "621e63a8cb46b10085a7b76e9c1de13e888a55762558891e8c163febb7db655f",
+      "horizon": 200,
+      "order": "dfa509dd7ad933a708dbb97e351a5948952c5d4dad51b1f19f3dca0c737b1029",
+      "pin": "d6a053e275d019b08321c8db42f26c44df360780ec3ae8585fc96cb2c55504c2",
+      "seed": 42
+    },
+    "P5J0": {
+      "best": {
+        "EMA": 200,
+        "MASTER": 200
+      },
+      "done": null,
+      "horizon": 200,
+      "order": null,
+      "pin": "192569ef508090e689938a7c0312cbbced0520d7615c1475dbd65081b7b2fe04",
+      "seed": 42
+    }
+  },
+  "split": "VAL",
+  "status": "PASS_CONTRAST",
+  "tables": {
+    "changes": {
+      "rows": 96,
+      "sha256": "ac47be13439d08f0a07d683121b615e3d93a357af29d70fe499db03bd5c1c732"
+    },
+    "metrics": {
+      "rows": 17544,
+      "sha256": "b7d82a52f76562bd8761ded7a7fbf4f704a774f4930d2e263fc20c8f510b913e"
+    },
+    "operating": {
+      "rows": 96,
+      "sha256": "2e0cf5f8e6170abb666d2842a2ed4af80fc1df862f79253c707bafa9a400ab0f"
+    },
+    "paired": {
+      "rows": 108,
+      "sha256": "b79a2a37425b5b5720da37ec3c584d5e7574580feab8601f6ec9fda839f4dd4a"
+    },
+    "summary": {
+      "rows": 86,
+      "sha256": "f25d58c88aa7c4aa6118d5c5dfda35fd8ee77a2ac520d2c5999ed08c1ac96b18"
+    }
+  },
+  "task": "B04"
+}

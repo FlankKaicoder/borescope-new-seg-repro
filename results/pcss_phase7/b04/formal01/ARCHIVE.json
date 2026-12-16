@@ -1,0 +1,47 @@
+{
+  "archive_bytes": 7057391571,
+  "archive_sha256": "699ae3f39204d4eda56797d89390e22693ffed817e387ad44fdb931da20de953",
+  "cpu_sample_epochs": [
+    0,
+    5,
+    145,
+    150,
+    155,
+    160,
+    165,
+    170,
+    175,
+    180,
+    185,
+    190,
+    195,
+    200
+  ],
+  "done_sha256": "621e63a8cb46b10085a7b76e9c1de13e888a55762558891e8c163febb7db655f",
+  "members": 607,
+  "non_weight_readback": 566,
+  "protection": {
+    "best": {
+      "EMA": 195,
+      "MASTER": 200
+    },
+    "initial": 0,
+    "last": {
+      "EMA": 200,
+      "MASTER": 200
+    },
+    "recovery": [
+      195,
+      200
+    ],
+    "semantic_boundaries": [
+      145,
+      150
+    ]
+  },
+  "receipt_sha256": "09d04b08e426ba1d7c85115d39a4ced1e3cf28ddcf4515817ec63ad713c473eb",
+  "replay_sha256": "d6a053e275d019b08321c8db42f26c44df360780ec3ae8585fc96cb2c55504c2",
+  "sessions": "aff0f6d494c5b8035806b2fee651e9b85e12940623c02cd6b56fd6d77b41dac6",
+  "status": "PASS_FORMAL_ARCHIVE",
+  "task": "B04"
+}
