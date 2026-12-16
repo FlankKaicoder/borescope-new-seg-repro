@@ -1,5 +1,13 @@
 # Phase 7 执行交接
 
+## PCSS-P7-R02-SMOKE01 · R02 A0-U32-OPT SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](R02_SMOKE01.md)
+
+## PCSS-P7-R02-L101 · R02 A0-U32-OPT L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](R02_L101.md)
+
 ## PCSS-P7-R01-FORMAL01 · R01 官方 U32 Seed142 H200 复验
 
 PASS_FULL_REPLICATION。U32 Seed142 对 T06 的 Best +8.121 pp，Last +6.986 pp。固定阈值多 33 TP、少 35 FP，两种子同向。 [记录](R01_RESULT.md)
