@@ -1,5 +1,9 @@
 # Experiment index
 
+- **PCSS-P7-S04-L101** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/S04_L101.md)
+
+- **PCSS-P7-S03-L101** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/S03_L101.md)
+
 - **PCSS-P7-S02-SMOKE01** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/S02_SMOKE01.md)
 
 - **PCSS-P7-S02-L101** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/S02_L101.md)
