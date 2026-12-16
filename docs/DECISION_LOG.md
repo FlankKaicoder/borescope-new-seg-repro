@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P7-S03-SMOKE01 · S03 S-CTRL SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/S03_SMOKE01.md)
+
 ## PCSS-P7-S02-FORMAL01 · S02 Seed42 阶段式 SupCon F50
 
 PASS_FULL_MATCHED_F50。Seed42 阶段式 SupCon 相对匹配对照 Best、Last、末六点分别 +0.258、+1.182、+0.550 pp。关键类固定命中未增加。 [记录](pcss_phase7/S02_RESULT.md)
