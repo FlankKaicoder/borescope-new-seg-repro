@@ -1,5 +1,13 @@
 # Decision log
 
+## PCSS-P7-D03-SMOKE01 · D03 LOCAL-CF SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/D03_SMOKE01.md)
+
+## PCSS-P7-D03-L101 · D03 LOCAL-CF L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 6 步。未使用 VAL。 [记录](pcss_phase7/D03_L101.md)
+
 ## PCSS-P7-D02N-FORMAL01 · D02N 配对差分空间预训练下游 H200
 
 PASS_REVIEW_POOL。D02N 对 D02A 的 Best +1.786 pp、Last +1.929 pp，整体对 T02 仍低 2.490 pp。保留第二种子匹配对照资格。 [记录](pcss_phase7/D02N_RESULT.md)
