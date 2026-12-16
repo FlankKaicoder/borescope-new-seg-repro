@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P7-S01-FORMAL01 · S01 Seed42 无辅助 F50
+
+PASS_FULL_MATCHED_CONTROL。Seed42 匹配对照完成 1,050 步，原生 AdamW 3675 至 4725。MASTER Best 35.652%，Last 35.089%。 [记录](pcss_phase7/S01_RESULT.md)
+
 ## PCSS-P7-D01-FORMAL01 · D01 阶段性 PCSS J2 H200
 
 PASS_FULL_NO_RETEST。阶段性 PCSS 相对全程 T05 提升 3.243 pp，相对无 PCSS 的 T04 低 0.515 pp。实际介入 1537 步，窗口复验关闭。 [记录](pcss_phase7/D01_RESULT.md)
