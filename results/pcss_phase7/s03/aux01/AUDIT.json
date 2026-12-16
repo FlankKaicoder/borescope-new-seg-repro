@@ -1,0 +1,96 @@
+{
+  "caveats": [
+    "VAL_JOINT_BEST_SELECTION",
+    "CORRELATED_EPOCHS",
+    "LOSS_RATIO_IS_NOT_GRADIENT_RATIO",
+    "NO_RECOMPUTED_LOGITS_OR_OPTIMIZER_STATE",
+    "NOT_A_CAUSAL_OR_PROMOTION_GATE"
+  ],
+  "class_order": [
+    "Burn",
+    "Crack",
+    "Dent",
+    "Material missing",
+    "Tears",
+    "corrosion"
+  ],
+  "implementation": "58d8e0938d424d49d30d3fabbb18addd53ce74f23f18abc8f1ff13e5ff3253bd",
+  "protocol": "055ae705f55e749162e58d2ab07390618b8314bcfb40c2a767649edf1f304dca",
+  "schema": "P7_ARM_AUDIT_V1",
+  "seed": 142,
+  "sources": {
+    "S03": {
+      "done": "a36b22a3ef4efdec3c750fb782ca15d8d4623dc8c0fa6ac29adc27d9b3d44c11",
+      "epochs": "823ba64190643aa289d6fa3e395cd9d7a9b4869a489703518b6d92ce0e9e7c1f",
+      "horizon": 50,
+      "order": "5a401fc5c7481742698dc1fb442b77b8bb63f3a838a6598c391c8825d77a511b",
+      "pin": "5436955950f6cf9fb48981c15673ff34ca4c4c6c8a3de21d5433f07fdd13d947",
+      "policy": "26718133b1bcfe760c4dccd16f6c7ff09665ba713bf051b2e746381fc38d0017",
+      "sealed_best": {
+        "EMA": 15,
+        "MASTER": 15
+      },
+      "seed": 142,
+      "start": "a62f006edeb12bf07e70329566bbe82fe7348b2eb7338ffd6a71a083cfa3f5b7",
+      "steps": "689269f64becfd1eec5afbcc461bd94f66d8b86391605dd34866bb08086eccf1"
+    },
+    "T06": {
+      "done": "02320e4dc5657fb3c8c905f4bd5dd9a84deeeca24a47d51b999fafd3dd9e66a1",
+      "epochs": "d928868297c3817139ee82772e593c06e6cf5f22a7e87113376c463bb4dd7818",
+      "horizon": 200,
+      "pin": "192569ef508090e689938a7c0312cbbced0520d7615c1475dbd65081b7b2fe04",
+      "policy": "86663ee5489d03000947ce218f558c1d3fa4c4795e5dc384827296dfae33abff",
+      "seed": 142,
+      "start": "6f753ef5f30bd0dfff9c61b779214130280632cb15b166a7b24fa9e3aa31e66c",
+      "steps": "efa8fcdfb98b1d615dd3858454ca849d563c1f556dcc529015265586548707fa"
+    }
+  },
+  "status": "PASS_AUX_LEDGER",
+  "supervision": {
+    "actual_lambda": 0.0,
+    "calibrated_lambda": 1.1145641293988857,
+    "calibration_R": 1.7944234407388056,
+    "ema_from_master": true,
+    "epoch": 180,
+    "final_clocks": {
+      "absolute_closed": 229,
+      "aux": 0.0,
+      "ema": 1050,
+      "native": 4830,
+      "projection": null
+    },
+    "formal_gradient_ratio_bound": false,
+    "optimizer_start": 3780,
+    "parent": "T06",
+    "projection_from_scratch": false,
+    "shared": {
+      "evaluator": "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c",
+      "factory": "752f48c3ea585b398a8242ec0fb27abc9cc591efc0a3ee3b4a558c5ec783efa4",
+      "gate": "496d535d941524d667afada41103366c0ed91310ac106211b463cc270e1b820c",
+      "moments": "65ba32ac586864d667d6bd541cca2908e5678d6badba3fe5bb71770727a28097",
+      "native": "bf7d0495aa30c0a632c3d3b4747d563f9c19c36c9525ce8d714871df54df2fea",
+      "native_adamw": "478d52008c205bc369ea9a2bf40ad8102b150bcdcf9b8ebb3745956d53476236",
+      "native_schedule": "cb22109f7169810bae1dc286dea02b49394610413c66f086ba9f2e5cadad37b9",
+      "replay": "5877e5768f7846d5e4453949b7d86612f1e0106f505f5bfe0da1f1f71f233d87",
+      "rng": "58e432ab9ac84ef7ea6012ca83739ef2cd4541952500c980bf344a58137f92d0",
+      "source": "4f35083ac5e4e8e9029959fb18dae8936f03c79934e00a25008b1291e596c6fb"
+    },
+    "status": "PASS_CONTROL_ONLY"
+  },
+  "tables": {
+    "periods": {
+      "rows": 11,
+      "sha256": "520bbc69eafd6511503f55533e15b3d1f4571d3a0c1816d7ab29ebe5973aa45a"
+    },
+    "resources": {
+      "rows": 2,
+      "sha256": "5d2fde0aa799a48cf17b2fafc22529278d0ddf18fcf086ff360e3d4d3d748867"
+    },
+    "val_delta": {
+      "rows": 6,
+      "sha256": "35b7b7b7e953eb3780562b2038aee5ee07fd7d8a1d4f0c771bc45b9359c665af"
+    }
+  },
+  "task": "S03",
+  "training_started": false
+}

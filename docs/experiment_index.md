@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-S03-FORMAL01** PASS_FULL_MATCHED_CONTROL。Seed142 无辅助微调 Best 35.404%，Last 34.290%。保留完整配方与原生时钟，作为 S04 对照。 [记录](pcss_phase7/S03_RESULT.md)
+
 - **PCSS-P7-S04-SMOKE01** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/S04_SMOKE01.md)
 
 - **PCSS-P7-S03-SMOKE01** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/S03_SMOKE01.md)
