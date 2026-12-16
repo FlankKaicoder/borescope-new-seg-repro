@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-S02-FORMAL01 · S02 Seed42 阶段式 SupCon F50
+
+PASS_FULL_MATCHED_F50。Seed42 阶段式 SupCon 相对匹配对照 Best、Last、末六点分别 +0.258、+1.182、+0.550 pp。关键类固定命中未增加。 [记录](S02_RESULT.md)
+
 ## PCSS-P7-S01-FORMAL01 · S01 Seed42 无辅助 F50
 
 PASS_FULL_MATCHED_CONTROL。Seed42 匹配对照完成 1,050 步，原生 AdamW 3675 至 4725。MASTER Best 35.652%，Last 35.089%。 [记录](S01_RESULT.md)
