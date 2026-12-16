@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-D02AP-FORMAL01** PASS_UPSTREAM_ARCHIVE。完成一次 P2000 和 21 个正式恢复状态验收。Q1 共 10,736 次区域曝光，A 前向 63,640 图次，N 前向 0 图次。迁移 500 项原生状态。 [记录](pcss_phase7/D02AP_FORMAL01.md)
+
 - **PCSS-P7-B03-FORMAL01** PASS_FULL_NO_RETEST。融合 P3 蒸馏对 T02 的 Best −0.401 pp，Last +0.618 pp。125 TP 时 FP 由 66 增至 84。未达复验条件。 [记录](pcss_phase7/B03_RESULT.md)
 
 - **PCSS-P7-D02AP-SMOKE01** PASS_SMOKE。完成 3 次 Smoke 更新，从 U2 恢复后重演 U3 一致。正式导入已拒绝 Smoke 前缀。 [记录](pcss_phase7/D02AP_SMOKE01.md)
