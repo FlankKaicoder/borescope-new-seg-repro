@@ -1,5 +1,13 @@
 # Project state
 
+## PCSS-P7-F03-SMOKE01 · F03 U32-CONT-142 SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/F03_SMOKE01.md)
+
+## PCSS-P7-F03-L101 · F03 U32-CONT-142 L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/F03_L101.md)
+
 ## PCSS-P7-F02-FORMAL01 · F02 Seed42 U32 阶段式 SupCon F50
 
 PASS_FULL_PAIRED_MIXED。F02 对 F01 的 Best/Last 为 +0.066/−1.187 pp，Corrosion Best +3.270 pp，固定阈值该类 TP 不变。 [记录](pcss_phase7/F02_RESULT.md)
