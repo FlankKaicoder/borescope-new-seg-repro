@@ -1,5 +1,7 @@
 # Experiment index
 
+- **PCSS-P7-R02-FORMAL01** PASS_FULL_BRIDGE。R02 对 T02 的 Best/Last 为 +5.939/+6.447 pp，固定阈值 FP 由 131 降至 76。Best 仍低于完整 U32 1.840 pp。 [记录](pcss_phase7/R02_RESULT.md)
+
 - **PCSS-P7-R02-SMOKE01** PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](pcss_phase7/R02_SMOKE01.md)
 
 - **PCSS-P7-R02-L101** PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](pcss_phase7/R02_L101.md)
