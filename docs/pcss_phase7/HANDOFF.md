@@ -1,5 +1,9 @@
 # Phase 7 执行交接
 
+## PCSS-P7-B03P-FORMAL01 · B03P 融合 P3 蒸馏 FORMAL 01
+
+PASS_UPSTREAM_ARCHIVE。完成一次 P2000 和 21 个正式恢复状态验收。固定 560 教师，64,000 次图像曝光，迁移融合 P3 及前序层的 348 项原生状态。 [记录](B03P_FORMAL01.md)
+
 ## PCSS-P7-B03P-SMOKE01 · B03P 融合 P3 蒸馏 SMOKE 01
 
 PASS_SMOKE。完成 3 次 Smoke 更新，从 U2 恢复后重演 U3 一致。正式导入已拒绝 Smoke 前缀。 [记录](B03P_SMOKE01.md)
