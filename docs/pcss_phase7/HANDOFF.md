@@ -1,5 +1,13 @@
 # Phase 7 执行交接
 
+## PCSS-P7-R04-SMOKE01 · R04 D02N-142 SMOKE 01
+
+PASS_SMOKE。105 次更新和 4 次评价通过。E005 回载后的 U106 与连续执行一致，AMP 无跳步。 [记录](R04_SMOKE01.md)
+
+## PCSS-P7-R04-L101 · R04 D02N-142 L1 01
+
+PASS_L1。一次性 TRAIN 更新检查通过，主链 1 步。未使用 VAL。 [记录](R04_L101.md)
+
 ## PCSS-P7-R03-FORMAL01 · R03 A-only 第二下游种子 H200
 
 PASS_FULL_CONTROL。Seed142 A-only 对 T06 的 Best/Last 为 +1.917/+1.331 pp，和 Seed42 方向相反。保留整组对照。 [记录](R03_RESULT.md)
