@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P8-A01 · COCO U32 H200 Seed42
+
+PASS_G8_ARCHIVE。4,200 步与 160 次正式评价通过。MASTER E170 为 43.71058%，Last 42.91140%，末六点 43.27241%，去 Tip 39.10817%。保留 E170 父状态和八个日程状态，初始化未选定。 [记录](pcss_phase8/A01.md)
+
 ## PCSS-P8-00D-H · 双初始化配对及历史 U32 资格
 
 PASS_G3_H。双种子仅变化 126 个前缀键，718 个非前缀键一致。E000、前 105 步、E005 和 U106 恢复通过。214 次工程更新，历史新增推理为零。 [记录](pcss_phase8/U32_EQUIVALENCE.md)

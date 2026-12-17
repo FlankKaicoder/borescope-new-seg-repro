@@ -1,0 +1,27 @@
+{
+  "assignment": {
+    "aux": "none",
+    "epochs": 200,
+    "hours": [
+      1.4,
+      2.2
+    ],
+    "parent": "COCO",
+    "reference": "P7-B02",
+    "seed": 42
+  },
+  "budget_sha256": "d18d4df737dbb4fb4ef001fdd24d0a9952799bb67fc6aaaf30898d30262d0f73",
+  "config_sha256": "384d6a6849369e3f8ff10f558641897f8439b9f5f951c3c514668b72a945b792",
+  "evaluator": "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c",
+  "initial": "37baeaa58fd3c533ecdf4475e9f70c2d9d12ff04629df0dfde181ce44fa7eda7",
+  "initialization": "COCO",
+  "native_optimizer": "acd5b5487401c62d3a299376c69afbc9a7d9b370b54c1295b74b3887dd5166f8",
+  "policy_sha256": "41b945e7473e34b3b12d19e218a77d1a562cd583e6d97490c064a78bb9a528f3",
+  "projection": null,
+  "revision": "b25ba8c326ea00c71c8533b71a143ec0bd5c4cab",
+  "role": "MASTER",
+  "schedule": "U32_H200",
+  "selection": "box_plus_mask_later_tie",
+  "supcon": null,
+  "task": "P8-A01"
+}
