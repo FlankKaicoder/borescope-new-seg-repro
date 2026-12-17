@@ -8,7 +8,7 @@ from tools.exp18.common import require,sha256,digest
 from scripts.pcss_phase6b.remote import remote
 from .delivery import PY,BASE,layout
 from .mirror import mirror
-from .policy import ARMS,GIB
+from .policy import ARMS,GIB,arm_id
 from .cache import budget
 from .evaluate import save
 
@@ -26,6 +26,7 @@ def freeze(task):
     ledger=mirror()
     require(not ledger['reserved'],'active reservation')
     packages={}
+    done=arm_id(task)+'/DONE.json'
     for stage in ('smoke','formal'):
         doc=read(OUT/task/stage/'ARCHIVE.json')
         job=doc['job']
@@ -42,12 +43,12 @@ def freeze(task):
                 sha256(d/meta['file'])==meta['sha256']==doc['sha256'],'archive identity')
         src=read(d/'MANIFEST.json')
         recovery=doc['closed'][-2:] if '_resume_' in doc['closed'] else None
-        require(sorted(src)==layout(n,recovery) and src['j0/DONE.json'][0]==read(result)['summary']['done'],
+        require(sorted(src)==layout(n,recovery,arm_id(task)) and src[done][0]==read(result)['summary']['done'],
                 'expected member set')
         if stage=='formal':
             ev=read(OUT/task/'formal/REPLAY.json')
             require(ev['status']=='PASS_G8' and ev['archive']==doc['sha256']
-                    and ev['done']==src['j0/DONE.json'][0],'formal AP verification')
+                    and ev['done']==src[done][0],'formal AP verification')
         best=doc['best']['MASTER']
         require(best in range(5,n+1,5),'Best')
         keep=set()
@@ -63,7 +64,7 @@ def freeze(task):
             require(restored.stat().st_size==v[1] and sha256(restored)==v[0],'restored copy')
             selected[k]=[v,k in copies]
         require(copies<=set(selected) and set(keep)<=set(src),'dependencies')
-        packages[job]=dict(archive=doc['sha256'],inventory=doc['inventory'],receipt=src['j0/DONE.json'][0],
+        packages[job]=dict(archive=doc['sha256'],inventory=doc['inventory'],receipt=src[done][0],
                            members=selected,keep={k:src[k] for k in sorted(keep)})
     index={p.parent.name:read(p) for p in sorted((BASE/'packages').glob('*/VERIFIED.json'))}
     frozen=BASE/'rotation'
@@ -150,11 +151,11 @@ need=0
 for job,item in sorted(plan['packages'].items()):
     assert re.fullmatch(task+'_(smoke|formal)_[0-9]{2}',job)
     owner=root/'jobs'/job
-    assert owner.resolve(strict=True)==owner and pin(owner/'j0/DONE.json')==item['receipt']
+    assert owner.resolve(strict=True)==owner and pin(owner/('j0' if task[0]=='A' else 'j1')/'DONE.json')==item['receipt']
     for key,record in item['keep'].items():
         verify(owner/key,record)
     for key,(record,stage) in sorted(item['members'].items()):
-        assert re.fullmatch(r'j0/(checkpoints/E[0-9]{3}\.pt|predictions/[0-9]{3}_(MASTER|EMA)\.npz)',key)
+        assert key.startswith('j0/' if task[0]=='A' else 'j1/') and re.fullmatch(r'j[01]/(checkpoints/E[0-9]{3}\.pt|predictions/[0-9]{3}_(MASTER|EMA)\.npz)',key)
         p=owner/key
         assert key not in item['keep'] and p.parent.resolve(strict=True)==p.parent
         dest=target/p.name if stage else None

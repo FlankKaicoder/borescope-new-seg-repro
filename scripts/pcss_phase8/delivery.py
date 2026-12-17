@@ -15,7 +15,7 @@ from tools.exp18.common import sha256,require,write_json_exclusive,digest
 from scripts.pcss_phase6b.remote import ssh,remote
 from .cache import budget
 from .mirror import mirror
-from .policy import ARMS,ROOT,GIB
+from .policy import ARMS,ROOT,GIB,arm_id,RULES
 from .evaluate import save
 
 BASE=Path(os.environ['P8_ARCH'])
@@ -25,7 +25,7 @@ STATIC=('CLAIM.json','CLOSE.json','RESULT.json','events.jsonl','stdout','stderr'
         'j0/run/s01/in/POOL.json')
 
 
-def layout(n,recovery=None):
+def layout(n,recovery=None,arm="j0"):
     require(n in (5,50,200),'arm horizon')
     names=list(STATIC)
     if recovery:
@@ -42,13 +42,20 @@ def layout(n,recovery=None):
                 names.extend(f'j0/predictions/{e:03}_{role}.{ext}' for ext in ('json','npz'))
                 names.extend(f'j0/val/{kind}_{e:03}_{role}_{mode}.json'
                     for mode in ('FIXED','STANDARD') for kind in ('begin','validation'))
+    require(arm in ('j0','j1'),'arm path')
+    if arm=='j1':
+        require(n in (5,200),'contrastive horizon')
+        names=[k.replace('j0/','j1/') for k in names]
+        if n==200:
+            names.extend(f'j1/gradient_{u:04}.json' for u in RULES['observe'])
     require(len(set(names))==len(names) and all(re.fullmatch('[a-zA-Z0-9_./]+',f)
             and '..' not in f and not f.startswith('/') for f in names),'allowlist')
     return sorted(names)
 
 
 def inventory(job,n,recovery=None):
-    names=layout(n,recovery)
+    arm=arm_id(job[:3])
+    names=layout(n,recovery,arm)
     code=f"""
 import os,json,stat,hashlib
 from pathlib import Path
@@ -65,7 +72,7 @@ for key in names:
     assert path.lstat().st_ctime_ns==s.st_ctime_ns
     items[key]=[digest,s.st_size,s.st_dev,s.st_ino,s.st_ctime_ns,s.st_mtime_ns,s.st_mode]
 for folder in ('checkpoints','val','predictions'):
-    prefix='j0/'+folder+'/'
+    prefix='{arm}/'+folder+'/'
     assert sorted(prefix+p.name for p in (root/prefix).iterdir())==sorted(k for k in names if k.startswith(prefix))
 print(json.dumps(items))
 """
@@ -154,6 +161,27 @@ def verify(dest,n,t):
             and done['steps_sha256']==sha256(dest/'steps.jsonl')
             and done['epochs_sha256']==sha256(dest/'epochs.jsonl')
             and done['policy_sha256']==digest(read('POLICY.json')),'closure')
+    steps=[json.loads(x) for x in (dest/'steps.jsonl').read_bytes().splitlines()]
+    require(len(steps)==n*21 and start['arm']==done['arm']==arm_id(t),'arm journal')
+    if arm_id(t)=='j1':
+        replay=BASE/'replay'/('replay42_02' if done['seed']==42 else 'replay142_01')
+        ledger=[json.loads(x) for x in (replay/'BATCHES.jsonl').read_bytes().splitlines()]
+        require(sha256(replay/'BATCHES.jsonl')==json.loads((replay/'DONE.json').read_bytes())['ledger'],
+                'G2 ledger')
+        counter=0
+        for i,row in enumerate(steps,1):
+            ref=ledger[i-1]
+            counter+=int(ref['anchors']>0)
+            require(row['step']==i and row['native_batch_sha256']==ref['native']
+                    and row['trace_sha256']==ref['source'] and row['geometry']==ARMS[t]['aux']
+                    and all(ref[k]==v for k,v in row['p8'].items()) and row['p8']['identity']==ref['identity']
+                    and row['projection_updates']==counter and row['projection_active']==bool(ref['anchors'])
+                    and row['loss_weights']['supcon']==start['p8_lambda']*min(1.,i/105),'supervision parity')
+        if n==200:
+            for u in RULES['observe']:
+                g=read(f'gradient_{u:04}.json')
+                require(g['step']==u and g['identity']==ledger[u-1]['identity']
+                        and g['mode']==ARMS[t]['aux'],'sparse measurement')
     roles={}
     for e in range(0,n+1,5):
         side=read(f'checkpoints/E{e:03}.receipt.json')
@@ -168,6 +196,17 @@ def verify(dest,n,t):
                 'full payload')
         if e==5:
             require(hashes(d)==done['e005_fields'],'E005 fields')
+        if arm_id(t)=='j1':
+            active=sum(1 for row in steps[:e*21] if row['projection_active'])
+            require(d['policy']['arm']=='j1' and d['policy']['supcon']==start['p8_lambda'] and
+                    len(d['state'])==len([k for k in d['state'] if k.startswith('model.')])+4,
+                    'auxiliary checkpoint')
+            for names,g in zip(d['optimizer_names'],d['optimizer']['param_groups'],strict=True):
+                for name,idx in zip(names,g['params'],strict=True):
+                    expected=active if name.startswith('region_projection.') else e*21
+                    slot=d['optimizer']['state'].get(idx)
+                    require((slot is None and not expected) or
+                            (slot and int(slot['step'])==expected),'native or projection clock')
         if t in ('A01','A02'):
             from .recover import inspect
             inspect(d,side,start,e,0)
@@ -190,12 +229,12 @@ def main(task,stage):
     before=inventory(job,n,recovery)
     save(folder/'MANIFEST.json',before)
     result=BASE/'ledger'/closed/'RESULT.json'
-    require((recovery or before['RESULT.json'][0]==sha256(result)) and before['j0/DONE.json'][0]==
+    require((recovery or before['RESULT.json'][0]==sha256(result)) and before[arm_id(task)+'/DONE.json'][0]==
             json.loads(result.read_bytes())['summary']['done'],'claim to data')
     archive=receive(job,n,before,dest)
     budget(BASE,sum(x[1] for k,x in before.items() if not (dest/k).exists())+GIB)
     unpack(archive,before,dest)
-    proof=verify(dest/'j0',n,task)
+    proof=verify(dest/arm_id(task),n,task)
     require(inventory(job,n,recovery)==before,'source drift during archive')
     accepted=dict(job=job,closed=closed,status='VERIFIED',members=len(before),sha256=sha256(archive),
                   inventory=sha256(folder/'MANIFEST.json'),bytes=archive.stat().st_size,**proof)

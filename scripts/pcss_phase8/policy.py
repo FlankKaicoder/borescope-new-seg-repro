@@ -65,6 +65,10 @@ def forecast(task,states,pairs,pt=0,npz=0,extra=0):
     return math.ceil(states*1.15*p+2*pairs*1.35*z+.8*GIB+extra)
 
 
+def arm_id(task):
+    return 'j0' if ARMS[task]['aux']=='none' else 'j1'
+
+
 def seed_for(task):
     return 42 if task=='HISTORY' else ARMS[task]['seed']
 
@@ -74,12 +78,15 @@ def quota(task,stage):
         return dict(gpu_seconds=900,probe_seconds=900,probe_states=16)
     arm=ARMS[task]
     epochs=arm['epochs']
+    if stage=='calibrate':
+        require(task=='A01','single joint calibration')
+        return dict(gpu_seconds=1800,calibration=112,virtual_steps=336)
     if stage=='pair':
         require(task in ('A01','A02'),'pair')
         return dict(gpu_seconds=240)
     if stage in ('early','late','off','zero','fcheck'):
         require((task in ('A03','A04'))==(stage=='fcheck') and task.startswith('A'),'native check')
-        n=107 if stage in ('early','fcheck') else 106 if stage=='late' else 110
+        n=107 if stage in ('early','fcheck') else 106 if stage=='late' else 109
         return dict(gpu_seconds=480,equivalence_steps=n,engineering_steps=n)
     if stage=='l1':
         return dict(gpu_seconds=240,engineering_steps=1)
@@ -90,7 +97,8 @@ def quota(task,stage):
     if stage=='formal':
         return dict(gpu_seconds=math.ceil(3600*arm['hours'][1])+600,formal=1,
                     formal_updates=21*epochs,formal_eval=epochs//5*4,
-                    formal_states=epochs//5+1,formal_predictions=epochs//5*2)
+                    formal_states=epochs//5+1,formal_predictions=epochs//5*2,
+                    **({'diagnostic':len(RULES['observe'])} if arm_id(task)=='j1' else {}))
     raise ValueError('unsupported stage')
 
 

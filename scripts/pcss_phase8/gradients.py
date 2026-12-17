@@ -95,7 +95,9 @@ def virtual(payload,projection,y,s,coefficient,lr,dev):
         if coefficient and k in s:
             g.add_(s[k].to(dev),alpha=coefficient)
         p.grad=g
-    norm=float(torch.nn.utils.clip_grad_norm_(list(params.values()),10.,error_if_nonfinite=True))
+    order=[k for k in payload['state'] if k in params]+[k for k in params if k not in y]
+    require(len(order)==len(set(order))==len(params),'joint parameter order')
+    norm=float(torch.nn.utils.clip_grad_norm_([params[k] for k in order],10.,error_if_nonfinite=True))
     opt.step()
     changes={}
     for k,p in params.items():

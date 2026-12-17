@@ -13,7 +13,7 @@ import time
 import traceback
 
 from tools.exp18.common import sha256,require,digest
-from .policy import ARMS,seed_for,ROOT,SOURCE,GIB,PIN,check,quota,capacity,resources,forecast
+from .policy import ARMS,seed_for,ROOT,SOURCE,GIB,PIN,check,quota,arm_id,capacity,resources,forecast
 
 JOBS=ROOT/'jobs'
 
@@ -90,17 +90,54 @@ def gates(task,stage):
     if (task,stage)==('HISTORY','probe'):
         from .probe import inventory
         return dict(roster=inventory())
+    if stage=='calibrate':
+        require(task=='A01','joint calibration identity')
+        evidence=dict(decision=sha256(ROOT/'INITIALIZATION_DECISION.json'))
+        for arm in ('A01','A02'):
+            seed=ARMS[arm]['seed']
+            proof=ROOT/'admission'/f'seed{seed}.json'
+            require(read(proof)['calibration_eligible'] and
+                    read(proof)['receipt']==gates(arm,'pair')['cpu'],'frozen choices')
+            evidence[arm]=sha256(proof)
+            for path in ('late','off','zero'):
+                job=require_pass(arm,path)
+                require(read(job/'CLAIM.json')['dependencies']['decision']==evidence['decision'],
+                        'J0 binding')
+                evidence[arm+'_'+path]=sha256(job/'RESULT.json')
+        return evidence
     # Only stages implemented by this release may reserve GPU time.
     fine=task in ('A03','A04')
-    require((task in ('A01','A02') and stage in ('pair','early','l1','smoke','formal'))
-            or (fine and stage in ('l1','smoke','formal')),'unsupported worker')
+    aux=task in ('B01','C01','B02','C02')
+    require((task in ('A01','A02') and stage in ('pair','early','late','off','zero','l1','smoke','formal'))
+            or ((fine or aux) and stage in ('l1','smoke','formal')),'unsupported worker')
     seed=ARMS[task]['seed']
     replay=ROOT/('replay42_02' if seed==42 else 'replay142_01')
     g=read(replay/'DONE.json')
     require(g['status']=='PASS_G2' and g['seed']==seed and g['batches']==4200
             and g['ledger']==sha256(replay/'BATCHES.jsonl'),'G2')
     evidence=dict(cpu=sha256(replay/'DONE.json'))
-    if fine:
+    if stage in ('late','off','zero'):
+        decision=ROOT/'INITIALIZATION_DECISION.json'
+        require(read(decision)['selected'] in ('COCO','DINO'),'J0 unresolved')
+        evidence['decision']=sha256(decision)
+        for a in ('A01','A02'):
+            for gate in ('pair','early','formal'):
+                evidence[a+'_'+gate]=sha256(require_pass(a,gate)/'RESULT.json')
+        if stage!='late':
+            evidence['late']=sha256(require_pass(task,'late')/'RESULT.json')
+        return evidence
+    if aux:
+        proof=require_pass('A01','calibrate')
+        code=read(proof/'RESULT.json')['summary']
+        require(code['status']=='PASS_G3_C' and code==read(proof/'LAMBDA.json')
+                and code['inputs']==gates('A01','calibrate'),'calibration evidence')
+        evidence['lambda']=sha256(proof/'LAMBDA.json')
+        evidence['decision']=code['inputs']['decision']
+        order=('B01','C01','B02','C02')
+        prior=order[:order.index(task)]
+        for p in prior:
+            evidence[p]=sha256(require_pass(p,'formal')/'RESULT.json')
+    elif fine:
         decision=ROOT/'INITIALIZATION_DECISION.json'
         require(read(decision)['selected'] in ('COCO','DINO'),'initialization not decided')
         evidence['decision']=sha256(decision)
@@ -123,7 +160,7 @@ def gates(task,stage):
         smoke=read(trial/'RESULT.json')['summary']
         require(read(trial/'CLAIM.json')['source']==sha256(SOURCE/'SOURCE.SHA256')
                 and smoke['steps']==105 and smoke['eval']==4 and smoke['margin']>=GIB
-                and smoke['done']==sha256(trial/'j0/DONE.json'),'Smoke state or release')
+                and smoke['done']==sha256(trial/arm_id(task)/'DONE.json'),'Smoke state or release')
         evidence['smoke']=sha256(trial/'RESULT.json')
         if task=='A02':
             evidence['A01']=sha256(require_pass('A01','formal')/'RESULT.json')
@@ -177,6 +214,8 @@ def monitor(out,claim):
                     proc.wait()
     charge=dict(claim['reserve'])
     charge['gpu_seconds']=max(1,math.ceil(time.monotonic()-start))
+    if 'virtual_steps' in charge and status=='PASS':
+        charge['virtual_steps']=read(out/'RESULT.json')['summary']['virtual_steps']
     if 'probe_seconds' in charge:
         charge['probe_seconds']=charge['gpu_seconds']
         if status!='PASS':

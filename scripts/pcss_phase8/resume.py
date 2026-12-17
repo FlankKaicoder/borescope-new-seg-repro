@@ -5,7 +5,7 @@ import os
 import re
 
 from tools.exp18.common import require,sha256,digest
-from .policy import ARMS,ROOT,SOURCE
+from .policy import ARMS,ROOT,SOURCE,arm_id
 from .supervise import JOBS,read,publish,process_info
 
 
@@ -28,7 +28,7 @@ def inspect(task):
         for info in [read(attempt/'CLAIM.json')['supervisor'],read(attempt/'HEARTBEAT.json')]:
             pid=info['pid']
             require(not Path(f'/proc/{pid}').exists() or process_info(pid)['start']!=info['start'],'still running')
-    home=d/'j0'
+    home=d/arm_id(task)
     require(home.resolve(strict=True)==home and not (home/'DONE.json').exists(),'closed or ambiguous owner')
     policy=read(home/'POLICY.json')
     start=read(home/'START.json')
@@ -71,7 +71,7 @@ def prepare(out,claim):
     info=claim['dependencies']['resume']
     task=claim['task']
     require(info==inspect(task),'changed recovery inputs')
-    home=owner(task)/'j0'
+    home=owner(task)/arm_id(task)
     session=home/'run'/('recovery_'+out.name[-2:])
     session.mkdir()
     for name,pin in info['orphan']:

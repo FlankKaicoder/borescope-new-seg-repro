@@ -37,9 +37,10 @@ elif now-claim['started']>claim['reserve']['gpu_seconds']:
 elif now-(root/'stdout').stat().st_mtime>900:
     phase='STALLED'
 usage=pulse.get('usage',claim['entry'])
-path=root/'j0/epochs.jsonl'
+arm='j0' if job.startswith('A') else 'j1'
+path=root/arm/'epochs.jsonl'
 if claim['stage']=='resume':
-    path=root.parent/(claim['task']+'_formal_01')/'j0/epochs.jsonl'
+    path=root.parent/(claim['task']+'_formal_01')/arm/'epochs.jsonl'
 epoch=0
 if path.is_file():
     raw=path.read_bytes().splitlines(keepends=True)

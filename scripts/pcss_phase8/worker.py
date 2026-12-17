@@ -4,7 +4,7 @@ import os
 import signal
 
 from tools.exp18.common import sha256,require
-from .policy import ROOT,SOURCE,PIN,seed_for,quota
+from .policy import ROOT,SOURCE,PIN,seed_for,quota,arm_id
 from .supervise import JOBS,read,publish,gates,process_info
 
 
@@ -26,7 +26,7 @@ def main():
     from scripts.pcss_phase7.baselines.u32 import _scratch
     session=out
     if stage in ('smoke','formal'):
-        session=out/'j0/run/s01'
+        session=out/arm_id(task)/'run/s01'
         session.mkdir(parents=True)
     if stage=='resume':
         from .resume import prepare
@@ -45,6 +45,13 @@ def main():
         elif stage=='early':
             from .u32 import early
             summary=early(seed,out,claim)
+        elif stage=='calibrate':
+            from .joint import calibrate
+            summary=calibrate(out,claim)
+        elif stage in ('late','off','zero'):
+            from .equivalence import compare
+            summary=compare(out,claim)
+            require(summary['updates']==claim['reserve']['equivalence_steps'],'equivalence charge')
         elif stage in ('l1','smoke','formal','resume'):
             if task in ('A03','A04'):
                 from .f50 import run_training

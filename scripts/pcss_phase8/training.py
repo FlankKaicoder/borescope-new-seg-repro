@@ -111,7 +111,7 @@ class Training(Native):
         write_json_exclusive(self.session/'FINISHED.json',dict(seconds=stats['seconds_this_session'],
                              pool=sha256(self.session/'in/POOL.json'),end=w.sample('close')))
         end=dict(checkpoint=self.saved,val=self.jobs,best=self.best)
-        doc=dict(status='TRAIN_COMPLETE',arm='j0',task=self.task,stage=self.stage,seed=self.seed,
+        doc=dict(status='TRAIN_COMPLETE',arm=self.policy['arm'],task=self.task,stage=self.stage,seed=self.seed,
                  started_at=self.start_doc['started_at'],finished_at=io.now(),effective_updates=len(rows),
                  val_passes=self.horizon//5*4,TEST=0,amp_skips=0,policy_sha256=digest(self.policy),
                  start_sha256=sha256(owned/'START.json'),endpoint=end,resume_sha256=resume_hash,
@@ -130,13 +130,20 @@ def run_training(out,claim):
     from tools.pcss_phase5.eval import frozen_evaluator
     from tools.pcss_v04 import pilot_run as io
     task,stage=claim['task'],claim['stage']
-    policy=treatment(task,claim)
+    if task in ('A01','A02'):
+        policy=treatment(task,claim)
+        cls=Training
+    else:
+        from .auxiliary import method,Auxiliary
+        policy=method(task,claim)
+        cls=Auxiliary
+    arm=policy['arm']
     cfg=policy['config']
     initial=cfg['p8_initial']
     if stage=='l1':
         guard=train_io(out)
         with guard.scope():
-            run=Training(cfg,out,out,{},initial=initial)
+            run=cls(cfg,out,out,{},initial=initial)
             run.launch()
             run.ctx.postcheck()
             require(not any(guard.train.events.values()),'train guard')
@@ -145,20 +152,20 @@ def run_training(out,claim):
                         post=run.worker.snapshot(run.adapter,0))
     require(stage in ('smoke','formal','resume'),'stage')
     trial=require_pass(task,'smoke') if stage!='smoke' else None
-    smoke=read(trial/'j0/DONE.json') if trial else None
+    smoke=read(trial/arm/'DONE.json') if trial else None
     if trial:
         require(smoke['policy_sha256']==digest(policy) and smoke['effective_updates']==105
-                and smoke['val_passes']==4 and smoke['resume_sha256']==sha256(trial/'j0/RESUME.json'),
+                and smoke['val_passes']==4 and smoke['resume_sha256']==sha256(trial/arm/'RESUME.json'),
                 'smoke policy or reload')
-    args=SimpleNamespace(stage=stage,task=task,commit=claim['code'],arm='j0',trial=trial.name if trial else '')
+    args=SimpleNamespace(stage=stage,task=task,commit=claim['code'],arm=arm,trial=trial.name if trial else '')
     if stage=='resume':
         from .resume import owner
-        owned=owner(task)/'j0'
+        owned=owner(task)/arm
         session=owned/'run'/('recovery_'+out.name[-2:])
         args.resume_pin=claim['dependencies']['resume']['pin']
         require(read(owned/'POLICY.json')==policy,'resume policy')
     else:
-        owned=out/'j0'
+        owned=out/arm
         session=owned/'run/s01'
         write_json_exclusive(owned/'POLICY.json',policy)
     require(session.resolve(strict=True)==session,'session root')
@@ -167,7 +174,7 @@ def run_training(out,claim):
     guard=io.PilotIO(owned,val)
     start=monotonic()
     with guard.scope():
-        run=Training(cfg,owned,session,{},args=args,policy=policy,smoke_done=smoke,initial=initial)
+        run=cls(cfg,owned,session,{},args=args,policy=policy,smoke_done=smoke,initial=initial)
         run.val_identity=identity
         run.validator=Validation(output=owned/'val',scratch=owned/'val_runtime',
                                  frozen=val,guard=guard,bindings=run.sealed)

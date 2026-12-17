@@ -11,7 +11,7 @@ from scripts.pcss_phase6b import remote
 from scripts.pcss_phase6b.analysis.native_order import (
     NATIVE, ROLES, read, safe, sha, sha256, check, require, outdir, save_json, validate)
 from .evaluate import c,run,save,bootstrap
-from .policy import ARMS
+from .policy import ARMS,arm_id
 from .decision import OUT,summarize
 from .delivery import PY,BASE
 
@@ -53,12 +53,12 @@ def main(t):
     public=OUT/t/'formal'
     sealed=read(public/'ARCHIVE.json')
     pkg=BASE/'packages'/sealed['job']
-    source=pkg/'restored/j0'
+    source=pkg/'restored'/arm_id(t)
     require(sealed==read(pkg/'VERIFIED.json') and sealed['status']=='VERIFIED' and
             sha256(pkg/'MANIFEST.json')==sealed['inventory'],'archive')
     manifest=read(pkg/'MANIFEST.json')
     for k,row in manifest.items():
-        if k.startswith('j0/') and not k.endswith('.pt'):
+        if k.startswith(arm_id(t)+'/') and not k.endswith('.pt'):
             require(sha256(pkg/'restored'/k)==row[0],'source drift')
     pin=sha256(source/'DONE.json')
     gt=Path(os.environ['P7_ARCH']).parent/'pcss-phase6a-audit-20261213/distribution/val_gt_instance_audit.csv'
