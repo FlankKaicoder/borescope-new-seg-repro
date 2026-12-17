@@ -18,8 +18,11 @@ def owner(task):
 def inspect(task):
     d=owner(task)
     claim=read(d/'CLAIM.json')
+    release=sha256(SOURCE/'SOURCE.SHA256')
+    if claim['source']!=release:
+        from .diagnostic_repair import verify
+        verify(task,d,claim)
     require(claim['task']==task and claim['stage']=='formal' and
-            claim['source']==sha256(SOURCE/'SOURCE.SHA256') and
             read(d/'CLOSE.json')['status']=='FAILED','immutable release and interrupted formal')
     for attempt in [d,*sorted(JOBS.glob(task+'_resume_*'))]:
         if not (attempt/'CLOSE.json').exists():
@@ -63,7 +66,8 @@ def inspect(task):
                 for ext in ('npz','json')) or meta['mode']=='FIXED','existing output')
         pending.append([name,sha256(begin)])
     require(len(pending)<=1,'ambiguous evaluation')
-    return dict(original=sha256(d/'CLAIM.json'),policy=sha256(home/'POLICY.json'),closed=closed,
+    return dict(original=sha256(d/'CLAIM.json'),policy_source=claim['source'],execution_source=release,
+                policy=sha256(home/'POLICY.json'),closed=closed,
                 pin=check['sha256'],suffix=len(steps)-21*closed,orphan=pending)
 
 

@@ -26,6 +26,15 @@ def method(task,claim):
             and calibration['inputs']['decision']==sha256(ROOT/'INITIALIZATION_DECISION.json')
             and arm['seed']==seed and arm['aux']==('polygon' if task[0]=='B' else 'box'),'method pin')
     origin=sealed(BASELINES[seed],'POLICY.json')
+    # A recovered job has a new execution release. Preserve the original policy
+    # identity bound inside its checkpoint. The resume claim records both pins.
+    if claim['stage']=='resume':
+        from .resume import owner
+        prior=read(owner(task)/'CLAIM.json')
+        require(prior['source']==claim['dependencies']['resume']['policy_source']
+                and prior['dependencies']=={k:v for k,v in claim['dependencies'].items() if k!='resume'},
+                'unaltered supervised policy')
+        claim=prior
     cfg=ref.cfg.copy()
     cfg.pop('p7_task')
     cfg.pop('r01',None)
@@ -205,9 +214,10 @@ class Auxiliary(Training):
                         g,h=gradients.gradients(y,aux,model,model.region_projection,self.scaler['scale'])
                         diag=gradients.diagnostic(self.step,self.mode,g,h,self.maximum)
                         del g,h
-                    require(set(evidence['a_backward'])=={'native'},'isolated gradient route')
-                    diag.update(identity=r.record['identity'],loss=self.aux,vjp=evidence['a_backward'])
-                    evidence['a_backward']={}
+                    self.precision.backward_receipt(scale=self.scaler['scale'])
+                    diag.update(identity=r.record['identity'],loss=self.aux,vjp=dict(evidence['a_backward']))
+                    # The audited wrapper's hooks retain the original dict by reference.
+                    evidence['a_backward'].clear()
                     self.diagnostic=diag
                     write_json_exclusive(path,diag)
             combined=y+short_circuit(self.value,lambda:aux)

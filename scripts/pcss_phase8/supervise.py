@@ -79,10 +79,11 @@ def require_pass(task,stage):
     return matches[0]
 
 
-def gates(task,stage):
+def gates(task,stage,*,resume_source=None):
     if stage=='resume':
         from .resume import inspect
-        return dict(**gates(task,'formal'),resume=inspect(task))
+        proof=inspect(task)
+        return dict(**gates(task,'formal',resume_source=proof['policy_source']),resume=proof)
     if task in ('A03','A04') and stage=='fcheck':
         from .fcheck import audit
         policy,start,parent,rows=audit(task)
@@ -161,7 +162,7 @@ def gates(task,stage):
     if stage=='formal':
         trial=require_pass(task,'smoke')
         smoke=read(trial/'RESULT.json')['summary']
-        require(read(trial/'CLAIM.json')['source']==sha256(SOURCE/'SOURCE.SHA256')
+        require(read(trial/'CLAIM.json')['source']==(resume_source or sha256(SOURCE/'SOURCE.SHA256'))
                 and smoke['steps']==105 and smoke['eval']==4 and smoke['margin']>=GIB
                 and smoke['done']==sha256(trial/arm_id(task)/'DONE.json'),'Smoke state or release')
         evidence['smoke']=sha256(trial/'RESULT.json')
