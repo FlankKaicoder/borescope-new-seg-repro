@@ -1,5 +1,13 @@
 # Experiment index
 
+## PCSS-P8-K1 · DINO 固定前缀配对与初始化决策
+
+COCO_FROZEN。DINO−COCO 的双种子 Best 均值 −0.67649 pp，方向相反。末六点 −0.40093 pp，去 Tip −0.87382 pp。预先冻结 COCO 为全程 SupCon 两臂共同起点。 [记录](pcss_phase8/INITIALIZATION.md)
+
+## PCSS-P8-A02 · COCO U32 H200 Seed142
+
+PASS_G8_ARCHIVE。4,200 步与 160 次正式评价通过。MASTER E160 为 43.70741%，Last 42.68584%，末六点 43.00658%，去 Tip 39.26531%。E160 作为 A04 父状态。 [记录](pcss_phase8/A02.md)
+
 ## PCSS-P8-A01 · COCO U32 H200 Seed42
 
 PASS_G8_ARCHIVE。4,200 步与 160 次正式评价通过。MASTER E170 为 43.71058%，Last 42.91140%，末六点 43.27241%，去 Tip 39.10817%。保留 E170 父状态和八个日程状态，初始化未选定。 [记录](pcss_phase8/A01.md)

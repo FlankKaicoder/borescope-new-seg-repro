@@ -1,0 +1,66 @@
+{
+  "comparison": "P7-DINO minus P8-COCO",
+  "mean_pp": {
+    "best": -0.6764924041488596,
+    "last": -0.32205489825150313,
+    "no_tip": -0.8738244715069982,
+    "tail": -0.40093302968135514
+  },
+  "paired_pp": {
+    "142": {
+      "best": -1.5313770756123168,
+      "common_epoch_pp": {
+        "100": -4.013252988342869,
+        "150": 0.35156078080988973,
+        "160": -1.080779061181586,
+        "175": -1.7927595133011731,
+        "200": -1.5155296810753005
+      },
+      "last": -1.5155296810753005,
+      "no_tip": -1.6766065882143633,
+      "tail": -1.233426912022484
+    },
+    "42": {
+      "best": 0.17839226731459767,
+      "common_epoch_pp": {
+        "100": -0.883017899377242,
+        "150": -0.855392797413107,
+        "170": 0.17839226731459767,
+        "200": 0.8714198845722942
+      },
+      "last": 0.8714198845722942,
+      "no_tip": -0.07104235479963306,
+      "tail": 0.4315608526597736
+    }
+  },
+  "proof": {
+    "142": {
+      "coco_best": 160,
+      "dino_best": 175,
+      "historical": "ef93508c558f21c8e4cb37ab108d6cf18e6072fd0e6dd50c8ab137b22e14874f",
+      "new": "3f24cb68e0503991cc467413f3d913adfc53fe0a19090585489a97f23c9cbc04",
+      "stages": {
+        "early": "26696032da009e68a10a3e02c11d256f587eaa38f665a1e26f58371dd6fe1ce8",
+        "formal": "30e535f2124e38ac7ff8dd4ecb9c86bc1b88b460ecf4b2ea04e9f1905c13b220",
+        "l1": "a3542bc5aeb5e23aee5868c75e1408ebab9108860370dccdce29435366550c81",
+        "pair": "de4a7d22ee9b745b2be0449ad81704a77eb9eccd878395f9af8aed75a5ad508f",
+        "smoke": "2b37a8f21ae24a07f98aea8aef081348e2e01ffa1846c4e96c9f878d9812a721"
+      }
+    },
+    "42": {
+      "coco_best": 170,
+      "dino_best": 170,
+      "historical": "1dcba060e66017e240d8f844d3b230cc8a4af170991ce50ddb987aee56467466",
+      "new": "3ce704f5f053a675469b40ef4360b6c678d0723ba47ebcf6158e27e04349b80a",
+      "stages": {
+        "early": "213dfa14aa18a0164a7e82cae69f9624d81894433c7c55cba4b11bc3a4b6a86a",
+        "formal": "97e336f94394967e7d3de86c13b05f4c2023d7e6d426ed4914dd8fd2c6d2b7a3",
+        "l1": "266300b2724de3ac16c6b03c1d9feb2e7174020473f00d7a8737353526efaf7c",
+        "pair": "de44e3f57ef55918784ea723eeeb67c1f96a91056ef81ef9f8adfca679e8ae9a",
+        "smoke": "45aa25a9b126d9e798b5e12c98162ab743d47567b34b5ecb48406a2c9a6e3222"
+      }
+    }
+  },
+  "selected": "COCO",
+  "units": "pp"
+}
