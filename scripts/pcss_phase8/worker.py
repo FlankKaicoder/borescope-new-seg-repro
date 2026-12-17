@@ -24,7 +24,11 @@ def main():
     signal.alarm(claim['reserve']['gpu_seconds']-10)
     os.environ['GIT_OPTIONAL_LOCKS']='0'
     from scripts.pcss_phase7.baselines.u32 import _scratch
-    tal=_scratch(out)
+    session=out
+    if stage in ('smoke','formal'):
+        session=out/'j0/run/s01'
+        session.mkdir(parents=True)
+    tal=_scratch(session)
     with tal:
         if stage=='pair':
             from .initialization import pair
@@ -32,6 +36,9 @@ def main():
         elif stage=='early':
             from .u32 import early
             summary=early(seed,out,claim)
+        elif stage in ('l1','smoke','formal'):
+            from .training import run_training
+            summary=run_training(out,claim)
         else:
             raise ValueError('unknown admission')
     publish(out/'RESULT.json',dict(status='PASS',task=task,stage=stage,seed=seed,summary=summary,

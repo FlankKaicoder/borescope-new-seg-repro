@@ -78,15 +78,30 @@ def require_pass(task,stage):
 
 def gates(task,stage):
     # Only stages implemented by this release may reserve GPU time.
-    require(task in ('A01','A02') and stage in ('pair','early'),'unsupported worker')
+    require(task in ('A01','A02') and stage in ('pair','early','l1','smoke','formal'),'unsupported worker')
     seed=ARMS[task]['seed']
     replay=ROOT/('replay42_02' if seed==42 else 'replay142_01')
     g=read(replay/'DONE.json')
     require(g['status']=='PASS_G2' and g['seed']==seed and g['batches']==4200
             and g['ledger']==sha256(replay/'BATCHES.jsonl'),'G2')
     evidence=dict(cpu=sha256(replay/'DONE.json'))
-    if stage=='early':
+    if stage!='pair':
         evidence['pair']=sha256(require_pass(task,'pair')/'RESULT.json')
+    if stage in ('l1','smoke','formal'):
+        evidence['early']=sha256(require_pass(task,'early')/'RESULT.json')
+    if stage in ('smoke','formal'):
+        l1=require_pass(task,'l1')
+        evidence['l1']=sha256(l1/'RESULT.json')
+        require(read(l1/'RESULT.json')['summary']['margin']>=GIB,'L1 device pressure')
+    if stage=='formal':
+        trial=require_pass(task,'smoke')
+        smoke=read(trial/'RESULT.json')['summary']
+        require(read(trial/'CLAIM.json')['source']==sha256(SOURCE/'SOURCE.SHA256')
+                and smoke['steps']==105 and smoke['eval']==4 and smoke['margin']>=GIB
+                and smoke['done']==sha256(trial/'j0/DONE.json'),'Smoke state or release')
+        evidence['smoke']=sha256(trial/'RESULT.json')
+        if task=='A02':
+            evidence['A01']=sha256(require_pass('A01','formal')/'RESULT.json')
     return evidence
 
 
@@ -158,9 +173,17 @@ def run(task,stage):
         reserve=quota(task,stage)
         remaining=check(old,reserve)
         prior=list(JOBS.glob(task+'_'+stage+'_*'))
-        require(len(prior)<3 and not any(read(d/'CLOSE.json')['status']=='PASS' for d in prior),'attempt policy')
+        require(len(prior)<(1 if stage=='formal' else 3) and
+                not any(read(d/'CLOSE.json')['status']=='PASS' for d in prior),'attempt policy')
         x=resources(True)
-        capacity(x,root=int(.8*GIB),admit=True)
+        estimated=int(.8*GIB)
+        if stage=='smoke':
+            estimated=forecast(task,2,1)
+        if stage=='formal':
+            smoke=read(require_pass(task,'smoke')/'RESULT.json')['summary']
+            estimated=forecast(task,41,40,smoke['max_pt'],smoke['max_npz'],extra=128*2**20)
+            require(remaining['gpu_seconds']>=600,'reserve for closure')
+        capacity(x,root=estimated,admit=True)
         active=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader'],
                                        text=True,timeout=10)
         require(not active.strip(),'other GPU jobs')
@@ -168,7 +191,7 @@ def run(task,stage):
         claim=dict(plan=PIN,id=out.name,task=task,stage=stage,seed=ARMS[task]['seed'],
                    code=(SOURCE/'COMMIT').read_text().strip(),source=sha256(SOURCE/'SOURCE.SHA256'),
                    dependencies=deps,entry=x,supervisor=process_info(os.getpid()),started=time.time(),
-                   reserve=reserve,remaining=remaining,previous=digest(old))
+                   reserve=reserve,remaining=remaining,previous=digest(old),storage_projection=estimated)
         out.mkdir()
         publish(out/'CLAIM.json',claim)
         return monitor(out,claim)
