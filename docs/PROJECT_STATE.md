@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P8-00A-G0 · Phase 8 基线与保护验收
+
+PASS_G0_H1。历史内容及训练输入封存通过，六个包逐成员验真。仅重启挂载号变化，未轮转历史文件。 [记录](pcss_phase8/G0.md)
+
 ## PCSS-P7-FINAL · Phase 7 科研交付及最终验收
 
 PASS_PHASE7_COMPLETE。24 个正式任务共 69,000 步，监督 28.072 小时。推荐 U32 纯微调，双种子 VAL Best 44.541%。阶段式 SupCon 保留检出工作点价值，三条修复路线未显示稳定主增益。210 个归档包和在服保护验收通过，正式名额用完。 [记录](pcss_phase7/FINAL_REPORT.md)
