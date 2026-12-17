@@ -30,7 +30,10 @@ def main():
         session.mkdir(parents=True)
     tal=_scratch(session)
     with tal:
-        if stage=='probe':
+        if stage=='fcheck':
+            from .fcheck import historical
+            summary=historical(out,claim)
+        elif stage=='probe':
             from .probe import main as probe
             summary=probe(out)
         elif stage=='pair':

@@ -77,6 +77,10 @@ def require_pass(task,stage):
 
 
 def gates(task,stage):
+    if task in ('A03','A04') and stage=='fcheck':
+        from .fcheck import audit
+        policy,start,parent,rows=audit(task)
+        return dict(policy=digest(policy),e000=digest(start),parent=parent['sha256'],steps=digest(rows))
     if (task,stage)==('HISTORY','probe'):
         from .probe import inventory
         return dict(roster=inventory())
@@ -184,6 +188,8 @@ def run(task,stage):
         require(len(prior)<(1 if stage=='formal' else 3) and
                 not any(read(d/'CLOSE.json')['status']=='PASS' for d in prior),'attempt policy')
         x=resources(True)
+        if stage=='fcheck':
+            capacity(x,parallel=True)
         if stage=='probe':
             require(not any(list(d.glob('ENTER_*.json')) for d in prior),'partial probe needs reconciliation')
             capacity(x,parallel=True)
