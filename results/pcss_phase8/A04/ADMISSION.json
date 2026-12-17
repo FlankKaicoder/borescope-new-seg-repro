@@ -1,0 +1,49 @@
+{
+  "arm": {
+    "aux": "none",
+    "epochs": 50,
+    "hours": [
+      0.2,
+      0.35
+    ],
+    "parent": "A02.MASTER.BEST",
+    "reference": "P7-F03",
+    "seed": 142
+  },
+  "formal": {
+    "claim": "6f05fdb28772910722fc6bc77d9ad4350d561d0eefb1483809e9f80c121b68c4",
+    "disk": 12398551040,
+    "job": "A04_formal_01",
+    "reserved": {
+      "formal": 1,
+      "formal_eval": 40,
+      "formal_predictions": 20,
+      "formal_states": 11,
+      "formal_updates": 1050,
+      "gpu_seconds": 1860
+    },
+    "revision": "b25ba8c326ea00c71c8533b71a143ec0bd5c4cab",
+    "start": 1797547783.234599,
+    "storage": 1654340999
+  },
+  "l1": {
+    "claim": "df18f0dfc2dd5c2146f940f578e403229db8534c7bde98b60f8a3d38aa6dd4ef",
+    "job": "A04_l1_01",
+    "margin": 4789370880,
+    "peak": 7295991808,
+    "result": "e351eda93ff140836ec5dfaefd63834080468908991fb7207875c6420ccb7de4",
+    "revision": "b25ba8c326ea00c71c8533b71a143ec0bd5c4cab",
+    "seconds": 33
+  },
+  "reload": "609d043744a6c64832200a8c39f1f087300663301a4ca2e1e13ed0b45ee6af05",
+  "smoke": {
+    "claim": "0b20cf843c7b62df770706bd8db6244b0262c02eabf9da81bde017d38a996a63",
+    "job": "A04_smoke_01",
+    "margin": 4768399360,
+    "peak": 7316963328,
+    "result": "6151179cd3f5443d21a902523b8b81347213c9e830321ee470fb8c711c104cb4",
+    "revision": "b25ba8c326ea00c71c8533b71a143ec0bd5c4cab",
+    "seconds": 123
+  },
+  "smoke_archive": "d6b31fda777d86ad1419126479fadf3a48970c006c3482f37b6cd849cf046bb2"
+}

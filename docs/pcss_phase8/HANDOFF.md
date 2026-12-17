@@ -1,5 +1,9 @@
 # Phase 8 执行交接
 
+## PCSS-P8-A04 · COCO U32 F50 Seed142
+
+PASS_G8_ARCHIVE。1,050 步与 40 次正式评价通过。MASTER E030 为 44.28739%，Last 43.71176%，末六点 43.65752%，去 Tip 40.60195%。起点 A02 E160，K2 种子方向相反。 [记录](A04.md)
+
 ## PCSS-P8-A03 · COCO U32 F50 Seed42
 
 PASS_G8_ARCHIVE。1,050 步与 40 次正式评价通过。MASTER E015 为 43.23621%，Last 43.42163%，末六点 42.85971%，去 Tip 39.93391%。起点 A01 E170，按联合 Fitness 取点。 [记录](A03.md)
