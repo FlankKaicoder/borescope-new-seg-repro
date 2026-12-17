@@ -1,5 +1,13 @@
 # Phase 8 执行交接
 
+## PCSS-P8-00B · 历史评价及来源组工作点
+
+PASS_H4_OFFLINE。240 份历史预测，12 个 MASTER 端点及四个工作点。留出组 FP 预算存在偏移，新增历史推理为零。 [记录](HISTORY.md)
+
+## PCSS-P8-00A-H2 · 历史完整状态 CPU 核验
+
+PASS_H2_CPU。六臂共 126 个状态，四个 F50 父矩与原生模型一致。运行时等价待验。 [记录](HISTORY.md)
+
 ## PCSS-P8-00P · PCSS 历史归档复用审计
 
 AUDIT_ONLY。八包验真，Seed42 旧 C 臂缺原生 AdamW 签名。保留条件复用，未开放条件池。 [记录](PCSS_REUSE_AUDIT.md)
