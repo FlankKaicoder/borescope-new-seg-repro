@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P8-00D-C · 双种子共同梯度标定
+
+PASS_G3_C。112 组合、224 次虚拟 AdamW，冻结共同系数 1.1262153102538146。所有常规格完整，最差中位投影损失 1.83934%，无需减半。 [记录](pcss_phase8/CALIBRATION.md)
+
 ## PCSS-P8-00D-S · COCO J0 三路径等价
 
 PASS_G3_S。双种子 U106、真实 U3991 和 E200 通过 Windows 独立核验。含工程中止累计等价 1,182 步。 [记录](pcss_phase8/J0_MATCHED.md)
