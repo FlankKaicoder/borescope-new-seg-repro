@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P8-00D-S · COCO J0 三路径等价
+
+PASS_G3_S。双种子 U106、真实 U3991 和 E200 通过 Windows 独立核验。含工程中止累计等价 1,182 步。 [记录](pcss_phase8/J0_MATCHED.md)
+
 ## PCSS-P8-A04 · COCO U32 F50 Seed142
 
 PASS_G8_ARCHIVE。1,050 步与 40 次正式评价通过。MASTER E030 为 44.28739%，Last 43.71176%，末六点 43.65752%，去 Tip 40.60195%。起点 A02 E160，K2 种子方向相反。 [记录](pcss_phase8/A04.md)
