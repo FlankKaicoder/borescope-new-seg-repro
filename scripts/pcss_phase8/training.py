@@ -43,6 +43,7 @@ class Training(Native):
         self.task=self.cfg['p8_task']
         self.pt,self.npz=0,0
         if self.smoke_done:
+            self.e005=self.smoke_done['e005_fields']
             self.pt=self.smoke_done['max_pt']
             self.npz=self.smoke_done['max_npz']
         self.stream=read(ROOT/('replay42_02' if self.seed==42 else 'replay142_01')/'DONE.json')
@@ -142,18 +143,25 @@ def run_training(out,claim):
             return dict(updates=1,eval=0,margin=run.headroom,peak=run.peak,
                         row=digest(run.worker.row_identity(run.probe_row)),initial=initial,
                         post=run.worker.snapshot(run.adapter,0))
-    require(stage in ('smoke','formal'),'stage')
-    trial=require_pass(task,'smoke') if stage=='formal' else None
+    require(stage in ('smoke','formal','resume'),'stage')
+    trial=require_pass(task,'smoke') if stage!='smoke' else None
     smoke=read(trial/'j0/DONE.json') if trial else None
     if trial:
         require(smoke['policy_sha256']==digest(policy) and smoke['effective_updates']==105
                 and smoke['val_passes']==4 and smoke['resume_sha256']==sha256(trial/'j0/RESUME.json'),
                 'smoke policy or reload')
     args=SimpleNamespace(stage=stage,task=task,commit=claim['code'],arm='j0',trial=trial.name if trial else '')
-    owned=out/'j0'
-    session=owned/'run/s01'
+    if stage=='resume':
+        from .resume import owner
+        owned=owner(task)/'j0'
+        session=owned/'run'/('recovery_'+out.name[-2:])
+        args.resume_pin=claim['dependencies']['resume']['pin']
+        require(read(owned/'POLICY.json')==policy,'resume policy')
+    else:
+        owned=out/'j0'
+        session=owned/'run/s01'
+        write_json_exclusive(owned/'POLICY.json',policy)
     require(session.resolve(strict=True)==session,'session root')
-    write_json_exclusive(owned/'POLICY.json',policy)
     val,identity=approved_val(cfg)
     require(frozen_evaluator(val)==identity and digest(identity)==EVALUATOR,'frozen evaluation')
     guard=io.PilotIO(owned,val)

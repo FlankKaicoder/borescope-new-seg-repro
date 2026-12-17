@@ -68,7 +68,10 @@ def ledger():
 
 def require_pass(task,stage):
     matches=[]
-    for d in sorted(JOBS.glob(task+'_'+stage+'_*')):
+    candidates=list(JOBS.glob(task+'_'+stage+'_*'))
+    if stage=='formal':
+        candidates.extend(JOBS.glob(task+'_resume_*'))
+    for d in sorted(candidates):
         if (d/'CLOSE.json').exists() and read(d/'CLOSE.json')['status']=='PASS':
             require(sha256(d/'RESULT.json')==read(d/'CLOSE.json')['receipt'],'receipt edited')
             matches.append(d)
@@ -77,6 +80,9 @@ def require_pass(task,stage):
 
 
 def gates(task,stage):
+    if stage=='resume':
+        from .resume import inspect
+        return dict(**gates(task,'formal'),resume=inspect(task))
     if task in ('A03','A04') and stage=='fcheck':
         from .fcheck import audit
         policy,start,parent,rows=audit(task)
@@ -197,7 +203,7 @@ def run(task,stage):
         reserve=quota(task,stage)
         remaining=check(old,reserve)
         prior=list(JOBS.glob(task+'_'+stage+'_*'))
-        require(len(prior)<(1 if stage=='formal' else 3) and
+        require(len(prior)<(1 if stage=='formal' else 2 if stage=='resume' else 3) and
                 not any(read(d/'CLOSE.json')['status']=='PASS' for d in prior),'attempt policy')
         x=resources(True)
         if stage=='fcheck':
@@ -208,9 +214,9 @@ def run(task,stage):
         estimated=int(.8*GIB)
         if stage=='smoke':
             estimated=forecast(task,2,1)
-        if stage=='formal':
+        if stage in ('formal','resume'):
             smoke=read(require_pass(task,'smoke')/'RESULT.json')['summary']
-            pairs=ARMS[task]['epochs']//5
+            pairs=(ARMS[task]['epochs']-deps.get('resume',{}).get('closed',0))//5
             estimated=forecast(task,pairs+1,pairs,smoke['max_pt'],smoke['max_npz'],extra=128*2**20)
             require(remaining['gpu_seconds']>=600,'reserve for closure')
         capacity(x,root=estimated,admit=True)

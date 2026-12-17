@@ -25,9 +25,13 @@ STATIC=('CLAIM.json','CLOSE.json','RESULT.json','events.jsonl','stdout','stderr'
         'j0/run/s01/in/POOL.json')
 
 
-def layout(n):
+def layout(n,recovery=None):
     require(n in (5,50,200),'arm horizon')
     names=list(STATIC)
+    if recovery:
+        require(re.fullmatch('[0-9]{2}',recovery),'recovery')
+        names=[k.replace('run/s01/',f'run/recovery_{recovery}/') for k in names if k!='RESULT.json']
+        names.append(f'j0/run/recovery_{recovery}/RECOVERY.json')
     if n==5:
         names.append('j0/RESUME.json')
     for e in range(0,n+1,5):
@@ -43,8 +47,8 @@ def layout(n):
     return sorted(names)
 
 
-def inventory(job,n):
-    names=layout(n)
+def inventory(job,n,recovery=None):
+    names=layout(n,recovery)
     code=f"""
 import os,json,stat,hashlib
 from pathlib import Path
@@ -109,7 +113,7 @@ def receive(job,n,items,dest):
         require(sha256(path)==meta['sha256'],'accepted archive changed')
         return path
     # Each interruption consumes a distinct attempt. Never replace a partial package.
-    listing=' '.join(layout(n))
+    listing=' '.join(sorted(items))
     cmd=f"set -euo pipefail; cd {ROOT}/jobs/{job}; tar -cf - -- {listing} | gzip -1c"
     for i in range(1,5):
         path=folder/f'ARM{i:02}.tar.gz'
@@ -176,21 +180,24 @@ def verify(dest,n,t):
 def main(task,stage):
     require(task in ARMS and stage in ('smoke','formal'),'run')
     n=5 if stage=='smoke' else ARMS[task]['epochs']
-    job,=[r['job'] for r in mirror()['rows'] if r['job'].startswith(task+'_'+stage+'_') and r['status']=='PASS']
+    valid=(task+'_'+stage+'_',task+'_resume_') if stage=='formal' else (task+'_'+stage+'_',)
+    closed,=[r['job'] for r in mirror()['rows'] if r['job'].startswith(valid) and r['status']=='PASS']
+    recovery=closed[-2:] if '_resume_' in closed else None
+    job=task+'_formal_01' if recovery else closed
     folder=BASE/'packages'/job
     folder.mkdir(parents=True,exist_ok=True)
     dest=folder/'restored'
-    before=inventory(job,n)
+    before=inventory(job,n,recovery)
     save(folder/'MANIFEST.json',before)
-    result=BASE/'ledger'/job/'RESULT.json'
-    require(before['RESULT.json'][0]==sha256(result) and before['j0/DONE.json'][0]==
+    result=BASE/'ledger'/closed/'RESULT.json'
+    require((recovery or before['RESULT.json'][0]==sha256(result)) and before['j0/DONE.json'][0]==
             json.loads(result.read_bytes())['summary']['done'],'claim to data')
     archive=receive(job,n,before,dest)
     budget(BASE,sum(x[1] for x in before.values() if not (dest/x).exists())+GIB)
     unpack(archive,before,dest)
     proof=verify(dest/'j0',n,task)
-    require(inventory(job,n)==before,'source drift during archive')
-    accepted=dict(job=job,status='VERIFIED',members=len(before),sha256=sha256(archive),
+    require(inventory(job,n,recovery)==before,'source drift during archive')
+    accepted=dict(job=job,closed=closed,status='VERIFIED',members=len(before),sha256=sha256(archive),
                   inventory=sha256(folder/'MANIFEST.json'),bytes=archive.stat().st_size,**proof)
     save(folder/'VERIFIED.json',accepted)
     require(json.loads((folder/'VERIFIED.json').read_bytes())==accepted,'archive readback')

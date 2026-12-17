@@ -28,6 +28,9 @@ def main():
     if stage in ('smoke','formal'):
         session=out/'j0/run/s01'
         session.mkdir(parents=True)
+    if stage=='resume':
+        from .resume import prepare
+        session=prepare(out,claim)
     tal=_scratch(session)
     with tal:
         if stage=='fcheck':
@@ -42,7 +45,7 @@ def main():
         elif stage=='early':
             from .u32 import early
             summary=early(seed,out,claim)
-        elif stage in ('l1','smoke','formal'):
+        elif stage in ('l1','smoke','formal','resume'):
             if task in ('A03','A04'):
                 from .f50 import run_training
             else:

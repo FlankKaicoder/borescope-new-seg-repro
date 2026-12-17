@@ -85,6 +85,8 @@ def quota(task,stage):
         return dict(gpu_seconds=240,engineering_steps=1)
     if stage=='smoke':
         return dict(gpu_seconds=600,engineering_steps=107,engineering_eval=4)
+    if stage=='resume':
+        return dict(gpu_seconds=math.ceil(3600*arm['hours'][1])+600,recovery_steps=105,recovery_eval=4)
     if stage=='formal':
         return dict(gpu_seconds=math.ceil(3600*arm['hours'][1])+600,formal=1,
                     formal_updates=21*epochs,formal_eval=epochs//5*4,

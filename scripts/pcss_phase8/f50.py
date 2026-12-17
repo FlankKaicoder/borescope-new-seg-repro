@@ -54,7 +54,12 @@ def execute(args, policy, owned, session, smoke_done, progress):
     with guard.scope(), patch.object(TaskAlignedAssigner,"_forward",on_gpu):
         adapter, ident = initialize(arm,cfg)
         if resuming:
-            closed,existing,history,best,saved = replay_start(owned,policy,adapter,sealed,args)
+            if read(owned/'START.json')['e0_checkpoint']['sha256']==args.resume_pin:
+                saved=read(owned/'START.json')['e0_checkpoint']
+                rt.restore(owned,adapter,sealed,saved)
+                closed,existing,history,best=0,lines(owned/'steps.jsonl'),lines(owned/'epochs.jsonl'),{}
+            else:
+                closed,existing,history,best,saved = replay_start(owned,policy,adapter,sealed,args)
             start = io.json_read(owned/"START.json")
             require(all(start[k]==v for k,v in ident.items()),"Resume initialization")
             require(closed<50,"Training updates already complete")
@@ -214,8 +219,9 @@ def execute(args, policy, owned, session, smoke_done, progress):
 
 def parent_info(task):
     parent={'A03':'A01','A04':'A02'}[task]
+    from .resume import owner
     d=require_pass(parent,'formal')
-    owned=d/'j0'
+    owned=owner(parent)/'j0'
     done=read(owned/'DONE.json')
     require(sha256(owned/'DONE.json')==read(d/'RESULT.json')['summary']['done']
             and done['effective_updates']==4200 and done['task']==parent,'H200 source')
@@ -257,8 +263,8 @@ def run_training(out,claim):
                         and not any(guard.train.events.values()),'F50 L1')
                 return dict(updates=1,eval=0,margin=margin,peak=row['peak_reserved_bytes'],
                             row=digest(row_identity(row)),post=snapshot(a,0))
-    require(stage in ('smoke','formal'),'F50 admission')
-    trial=require_pass(task,'smoke') if stage=='formal' else None
+    require(stage in ('smoke','formal','resume'),'F50 admission')
+    trial=require_pass(task,'smoke') if stage!='smoke' else None
     smoke=read(trial/'j0/DONE.json') if trial else None
     if trial:
         require(smoke['policy_sha256']==digest(policy) and smoke['resume_sha256']==sha256(trial/'j0/RESUME.json'),
@@ -266,6 +272,14 @@ def run_training(out,claim):
     args=SimpleNamespace(task=task,stage=stage,arm='j0',commit=claim['code'],workers=ctl['workers'],
                          manifest=ctl['manifest'],root=Path(ctl['root']),plan=None,plan_sha=None,
                          trial=trial.name if trial else '')
-    owned=out/'j0'
-    write_json_exclusive(owned/'POLICY.json',policy)
-    return execute(args,policy,owned,owned/'run/s01',smoke,{})
+    if stage=='resume':
+        from .resume import owner
+        args.resume_pin=claim['dependencies']['resume']['pin']
+        owned=owner(task)/'j0'
+        session=owned/'run'/('recovery_'+out.name[-2:])
+        require(read(owned/'POLICY.json')==policy,'resume identity')
+    else:
+        owned=out/'j0'
+        write_json_exclusive(owned/'POLICY.json',policy)
+        session=owned/'run/s01'
+    return execute(args,policy,owned,session,smoke,{})

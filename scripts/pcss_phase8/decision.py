@@ -74,7 +74,8 @@ def freeze():
                 'H2/H4/state support')
         refs={}
         for stage in ('pair','early','l1','smoke','formal'):
-            record,=[r for r in jobs if r['job'].startswith(t+'_'+stage+'_') and r['status']=='PASS']
+            valid=(t+'_'+stage+'_',t+'_resume_') if stage=='formal' else (t+'_'+stage+'_',)
+            record,=[r for r in jobs if r['job'].startswith(valid) and r['status']=='PASS']
             path=private/'ledger'/record['job']
             require(read(path/'CLAIM.json')['dependencies']['cpu']==g2['receipt'],'replay pin')
             refs[stage]=record['receipt']
