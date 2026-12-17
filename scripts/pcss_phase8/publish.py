@@ -42,7 +42,7 @@ def publish(tag):
             elif name=='COMMIT':
                 body=(head+'\n').encode()
             else:
-                if not re.fullmatch(r'(scripts|configs)/pcss_phase8/\w+\.(py|json)',name):
+                if not re.fullmatch(r'(scripts|configs)/pcss_phase8/(?:\w+|arms/(?:A0[1-4]|[BC]0[12]))\.(py|json)',name):
                     raise ValueError(name)
                 body=subprocess.check_output(['git','show','HEAD:'+name])
                 if Path(name).read_bytes()!=body:
