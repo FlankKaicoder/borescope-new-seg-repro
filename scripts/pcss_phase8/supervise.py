@@ -1,0 +1,178 @@
+"""One isolated GPU job per durable claim. Linux supervisor stays alive without SSH."""
+from collections import Counter
+from contextlib import contextmanager
+import fcntl
+import json
+import math
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+import traceback
+
+from tools.exp18.common import sha256,require,digest
+from .policy import ARMS,ROOT,SOURCE,GIB,PIN,check,quota,capacity,resources,forecast
+
+JOBS=ROOT/'jobs'
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def publish(path,value,replace=False):
+    body=(json.dumps(value,ensure_ascii=False,sort_keys=True,allow_nan=False)+'\n').encode()
+    tmp=path.with_name(path.name+'.'+str(os.getpid())+'.tmp')
+    with tmp.open('xb') as f:
+        f.write(body)
+        f.flush()
+        os.fsync(f.fileno())
+    if replace:
+        os.replace(tmp,path)
+    else:
+        os.link(tmp,path)
+        tmp.unlink()
+    fd=os.open(path.parent,os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def event(out,name,**data):
+    with (out/'events.jsonl').open('a',encoding='utf8') as f:
+        print(json.dumps(dict(at=time.time(),event=name,**data),sort_keys=True),file=f)
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def ledger():
+    used=[]
+    for d in sorted(JOBS.iterdir()):
+        require(d.is_dir() and not d.is_symlink(),'claim directory')
+        claim=read(d/'CLAIM.json')
+        require(claim['plan']==PIN and d.name==claim['id'],'claim integrity')
+        # Never free a reservation on PID disappearance. A closed receipt is necessary.
+        close=d/'CLOSE.json'
+        require(close.exists(),'unreconciled claim '+d.name)
+        record=read(close)
+        require(record['claim']==sha256(d/'CLAIM.json'),'unbound close')
+        actual=record['charge']
+        require(set(actual)==set(claim['reserve']) and all(actual[k]<=v for k,v in claim['reserve'].items()),
+                'budget inconsistency')
+        used.append(actual)
+    return used
+
+
+def require_pass(task,stage):
+    matches=[]
+    for d in sorted(JOBS.glob(task+'_'+stage+'_*')):
+        if (d/'CLOSE.json').exists() and read(d/'CLOSE.json')['status']=='PASS':
+            require(sha256(d/'RESULT.json')==read(d/'CLOSE.json')['receipt'],'receipt edited')
+            matches.append(d)
+    require(len(matches)==1,'expected one PASS '+task+' '+stage)
+    return matches[0]
+
+
+def gates(task,stage):
+    # Only stages implemented by this release may reserve GPU time.
+    require(task in ('A01','A02') and stage in ('pair','early'),'unsupported worker')
+    seed=ARMS[task]['seed']
+    replay=ROOT/('replay42_02' if seed==42 else 'replay142_01')
+    g=read(replay/'DONE.json')
+    require(g['status']=='PASS_G2' and g['seed']==seed and g['batches']==4200
+            and g['ledger']==sha256(replay/'BATCHES.jsonl'),'G2')
+    evidence=dict(cpu=sha256(replay/'DONE.json'))
+    if stage=='early':
+        evidence['pair']=sha256(require_pass(task,'pair')/'RESULT.json')
+    return evidence
+
+
+def process_info(pid):
+    return dict(pid=pid,start=Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()[19])
+
+
+def monitor(out,claim):
+    start=time.monotonic()
+    budget=claim['reserve']['gpu_seconds']
+    proc=None
+    failure=None
+    status='FAILED'
+    with (out/'stdout').open('xb') as stdout,(out/'stderr').open('xb') as stderr:
+        try:
+            env=dict(os.environ,PYTHONHASHSEED=str(claim['seed']),CUDA_VISIBLE_DEVICES='0',
+                     P8_JOB=out.name,P8_CLAIM=sha256(out/'CLAIM.json'))
+            proc=subprocess.Popen([sys.executable,'-B','-u','-m','scripts.pcss_phase8.worker'],
+                    stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,env=env,start_new_session=True)
+            pid=process_info(proc.pid)
+            event(out,'STARTED',**pid)
+            next_poll=0
+            while proc.poll() is None:
+                t=time.monotonic()-start
+                require(t<budget-15,'supervision timeout')
+                if t>=next_poll:
+                    x=resources(True)
+                    pulse=dict(elapsed=t,wall=time.time(),usage=x,**pid)
+                    event(out,'HEARTBEAT',**pulse)
+                    publish(out/'HEARTBEAT.json',pulse,True)
+                    capacity(x)
+                    require(x['oom']==claim['entry']['oom'],'cgroup OOM')
+                    progress=max((f.stat().st_mtime for f in [out/'stdout',out/'progress.json'] if f.exists()))
+                    require(time.time()-progress<900,'15min without progress')
+                    next_poll=t+45
+                time.sleep(1)
+            require(proc.returncode==0 and read(out/'RESULT.json')['status']=='PASS','worker exit or receipt')
+            status='PASS'
+        except BaseException:
+            failure=traceback.format_exc()[-1800:]
+        finally:
+            if proc and proc.poll() is None:
+                os.killpg(proc.pid,signal.SIGTERM)
+                try:
+                    proc.wait(timeout=6)
+                except subprocess.TimeoutExpired:
+                    os.killpg(proc.pid,signal.SIGKILL)
+                    proc.wait()
+    charge=dict(claim['reserve'])
+    charge['gpu_seconds']=max(1,math.ceil(time.monotonic()-start))
+    final=dict(status=status,claim=sha256(out/'CLAIM.json'),charge=charge,finished=time.time(),
+               receipt=sha256(out/'RESULT.json') if status=='PASS' else None,error=failure)
+    event(out,status,**final)
+    publish(out/'CLOSE.json',final)
+    print(json.dumps(final),flush=True)
+    return status=='PASS'
+
+
+def run(task,stage):
+    os.umask(0o077)
+    require(ROOT.resolve(strict=True)==ROOT and SOURCE.parent==ROOT and SOURCE.resolve()==SOURCE
+            and (ROOT/'PROTOCOL').read_text().strip()=='02b380e06ba318aec60da8380ac63b55658519ac','workspace')
+    with (ROOT/'GPU.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        JOBS.mkdir(exist_ok=True)
+        require(JOBS.resolve()==JOBS,'jobs root')
+        old=ledger()
+        deps=gates(task,stage)
+        reserve=quota(task,stage)
+        remaining=check(old,reserve)
+        prior=list(JOBS.glob(task+'_'+stage+'_*'))
+        require(len(prior)<3 and not any(read(d/'CLOSE.json')['status']=='PASS' for d in prior),'attempt policy')
+        x=resources(True)
+        capacity(x,root=int(.8*GIB),admit=True)
+        active=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader'],
+                                       text=True,timeout=10)
+        require(not active.strip(),'other GPU jobs')
+        out=JOBS/f'{task}_{stage}_{len(prior)+1:02}'
+        claim=dict(plan=PIN,id=out.name,task=task,stage=stage,seed=ARMS[task]['seed'],
+                   code=(SOURCE/'COMMIT').read_text().strip(),source=sha256(SOURCE/'SOURCE.SHA256'),
+                   dependencies=deps,entry=x,supervisor=process_info(os.getpid()),started=time.time(),
+                   reserve=reserve,remaining=remaining,previous=digest(old))
+        out.mkdir()
+        publish(out/'CLAIM.json',claim)
+        return monitor(out,claim)
+
+
+if __name__=='__main__':
+    sys.exit(0 if run(*sys.argv[1:]) else 1)

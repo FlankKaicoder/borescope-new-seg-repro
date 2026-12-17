@@ -1,0 +1,42 @@
+"""Isolated child. Do not run outside a supervisor claim."""
+import ctypes
+import os
+import signal
+
+from tools.exp18.common import sha256,require
+from .policy import ROOT,SOURCE,PIN,ARMS,quota
+from .supervise import JOBS,read,publish,gates,process_info
+
+
+def main():
+    require(ctypes.CDLL(None).prctl(1,signal.SIGTERM,0,0,0)==0,'parent death guard')
+    out=JOBS/os.environ['P8_JOB']
+    require(out.resolve(strict=True)==out and out.parent==JOBS and not (out/'CLOSE.json').exists()
+            and sha256(out/'CLAIM.json')==os.environ['P8_CLAIM'],'claim')
+    claim=read(out/'CLAIM.json')
+    task,stage=claim['task'],claim['stage']
+    seed=ARMS[task]['seed']
+    require(claim['supervisor']==process_info(os.getppid()) and claim['plan']==PIN
+            and claim['id']==out.name and claim['reserve']==quota(task,stage)
+            and claim['dependencies']==gates(task,stage) and os.environ['PYTHONHASHSEED']==str(seed)
+            and sha256(SOURCE/'SOURCE.SHA256')==claim['source'] and os.environ['CUDA_VISIBLE_DEVICES']=='0',
+            'unbound worker')
+    signal.alarm(claim['reserve']['gpu_seconds']-10)
+    os.environ['GIT_OPTIONAL_LOCKS']='0'
+    from scripts.pcss_phase7.baselines.u32 import _scratch
+    tal=_scratch(out)
+    with tal:
+        if stage=='pair':
+            from .initialization import pair
+            summary=pair(seed,out)
+        elif stage=='early':
+            from .u32 import early
+            summary=early(seed,out,claim)
+        else:
+            raise ValueError('unknown admission')
+    publish(out/'RESULT.json',dict(status='PASS',task=task,stage=stage,seed=seed,summary=summary,
+                                  claim=sha256(out/'CLAIM.json')))
+
+
+if __name__=='__main__':
+    main()
