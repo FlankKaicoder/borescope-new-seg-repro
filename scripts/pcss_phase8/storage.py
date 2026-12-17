@@ -18,7 +18,8 @@ import fcntl,time
 assert __debug__
 root=Path('/root/p8_20261218')
 assert root.resolve(strict=True)==root
-proof=root/'cache_receipts'
+assert receipt_folder in ('cache_receipts','legacy_smoke_receipts')
+proof=root/receipt_folder
 if rotate:
     lock=(root/'GPU.lock').open('a')
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -137,7 +138,7 @@ def assess(task,rotate=False):
         done,pt,npz=result['done'],result['max_pt'],result['max_npz']
     pairs=ARMS[task]['epochs']//5
     target=8*GIB+forecast(task,pairs+1,pairs,pt,npz,128*MIB)
-    fields=dict(rows=rows,index=INDEX,rotate=rotate,task=task,smoke=job,smoke_sha=done,target=target)
+    fields=dict(receipt_folder='cache_receipts',rows=rows,index=INDEX,rotate=rotate,task=task,smoke=job,smoke_sha=done,target=target)
     report=json.loads(server('\n'.join(k+'='+repr(v) for k,v in fields.items())+'\n'+REMOTE))
     if rotate:
         write_json_exclusive(root/'cache'/(task+'_ROTATION.json'),report)
