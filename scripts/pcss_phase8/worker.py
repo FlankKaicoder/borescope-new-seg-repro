@@ -36,6 +36,9 @@ def main():
         if stage=='fcheck':
             from .fcheck import historical
             summary=historical(out,claim)
+        elif stage=='readout':
+            from .probe import main as probe
+            summary=probe(out,read(ROOT/'READOUT.json')['records'])
         elif stage=='probe':
             from .probe import main as probe
             summary=probe(out)

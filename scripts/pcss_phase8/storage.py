@@ -75,7 +75,7 @@ for i,r in enumerate(rows):
 assert current+sum(rows[i]['source']['stat'][6]*512 for i in eligible)>=target,'insufficient whitelist'
 result=dict(start=current,eligible=eligible,previous=removed,rotated=[],target=target)
 if rotate:
-    sm=root/'jobs'/smoke/'j0/DONE.json'
+    sm=root/'jobs'/smoke/('j0' if task[0]=='A' else 'j1')/'DONE.json'
     assert hashlib.sha256(sm.read_bytes()).hexdigest()==smoke_sha
     for i in eligible:
         if space()>=target:
@@ -145,5 +145,16 @@ def assess(task,rotate=False):
 
 
 if __name__=='__main__':
-    require(sys.argv[1:] in (['inspect'],['rotate','A01']),'scope')
-    assess('A01',sys.argv[1]=='rotate')
+    require(len(sys.argv) in (2,3) and sys.argv[1] in ('inspect','rotate')
+            and (len(sys.argv)==3 or sys.argv[1]=='inspect'),'scope')
+    task=sys.argv[2] if len(sys.argv)==3 else 'A01'
+    if sys.argv[1]=='rotate':
+        proof=json.loads((Path(os.environ['P8_ARCH'])/'ledger'/
+              next(v['job'] for v in mirror()['rows'] if v['job'].startswith(task+'_smoke_')
+                   and v['status']=='PASS')/'RESULT.json').read_bytes())
+        receipt=json.loads((Path('results/pcss_phase8')/task/'smoke/ARCHIVE.json').read_bytes())
+        folder=Path(os.environ['P8_ARCH'])/'packages'/receipt['job']
+        require(receipt['status']=='VERIFIED' and json.loads((folder/'VERIFIED.json').read_bytes())==receipt
+                and sha256(folder/'restored/j0/DONE.json' if task[0]=='A' else folder/'restored/j1/DONE.json')==
+                proof['summary']['done'],'Smoke verification before cache rotation')
+    assess(task,sys.argv[1]=='rotate')

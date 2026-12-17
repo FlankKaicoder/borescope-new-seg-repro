@@ -87,6 +87,9 @@ def gates(task,stage):
         from .fcheck import audit
         policy,start,parent,rows=audit(task)
         return dict(policy=digest(policy),e000=digest(start),parent=parent['sha256'],steps=digest(rows))
+    if (task,stage)==('HISTORY','readout'):
+        from .readout import inventory
+        return inventory()
     if (task,stage)==('HISTORY','probe'):
         from .probe import inventory
         return dict(roster=inventory())
@@ -247,7 +250,7 @@ def run(task,stage):
         x=resources(True)
         if stage=='fcheck':
             capacity(x,parallel=True)
-        if stage=='probe':
+        if stage in ('probe','readout'):
             require(not any(list(d.glob('ENTER_*.json')) for d in prior),'partial probe needs reconciliation')
             capacity(x,parallel=True)
         estimated=int(.8*GIB)

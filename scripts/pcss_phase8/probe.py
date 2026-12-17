@@ -18,6 +18,9 @@ LAYERS=('L16','cv2')
 
 
 def location(r):
+    if r.get('temporary'):
+        from .readout import STAGING
+        return STAGING/(r['sha256']+'.pt')
     t=r['task']
     arm=old(t).name
     if r['staged']:
@@ -131,7 +134,7 @@ def measure(p,model,info,r,out):
     return tag,scores
 
 
-def main(out):
+def main(out,records=STATES):
     import torch
     from scripts.pcss_phase6b.b02.isolation import train_io
     p=implementation()
@@ -151,7 +154,7 @@ def main(out):
         p._validate_topology(model)
         model.names=dict(enumerate(p.CLASSES))
         model.eval().requires_grad_(False).to(p.kd.DEVICE)
-        for r in STATES:
+        for r in records:
             capacity(resources(),root=int(.5*GIB),parallel=True)
             torch.cuda.reset_peak_memory_stats()
             write_json_exclusive(out/('ENTER_'+r['master']+'.json'),r)
@@ -160,5 +163,5 @@ def main(out):
             free=torch.cuda.mem_get_info()[0]+torch.cuda.memory_reserved()-torch.cuda.max_memory_reserved()
             require(free>=GIB,'probe GPU headroom')
             print('STATE',tag,round(time.monotonic()-start,1),flush=True)
-        require(not any(guard.train.events.values()) and len(scores)==16,'probe closure')
+        require(not any(guard.train.events.values()) and len(scores)==len(records),'probe closure')
     return dict(updates=0,eval=0,states=len(scores),scores=scores)

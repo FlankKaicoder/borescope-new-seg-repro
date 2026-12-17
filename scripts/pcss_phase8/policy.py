@@ -74,6 +74,10 @@ def seed_for(task):
 
 
 def quota(task,stage):
+    if task=='HISTORY' and stage=='readout':
+        n=len(json.loads((ROOT/'READOUT.json').read_bytes())['records'])
+        require(0<n<=44,'remaining states')
+        return dict(gpu_seconds=900,probe_seconds=900,probe_states=n)
     if task=='HISTORY' and stage=='probe':
         return dict(gpu_seconds=900,probe_seconds=900,probe_states=16)
     arm=ARMS[task]

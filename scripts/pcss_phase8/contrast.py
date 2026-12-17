@@ -81,9 +81,9 @@ def cross(records,groups,plan):
     return audits,{p:counts(*pooled[j].tolist(),296) for j,p in enumerate(POINTS)}
 
 
-def endpoint(task,epoch,base,table,plan,geom,private):
+def endpoint(task,epoch,base,table,plan,geom,private,*,source=None):
     gt,groups,_,keys=table
-    source=base/'input01'
+    source=base/'input01' if source is None else source
     def receipt(mode):
         return c.read(source/'val'/f'validation_{epoch:03d}_MASTER_{mode}.json')['evaluation']
     native=receipt('FIXED')['fixed_counts']['overall']

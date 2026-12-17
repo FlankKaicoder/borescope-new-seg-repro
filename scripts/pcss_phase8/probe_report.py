@@ -15,14 +15,16 @@ from .evaluate import save
 from tools.exp18.common import sha256,require
 
 
-def report():
+def report(new=False):
+    key='HISTORY_readout_' if new else 'HISTORY_probe_'
+    records=json.loads((Path(os.environ['P8_ARCH'])/'READOUT.json').read_bytes())['records'] if new else STATES
     book=mirror()
-    passed,=[r for r in book['rows'] if r['job'].startswith('HISTORY_probe_') and r['status']=='PASS']
+    passed,=[r for r in book['rows'] if r['job'].startswith(key) and r['status']=='PASS']
     job=passed['job']
     private=Path(os.environ['P8_ARCH'])/'ledger'/job
     summary=json.loads((private/'RESULT.json').read_bytes())['summary']
-    require(summary['states']==16 and summary['updates']==summary['eval']==0,'probe scope')
-    tags=[f"{r['task']}_E{r['epoch']:03d}" for r in STATES]
+    require(summary['states']==len(records) and summary['updates']==summary['eval']==0,'probe scope')
+    tags=[f"{r['task']}_E{r['epoch']:03d}" for r in records]
     files=['split.csv','coverage.csv','stdout','stderr','events.jsonl','CLOSE.json','RESULT.json','CLAIM.json']
     for t in tags:
         files.extend([t+'.json',t+'_L16.csv',t+'_cv2.csv'])
@@ -45,7 +47,7 @@ def report():
             raw[member.name]=b
     require(sorted(raw)==sorted(files) and pins['RESULT.json']==passed['receipt'],'probe archive')
     combined={}
-    for key,r in zip(tags,STATES,strict=True):
+    for key,r in zip(tags,records,strict=True):
         doc=json.loads(raw[key+'.json'])
         require(doc['model']==r and doc['scores']==summary['scores'][key],'source identity')
         combined[key]={}
@@ -68,8 +70,8 @@ def report():
             combined[key][layer]=x
     output=Path('results/pcss_phase8/probe').absolute()
     output.mkdir(exist_ok=True)
-    save(output/'historical.json',dict(status='PASS_TRAIN_READOUT',archive=sha256(archive),receipt=passed,
-             states=combined,inputs=16,updates=0,val=0,fit_groups=506,holdout_groups=126))
+    save(output/('matched.json' if new else 'historical.json'),dict(status='PASS_TRAIN_READOUT',archive=sha256(archive),receipt=passed,
+             states=combined,inputs=len(records),updates=0,val=0,fit_groups=506,holdout_groups=126))
     for t in tags:
         print(t,[(round(x.get('region_macro_f1',0),4),round(x.get('iou',0),4)) for x in combined[t].values()])
 
