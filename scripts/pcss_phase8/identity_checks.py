@@ -21,7 +21,7 @@ def mixed(draws):
         return dict(im_file=str(i),ori_shape=(640,640),cls=np.zeros((len(seg),1),dtype=np.float32),
                     instances=Instances(arrays,segments=seg,bbox_format='xyxy',normalized=False))
     t=Trace.__new__(Trace)
-    t.ds=SimpleNamespace(get_image_and_label=image)
+    t.ds=SimpleNamespace(get_image_and_label=image,cache=False)
     t.seed,t.epoch=42,1
     t.inputs,t.output,t.events=[],[],[]
     t.lookup=[[(str(i),j,0,'shared' if i in (0,1) else str(i),'c') for j in range(len(f))]
