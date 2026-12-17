@@ -1,0 +1,71 @@
+{
+  "branches": {
+    "B02": {
+      "early": {
+        "eval": 0,
+        "gpu_seconds": 171,
+        "job": "A01_early_01",
+        "margin": 4380426240,
+        "peak": 7704936448,
+        "result": "213dfa14aa18a0164a7e82cae69f9624d81894433c7c55cba4b11bc3a4b6a86a",
+        "rows": "8a10d2af3a0fa090271741d1ca90f961d00905dcb8c834772620561812cceaf8",
+        "source": "b25ba8c326ea00c71c8533b71a143ec0bd5c4cab",
+        "states": {
+          "0": "8e8705c81aea0e8a3549a7c5234fef0d9e473451e7f8011b5a21ebba8482ee45",
+          "5": "6e440ea0eb92d0411f87f2d411ca95ab9573ced8781e642d403d3e65eedcbe59"
+        },
+        "u106": "2e5c381e271d8d1ee85ce55a3beb5f4af0b822588f20b67f0929b075609a6ad7",
+        "updates": 107
+      },
+      "pair": {
+        "allowed": 126,
+        "changed": 126,
+        "gpu_seconds": 9,
+        "job": "A01_pair_01",
+        "result": "de44e3f57ef55918784ea723eeeb67c1f96a91056ef81ef9f8adfca679e8ae9a",
+        "rng": "d3a55e6678fd671e0d7db976435ebaccc5e5ec76931648421e0469752440f300",
+        "source": "b25ba8c326ea00c71c8533b71a143ec0bd5c4cab",
+        "states": {
+          "COCO": "37baeaa58fd3c533ecdf4475e9f70c2d9d12ff04629df0dfde181ce44fa7eda7",
+          "DINO": "2e972d1055f7ab703d9cd428e2c25faf81f98f04be1023bed7723e000777d71f"
+        },
+        "unchanged_outside": 718,
+        "yaml": "802f7b81f0c57baf30ae4392cd747fe2bcc985f66dbb5f9b1dc7c9796bb83f64"
+      }
+    },
+    "R01": {
+      "early": {
+        "eval": 0,
+        "gpu_seconds": 170,
+        "job": "A02_early_01",
+        "margin": 4265082880,
+        "peak": 7820279808,
+        "result": "26696032da009e68a10a3e02c11d256f587eaa38f665a1e26f58371dd6fe1ce8",
+        "rows": "c0a69ec136c9d9b7ba30729079a8022d367fa15f8b314d07726120f3cf52731c",
+        "source": "b25ba8c326ea00c71c8533b71a143ec0bd5c4cab",
+        "states": {
+          "0": "a7a6634ebba7b1d39bacaa634ecbe2740f8743cc03fd99fa7f07f73ae5d5e6e4",
+          "5": "a3f611e1eebc3f2f01d569e38fd102b75c19b79fda81fc75c71e347c4a3a2315"
+        },
+        "u106": "5554ae96664e607e16156961ec707ac411381348c953c31b24d94b958f360026",
+        "updates": 107
+      },
+      "pair": {
+        "allowed": 126,
+        "changed": 126,
+        "gpu_seconds": 9,
+        "job": "A02_pair_01",
+        "result": "de4a7d22ee9b745b2be0449ad81704a77eb9eccd878395f9af8aed75a5ad508f",
+        "rng": "da2d2f321d3e27ae010ff37957b15c47986d35adb9c9bffecd03992d5c2eb621",
+        "source": "b25ba8c326ea00c71c8533b71a143ec0bd5c4cab",
+        "states": {
+          "COCO": "4d729ab777e74250814908cd4fe57cb36ac0cccb87dd2ac90eaceb01255b4a48",
+          "DINO": "8326460c96ff8b0c73e0f8a1df6dd6fa77db0135de4d9faeb58651f1f26707a7"
+        },
+        "unchanged_outside": 718,
+        "yaml": "802f7b81f0c57baf30ae4392cd747fe2bcc985f66dbb5f9b1dc7c9796bb83f64"
+      }
+    }
+  },
+  "status": "PASS_G3_H"
+}
