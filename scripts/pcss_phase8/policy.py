@@ -65,7 +65,13 @@ def forecast(task,states,pairs,pt=0,npz=0,extra=0):
     return math.ceil(states*1.15*p+2*pairs*1.35*z+.8*GIB+extra)
 
 
+def seed_for(task):
+    return 42 if task=='HISTORY' else ARMS[task]['seed']
+
+
 def quota(task,stage):
+    if task=='HISTORY' and stage=='probe':
+        return dict(gpu_seconds=900,probe_seconds=900,probe_states=16)
     arm=ARMS[task]
     epochs=arm['epochs']
     if stage=='pair':

@@ -4,7 +4,7 @@ import os
 import signal
 
 from tools.exp18.common import sha256,require
-from .policy import ROOT,SOURCE,PIN,ARMS,quota
+from .policy import ROOT,SOURCE,PIN,seed_for,quota
 from .supervise import JOBS,read,publish,gates,process_info
 
 
@@ -15,7 +15,7 @@ def main():
             and sha256(out/'CLAIM.json')==os.environ['P8_CLAIM'],'claim')
     claim=read(out/'CLAIM.json')
     task,stage=claim['task'],claim['stage']
-    seed=ARMS[task]['seed']
+    seed=seed_for(task)
     require(claim['supervisor']==process_info(os.getppid()) and claim['plan']==PIN
             and claim['id']==out.name and claim['reserve']==quota(task,stage)
             and claim['dependencies']==gates(task,stage) and os.environ['PYTHONHASHSEED']==str(seed)
@@ -30,7 +30,10 @@ def main():
         session.mkdir(parents=True)
     tal=_scratch(session)
     with tal:
-        if stage=='pair':
+        if stage=='probe':
+            from .probe import main as probe
+            summary=probe(out)
+        elif stage=='pair':
             from .initialization import pair
             summary=pair(seed,out)
         elif stage=='early':

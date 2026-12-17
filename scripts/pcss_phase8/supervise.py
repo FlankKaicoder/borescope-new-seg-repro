@@ -13,7 +13,7 @@ import time
 import traceback
 
 from tools.exp18.common import sha256,require,digest
-from .policy import ARMS,ROOT,SOURCE,GIB,PIN,check,quota,capacity,resources,forecast
+from .policy import ARMS,seed_for,ROOT,SOURCE,GIB,PIN,check,quota,capacity,resources,forecast
 
 JOBS=ROOT/'jobs'
 
@@ -77,6 +77,9 @@ def require_pass(task,stage):
 
 
 def gates(task,stage):
+    if (task,stage)==('HISTORY','probe'):
+        from .probe import inventory
+        return dict(roster=inventory())
     # Only stages implemented by this release may reserve GPU time.
     require(task in ('A01','A02') and stage in ('pair','early','l1','smoke','formal'),'unsupported worker')
     seed=ARMS[task]['seed']
@@ -152,6 +155,11 @@ def monitor(out,claim):
                     proc.wait()
     charge=dict(claim['reserve'])
     charge['gpu_seconds']=max(1,math.ceil(time.monotonic()-start))
+    if 'probe_seconds' in charge:
+        charge['probe_seconds']=charge['gpu_seconds']
+        if status!='PASS':
+            # Count every state whose readout may have started, including the last failed state.
+            charge['probe_states']=len(list(out.glob('ENTER_*.json')))
     final=dict(status=status,claim=sha256(out/'CLAIM.json'),charge=charge,finished=time.time(),
                receipt=sha256(out/'RESULT.json') if status=='PASS' else None,error=failure)
     event(out,status,**final)
@@ -176,6 +184,9 @@ def run(task,stage):
         require(len(prior)<(1 if stage=='formal' else 3) and
                 not any(read(d/'CLOSE.json')['status']=='PASS' for d in prior),'attempt policy')
         x=resources(True)
+        if stage=='probe':
+            require(not any(list(d.glob('ENTER_*.json')) for d in prior),'partial probe needs reconciliation')
+            capacity(x,parallel=True)
         estimated=int(.8*GIB)
         if stage=='smoke':
             estimated=forecast(task,2,1)
@@ -188,7 +199,7 @@ def run(task,stage):
                                        text=True,timeout=10)
         require(not active.strip(),'other GPU jobs')
         out=JOBS/f'{task}_{stage}_{len(prior)+1:02}'
-        claim=dict(plan=PIN,id=out.name,task=task,stage=stage,seed=ARMS[task]['seed'],
+        claim=dict(plan=PIN,id=out.name,task=task,stage=stage,seed=seed_for(task),
                    code=(SOURCE/'COMMIT').read_text().strip(),source=sha256(SOURCE/'SOURCE.SHA256'),
                    dependencies=deps,entry=x,supervisor=process_info(os.getpid()),started=time.time(),
                    reserve=reserve,remaining=remaining,previous=digest(old),storage_projection=estimated)
