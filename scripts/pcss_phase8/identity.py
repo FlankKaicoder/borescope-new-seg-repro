@@ -2,6 +2,7 @@
 from contextlib import contextmanager, ExitStack
 from hashlib import sha256
 from typing import NamedTuple
+from pathlib import Path
 from unittest.mock import patch
 import numpy as np
 
@@ -47,7 +48,7 @@ class Trace:
         for path in self.ds.im_files:
             sid = ctx.index.source_for_image(path)
             entry = ctx.index.train[sid]
-            require(entry['split']=='train' and entry['group_id']==ctx.groups[str(path)],'group binding')
+            require(entry['split']=='train' and entry['group_id']==ctx.groups[str(Path(path).resolve(strict=True))],'group binding')
             self.lookup.append([(sid,j,r['class_id'],entry['group_id'],
                                  sha256(r['native_label_line'].encode()).hexdigest())
                                 for j,r in enumerate(entry['native_labels'])])
@@ -56,7 +57,6 @@ class Trace:
     @contextmanager
     def scope(self):
         from ultralytics.data import augment as aug
-        from pathlib import Path
         require(sha256(Path(aug.__file__).read_bytes()).hexdigest()==
                 'd30f823e330ea4d8f165eda6f16e81a8d41acf22918a9c1c97d022b7bfc9dc5a','transform source')
         fetch = self.ds.get_image_and_label
