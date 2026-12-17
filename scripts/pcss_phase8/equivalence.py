@@ -2,7 +2,7 @@
 import gc
 from tools.exp18.common import require,digest,write_json_exclusive
 from .reference import Reference
-from .u32 import Native,native
+from .u32 import Native,native,u32_data
 
 
 def identical(run,epoch):
@@ -17,7 +17,7 @@ def identical(run,epoch):
 
 
 class Segment(Native):
-    def __init__(self,ref,out,mode,start,stop):
+    def __init__(self,ref,out,mode,start,stop,context):
         self.ref=ref
         self.mode=mode
         self.first,self.last=start,stop
@@ -25,7 +25,7 @@ class Segment(Native):
         self.lines=[]
         self.checks={}
         self.token=None
-        super().__init__(ref.cfg,out,out,{},initial=ref.initial)
+        super().__init__(ref.cfg,out,out,{},initial=ref.initial,context=context)
 
     def loader(self,trainer,ctx):
         loader=super().loader(trainer,ctx)
@@ -92,10 +92,11 @@ def compare(out,claim):
     records=[]
     with guard.scope():
         ref=Reference(claim['seed'])
+        context=u32_data.build(ref.seed,out/'in')
         for j,(e,u) in enumerate(blocks):
             d=out/f's{j}'
             d.mkdir()
-            run=Segment(ref,d,mode,e,u)
+            run=Segment(ref,d,mode,e,u,context)
             run.launch()
             run.ctx.postcheck()
             require(len(run.lines)==u-21*e,'segment length')

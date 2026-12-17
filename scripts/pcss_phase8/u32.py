@@ -16,7 +16,7 @@ from .snapshots import hashes
 
 
 class Native(native._Run):
-    def __init__(self,cfg,owned,session,progress,*,initial,args=None,policy=None,smoke_done=None):
+    def __init__(self,cfg,owned,session,progress,*,initial,args=None,policy=None,smoke_done=None,context=None):
         from scripts.pcss_phase6b.engine import worker
         from tools.pcss_phase5 import runtime
         from tools.pcss_v04 import pilot_run
@@ -35,7 +35,7 @@ class Native(native._Run):
         self.open_step,self.preview=None,{}
         self.expected=initial
         self.p7=sealed(self.parent,'START.json')
-        self.ctx=u32_data.build(self.seed,session/'in')
+        self.ctx=u32_data.build(self.seed,session/'in') if context is None else context
         self.original=u32_data.history(self.seed)
         self.peak=0
         self.headroom=2**60

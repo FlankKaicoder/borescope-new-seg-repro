@@ -11,7 +11,7 @@ from tools.exp18.common import require,sha256,digest,write_json_exclusive
 from .policy import ROOT,capacity,resources,GIB
 from .reference import Reference
 from .equivalence import identical
-from .u32 import Native,native
+from .u32 import Native,native,u32_data
 from . import gradients,regions
 from .calibration import MODES,EPOCHS
 from .supervise import read,process_info,JOBS
@@ -33,10 +33,10 @@ def pack(vector):
 
 
 class Observe(Native):
-    def __init__(self,ref,d,choice,head,rows,vectors):
+    def __init__(self,ref,d,choice,head,rows,vectors,context):
         self.ref,self.choice,self.head=ref,choice,head
         self.rows,self.vectors=rows,vectors
-        super().__init__(ref.cfg,d,d,{},initial=ref.initial)
+        super().__init__(ref.cfg,d,d,{},initial=ref.initial,context=context)
 
     def loader(self,trainer,ctx):
         obj=super().loader(trainer,ctx)
@@ -124,6 +124,7 @@ def sample(seed,folder,descriptor):
         ref=Reference(seed)
         choices=read(ROOT/'admission'/f'seed{seed}.json')['choices']
         require([r['epoch'] for r in choices]==list(EPOCHS),'snapshot list')
+        context=u32_data.build(seed,folder/'in')
         proj,init=projection(ref)
         frozen=pack(proj.state_dict())
         rows,vectors=[],[]
@@ -132,7 +133,7 @@ def sample(seed,folder,descriptor):
             capacity(resources(),parallel=True)
             dest=folder/f'E{e:03}'
             dest.mkdir()
-            run=Observe(ref,dest,choice,proj,rows,vectors)
+            run=Observe(ref,dest,choice,proj,rows,vectors,context)
             run.launch()
             run.ctx.postcheck()
             require(len(rows)==len(vectors)<=56 and state_hash(pack(proj.state_dict()))==state_hash(frozen),
