@@ -1,5 +1,9 @@
 # Phase 8 执行交接
 
+## PCSS-P8-A03 · COCO U32 F50 Seed42
+
+PASS_G8_ARCHIVE。1,050 步与 40 次正式评价通过。MASTER E015 为 43.23621%，Last 43.42163%，末六点 42.85971%，去 Tip 39.93391%。起点 A01 E170，按联合 Fitness 取点。 [记录](A03.md)
+
 ## PCSS-P8-K1 · DINO 固定前缀配对与初始化决策
 
 COCO_FROZEN。DINO−COCO 的双种子 Best 均值 −0.67649 pp，方向相反。末六点 −0.40093 pp，去 Tip −0.87382 pp。预先冻结 COCO 为全程 SupCon 两臂共同起点。 [记录](INITIALIZATION.md)
