@@ -1,0 +1,179 @@
+{
+  "version": "Phase8-B-V1.2",
+  "base": "1a8d105a07c99873a2e08752eea1dfaf361b286f",
+  "order": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "B01",
+    "C01",
+    "B02",
+    "C02"
+  ],
+  "arms": {
+    "A01": {
+      "seed": 42,
+      "epochs": 200,
+      "parent": "COCO",
+      "aux": "none",
+      "reference": "P7-B02",
+      "hours": [
+        1.4,
+        2.2
+      ]
+    },
+    "A02": {
+      "seed": 142,
+      "epochs": 200,
+      "parent": "COCO",
+      "aux": "none",
+      "reference": "P7-R01",
+      "hours": [
+        1.4,
+        2.2
+      ]
+    },
+    "A03": {
+      "seed": 42,
+      "epochs": 50,
+      "parent": "A01.MASTER.BEST",
+      "aux": "none",
+      "reference": "P7-F01",
+      "hours": [
+        0.2,
+        0.35
+      ]
+    },
+    "A04": {
+      "seed": 142,
+      "epochs": 50,
+      "parent": "A02.MASTER.BEST",
+      "aux": "none",
+      "reference": "P7-F03",
+      "hours": [
+        0.2,
+        0.35
+      ]
+    },
+    "B01": {
+      "seed": 42,
+      "epochs": 200,
+      "parent": "I*.E000",
+      "aux": "polygon",
+      "reference": "J0*,C01",
+      "hours": [
+        1.7,
+        2.7
+      ]
+    },
+    "B02": {
+      "seed": 142,
+      "epochs": 200,
+      "parent": "I*.E000",
+      "aux": "polygon",
+      "reference": "J0*,C02",
+      "hours": [
+        1.7,
+        2.7
+      ]
+    },
+    "C01": {
+      "seed": 42,
+      "epochs": 200,
+      "parent": "I*.E000",
+      "aux": "box",
+      "reference": "J0*,B01",
+      "hours": [
+        1.7,
+        2.7
+      ]
+    },
+    "C02": {
+      "seed": 142,
+      "epochs": 200,
+      "parent": "I*.E000",
+      "aux": "box",
+      "reference": "J0*,B02",
+      "hours": [
+        1.7,
+        2.7
+      ]
+    }
+  },
+  "limits": {
+    "gpu_seconds": 86400,
+    "windows_bytes": 64424509440,
+    "formal": 8,
+    "formal_updates": 27300,
+    "formal_eval": 1040,
+    "formal_predictions": 520,
+    "formal_states": 268,
+    "cpu_batches": 8400,
+    "recheck_one_seed": 4200,
+    "engineering_steps": 4500,
+    "equivalence_steps": 1500,
+    "engineering_eval": 128,
+    "virtual_steps": 336,
+    "calibration": 112,
+    "diagnostic": 44,
+    "probe_states": 60,
+    "probe_seconds": 3600,
+    "recovery_steps": 1680,
+    "recovery_eval": 64,
+    "conditional": 0,
+    "historical_val_forward": 0,
+    "pretraining": 0
+  },
+  "floors_gib": {
+    "root": 8,
+    "data": 1,
+    "shm": 2,
+    "windows": 80,
+    "vram": 1
+  },
+  "calibration": {
+    "epochs": [
+      0,
+      5,
+      50,
+      100,
+      185,
+      190,
+      195
+    ],
+    "ramp_steps": 105,
+    "typical": 0.25,
+    "peak": 0.75,
+    "projection": 0.25,
+    "max_halvings": 1,
+    "domains": [
+      "backbone",
+      "p3"
+    ]
+  },
+  "observe": [
+    1,
+    63,
+    105,
+    106,
+    1050,
+    2001,
+    2100,
+    3990,
+    3991,
+    4001,
+    4200
+  ],
+  "selection": {
+    "min_mean_pp": 0.5,
+    "positive_seeds": 2,
+    "tail6": "positive",
+    "no_tip": "nonnegative"
+  },
+  "reset": {
+    "max_existing": 1,
+    "strictly_below_percent": 3,
+    "purchase": false
+  }
+}
