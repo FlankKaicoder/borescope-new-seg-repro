@@ -58,6 +58,7 @@ def calibrate(out,claim):
         nonlocal calls
         require(calls<claim['reserve']['virtual_steps'],'virtual step limit')
         calls+=1
+        write_json_exclusive(out/f'ADAMW_{calls:03}.json',dict(step=step,coefficient=value,lr=native.lr(step)))
         return virtual(payload,head,y,s,value,native.lr(step),'cuda:0')
     projections={s:raw[s]['projection'] for s in SEEDS}
     decisions=[]

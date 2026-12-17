@@ -217,8 +217,14 @@ def monitor(out,claim):
                     proc.wait()
     charge=dict(claim['reserve'])
     charge['gpu_seconds']=max(1,math.ceil(time.monotonic()-start))
-    if 'virtual_steps' in charge and status=='PASS':
-        charge['virtual_steps']=read(out/'RESULT.json')['summary']['virtual_steps']
+    if 'virtual_steps' in charge:
+        # Atomic markers precede each measured graph and virtual optimizer call.
+        # A pre-measurement engineering failure cannot consume the whole roster.
+        entered=len(list(out.glob('seed*/ENTER_*.json')))
+        virtual=len(list(out.glob('ADAMW_*.json')))
+        if status=='PASS' and (entered!=112 or virtual!=read(out/'RESULT.json')['summary']['virtual_steps']):
+            status,failure='FAILED','inconsistent calibration telemetry'
+        charge.update(calibration=entered,virtual_steps=virtual)
     if 'probe_seconds' in charge:
         charge['probe_seconds']=charge['gpu_seconds']
         if status!='PASS':
@@ -248,6 +254,8 @@ def run(task,stage):
         require(len(prior)<(1 if stage=='formal' else 2 if stage=='resume' else 3) and
                 not any(read(d/'CLOSE.json')['status']=='PASS' for d in prior),'attempt policy')
         x=resources(True)
+        if stage=='calibrate':
+            require(not any(list(d.glob('seed*/ENTER_*.json')) for d in prior),'partial calibration hold')
         if stage=='fcheck':
             capacity(x,parallel=True)
         if stage in ('probe','readout'):

@@ -88,6 +88,8 @@ class Observe(Native):
 
     def measure(self,trainer,batch,r,step,mode):
         import torch
+        marker=self.owned.parent/f'ENTER_{step:04}_{mode}.json'
+        write_json_exclusive(marker,dict(step=step,mode=mode,seed=self.seed,identity=r.record['identity']))
         model=trainer.model
         scale=trainer.scaler.get_scale()
         require(scale==self.ref.rows[21*trainer.epoch]['amp_scale'],'frozen scaler')
