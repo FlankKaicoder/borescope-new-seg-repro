@@ -61,7 +61,8 @@ def freeze():
     from .evaluate import save
     private=Path(os.environ['P8_ARCH'])
     jobs=mirror()['rows']
-    require(not any(r['job'].startswith(('A03_','A04_','B0','C0')) for r in jobs),'selection too late')
+    require(not any(r['job'].startswith(('A03_','A04_','B0','C0')) and
+                    not r['job'].startswith(('A03_fcheck_','A04_fcheck_')) for r in jobs),'selection too late')
     original=historical(private)
     state=read(OUT/'g0/H2.json')
     require(state['status']=='PASS_CPU_STATE_READBACK','H2')

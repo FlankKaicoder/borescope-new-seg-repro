@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P8-00D-M · 双种子 TRAIN 供数和逐实例身份重放
+
+PASS_G2_N_M。两条 4,200 批轨迹与历史摘要一致，U3991 正确关闭 Mosaic。共同有效实例为 456,558 和 456,243，空监督批为零，标定名单已冻结。 [记录](pcss_phase8/REPLAY.md)
+
 ## PCSS-P8-00D-F · 历史原生 F50 运行时等价
 
 PASS_G3_F。F01、F03 各 107 次工程更新通过，起点、短段、评价前整状态及 U106 恢复一致。 [记录](pcss_phase8/F50_EQUIVALENCE.md)

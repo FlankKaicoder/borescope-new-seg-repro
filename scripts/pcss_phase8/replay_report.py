@@ -38,7 +38,7 @@ def accept(seed):
     private.mkdir(parents=True,exist_ok=True)
     def receive(name):
         p=private/name
-        b=run(f'cd {ROOT}/{task} && test -f DONE.json && cat {name}')
+        b=run(f'cd {ROOT.as_posix()}/{task} && test -f DONE.json && cat {name}')
         if not p.exists():
             with p.open('xb') as f:
                 f.write(b)

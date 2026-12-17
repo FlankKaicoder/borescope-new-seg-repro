@@ -52,7 +52,7 @@ def inventory(job,n,recovery=None):
     code=f"""
 import os,json,stat,hashlib
 from pathlib import Path
-root=Path('{ROOT}')/'jobs'/{job!r}
+root=Path('{ROOT.as_posix()}')/'jobs'/{job!r}
 assert root.resolve(strict=True)==root and (root/'CLOSE.json').is_file()
 names={names!r}
 items={{}}
@@ -114,7 +114,7 @@ def receive(job,n,items,dest):
         return path
     # Each interruption consumes a distinct attempt. Never replace a partial package.
     listing=' '.join(sorted(items))
-    cmd=f"set -euo pipefail; cd {ROOT}/jobs/{job}; tar -cf - -- {listing} | gzip -1c"
+    cmd=f"set -euo pipefail; cd {ROOT.as_posix()}/jobs/{job}; tar -cf - -- {listing} | gzip -1c"
     for i in range(1,5):
         path=folder/f'ARM{i:02}.tar.gz'
         if path.exists():
