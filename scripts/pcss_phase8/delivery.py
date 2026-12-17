@@ -193,7 +193,7 @@ def main(task,stage):
     require((recovery or before['RESULT.json'][0]==sha256(result)) and before['j0/DONE.json'][0]==
             json.loads(result.read_bytes())['summary']['done'],'claim to data')
     archive=receive(job,n,before,dest)
-    budget(BASE,sum(x[1] for x in before.values() if not (dest/x).exists())+GIB)
+    budget(BASE,sum(x[1] for k,x in before.items() if not (dest/k).exists())+GIB)
     unpack(archive,before,dest)
     proof=verify(dest/'j0',n,task)
     require(inventory(job,n,recovery)==before,'source drift during archive')
