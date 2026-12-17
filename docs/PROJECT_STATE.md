@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P8-00D-F · 历史原生 F50 运行时等价
+
+PASS_G3_F。F01、F03 各 107 次工程更新通过，起点、短段、评价前整状态及 U106 恢复一致。 [记录](pcss_phase8/F50_EQUIVALENCE.md)
+
 ## PCSS-P8-00C · 历史 U32 与微调 TRAIN 冻结读出
 
 PASS_TRAIN_READOUT。16 状态，90 秒，P3 类别读出与 cv2 前景质量方向可分离。仅作机制分析。 [记录](pcss_phase8/TRAIN_PROBE.md)

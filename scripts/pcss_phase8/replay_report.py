@@ -58,6 +58,11 @@ def accept(seed):
     for i,(r,v) in enumerate(zip(rows,old,strict=True),1):
         batch=28 if i%21==0 else 32
         native=r.pop('tensors')
+        h=hashlib.sha256()
+        for key in ('img','cls','bboxes','masks','sem_masks','batch_idx'):
+            h.update(key.encode())
+            h.update(native[key]['bytes_sha256'].encode())
+        require(h.hexdigest()==r['native'],'tensor fingerprint')
         require(set(native)=={'img','cls','bboxes','masks','sem_masks','batch_idx'} and
                 native['img']['shape']==[batch,3,640,640] and native['cls']['shape'][0]==r['instances']
                 and r['native']==v['native_batch_sha256'] and r['source']==v['trace_sha256']

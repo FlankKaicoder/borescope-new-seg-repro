@@ -43,6 +43,12 @@ class Native(native._Run):
             self.sealed=worker.binding(policy,self.stage)
 
     def loader(self,trainer,ctx):
+        from .policy import ROOT
+        from tools.exp18.common import sha256
+        d=ROOT/('replay42_02' if self.seed==42 else 'replay142_01')
+        path=d/'BATCHES.jsonl'
+        require(sha256(path)==json.loads((d/'DONE.json').read_bytes())['ledger'],'G2 ledger')
+        trainer.p8_stream=[json.loads(row) for row in path.read_bytes().splitlines()]
         return u32_data.Loader(trainer,ctx,self.seed,self.original,tracked=False)
 
     @contextmanager

@@ -36,6 +36,7 @@ class Loader(supply.Loader):
     def __init__(self,trainer,ctx,seed,reference,tracked=True):
         super().__init__(trainer,ctx)
         self.ctx, self.seed, self.reference, self.tracked = ctx,seed,reference,tracked
+        self.frozen=getattr(trainer,'p8_stream',None)
 
     def __iter__(self):
         e = self.trainer.epoch+1
@@ -51,6 +52,15 @@ class Loader(supply.Loader):
                     ids,signature = trace.bind(batch)
                     region = inspect(batch,ids,signature)
                     batch['_p8'] = (ids,region)
+                if self.frozen is not None:
+                    record=self.frozen[step-1]
+                    require(record['step']==step and record['native']==meta['native_batch_sha256']
+                            and record['source']==meta['trace_sha256'],'frozen CPU digest')
+                    for k,info in record['tensors'].items():
+                        require(str(batch[k].dtype)==info['dtype'] and list(batch[k].shape)==info['shape'],
+                                'frozen six tensor layout')
+                    if trace:
+                        require(all(record[k]==v for k,v in region.record.items()),'frozen eligibility')
                 yield batch
 
 

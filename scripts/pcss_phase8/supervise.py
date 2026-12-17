@@ -85,17 +85,29 @@ def gates(task,stage):
         from .probe import inventory
         return dict(roster=inventory())
     # Only stages implemented by this release may reserve GPU time.
-    require(task in ('A01','A02') and stage in ('pair','early','l1','smoke','formal'),'unsupported worker')
+    fine=task in ('A03','A04')
+    require((task in ('A01','A02') and stage in ('pair','early','l1','smoke','formal'))
+            or (fine and stage in ('l1','smoke','formal')),'unsupported worker')
     seed=ARMS[task]['seed']
     replay=ROOT/('replay42_02' if seed==42 else 'replay142_01')
     g=read(replay/'DONE.json')
     require(g['status']=='PASS_G2' and g['seed']==seed and g['batches']==4200
             and g['ledger']==sha256(replay/'BATCHES.jsonl'),'G2')
     evidence=dict(cpu=sha256(replay/'DONE.json'))
-    if stage!='pair':
-        evidence['pair']=sha256(require_pass(task,'pair')/'RESULT.json')
-    if stage in ('l1','smoke','formal'):
-        evidence['early']=sha256(require_pass(task,'early')/'RESULT.json')
+    if fine:
+        decision=ROOT/'INITIALIZATION_DECISION.json'
+        require(read(decision)['selected'] in ('COCO','DINO'),'initialization not decided')
+        evidence['decision']=sha256(decision)
+        evidence['fcheck']=sha256(require_pass(task,'fcheck')/'RESULT.json')
+        for parent in ('A01','A02'):
+            evidence[parent]=sha256(require_pass(parent,'formal')/'RESULT.json')
+        if task=='A04':
+            evidence['A03']=sha256(require_pass('A03','formal')/'RESULT.json')
+    else:
+        if stage!='pair':
+            evidence['pair']=sha256(require_pass(task,'pair')/'RESULT.json')
+        if stage in ('l1','smoke','formal'):
+            evidence['early']=sha256(require_pass(task,'early')/'RESULT.json')
     if stage in ('smoke','formal'):
         l1=require_pass(task,'l1')
         evidence['l1']=sha256(l1/'RESULT.json')
@@ -198,7 +210,8 @@ def run(task,stage):
             estimated=forecast(task,2,1)
         if stage=='formal':
             smoke=read(require_pass(task,'smoke')/'RESULT.json')['summary']
-            estimated=forecast(task,41,40,smoke['max_pt'],smoke['max_npz'],extra=128*2**20)
+            pairs=ARMS[task]['epochs']//5
+            estimated=forecast(task,pairs+1,pairs,smoke['max_pt'],smoke['max_npz'],extra=128*2**20)
             require(remaining['gpu_seconds']>=600,'reserve for closure')
         capacity(x,root=estimated,admit=True)
         active=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader'],

@@ -43,7 +43,10 @@ def main():
             from .u32 import early
             summary=early(seed,out,claim)
         elif stage in ('l1','smoke','formal'):
-            from .training import run_training
+            if task in ('A03','A04'):
+                from .f50 import run_training
+            else:
+                from .training import run_training
             summary=run_training(out,claim)
         else:
             raise ValueError('unknown admission')
