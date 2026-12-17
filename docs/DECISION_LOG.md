@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P8-00C · 历史 U32 与微调 TRAIN 冻结读出
+
+PASS_TRAIN_READOUT。16 状态，90 秒，P3 类别读出与 cv2 前景质量方向可分离。仅作机制分析。 [记录](pcss_phase8/TRAIN_PROBE.md)
+
 ## PCSS-P8-00B · 历史评价及来源组工作点
 
 PASS_H4_OFFLINE。240 份历史预测，12 个 MASTER 端点及四个工作点。留出组 FP 预算存在偏移，新增历史推理为零。 [记录](pcss_phase8/HISTORY.md)

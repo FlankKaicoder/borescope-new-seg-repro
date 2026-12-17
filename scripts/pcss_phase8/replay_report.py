@@ -11,7 +11,7 @@ from .evaluate import save
 from .policy import RULES,ROOT
 
 DIRS={42:'replay42_02',142:'replay142_01'}
-OUT=Path('results/pcss_phase8/replay')
+OUT=Path('results/pcss_phase8/replay').absolute()
 
 
 def batches(rows,epoch):
