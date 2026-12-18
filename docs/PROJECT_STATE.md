@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P8-C02 · box SupCon H200 Seed142
+
+PASS_G8_ARCHIVE。4,200 步与 160 次正式评价通过。MASTER E155 为 45.76298%，Last 42.55839%，末六点 43.71454%，去 Tip 40.67348%。与 B02 的 4,200 批共同监督一致，K4 均差 +1.35483 pp，K5 均差 −1.08481 pp。最后一臂保留服务器副本。 [记录](pcss_phase8/C02.md)
+
 ## PCSS-P8-B02 · polygon SupCon H200 Seed142
 
 PASS_G8_ARCHIVE。4,200 步与 160 次正式评价通过。MASTER E145 为 43.17110%，Last 41.44188%，末六点 41.82181%，去 Tip 39.29961%。K3 Best 双种子均差 +0.27003 pp，方向相反，末六点差 −1.29557 pp，未过复验门槛。 [记录](pcss_phase8/B02.md)
