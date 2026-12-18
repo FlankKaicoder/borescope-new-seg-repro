@@ -1,0 +1,50 @@
+{
+  "arm": {
+    "aux": "polygon",
+    "epochs": 200,
+    "hours": [
+      1.7,
+      2.7
+    ],
+    "parent": "I*.E000",
+    "reference": "J0*,C02",
+    "seed": 142
+  },
+  "formal": {
+    "claim": "e34987f13dae078bff99274bdf20fcbb17308dedcd525342871a2498b70ff491",
+    "disk": 12520697856,
+    "job": "B02_formal_01",
+    "reserved": {
+      "diagnostic": 11,
+      "formal": 1,
+      "formal_eval": 160,
+      "formal_predictions": 80,
+      "formal_states": 41,
+      "formal_updates": 4200,
+      "gpu_seconds": 10320
+    },
+    "revision": "8cb5a1dc99666650284895e4687d8db700e711c3",
+    "start": 1797566859.0515344,
+    "storage": 3889116578
+  },
+  "l1": {
+    "claim": "a3abbf629863b2d7be625b1a73ec5a8cc67c4b1069b21278d34aecb5efd2c411",
+    "job": "B02_l1_01",
+    "margin": 4596432896,
+    "peak": 7488929792,
+    "result": "dc03e25a19127f5a9c4746e459a4ee5599907f969c302d9246e2dc9ff74547d1",
+    "revision": "8cb5a1dc99666650284895e4687d8db700e711c3",
+    "seconds": 30
+  },
+  "reload": "7b4ea09516b9fdd59fee0739802ab2e03fa79b32c5fc766da7bd54a3cbc44a1f",
+  "smoke": {
+    "claim": "64e7cfd0d535e22d6150d7609df8e75293a6b2deafe9a3e40520705b0b424c85",
+    "job": "B02_smoke_01",
+    "margin": 4302831616,
+    "peak": 7780433920,
+    "result": "53a70b7360bd319d256a9fe84fc1b517a1ba5f3e5f000f3d3e5754aa61f7f0e0",
+    "revision": "8cb5a1dc99666650284895e4687d8db700e711c3",
+    "seconds": 229
+  },
+  "smoke_archive": "6a75fbd82d52a1672486fbc5558c428364417e9daf342481164ddd4eb3060f0f"
+}
