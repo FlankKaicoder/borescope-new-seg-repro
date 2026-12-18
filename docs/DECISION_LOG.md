@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P8-G9 · Phase 8 最终科研收口
+
+PASS_G9_CLOSED。八臂已完成，27,300 步、1,040 评价、268 状态、520 预测。K1 −0.676、K3 +0.270、K4 +1.355、K5 −1.085 pp。保留 COCO 原生主基线，Box 列为候选。停止当前配方搜索。 [记录](pcss_phase8/FINAL.md)
+
 ## PCSS-P8-00C2 · 五项配对的 TRAIN 冻结表征
 
 PASS_TRAIN_READOUT。新增 38 个独立状态，累计 54 个、293 秒。K3 Last 的 P3 宏 F1 提高 0.894 pp，VAL Mask AP 降低 1.089 pp。 [记录](pcss_phase8/MATCHED_PROBE.md)
