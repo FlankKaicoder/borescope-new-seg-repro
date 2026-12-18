@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P8-B01 · polygon SupCon H200 Seed42
+
+PASS_G8_ARCHIVE。4,200 步与 160 次正式评价通过。MASTER E145 为 44.78694%，Last 41.97775%，末六点 41.86603%，去 Tip 40.45699%。首次 U1 观测器中止，零更新零评价，从原 E000 恢复一次，11 个观测位置已核验。 [记录](pcss_phase8/B01.md)
+
 ## PCSS-P8-00D-C · 双种子共同梯度标定
 
 PASS_G3_C。112 组合、224 次虚拟 AdamW，冻结共同系数 1.1262153102538146。所有常规格完整，最差中位投影损失 1.83934%，无需减半。 [记录](pcss_phase8/CALIBRATION.md)
