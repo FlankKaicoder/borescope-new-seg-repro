@@ -1,5 +1,9 @@
 # Experiment index
 
+## PCSS-P8-C01 · box SupCon H200 Seed42
+
+PASS_G8_ARCHIVE。4,200 步与 160 次正式评价通过。MASTER E190 为 44.36467%，Last 43.07291%，末六点 43.62375%，去 Tip 41.25045%。与 B01 的 4,200 批共同监督一致，U4200 P3 比率 1.393，联合裁剪 10，无跳步。 [记录](pcss_phase8/C01.md)
+
 ## PCSS-P8-B01 · polygon SupCon H200 Seed42
 
 PASS_G8_ARCHIVE。4,200 步与 160 次正式评价通过。MASTER E145 为 44.78694%，Last 41.97775%，末六点 41.86603%，去 Tip 40.45699%。首次 U1 观测器中止，零更新零评价，从原 E000 恢复一次，11 个观测位置已核验。 [记录](pcss_phase8/B01.md)

@@ -1,0 +1,27 @@
+{
+  "assignment": {
+    "aux": "box",
+    "epochs": 200,
+    "hours": [
+      1.7,
+      2.7
+    ],
+    "parent": "I*.E000",
+    "reference": "J0*,B01",
+    "seed": 42
+  },
+  "budget_sha256": "d18d4df737dbb4fb4ef001fdd24d0a9952799bb67fc6aaaf30898d30262d0f73",
+  "config_sha256": "d71ba5eb581696c49a9f8ac35c630efc9c73df73bea05b4721ae7abf0c8fe0d0",
+  "evaluator": "7332fdfe473f44ba9cb51e9958fcf5995d613b4d816409d39286548664f8596c",
+  "initial": "37baeaa58fd3c533ecdf4475e9f70c2d9d12ff04629df0dfde181ce44fa7eda7",
+  "initialization": "COCO",
+  "native_optimizer": "acd5b5487401c62d3a299376c69afbc9a7d9b370b54c1295b74b3887dd5166f8",
+  "policy_sha256": "a5732121f588b13ecb54a57d782b2fb4860f439bed69d69608c6a07a2c2e9915",
+  "projection": "9912b89daa02a07858bc43c13fc3cc0105858b9ce4d238dd76d9e1af3774faae",
+  "revision": "8cb5a1dc99666650284895e4687d8db700e711c3",
+  "role": "MASTER",
+  "schedule": "U32_H200_P3",
+  "selection": "box_plus_mask_later_tie",
+  "supcon": 1.1262153102538146,
+  "task": "P8-C01"
+}
