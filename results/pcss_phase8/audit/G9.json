@@ -1,0 +1,78 @@
+{
+  "charged": {
+    "calibration": 112,
+    "cpu_batches": 8400,
+    "diagnostic": 44,
+    "engineering_eval": 32,
+    "engineering_steps": 2046,
+    "equivalence_steps": 1182,
+    "formal": 8,
+    "formal_eval": 1040,
+    "formal_predictions": 520,
+    "formal_states": 268,
+    "formal_updates": 27300,
+    "gpu_seconds": 42689,
+    "probe_seconds": 293,
+    "probe_states": 54,
+    "recovery_eval": 4,
+    "recovery_steps": 105,
+    "virtual_steps": 224,
+    "windows_bytes": 32118564515
+  },
+  "files": {
+    "archives.csv": "b7d460c5ce7543b4d86a19f3a01f372dacf7c79629b175268fc25ef3509e7d25",
+    "probes.csv": "c30b45b35ff9fbcde461be5185638df4807fee6c1c0eae669629f72856cba352",
+    "resources.csv": "1d91f2521d8d15f623082ab2dc589fcf17435221295d7abe33422be6ea038e25"
+  },
+  "formal_archive_bytes": 12549666888,
+  "full_book": "bf9ee403a4ac5d42e7c328782e9cc08e9a8de2838d924648320490e69980d5af",
+  "ledger_sha256": "8733532f53a53f27a8145fdb1826ebec0125ca5f2b9aa4df2f9bd758183a2fee",
+  "remaining": {
+    "calibration": 0,
+    "conditional": 0,
+    "cpu_batches": 0,
+    "diagnostic": 0,
+    "engineering_eval": 96,
+    "engineering_steps": 2454,
+    "equivalence_steps": 318,
+    "formal": 0,
+    "formal_eval": 0,
+    "formal_predictions": 0,
+    "formal_states": 0,
+    "formal_updates": 0,
+    "gpu_seconds": 43711,
+    "historical_val_forward": 0,
+    "pretraining": 0,
+    "probe_seconds": 3307,
+    "probe_states": 6,
+    "recheck_one_seed": 4200,
+    "recovery_eval": 60,
+    "recovery_steps": 1575,
+    "virtual_steps": 112,
+    "windows_bytes": 32305944925
+  },
+  "resources": {
+    "archive": "3d84461c01945a64e7e8f83c18f60dfd7eb3728d4d41dc6eba8a296d43d2ead3",
+    "failed": [
+      "A01_late_01",
+      "B01_formal_01"
+    ],
+    "jobs": 41,
+    "minimum": {
+      "available_min": 3970449408,
+      "data_min": 1519738880,
+      "free_gpu_min_mib": 3880,
+      "inodes_min": 32969134,
+      "root_min": 10342686720,
+      "shm_min": 14197948416
+    },
+    "peak_anon": 12017127424,
+    "samples": 1004
+  },
+  "status": "PASS_G9",
+  "windows": {
+    "free_e": 188566011904,
+    "phase8_files": 4773770,
+    "private_bytes": 32113790745
+  }
+}

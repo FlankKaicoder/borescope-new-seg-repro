@@ -1,5 +1,9 @@
 # Phase 8 执行交接
 
+## PCSS-P8-00C2 · 五项配对的 TRAIN 冻结表征
+
+PASS_TRAIN_READOUT。新增 38 个独立状态，累计 54 个、293 秒。K3 Last 的 P3 宏 F1 提高 0.894 pp，VAL Mask AP 降低 1.089 pp。 [记录](MATCHED_PROBE.md)
+
 ## PCSS-P8-C02 · box SupCon H200 Seed142
 
 PASS_G8_ARCHIVE。4,200 步与 160 次正式评价通过。MASTER E155 为 45.76298%，Last 42.55839%，末六点 43.71454%，去 Tip 40.67348%。与 B02 的 4,200 批共同监督一致，K4 均差 +1.35483 pp，K5 均差 −1.08481 pp。最后一臂保留服务器副本。 [记录](C02.md)
