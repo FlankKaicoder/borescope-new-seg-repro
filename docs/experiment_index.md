@@ -1,5 +1,9 @@
 # Experiment index
 
+## PCSS-P9-HOLD-S0-42 · S0 Seed42 Smoke 梯度重构未通过
+
+HOLD_GRADIENT_L2。U105 更新前停止，backbone 误差 5.63207 超过 4.02478，native 误差 5.65187 超过 5.59907。已发生 104 次工程更新。锁定该次 Smoke、冷恢复和对应正式分段，保留未通过的原始证据。独立任务继续。 [回执](../results/pcss_phase9/engineering/HOLD_smoke_S0_42.json)
+
 ## PCSS-P9-G5 · 两种子共享的 TRAIN 辅助监督标定
 
 PASS_TRAIN_ONLY_G5。两种子共 14 个状态、103 个组合、618 次虚拟 AdamW。首轮通过，联合系数为 1。SupCon 与空间监督固定权重分别为 8.461185825001134 和 46.65712946367829。206 份缓存和 84 次交换已独立核对。 [回执](../results/pcss_phase9/engineering/G5_DECISION.json)
