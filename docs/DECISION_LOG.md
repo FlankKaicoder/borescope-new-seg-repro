@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P9-J0-142 · 优化原生 Seed142 完整训练验收
+
+PASS_H200_ARCHIVED。J0_142 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 2/12。详见 Phase 9 目录 ARM_J0_142.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/J0_142_H200.json)
+
 ## PCSS-P9-OPS2-F03 · J0 Seed142 的 E005 通信故障及 E025 恢复核验
 
 PASS_REPLAY_AUDIT。独立复核故障与恢复两份归档。前 105 步及 E000、E005 状态数值一致，E005 评价后 U106 与 Smoke、冷恢复一致。首段正式 525 次更新和 20 次评价，另计 105 次重放与 1 次恢复评价。操作细节见 OPERATIONS_V2.md。 [回执](../results/pcss_phase9/engineering/REPLAY_formal_J0_142_025.json)
