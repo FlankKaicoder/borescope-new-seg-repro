@@ -66,3 +66,7 @@ TRAIN 临时包在独占的共享内存目录中跨进程物化。独立租约�
 分段签收后，在 Windows 用 `python -B -m scripts.pcss_phase9.replay_evidence formal_J0_142_025` 核对两次认领、修复记录、重放数值、检查点和物理计数。故障证据保存在 Windows 私有目录的 ledger/incidents 与原 segments 目录，恢复过程见[运维记录](OPERATIONS_V2.md)。
 
 全矩阵闭合并签发分析许可后，用 `python -B -m scripts.pcss_phase9.training_tables` 从既有记录生成标定、投影、实际梯度强度、曝光与资源表。联合梯度记录已含系数，未激活状态不填零。辅助头仅给出绝对范数和裁剪影响。实际训练稀疏点按固定步号列出。监督时长含工作进程起止及评价，更新函数计时不包含供数，两者不相加。归档传输为归档总时间的子集。失败尝试和重放在物理总账中分别保留。
+
+## P0 与 SP 辅助监督关闭等价检查
+
+编号 PCSS-P9-DISABLED。Seed42 和 Seed142 分别检查独立 Decoder 与双头同时挂载时关闭全部辅助监督的路径。两臂均使用本臂实际输入管线，参照为同种子原生优化配方 Smoke。四次各执行 105 步。共同数值字段逐步匹配，U105 的原生参数和 EMA 相同，所有辅助头未激活。Windows 二次验真包含四次认领、144 个文件，共 283,721,565 字节。详见[独立回执](../../results/pcss_phase9/engineering/DISABLED_01.json)。这项检查只确认关闭辅助监督时能够复现原生训练。

@@ -1,5 +1,9 @@
 # Experiment index
 
+## PCSS-P9-DISABLED · 两个种子的 P0 与 SP 辅助关闭等价检查
+
+PASS_WINDOWS_RECHECK。四次各 105 步合计 420 次工程更新。原生输入、共同数值字段和 U105 原生完整参数及 EMA 与各自 J0 Smoke 一致。辅助梯度均未激活，144 个归档成员通过二次复核。 [回执](../results/pcss_phase9/engineering/DISABLED_01.json)
+
 ## PCSS-P9-J0-142 · 优化原生 Seed142 完整训练验收
 
 PASS_H200_ARCHIVED。J0_142 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 2/12。详见 Phase 9 目录 ARM_J0_142.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/J0_142_H200.json)
