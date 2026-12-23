@@ -1,4 +1,4 @@
-"""Archive released B1/B2/B3 tickets from the project volume. No deletion or claim capability."""
+"""Archive released A/B1/B2/B3 tickets from the project volume. No deletion or claim capability."""
 import argparse
 from collections import Counter
 import base64
@@ -10,6 +10,7 @@ from .policy import ROOT, PIN, OUT, private, sha256, seal, require, read, digest
 from .resources import bind, gaps
 from .link import remote
 from .legacy_storage import validate
+from .rotation import PCH,HEADER_SHA,check_header
 
 
 def snapshot(names):
@@ -89,8 +90,14 @@ def audit(base,key,prior):
             ack=req['verified'][safe_id(job)]
             home=private()/'segments'/job
             filename='/'.join(rel)
-            require(re.fullmatch(r'run/(checkpoints/E\d{3}\.pt|val/\d{3}_(MASTER|EMA)_(STANDARD|FIXED)\.npz)',filename)
-                    and ack==read(private()/'accepted'/(safe_id(ack['node'])+'.json'))
+            if filename==PCH:
+                category='A'
+                require(req.get('compiler_cache')==HEADER_SHA and record.get('kind')=='A','compiler evidence')
+                check_header(home/'restored',read(home/'restored/CLAIM.json'),read(home/'MANIFEST.json'))
+            else:
+                require(re.fullmatch(r'run/(checkpoints/E\d{3}\.pt|val/\d{3}_(MASTER|EMA)_(STANDARD|FIXED)\.npz)',filename),
+                        'unexpected replica path')
+            require(ack==read(private()/'accepted'/(safe_id(ack['node'])+'.json'))
                     and ack['windows_index']==sha256(home/'VERIFIED.json')
                     and ack['manifest']==sha256(home/'MANIFEST.json')
                     and read(home/'MANIFEST.json')[filename]==identity and

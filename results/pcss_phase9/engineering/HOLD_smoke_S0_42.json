@@ -1,0 +1,78 @@
+{
+  "attempted": 105,
+  "charged": {
+    "engineering": 104
+  },
+  "claim": "cc179480d2d30be2490ee503ee37214cf28e9fada611fb8c58eac2c2bb695f46",
+  "close": "4fec51f163ccaf9f3fd7172a531ffa8147198eea6e119bffe2b4c9a3bbe23906",
+  "dispatch": "9b7615fea379aa0b538fcc574f6a20c53534adc5255b38fcfc959649f6de6c43",
+  "failure": "6841710428d00c40db22c4e86cbc4032289bc9f44d61185079bca22d1c3ceee3",
+  "guard": {
+    "error": {
+      "backbone": 5.632069177680616,
+      "native": 5.651867757002522,
+      "neck": 0.4726583549083986,
+      "other": 0.0,
+      "p3": 0.42763752819823553,
+      "projection": 2.1174993815470044e-06,
+      "proto": 0.0
+    },
+    "failed": [
+      "backbone",
+      "native"
+    ],
+    "limit": {
+      "backbone": 4.024777680104814,
+      "native": 5.599067357728837,
+      "neck": 2.448455477252452,
+      "other": 2.7986391204657366,
+      "p3": 1.9235939963170874,
+      "projection": 0.048154631257419735,
+      "proto": 0.8704959058160157
+    },
+    "rule": [
+      1e-07,
+      0.01
+    ]
+  },
+  "manifest": "42c4bde89ba3fc4767641dcda5c1f68f4fe441806ccf5193076106c106722ac6",
+  "math": "8d853b390d6a7ac6de750eaaae1889e566d9d21c2b27be6a7e60c8f01ac83771",
+  "node": "smoke_S0_42",
+  "previous_ratios": {
+    "1": {
+      "backbone": 0.16755834621779742,
+      "native": 0.15679552262942145,
+      "neck": 0.07967903659601075,
+      "other": 0.0,
+      "p3": 0.10360030870415232,
+      "projection": 7.641129912522993e-05,
+      "proto": 0.0
+    },
+    "63": {
+      "backbone": 0.9279594297456377,
+      "native": 0.6916758434784678,
+      "neck": 0.11059148960616993,
+      "other": 0.0,
+      "p3": 0.1220925080360754,
+      "projection": 3.93408085901901e-05,
+      "proto": 0.0
+    },
+    "64": {
+      "backbone": 0.8523166605211492,
+      "native": 0.5934937067253458,
+      "neck": 0.09450066469986744,
+      "other": 0.0,
+      "p3": 0.09595106388052187,
+      "projection": 3.0345708976714744e-05,
+      "proto": 0.0
+    }
+  },
+  "private_receipt": "16c95df41974c4a0d14886932e1d8b33ed287b187048a8bf3e40d080f1fbaaee",
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "source": "774d154d5dc28478b01aed67aa3ddecc709968fa",
+  "status": "HOLD_GRADIENT_L2",
+  "weights": [
+    8.461185825001134,
+    46.65712946367829
+  ]
+}

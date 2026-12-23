@@ -119,13 +119,14 @@ def preflight(code,node,receipts,high,*,admission=None):
     gap=gaps(s,need)
     if any(gap.values()):
         require(gap['root'] and not (gap['shm'] or gap['data']),'non-root gap')
+        from .rotation import HEADER_SHA
         verified={}
         for k,r in receipts.items():
-            if k.startswith(('formal_','smoke_','legacy_','disabled_')):
+            if k=='calibrate' or k.startswith(('formal_','smoke_','legacy_','disabled_','cold_')):
                 verified[r['id']]=verify_local(r['id'])
         ticket=f'B1_{time.time_ns()}'
         path=ROOT/'rotations'/ticket
-        req=dict(ticket=ticket,protocol=PIN,node=node,maxima=high,cache=0,origin=s,verified=verified)
+        req=dict(ticket=ticket,protocol=PIN,node=node,maxima=high,cache=0,origin=s,verified=verified,compiler_cache=HEADER_SHA)
         if admission is not None:
             req['admission']=admission
         seal(private()/f'ledger/rotation/{ticket}.json',req)
@@ -254,10 +255,13 @@ def loop(commit,gate,until=None,*,resumed=False):
     windows_space(private())
     while True:
         complete=closed()
-        pending=[read(p) for p in log.glob('*.json') if not p.with_suffix('.reconciled').exists() and
+        from .gradient_hold import suspension
+        deferred={p.stem:suspension(p) for p in (private()/'ledger/holds').glob('*.json')}
+        pending=[read(p) for p in log.glob('*.json') if p.stem not in deferred.values() and
+                 not p.with_suffix('.reconciled').exists() and
                  (read(p)['node'] not in complete or not p.with_suffix('.committed').exists())]
         require(len(pending)<=1,'unreconciled previous claims')
-        holds={p.stem for p in (private()/'ledger/holds').glob('*.json')}
+        holds=set(deferred)
         node=pending[0]['node'] if pending else next_node(complete,holds)
         if not node:
             require(len(complete)==len(graph()['nodes']),'independent tasks exhausted under HOLD')
