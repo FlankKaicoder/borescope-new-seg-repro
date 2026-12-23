@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P9-G1D · 训练中断与跨臂完整性离线回归
+
+PASS_OFFLINE_ONLY。19 项通过。覆盖两种子的 8,400 步历史输入摘要和 16 个模拟中断场景。累计 CPU 工程 18 次，GPU 端仍须独立准入。 [回执](../results/pcss_phase9/OFFLINE_02.json)
+
 ## PCSS-P9-G1C · 跨平台队列和白名单离线恢复
 
 PASS_WINDOWS_RESTORE。662 个成员及 48 份完整状态已恢复。130 个候选仍未清理。有效队列 V2 把四次退化检查全部置于共同标定之前。 [回执](../results/pcss_phase9/RECOVERY_01.json)

@@ -90,13 +90,21 @@ def request(args):
         accepted(deps)
     for kind in ('compare','previous'):
         task[kind]=accepted(task[kind+'_key']) if task[kind+'_key'] else None
+    from .recovery import inspect,math_id
+    task['math']=math_id()
     for past in (ROOT/'jobs').glob('*/CLAIM.json'):
         prior=read(past)
         if prior['node']==node:
             close=read(past.parent/'CLOSE.json')
             require(not close['ok'] and not (past.parent/'run/DONE.json').exists()
                     and (ROOT/'repairs'/f"{prior['id']}.json").exists(),'prior launch requires reconciliation')
-            require(task['stage'] not in ('history','formal','calibrate'),'no duplicate experiment or evaluation')
+            record=atomic_input(ROOT/'repairs'/f"{prior['id']}.json")
+            require(record['close']==sha256(past.parent/'CLOSE.json') and record['manifest']==close['manifest'] and
+                    record['protocol']==PIN and record['id']==prior['id'] and len(record['failure'])==64
+                    and all(record[n] for n in ('cause','repair','regression')),'fault or regression evidence')
+            if task['stage']=='formal':
+                require(record['commit']==args['commit'] and not task.get('repair'),'new fault review')
+            task.update(inspect(past.parent))
     w=atomic_input(ROOT/'RATE.json')
     require(w['hourly']>0 and w['hours']==72 and w['host_hash']==read(ROOT/'START.json')['host_hash']
             and w['rate_sha']==args['rate_sha'],'fee binding')
@@ -129,7 +137,7 @@ def request(args):
         cal=read(ROOT/'LAMBDA.json')
         require(sha256(ROOT/'LAMBDA.json')==read(ROOT/'accepted/calibrate.json')['decision']
                 ==sha256(src/'LAMBDA.json')==read(src/'DONE.json')['decision'],'decision receipt')
-        require(cal['status']=='PASS' and cal['protocol']==PIN and not (ROOT/'INVALID.json').exists(),'invalid weights')
+        require(cal['status']=='PASS' and cal['protocol']==PIN and cal['math']==task['math'] and not (ROOT/'INVALID.json').exists(),'invalid weights')
         task.update(weights=cal['weights'],decision=digest(cal))
     return dict(**task,id=key,node=node,protocol=PIN,commit=d['commit'],cpu=args['cpu'],used=used,resources=s,need=need,
                 gate=args['gate_sha'],init=g['identities'][task['task']],begin=start,deadline=start+allotted)

@@ -252,7 +252,8 @@ def loop(commit,gate,until=None):
         node=pending[0]['node'] if pending else next_node(complete,holds)
         if not node:
             require(len(complete)==len(graph()['nodes']),'independent tasks exhausted under HOLD')
-            print('CLOSED_ALL',flush=True)
+            from .integrity import closed_study
+            print('CLOSED_ALL',closed_study(),flush=True)
             return
         if not pending:
             require(time.time()+limits(graph()['nodes'][node])+1200<read(private()/'ledger/START.json')['cut_unix'],

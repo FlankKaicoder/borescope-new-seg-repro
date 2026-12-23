@@ -15,6 +15,16 @@ from .methods import forward,total
 from .gradients import describe,vjps,parameters,reconstruct
 
 
+def domain_norms(torch,model,legacy_fn):
+    result=legacy_fn(torch,model)
+    if hasattr(model,'region_projection') and any(p.grad is not None for p in model.region_projection.parameters()):
+        for key,prefix in [('native','model.'),('projection','region_projection.')]:
+            values=[p.grad.detach() for n,p in model.named_parameters() if n.startswith(prefix) and p.grad is not None]
+            result[key]=float(torch.stack(torch._foreach_norm(values,2.)).norm())
+            require(0<=result[key]<float('inf'),'domain norm')
+    return result
+
+
 def update(a,packet,weights,charge,*,observe=False,disabled=False,verify=False):
     from tools.pcss_phase2.runtime import tracked_bn, gradient_norms
     from tools.pcss_phase2.dynamic import dynamic_vjp_context
@@ -56,9 +66,11 @@ def update(a,packet,weights,charge,*,observe=False,disabled=False,verify=False):
                 coeff={k:1. if k=='Y' else weights[0 if k.startswith('S') else 1] for k in losses}
                 audit['reconstruction']=reconstruct(actual,components,coeff)
                 del components,actual
-            pre=gradient_norms(torch,a.model)
+            if observe:
+                before_move={n:p.detach().clone() for n,p in parameters(a.model).items()}
+            pre=domain_norms(torch,a.model,gradient_norms)
             norm=float(torch.nn.utils.clip_grad_norm_(a.model.parameters(),10.,error_if_nonfinite=True))
-            post=gradient_norms(torch,a.model)
+            post=domain_norms(torch,a.model,gradient_norms)
         effects=[]
         hook=a.optimizer.register_step_post_hook(lambda *_:effects.append(1))
         charge(step,observe)
@@ -68,6 +80,10 @@ def update(a,packet,weights,charge,*,observe=False,disabled=False,verify=False):
         finally:
             hook.remove()
         require(effects==[1],'AMP skip or repeat')
+        if observe:
+            from .gradients import norms
+            audit['movement']=norms({n:p.detach()-before_move[n] for n,p in parameters(a.model).items()})
+            del before_move
         expected=dict(scale)
         expected['_growth_tracker']+=1
         if expected['_growth_tracker']==expected['growth_interval']:
@@ -120,7 +136,7 @@ class Meter:
         self.stage=claim['stage']
         self.formal=self.stage=='formal'
         self.deadline=claim['deadline']
-        self.last=claim['start']*21
+        self.last=claim.get('resume_epoch',claim['start'])*21
 
     def charge(self,key,tag):
         require(not self.stop.exists(),'resource fence')
@@ -133,8 +149,8 @@ class Meter:
         require(u==self.last+1,'non-sequential optimizer')
         self.last=u
         repair=u<=self.claim.get('replay_until',0)
-        if observe and self.formal and not repair:
-            self.charge('diagnostics',u)
+        if observe and self.formal:
+            require(not repair,'observed restart path')
         self.charge(('replay' if repair else 'formal') if self.formal else 'engineering',u)
 
     def val(self,key,tag):
@@ -177,9 +193,11 @@ def train(out,c,guard,val,meter):
         h=ROOT/'jobs'/safe_id(c['compare'])/'run'
         expected=read(h/'WITNESS.json')
         require(read(h/'DONE.json')['witness']==sha256(h/'WITNESS.json'),'witness unbound')
-    if c['start']:
-        prev=ROOT/'jobs'/safe_id(c['previous'])/'run'
-        x=load(prev/f"checkpoints/E{c['start']:03}.pt")
+    first=c.get('resume_epoch',c['start'])
+    if first:
+        origin=c['repair'] if first>c['start'] else c['previous']
+        prev=ROOT/'jobs'/safe_id(origin)/'run'
+        x=load(prev/f"checkpoints/E{first:03}.pt")
         require(x['bindings']['weights']==weights and x['bindings']['calibration']==c.get('decision')
                 and x['bindings']['method']==c['task'],'restore recipe')
         restore(a,x)
@@ -197,7 +215,9 @@ def train(out,c,guard,val,meter):
     if stage in ('smoke','disabled') or formal and c['start']==0:
         witness['rows']=[]
     with (out/'steps.jsonl').open('x') as log:
-        for epoch in range(c['start']+1,c['end']+1):
+        from .recovery import prefix
+        suffix=prefix(c,out,log)
+        for epoch in range(first+1,c['end']+1):
             require(not meter.stop.exists() and time.time()+180<meter.deadline,'epoch or resource margin')
             started=time.monotonic()
             enter(a,epoch)
@@ -206,10 +226,18 @@ def train(out,c,guard,val,meter):
             for i in range(count):
                 u=(epoch-1)*21+i+1
                 raw=packets.take()
-                observe=arm!='J0' and stage in ('smoke','formal') and u in PLAN['observations']
+                observe=arm!='J0' and stage in ('smoke','formal') and u in PLAN['observations'] and u not in c.get('seen',[])
                 if u==1 and not legacy:
                     untouched={k:p.detach().clone() for k,p in a.model.named_parameters()}
+                if observe and formal:
+                    meter.charge('diagnostics',u)
                 row=update(a,raw,weights,meter.step,observe=observe,disabled=disabled,verify=not formal)
+                if u in suffix:
+                    prior=suffix[u]
+                    compare(row,prior,row_common(row).keys())
+                    if u in c['seen']:
+                        require(not observe and prior['observation'] is not None,'duplicate VJP')
+                        row['observation']=prior['observation']
                 write_row(log,row)
                 if legacy:
                     compare(row,ref['numerical'][u-1],NUMERIC)

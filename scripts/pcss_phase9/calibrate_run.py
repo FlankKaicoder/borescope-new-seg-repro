@@ -122,7 +122,7 @@ def compute(out,c,meter):
         if result['status']!='HALVE_ONCE':
             break
     require(result['status']=='PASS','scientific weight HOLD')
-    return dict(status='PASS',protocol=PIN,weights=weights,trial=trial,source=c['commit'],inputs=frozen,
+    return dict(status='PASS',protocol=PIN,math=c['math'],weights=weights,trial=trial,source=c['commit'],inputs=frozen,
                 cache_manifest=seal(out/'CACHE.json',manifests),evidence=sha256(out/f'VIRTUAL_{trial}.json'),
                 combinations=len(records),virtual=meter.counts['virtual'],initial=sha256(out/'INITIAL.json'),
                 bytes=exch.size,packets=exch.n)

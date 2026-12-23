@@ -127,7 +127,8 @@ def verify(job,index,c):
     for e in pts:
         p=run/f'checkpoints/E{e:03}.pt'
         x=load(p)
-        require(x['bindings']['run']==c['id'] and x['identity']['arm']==c['arm']
+        owner=c['repair'] if f'checkpoints/E{e:03}.pt' in c.get('reuse',{}) else c['id']
+        require(x['bindings']['run']==owner and x['identity']['arm']==c['arm']
                 and x['identity']['seed']==c['seed'] and x['ema']['updates']==e*21
                 and x['scheduler']['last_epoch']==e-1 and len(x['state'])>=561,'restore state')
         states[str(e)]=sha256(p)
@@ -141,7 +142,8 @@ def verify(job,index,c):
                 r=read(run/'val'/(tag+'.json'))
                 p=run/'val'/(tag+'.npz')
                 info=r['predictions']
-                require(r['epoch']==e and r['role']==role and r['mode']==mode and r['binding']['run']==c['id']
+                owner=c['repair'] if 'val/'+tag+'.json' in c.get('reuse',{}) else c['id']
+                require(r['epoch']==e and r['role']==role and r['mode']==mode and r['binding']['run']==owner
                         and r['evaluation_sha256']==digest(r['evaluation']) and sha256(p)==info['sha']
                         and (phase=='history' or r['checkpoint']==states[str(e)]),'VAL identity')
                 with np.load(p,allow_pickle=False) as pack:
@@ -156,24 +158,30 @@ def verify(job,index,c):
     require({p.stem for p in (run/'val').glob('*.npz')}==expected,'prediction roster')
     if phase!='history':
         steps=[json.loads(r) for r in (run/'steps.jsonl').read_bytes().splitlines()]
-        n=sum(c['reserve'].get(k,0) for k in ('engineering','formal','replay'))
+        n=c.get('prefix',0)+sum(c['reserve'].get(k,0) for k in ('engineering','formal','replay'))
         require(len(steps)==n and all(x['step']==c['start']*21+i and x['amp_skips']==0 and x['adamw_calls']==1
                  for i,x in enumerate(steps,1)), 'restored calls')
         if phase=='formal':
-            require(sum(r['observation'] is not None for r in steps)==c['reserve'].get('diagnostics',0),'sparse positions')
+            want=[u for u in PLAN['observations'] if c['arm']!='J0' and c['start']*21<u<=c['end']*21]
+            require(n==525 and [r['step'] for r in steps if r['observation'] is not None]==want and
+                    len(want)==c['reserve'].get('diagnostics',0)+len(c.get('seen',[])),'sparse positions')
+            if c.get('repair'):
+                old=private()/'segments'/c['repair']
+                require(sha256(old/'CLOSE.json')==c['history_close'] and
+                        all(sha256(run/k)==pin for k,pin in c['reuse'].items()),'previous segment prefix')
     return dict(states=states,predictions=predictions)
 
 
-def restore(key):
+def restore(key,*,failed=False):
     d=ROOT/'jobs'/safe_id(key)
     local=private()/'segments'/key
     c=readback(d/'CLAIM.json')
     close=readback(d/'CLOSE.json')
-    require(close['ok'] and close['id']==key==c['id'] and c['protocol']==PIN,'closed identity')
+    require(close['ok'] is (not failed) and close['id']==key==c['id'] and c['protocol']==PIN,'closed identity')
     raw=remote(f'cd {d}; cat MANIFEST.json')
     require(hashlib.sha256(raw).hexdigest()==close['manifest'],'manifest SHA')
     idx=json.loads(raw)
-    require('CLAIM.json' in idx and 'run/DONE.json' in idx and idx['CLAIM.json'][0]==close['claim'],'closed contents')
+    require('CLAIM.json' in idx and (failed or 'run/DONE.json' in idx) and idx['CLAIM.json'][0]==close['claim'],'closed contents')
     sizes=sum(v[1] for v in idx.values())
     require(sizes<GIB,'bound segment transfer')
     windows_space(private(),sizes+8*1024**2)
@@ -190,11 +198,12 @@ def restore(key):
     pin=restore_package(stream,local/'restored',idx)
     del stream
     independent=read_index(local/'restored',read(local/'MANIFEST.json'))
-    details=verify(local,idx,c)
+    details=dict(status='HOLD_EVIDENCE') if failed else verify(local,idx,c)
     doc=dict(node=c['node'],id=key,protocol=PIN,manifest=close['manifest'],close=sha256(local/'CLOSE.json'),
              members=len(idx),content=independent,bytes=sizes,**details)
-    seal(local/'VERIFIED.json',doc)
-    require(read(local/'VERIFIED.json')==doc and readback(d/'CLOSE.json')==close,'closed receipt replay')
+    proof=local/('FAILURE.json' if failed else 'VERIFIED.json')
+    seal(proof,doc)
+    require(read(proof)==doc and readback(d/'CLOSE.json')==close,'closed receipt replay')
     seal(private()/f'logs/archive/{key}_{time.time_ns()}.json',
          dict(sha=pin,start=start,transfer=transfer,total=time.time()-start))
     return doc
@@ -217,7 +226,10 @@ def close_arm(task,last):
         states.update(receipt['states'])
         vals.update(receipt['predictions'])
     require(set(states)=={str(i) for i in range(0,201,5)} and len(vals)==160,'arm completeness')
-    return seal(private()/f'arms/{task}.json',dict(segments=marks,states=states,predictions=vals,task=task))
+    from .integrity import close
+    engineering=close(task,marks)
+    return seal(private()/f'arms/{task}.json',dict(segments=marks,states=states,predictions=vals,
+                                                  engineering=engineering,task=task))
 
 
 def accept(key):
