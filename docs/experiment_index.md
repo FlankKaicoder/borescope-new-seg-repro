@@ -1,5 +1,9 @@
 # Experiment index
 
+## PCSS-P9-J0-42 · 优化原生 Seed42 完整训练验收
+
+PASS_H200_ARCHIVED。J0_42 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 1/12。详见 Phase 9 目录 ARM_J0_42.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/J0_42_H200.json)
+
 ## PCSS-P9-OPS2-F02 · 首次 B1 轮转的进程占用检查中断与恢复
 
 RECONCILED_NO_REPLAY。读取瞬时进程描述符发生权限异常。两份轮转已完成，第三份确认仍存在。保留中断意图，重新核查三次进程占用并按实际缺口重新准入，两张工单合计 6 份已验真 B1 副本。E026 已承接，零训练或评价重放。 [回执](../results/pcss_phase9/engineering/ROTATION_FIRST.json)
