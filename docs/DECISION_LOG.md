@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P9-HISTORY-VAL · 三个限定 MASTER Standard 历史端点补证
+
+PASS_WINDOWS_RECHECK。限定历史补证全部签收，逐图与原生排序证据已独立校验。三次额度已用完，禁止重复。正式 J0 Seed42 首段已派工，等待 E005 四次评价后 U106 验收。 [回执](../results/pcss_phase9/engineering/LEGACY_VAL.json)
+
 ## PCSS-P9-J0-SMOKE · 双种子 YOLO11-Opt 原生 Smoke 与 U106 冷恢复
 
 PASS_WINDOWS_RECHECK。两次 106 步 Smoke 和两次 E005 冷恢复各续一步均通过。共 214 次工程更新，未使用正式更新和评价。两种子正式 E005 评价后的 U106 仍需分别复核。 [回执](../results/pcss_phase9/engineering/J0_RECOVERY.json)
