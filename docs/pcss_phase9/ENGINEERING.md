@@ -60,3 +60,9 @@ python -B -m scripts.pcss_phase9.sampling
 TRAIN 临时包在独占的共享内存目录中跨进程物化。独立租约、每轮至多 2 GiB，另计 2 GiB IPC 与余量，合计计入 cgroup。系统盘只存放源码、当段状态、评价、日志及必要恢复材料。分段准入按当时可用量扣除既有占用后再计算新增字节。第一段预估新增 1.205 GiB，后续一段约 1.151 GiB，按实测文件峰值上调。历史清理必须另外核验实际缺口。
 
 [平台计费规则](https://www.autodl.com/docs/price/)及[关机说明](https://www.autodl.com/docs/save_money/)仅用于确认按量实例计时、停机方式和额外存储费用边界。如无可核实账单，费用保持未知。执行期一律保持开机。最终关机需逐项确认 [OPS-2 的九项条件](OPERATIONS_V2.md)，未能证明任一项即保持开机。
+
+## 分段故障和结项统计的独立入口
+
+分段签收后，在 Windows 用 `python -B -m scripts.pcss_phase9.replay_evidence formal_J0_142_025` 核对两次认领、修复记录、重放数值、检查点和物理计数。故障证据保存在 Windows 私有目录的 ledger/incidents 与原 segments 目录，恢复过程见[运维记录](OPERATIONS_V2.md)。
+
+全矩阵闭合并签发分析许可后，用 `python -B -m scripts.pcss_phase9.training_tables` 从既有记录生成标定、投影、实际梯度强度、曝光与资源表。联合梯度记录已含系数，未激活状态不填零。辅助头仅给出绝对范数和裁剪影响。实际训练稀疏点按固定步号列出。监督时长含工作进程起止及评价，更新函数计时不包含供数，两者不相加。归档传输为归档总时间的子集。失败尝试和重放在物理总账中分别保留。

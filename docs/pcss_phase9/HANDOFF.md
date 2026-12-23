@@ -41,11 +41,11 @@ READY_FOR_USER_GOAL_RESUME。运维版本 OPS-2 生效，服务器保持开机�
 用户已于北京时间 2026 年 12 月 24 日正式恢复目标模式。双端已有 GOAL_RESUMED.json。首次认领时间为 00 时 28 分 11 秒。服务器全程保持开机。遵守[最新服务器规则和最终九项核验](OPERATIONS_V2.md)。历史节点中的旧队列、计费、截止和中途停机要求均不得重新启用。
 
 1. 由 Codex 从 Phase 9 独立工作树持续执行。先读项目状态、决策、历史方法、协议、[工程说明](ENGINEERING.md)及本页。使用 Windows Python 3.12 和原私有目录 `P9_ARCH`，复用此前离线环境。保留独立分支，禁止覆盖其他工作树。禁止访问 TEST 和论文仓库。
-2. 当前已部署且通过 CPU 验收的源提交为 `cfd6d733b483a501696b98b9e560c09e31e57ef3`。已签收的门禁为 `cfd6d733b483_1`，SHA256 为 `4fd4edc83c1fc74c2b2bf2524dacec29006e224a9676c68dad3ee6126edf1253`。后续仅补文档、索引和验收回执的提交不改变部署标识。不要使用旧失败版本或将文档提交号替换到门禁中。
+2. 当前已部署且通过 CPU 验收的源提交为 `774d154d5dc28478b01aed67aa3ddecc709968fa`。已签收的门禁为 `774d154d5dc2_1`，SHA256 为 `69f1a583f254a53a526b9cffbac3e3a991155cd34fc293c9cdb411f6fb11e955`。后续仅补文档、索引和验收回执的提交不改变部署标识。不要使用旧失败版本或将文档提交号替换到门禁中。
 3. 重连时核对源文件、OPS-2、QUEUE_V3、挂载和本次启动身份、容量、待接管进程和双端认领。以私有目录下的 ledger/dispatch、ledger/CURRENT.json、accepted 及服务器实际进程、CLAIM、HEARTBEAT 和 CLOSE 为准。不得重签旧证据。已有协调器存活时仅跟踪。确认协调器退出且使用本版部署时，按以下命令重连。
 
 ```powershell
-python -B -u -m scripts.pcss_phase9.coordinator run cfd6d733b483a501696b98b9e560c09e31e57ef3 --gate cfd6d733b483_1
+python -B -u -m scripts.pcss_phase9.coordinator run 774d154d5dc28478b01aed67aa3ddecc709968fa --gate 774d154d5dc2_1
 ```
 
 首次启动时已记录真实恢复事件。常规重连不重复使用 `--goal-resumed`，优先接管已认领项。用户再次暂停时禁止新派工。不要为单价、累计时长、HOLD、等待或临时失联停机。
