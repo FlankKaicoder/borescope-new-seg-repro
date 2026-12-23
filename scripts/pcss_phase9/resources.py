@@ -27,6 +27,7 @@ def snapshot():
            anon=memory['anon'],shared=memory['shmem'],limit=limit,current=current,
            available=min(avail,limit-current+memory['inactive_file']),gpu=list(map(int,gpu[0].split(',')[1:])),
            host=hashlib.sha256(subprocess.check_output(['hostname'])).hexdigest(),
+           container=hashlib.sha256(Path('/proc/1/stat').read_text().split()[21].encode()).hexdigest(),
            boot=hashlib.sha256(Path('/proc/sys/kernel/random/boot_id').read_bytes()).hexdigest())
     require(s['host']==HOST and s['gpu'][1]==12288 and len({s[k][2] for k in ('root','data','shm')})==3,
             'server or mount identity')
@@ -35,7 +36,7 @@ def snapshot():
 
 def bind(s, origin):
     require(all(s[k][2:]==origin[k][2:] for k in ('root','data','shm')) and
-            all(s[k]==origin[k] for k in ('host','boot','limit')), 'changed instance, boot or mount')
+            all(s[k]==origin[k] for k in ('host','boot','limit','container')), 'changed instance, boot or mount')
 
 
 def forecast(states=7, passes=10, *, pt=0, standard=0, fixed=0, cache=0, extras=0, packets=True):

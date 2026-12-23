@@ -11,13 +11,15 @@ import time
 import traceback
 from .policy import ROOT,SOURCE,PLAN,OUT,PY,TMP,PIN,STO,LIMITS,CAL,GIB,require,read,seal,latest,digest,sha256,safe_id,sync
 from .queue import graph,budgets
+from .operations import OPS_PIN,server_policy,server_dispatch,telemetry
 from .resources import snapshot,bind,forecast,admit
 
 
 def validate_sources():
     d=read(SOURCE.parent/'DEPLOYED.json')
     listing=SOURCE.parent/'SOURCES'
-    require(d['protocol']==PIN and d['files']==sha256(listing) and
+    require(d['protocol']==PIN and d.get('operations')==OPS_PIN and d.get('start')==server_policy()
+            and d['files']==sha256(listing) and
             d['package']==sha256(SOURCE.parent/'source.tar.gz'),'source receipt')
     subprocess.run(['sha256sum','--check','--strict','--quiet',str(listing)],cwd=SOURCE,check=True)
     return d
@@ -52,6 +54,7 @@ def accepted(key):
 
 def account(cpu):
     charged={'engineering':cpu}
+    seconds=0
     require(type(cpu) is int and 6<=cpu<=80,'signed CPU steps')
     latest_cpu=0
     for p in sorted((ROOT/'jobs').iterdir()):
@@ -66,11 +69,12 @@ def account(cpu):
         if r['ok']:
             require(c['protocol']==PIN,'prior protocol drift')
         for key,v in r['charges'].items():
+            require(key in LIMITS and key not in ('physical','all_val') and type(v) is int and v>=0,'invalid prior counter')
             charged[key]=charged.get(key,0)+v
-        charged['gpu_seconds']=charged.get('gpu_seconds',0)+r['seconds']
+        require(type(r['seconds']) is int and r['seconds']>=0,'invalid job duration')
+        seconds+=r['seconds']
     require(cpu>=latest_cpu,'local ledger regressed')
-    charged['paid_seconds']=math.ceil(time.time()-read(ROOT/'START.json')['start_unix'])
-    return budgets(charged,{})
+    return budgets(charged,{}),telemetry(seconds)
 
 
 def limits(node):
@@ -105,14 +109,13 @@ def request(args):
             if task['stage']=='formal':
                 require(record['commit']==args['commit'] and not task.get('repair'),'new fault review')
             task.update(inspect(past.parent))
-    w=atomic_input(ROOT/'RATE.json')
-    require(w['hourly']>0 and w['hours']==72 and w['host_hash']==read(ROOT/'START.json')['host_hash']
-            and w['rate_sha']==args['rate_sha'],'fee binding')
+    server_dispatch(args)
     d=validate_sources()
     require(d['commit']==args['commit'],'worker version')
     path=ROOT/'admission'/safe_id(args['gate'])/'PASS.json'
     g=read(path)
-    require(g['pass_cpu'] and g['protocol']==PIN and g['source']==d['commit'] and sha256(path)==args['gate_sha'],'G1')
+    require(g['pass_cpu'] and g['protocol']==PIN and g.get('operations')==OPS_PIN and g.get('start')==d['start']
+            and g['source']==d['commit'] and sha256(path)==args['gate_sha'],'G1')
     s=snapshot()
     bind(s,g['host'])
     stage=task['stage']
@@ -126,10 +129,8 @@ def request(args):
         need=forecast(2 if stage in ('smoke','legacy','disabled') else 0,int(stage=='history'),packets=stage!='history')
     admit(s,need)
     start=time.time()
-    used=account(args['cpu'])
+    used,runtime=account(args['cpu'])
     allotted=limits(task)
-    cap=min(LIMITS['gpu_seconds']-used['gpu_seconds']-180,LIMITS['paid_seconds']-used['paid_seconds']-1200)
-    require(cap>=allotted,'insufficient time for another claim and shutdown')
     budgets(used,task['reserve'])
     task['weights']=[]
     if task['arm']!='J0' and stage not in ('disabled','calibrate'):
@@ -140,6 +141,7 @@ def request(args):
         require(cal['status']=='PASS' and cal['protocol']==PIN and cal['math']==task['math'] and not (ROOT/'INVALID.json').exists(),'invalid weights')
         task.update(weights=cal['weights'],decision=digest(cal))
     return dict(**task,id=key,node=node,protocol=PIN,commit=d['commit'],cpu=args['cpu'],used=used,resources=s,need=need,
+                operations=OPS_PIN,policy_start=d['start'],permit=args['permit'],telemetry=runtime,
                 gate=args['gate_sha'],init=g['identities'][task['task']],begin=start,deadline=start+allotted)
 
 
@@ -203,7 +205,8 @@ def supervise(args):
             try:
                 s=snapshot()
                 bind(s,c['resources'])
-                s.update(pid=child.pid,birth=birth)
+                s.update(pid=child.pid,birth=birth,
+                         telemetry=telemetry(c['telemetry']['gpu_seconds']+math.ceil(time.monotonic()-start)))
                 health.write(json.dumps(s)+'\n')
                 health.flush()
                 os.fsync(health.fileno())

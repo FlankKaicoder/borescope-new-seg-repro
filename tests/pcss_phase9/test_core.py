@@ -29,7 +29,7 @@ class Core(unittest.TestCase):
     def test_budget(self):
         s=dict(root=[10352160768,200000,65,3],data=[1519751168,200000,66,4],
                shm=[15*GIB,200000,155,1],gpu=[11912,12288,0],available=29*GIB,limit=30*GIB,
-               boot='session',host='server')
+               boot='session',host='server',container='runtime')
         self.assertTrue(admit(s,forecast()))
         self.assertGreater(gaps(s,forecast(41,80))['root'],0)
         with self.assertRaises(ValueError):

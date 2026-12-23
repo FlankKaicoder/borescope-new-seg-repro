@@ -64,8 +64,16 @@ def config(n):
     return read(SOURCE/'configs/pcss_phase9'/(n+'.json'))
 
 
-PLAN, MATRIX, LIMITS, CAL, STO = (config(k) for k in ('protocol','matrix','budget','calibration','storage_policy'))
-PIN = digest([PLAN, MATRIX, LIMITS, CAL, STO])
+# The v1.1 digest must reproduce the original bytes, including two retired time fields.
+PLAN, MATRIX, ARCHIVED_BUDGET, CAL, STO = (config(k) for k in ('protocol','matrix','budget','calibration','storage_policy'))
+PIN = digest([PLAN, MATRIX, ARCHIVED_BUDGET, CAL, STO])
+OPS = config('operations_v2')
+OPS_PIN = digest(OPS)
+require(OPS_PIN=='0144c6cc6af425244a4272474ad990ce613202210baea251d15528f77646698c'
+        and PIN==OPS['science_protocol'],'unapproved science or operations revision')
+LIMITS = {k:ARCHIVED_BUDGET[k] for k in OPS['hard_counters']}
+require(len(LIMITS)==11 and set(ARCHIVED_BUDGET)-LIMITS.keys()=={'gpu_seconds','paid_seconds'},
+        'only elapsed-time limits can be retired')
 ARMS = MATRIX['order']
 TRACK = ('step','epoch','batch_index','images','native_batch_sha256','trace_sha256')
 NUMERIC = (*TRACK,'lr','loss','yolo_loss','native_loss_parts','amp_scale','amp_skips',
@@ -109,7 +117,7 @@ def check():
             inputs=sum(r['images'] for r in rows),
             landmarks=[rows[i-1] for i in [1,63,64,105,106,4200]],
             sha=digest([{k:r[k] for k in ('step','lr','betas','weight_decay','accumulate')} for r in rows]))
-    return dict(protocol=PIN, schedules=result, caps=LIMITS)
+    return dict(protocol=PIN, schedules=result, caps=ARCHIVED_BUDGET)
 
 
 if __name__ == '__main__':

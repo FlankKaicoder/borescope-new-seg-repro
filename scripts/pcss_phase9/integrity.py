@@ -116,7 +116,9 @@ def closed_study():
         require(close(t,data['segments'])==data['engineering'] and len(data['states'])==41 and
                 len(data['predictions'])==160,'final arm')
         out[t]=sha256(p)
+    from .operations import telemetry,OPS_PIN
     used={'engineering':cpu_count()}
+    seconds=0
     for d in (root/'segments').iterdir():
         if not d.is_dir():
             continue
@@ -124,7 +126,8 @@ def closed_study():
         require((d/('VERIFIED.json' if done['ok'] else 'FAILURE.json')).is_file(),'unresolved evidence')
         for k,v in done['charges'].items():
             used[k]=used.get(k,0)+v
-        used['gpu_seconds']=used.get('gpu_seconds',0)+done['seconds']
+        seconds+=done['seconds']
     audit=budgets(used,{})
     require(all(audit[k]==plan['nominal'][k] for k in ('formal','diagnostics','val','history_val')),'final totals')
-    return seal(root/'ledger/UNBLIND.json',dict(arms=out,protocol=PIN,receipts=digest(receipts),used=audit))
+    return seal(root/'ledger/UNBLIND.json',dict(arms=out,protocol=PIN,operations=OPS_PIN,
+                receipts=digest(receipts),used=audit,telemetry=telemetry(seconds)))

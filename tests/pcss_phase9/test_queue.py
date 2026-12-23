@@ -43,7 +43,7 @@ class Queue(unittest.TestCase):
         self.assertEqual(next_node({},set()),'legacy_42')
         self.assertEqual(next_node({}, {'legacy_42'}),'legacy_142')
         self.assertIsNone(next_node({}, {'legacy_42','legacy_142'}))
-        for key in ('engineering','history_val','val','diagnostics','combinations','gpu_seconds','paid_seconds'):
+        for key in ('formal','engineering','replay','virtual','history_val','val','repair_val','diagnostics','combinations'):
             with self.assertRaises(ValueError):
                 budgets({key:LIMITS[key]},{key:1})
 

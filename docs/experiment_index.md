@@ -1,5 +1,9 @@
 # Experiment index
 
+## PCSS-P9-OPS2 · 运维策略修订和本地回归
+
+PASS_OFFLINE_OPS2。26 项通过。OPS-2 与 V1.1 独立绑定，生效队列 V3。实验期保持开机，无费用或累计时长准入门槛。等待用户恢复目标模式，未启动训练。 [回执](../results/pcss_phase9/OFFLINE_03.json)
+
 ## PCSS-P9-G1D · 训练中断与跨臂完整性离线回归
 
 PASS_OFFLINE_ONLY。19 项通过。覆盖两种子的 8,400 步历史输入摘要和 16 个模拟中断场景。累计 CPU 工程 18 次，GPU 端仍须独立准入。 [回执](../results/pcss_phase9/OFFLINE_02.json)

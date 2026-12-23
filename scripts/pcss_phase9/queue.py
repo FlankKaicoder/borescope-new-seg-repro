@@ -1,5 +1,5 @@
 """Immutable dependency graph. No control-flow input is a VAL score."""
-from .policy import (ARMS,CAL,LIMITS,MATRIX,PLAN,PIN,STO,require,digest,seal,private,read,OUT)
+from .policy import (ARMS,CAL,LIMITS,MATRIX,PLAN,PIN,OPS_PIN,STO,require,digest,seal,private,read,OUT)
 
 
 def graph():
@@ -53,7 +53,7 @@ def graph():
     cost={k:sum(x['reserve'].get(k,0) for x in rows.values()) for k in LIMITS}
     require(cost['engineering']==1914 and all(cost[k]==LIMITS[k] for k in
             ('formal','history_val','val','diagnostics','combinations','virtual')),'queue cost')
-    return dict(protocol=PIN,order=list(rows),nodes=rows,nominal=budgets({},cost))
+    return dict(protocol=PIN,operations=OPS_PIN,order=list(rows),nodes=rows,nominal=budgets({},cost))
 
 
 def next_node(receipts,holds):
@@ -78,8 +78,8 @@ def budgets(charged,reserve):
 
 def initialize():
     plan=graph()
-    key=seal(private()/'ledger/queue_v2.json',plan)
-    return seal(OUT/'QUEUE_V2.json',dict(protocol=PIN,graph=digest(plan),sha=key,nodes=len(plan['nodes']),
+    key=seal(private()/'ledger/ops-v2/queue_v3.json',plan)
+    return seal(OUT/'QUEUE_V3.json',dict(protocol=PIN,operations=OPS_PIN,graph=digest(plan),sha=key,nodes=len(plan['nodes']),
                                      nominal=plan['nominal'],formal_segments=96))
 
 

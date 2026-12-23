@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 from .link import remote,readback,upload
 from .archive import accept
+from .operations import OPS_PIN,local_policy,authorize_dispatch
 from .rotation import verify_local
 from .resources import forecast,gaps,windows_space
 from .policy import (ROOT,PY,OUT,PIN,PLAN,HOST,GIB,CAL,read,private,seal,sha256,digest,safe_id,latest,require)
@@ -34,21 +35,11 @@ def receipt(path,doc):
     return upload(path,json.dumps(doc,sort_keys=True,ensure_ascii=False,allow_nan=False).encode())
 
 
-def rate():
-    start=read(private()/'ledger/START.json')
-    require(time.time()+1200<start['cut_unix'],'shutdown reserve')
-    p=private()/'ledger/current_rate.json'
-    require(p.exists(),'account price required')
-    c=read(p)
-    import math
-    require(c['host_hash']==HOST and type(c['hourly']) in (float,int) and math.isfinite(c['hourly']) and c['hourly']>0 and c['hours']==72 and c['currency']=='CNY'
-            and c['billing']=='existing' and c['evidence'],'existing authenticated price only')
-    return dict(host_hash=HOST,hourly=c['hourly'],hours=72,rate_sha=sha256(p))
-
-
 def root_for(commit):
-    require(re.fullmatch('[a-f0-9]{40}',commit) and read(private()/f'ledger/deploy_{commit[:12]}.json')['commit']==commit,
-            'deployment')
+    require(re.fullmatch('[a-f0-9]{40}',commit),'source version')
+    dep=read(private()/f'ledger/deploy_{commit[:12]}.json')
+    require(dep['commit']==commit and dep.get('operations')==OPS_PIN and dep.get('start')==local_policy(),
+            'stale deployment')
     return ROOT/f'src_{commit[:12]}/code'
 
 
@@ -57,6 +48,7 @@ def env(code):
 export PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=42 YOLO_AUTOINSTALL=false YOLO_OFFLINE=true
 export CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 export PYTHONPATH={code}
+export GIT_OPTIONAL_LOCKS=0
 unset PYTHONOPTIMIZE TORCH_CUSTOM_PYTHONPATH
 sha256sum --check --strict --quiet ../SOURCES
 '''
@@ -66,15 +58,14 @@ def admit_cpu(commit,attempt):
     code=root_for(commit)
     name=safe_id(commit[:12]+'_'+str(attempt))
     path=ROOT/'admission'/name
-    price=rate()
-    receipt(ROOT/'RATE.json',price)
     cmd=env(code)+f'''mkdir -p {ROOT}/admission {ROOT}/dispatch {ROOT}/jobs {ROOT}/accepted {ROOT}/rotations
 mkdir {path}
 export YOLO_CONFIG_DIR={path}/yolo XDG_CACHE_HOME={path}/cache MPLCONFIGDIR={path}/mpl TMPDIR={path}
 {PY} -B -m scripts.pcss_phase9.admission {path} >{path}/stdout 2>{path}/stderr
 cat {path}/PASS.json'''
     resp=json.loads(remote(cmd,timeout=900))
-    require(resp['protocol']==PIN and resp['source']==commit and resp['pass_cpu'],'CPU gate')
+    require(resp['protocol']==PIN and resp['operations']==OPS_PIN and resp['start']==local_policy()
+            and resp['source']==commit and resp['pass_cpu'],'CPU gate')
     gate=private()/f'ledger/gate_{name}.json'
     sig=seal(gate,resp)
     require(remote(f'sha256sum {path}/PASS.json').decode().split()[0]==sig,'CPU evidence transfer')
@@ -161,9 +152,10 @@ def cpu_count():
 
 def start(commit,gate,node,receipts):
     code=root_for(commit)
-    price=rate()
     g=private()/f'ledger/gate_{safe_id(gate)}.json'
-    require(read(g)['source']==commit,'gate version')
+    require(read(g)['source']==commit and read(g)['operations']==OPS_PIN and read(g)['start']==local_policy(),
+            'gate version')
+    permit=authorize_dispatch()
     suffix=f'{node}_{time.time_ns()}'
     row=graph()['nodes'][node]
     if row['stage']=='history':
@@ -173,7 +165,7 @@ def start(commit,gate,node,receipts):
     high=maxima(receipts)
     preflight(code,node,receipts,high)
     args=dict(protocol=PIN,node=node,graph=digest(graph()),commit=commit,gate=gate,gate_sha=sha256(g),
-              cpu=cpu_count(),id=suffix,rate_sha=price['rate_sha'],**{'max_'+k:v for k,v in high.items()})
+              cpu=cpu_count(),id=suffix,operations=OPS_PIN,start=local_policy(),permit=permit,**{'max_'+k:v for k,v in high.items()})
     loc=private()/f'ledger/dispatch/{suffix}.json'
     seal(loc,args)
     dispatch=ROOT/'dispatch'/suffix
@@ -223,6 +215,15 @@ def follow(args):
             require(status['ok'],'worker HOLD '+key)
             break
         require('trace' not in status,'supervision error '+str(status.get('trace','')))
+        if 'heartbeat' in status:
+            h=status['heartbeat']
+            require(status['age']<180,'stale heartbeat, inspect supervisor before resuming '+key)
+            if h.get('telemetry',{}).get('investigate_runtime'):
+                notice=private()/'ledger/ops-v2/runtime_notice.json'
+                if not notice.exists():
+                    seal(notice,dict(job=key,seconds=h['telemetry']['gpu_seconds'],at=time.time(),
+                                     action='check job throughput, duplicate work, resource pressure and stalls'))
+                    print('RUNTIME_REVIEW',key,flush=True)
         if status.get('alive') is False:
             time.sleep(5)
             v=retry(lambda:probe(key))
@@ -238,8 +239,11 @@ def follow(args):
     return retry(lambda:accept(key))
 
 
-def loop(commit,gate,until=None):
-    from .supervise import limits
+def loop(commit,gate,until=None,*,resumed=False):
+    root_for(commit)
+    g=read(private()/f'ledger/gate_{safe_id(gate)}.json')
+    require(g['source']==commit and g['operations']==OPS_PIN and g['pass_cpu'],'current admission')
+    authorize_dispatch(resumed)
     log=private()/'ledger/dispatch'
     log.mkdir(exist_ok=True)
     windows_space(private())
@@ -256,8 +260,6 @@ def loop(commit,gate,until=None):
             print('CLOSED_ALL',closed_study(),flush=True)
             return
         if not pending:
-            require(time.time()+limits(graph()['nodes'][node])+1200<read(private()/'ledger/START.json')['cut_unix'],
-                    'wall admission')
             args=start(commit,gate,node,complete)
         else:
             args=pending[0]
@@ -274,6 +276,7 @@ if __name__=='__main__':
     parser.add_argument('action',choices=('gate','run','probe'))
     parser.add_argument('key')
     parser.add_argument('--gate')
+    parser.add_argument('--goal-resumed',action='store_true',help='Only after explicit user Goal Mode resumption')
     parser.add_argument('--attempt',type=int,default=1)
     parser.add_argument('--until',choices=graph()['order'])
     args=parser.parse_args()
@@ -286,4 +289,4 @@ if __name__=='__main__':
         with (private()/'ledger/coordinator.lock').open('a+b') as lock:
             lock.seek(0)
             msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
-            loop(args.key,args.gate,args.until)
+            loop(args.key,args.gate,args.until,resumed=args.goal_resumed)

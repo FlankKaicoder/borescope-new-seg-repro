@@ -10,6 +10,7 @@ import sys
 import time
 from .policy import ROOT, TMP, PY, SOURCE, OUT, BRANCH, PIN, HOST, PLAN, safe_id, require, sha256, seal, private, read
 from .resources import windows_space
+from .operations import local_policy,local_root,OPS_PIN
 
 def ssh():
     cfg=read(private()/'ledger/link.json')
@@ -85,16 +86,14 @@ echo "{pin}  "{label} | sha256sum --check --strict''',data,timeout=900)
 def deploy():
     commit,raw=bundle()
     base=ROOT/('src_'+commit[:12])
-    start=read(private()/'ledger/START.json')
-    require(start['base']==PLAN['base'] and start['host_hash']==HOST,'authorization identity')
-    require(time.time()+1800<start['cut_unix'],'paid time reserve')
+    start_pin=local_policy()
     windows_space(private(),len(raw))
     remote(f'''if [ ! -e {ROOT} ]; then mkdir -m700 {ROOT}; fi
 test "$(realpath -e {ROOT})" = {ROOT}
 test "$(stat -c %u:%a {ROOT})" = 0:700
 test "$(stat -c %d {ROOT})" = "$(stat -c %d /root)"
 test "$(df --output=avail -B1 /root | tail -1)" -gt {8*2**30+len(raw)*20+100000000}''')
-    upload(ROOT/'START.json',json.dumps({k:start[k] for k in ('start_unix','cut_unix','host_hash','base')},sort_keys=True).encode())
+    require(upload(ROOT/'START_V2.json',(local_root()/'START_V2.json').read_bytes())==start_pin,'policy deployment')
     sig=upload(base/'source.tar.gz',raw)
     for row in read(OUT/'HISTORY.json')['archives']:
         f=private()/'history'/str(row['seed'])/'reference.json'
@@ -110,7 +109,7 @@ cd code
 find tools scripts configs results -type f -print0 | sort -z | xargs -0 sha256sum > ../SOURCES
 sha256sum ../SOURCES'''
     source_pin=remote(command).decode().split()[0]
-    marker=dict(commit=commit,protocol=PIN,package=sig,files=source_pin,bytes=len(raw))
+    marker=dict(commit=commit,protocol=PIN,operations=OPS_PIN,start=start_pin,package=sig,files=source_pin,bytes=len(raw))
     upload(base/'DEPLOYED.json',json.dumps(marker,sort_keys=True).encode())
     require(readback(base/'DEPLOYED.json')==marker,'remote publish')
     seal(private()/f'ledger/deploy_{commit[:12]}.json',marker)

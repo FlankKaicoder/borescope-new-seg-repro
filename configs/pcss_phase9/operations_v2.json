@@ -1,0 +1,40 @@
+{
+  "revision": "P9-OPS-2",
+  "supersedes": "P9-1.1 server lifetime, price and cumulative time conditions only",
+  "authorization_sha256": "6035404bf744ea0ef9a9a2cdc7cb76a951aeff1777a37792ba7acd64ff648820",
+  "science_protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "previous_start_sha256": "564dbf47214e743ffc7c7accc6fdbdf49749a53aa21f24a9e4f3c58c3ee35b16",
+  "previous_queue_digest": "559659421fbbd72730c74b4eda8da45262bf0d7f71f09f319dced82bd4b6c598",
+  "instance": "existing_dedicated_only",
+  "new_paid_resources": false,
+  "keep_online_until_final_review": true,
+  "price_evidence_required": false,
+  "cumulative_time_caps": false,
+  "gpu_notice_seconds": 216000,
+  "hard_counters": [
+    "formal",
+    "engineering",
+    "replay",
+    "physical",
+    "virtual",
+    "combinations",
+    "diagnostics",
+    "val",
+    "history_val",
+    "repair_val",
+    "all_val"
+  ],
+  "per_job_watchdogs": true,
+  "initial_execution_state": "AWAIT_GOAL_RESUME",
+  "final_power_review": [
+    "twelve_arms_accepted",
+    "all_engineering_calibration_and_evaluations_accepted",
+    "server_compute_complete",
+    "no_pending_interrupted_or_unaccepted_work",
+    "all_required_assets_transferred",
+    "windows_sha_and_restore_verified",
+    "remaining_delivery_local_only",
+    "dedicated_instance_only_and_idle",
+    "no_unsaved_or_at_risk_assets"
+  ]
+}
