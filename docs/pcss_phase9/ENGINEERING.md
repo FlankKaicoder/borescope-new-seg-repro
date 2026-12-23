@@ -35,6 +35,20 @@ python -B -m unittest discover -v -s tests/pcss_phase9
 
 八个分段闭合时比对 4,200 步输入、头时钟、初值、配对和曝光。Windows 复核全部 130 个任务签收、12 个臂索引、492 个状态、1,920 个正式评价以及三份补证后，才可签发分析许可。数字为协议要求，当前没有正式结果。
 
+## 恢复后的独立核验
+
+[首次认领](../../results/pcss_phase9/RESUME_01.json) 绑定正式恢复指令、双端许可、首项任务和当时的预算账本。[历史短段](../../results/pcss_phase9/engineering/LEGACY.json) 记录两个种子分别从 E000 开始的连续 105 步。Windows 逐项检查训练输入、未舍入数值字段、AdamW、AMP、EMA、E000 及 E005 完整状态。短段运行时长分别为 223 秒、207 秒，包括进程初始化、数据准备及封存。结果只说明指定短段的等价性。
+
+本地二次复核只消费通过接收验真的节点。一次读取一个恢复目录，校验每个成员，并用公有摘要和私有索引重新关联。三个局部测试覆盖历史补证端点、数值漂移和非法节点集合，不触发模型前向、更新或评价。
+
+```powershell
+python -B -m unittest discover -v -s tests/pcss_phase9 -p test_engineering_evidence.py
+python -B -m scripts.pcss_phase9.engineering_evidence legacy_42 legacy_142 --publish LEGACY
+python -B -m scripts.pcss_phase9.sampling
+```
+
+[来源组抽样复核](../../results/pcss_phase9/engineering/SAMPLING.json) 从已冻结 VAL 元数据重建 Phase 8 计数矩阵，未打开预测或选择检查点。共 154 张、296 个实例、89 个来源代理组，计数矩阵为 2,090 × 89。首行原样本、其后 2,000 行组重抽、末 89 行逐组剔除。七类与去 Tip 分别应有 1,740 与 1,995 个有效重抽，逐组剔除均 89 个有效。后续比较使用原始排序置换和同一计数矩阵。
+
 ## 资源
 
 TRAIN 临时包在独占的共享内存目录中跨进程物化。独立租约、每轮至多 2 GiB，另计 2 GiB IPC 与余量，合计计入 cgroup。系统盘只存放源码、当段状态、评价、日志及必要恢复材料。分段准入按当时可用量扣除既有占用后再计算新增字节。第一段预估新增 1.205 GiB，后续一段约 1.151 GiB，按实测文件峰值上调。历史清理必须另外核验实际缺口。

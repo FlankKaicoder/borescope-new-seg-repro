@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P9-BRIDGE · 双种子历史 J0 短段等价验收
+
+PASS_WINDOWS_RECHECK。两种子各完成 105 步历史配方等价验证。Windows 逐成员及完整状态复核通过，归档共 72 个成员。两个节点消耗 210 次工程调用，无正式更新、无评价。 [回执](../results/pcss_phase9/engineering/LEGACY.json)
+
 ## PCSS-P9-OPS2-RESUME · 目标模式正式恢复与首次派工
 
 AUTHORIZED_FIRST_CLAIM。用户已正式恢复 Goal Mode。两端恢复许可与首次认领一致。首次派工为 legacy_42，认领前累计 CPU 合成更新 30 次。日常重连复用既有许可，先检查双端在途任务。实验期间保持开机。 [回执](../results/pcss_phase9/RESUME_01.json)
