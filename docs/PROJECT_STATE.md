@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P9-J0-SMOKE · 双种子 YOLO11-Opt 原生 Smoke 与 U106 冷恢复
+
+PASS_WINDOWS_RECHECK。两次 106 步 Smoke 和两次 E005 冷恢复各续一步均通过。共 214 次工程更新，未使用正式更新和评价。两种子正式 E005 评价后的 U106 仍需分别复核。 [回执](../results/pcss_phase9/engineering/J0_RECOVERY.json)
+
 ## PCSS-P9-BRIDGE · 双种子历史 J0 短段等价验收
 
 PASS_WINDOWS_RECHECK。两种子各完成 105 步历史配方等价验证。Windows 逐成员及完整状态复核通过，归档共 72 个成员。两个节点消耗 210 次工程调用，无正式更新、无评价。 [回执](../results/pcss_phase9/engineering/LEGACY.json)

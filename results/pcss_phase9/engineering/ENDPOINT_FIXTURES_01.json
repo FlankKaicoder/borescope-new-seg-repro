@@ -1,0 +1,22 @@
+{
+  "cases": 10,
+  "cpu_updates": 0,
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "sources": {
+    "test_engineering_evidence.py": "a12bb350d74f68c3b3cbf48caf8aa85133d14b5aa0ff9aee3c4c8a73dc9e9b10",
+    "test_study_index.py": "60a0788d47480add673fcbd4e8867e3ada16feb3807dec2c16f7c2ed345b50e2",
+    "test_tabulate.py": "a0b0984fee0a7115c6603dfa98cc3aa9773ef619e1f457bb8271c0e6e9cad4cc"
+  },
+  "tests": [
+    "test_immutable_reference (test_engineering_evidence.EngineeringEvidence.test_immutable_reference) ... ok",
+    "test_independent_comparison (test_engineering_evidence.EngineeringEvidence.test_independent_comparison) ... ok",
+    "test_unaccepted_node (test_engineering_evidence.EngineeringEvidence.test_unaccepted_node) ... ok",
+    "test_history_roster_without_scores (test_study_index.Endpoints.test_history_roster_without_scores) ... ok",
+    "test_interaction_and_seed_pairing (test_study_index.Endpoints.test_interaction_and_seed_pairing) ... ok",
+    "test_joint_unrounded_tie_and_missing (test_study_index.Endpoints.test_joint_unrounded_tie_and_missing) ... ok",
+    "test_permission_required_before_data (test_study_index.Endpoints.test_permission_required_before_data) ... ok",
+    "test_tier_and_candidate_boundaries (test_study_index.Endpoints.test_tier_and_candidate_boundaries) ... ok",
+    "test_class_reductions (test_tabulate.TableFixture.test_class_reductions) ... ok",
+    "test_complete_synthetic_design (test_tabulate.TableFixture.test_complete_synthetic_design) ... ok"
+  ]
+}
