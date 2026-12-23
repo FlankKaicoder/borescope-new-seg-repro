@@ -1,5 +1,9 @@
 # Experiment index
 
+## PCSS-P9-G1A · 本地数值与模块验收
+
+PASS_CPU_COMPONENTS。核对七份历史状态及学习率时钟，双辅助头四种活跃组合和对比损失独立计算测试通过。尚无 GPU 验收。 [回执](../results/pcss_phase9/NUMERIC.json)
+
 ## PCSS-P9-G0A · Phase 9 协议及历史身份
 
 PASS_LOCAL_ARCHIVES。冻结六臂、双种子和资源上限。历史 J0 两包逐成员核验通过，三个既定 VAL 端点只验身份。 [回执](../results/pcss_phase9/HISTORY.json)

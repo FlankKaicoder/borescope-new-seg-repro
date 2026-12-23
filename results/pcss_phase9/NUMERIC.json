@@ -1,0 +1,80 @@
+{
+  "fields": [
+    "step",
+    "lr",
+    "betas",
+    "weight_decay",
+    "accumulate"
+  ],
+  "history": {
+    "142": {
+      "0": {
+        "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63",
+        "ema": "1b96694e09ec3563c4e6a92bda430310720672786433375e0e3916b24e15ddc5",
+        "optimizer": "b66ba6407b83ffe0a4b7389fd5a1bf06dcbe0af20373e6df76cc0871c9e1114a",
+        "rng": "14c0bd3a1b50dd58d9807c497c5f57cdd27bcde29945532cbe8a23e7df1ef888",
+        "scaler": "0291aa8947f6d24cbd5e6cdeadb4e5bfc080769fcf92d5eac3b98acb8b85feaa",
+        "scheduler": "af9ae31cc41bb29689e28c7313e34b715ad5a9666e76eeb3cc51e1f165d26100",
+        "state": "f76bbd994086bfed4f8df7a73d1891a5b51776df3764a0c0a009fee0c4d9b0b6"
+      },
+      "200": {
+        "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63",
+        "ema": "3344f1cad26895b308246de95d31eff26dd69d4d5aa6b8103af1d5f0d9255461",
+        "optimizer": "db79cb84eb44f5286bd1ddaf80b2a3b03c301c34a76584d5a8fe5a1f42d4fad0",
+        "rng": "14c0bd3a1b50dd58d9807c497c5f57cdd27bcde29945532cbe8a23e7df1ef888",
+        "scaler": "d7c1bfe986f7c9622b17f76e19f3d5e464bb78cde96d9405204104db03cd4e4e",
+        "scheduler": "61c8df4dbf31a24726aaca6837aaa94f1602fe7f61d73711ff30b6bdc1e2fef6",
+        "state": "bd007c2b1590a5bc4bbac4b290b6e9a40852bf26d43d4d54e23429dbd8364b9e"
+      },
+      "5": {
+        "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63",
+        "ema": "ce3c3e640b1e6db04ecab317778aaa2c399a679b6c1d856966c4873d1c1311ed",
+        "optimizer": "da819fd88a7fe3f87672f4a2be12be2b85406f5838bce6bce0e9fa2bd570cdf9",
+        "rng": "14c0bd3a1b50dd58d9807c497c5f57cdd27bcde29945532cbe8a23e7df1ef888",
+        "scaler": "6b982027565edd41ef94f6cedbec059ebfce1f92fea36f7cf1a1ebd13edbbe7b",
+        "scheduler": "1bcd313b78ab68069688938f5bfb9c1fa24521353ffb0bc7d877067975ccad89",
+        "state": "673dda133e35bb6e292d9229a42261e9ac6b4cf1e1e71a7ec22eb7ade5c7b5d0"
+      }
+    },
+    "42": {
+      "0": {
+        "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63",
+        "ema": "b4e942d8bddbb8d56ab28f60bfa578eb3819c9da5696115394bb333d1a879004",
+        "optimizer": "b66ba6407b83ffe0a4b7389fd5a1bf06dcbe0af20373e6df76cc0871c9e1114a",
+        "rng": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+        "scaler": "0291aa8947f6d24cbd5e6cdeadb4e5bfc080769fcf92d5eac3b98acb8b85feaa",
+        "scheduler": "af9ae31cc41bb29689e28c7313e34b715ad5a9666e76eeb3cc51e1f165d26100",
+        "state": "c2fdc9b01866ad62a2492f57172113b20fa2702db53b85fe782ae42b4418870e"
+      },
+      "160": {
+        "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63",
+        "ema": "ad3bf90161906e165c492af610b8cecb28f4b4361bf72f4ae8968c60942a9a2c",
+        "optimizer": "a91cf46fa091bb0ec4b49acbe0aa11161efbc13450cb49782ab9a96a3e712204",
+        "rng": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+        "scaler": "63d3139f0fb0dc6e062e40b3af0244fe674647ea853acb32450da41dea94a52a",
+        "scheduler": "3cb4461652a693df8227f8b67eb98e3095a04c55b00f543f8264da5760cbc67f",
+        "state": "398ec7d618a19a17b5d1dc24e20546ac6b3d763bd54e2c56540e87755572a3ad"
+      },
+      "200": {
+        "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63",
+        "ema": "0d724dc3acf2cf71c325a72a732b182b0ff79ccfc6d133f2c7da0f30a9619618",
+        "optimizer": "b3b13b1100d60ffdd8f1207611e0a9f422fb406b0f611bedc912a4f5bc417a14",
+        "rng": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+        "scaler": "d7c1bfe986f7c9622b17f76e19f3d5e464bb78cde96d9405204104db03cd4e4e",
+        "scheduler": "61c8df4dbf31a24726aaca6837aaa94f1602fe7f61d73711ff30b6bdc1e2fef6",
+        "state": "3ff0121db0231cf0c8f87cec2883404c73df15af26ad38a2f639fbaf62010c36"
+      },
+      "5": {
+        "backend": "7b13f1c4b65819c9e8c9d192b45d5bfbad1ead9d358f961c1f44cf030f7e8f63",
+        "ema": "c7957cad42bcffd7e8fa35da611d9ceb56db54d3aa9fc8bc2b45ff17443287cc",
+        "optimizer": "e110d942da443e56146449c5498695004e1ac60c804364f57727085d6ff71a52",
+        "rng": "6289b6dbb0ee7e3593da682be88a46161183380e07e7097b00eda1bd18712197",
+        "scaler": "6b982027565edd41ef94f6cedbec059ebfce1f92fea36f7cf1a1ebd13edbbe7b",
+        "scheduler": "1bcd313b78ab68069688938f5bfb9c1fa24521353ffb0bc7d877067975ccad89",
+        "state": "e81b7f2dc41ce6372f7f1e0d00bb6287ad57c9def9d19cef566ee46e79fa9e7d"
+      }
+    }
+  },
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "schedule": "568e8d1f9e3a8eed2595ce32d638173f5ce0f6c86243db54fc6a0c7cb49b94dc"
+}
