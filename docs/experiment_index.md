@@ -1,5 +1,9 @@
 # Experiment index
 
+## PCSS-P9-G0A · Phase 9 协议及历史身份
+
+PASS_LOCAL_ARCHIVES。冻结六臂、双种子和资源上限。历史 J0 两包逐成员核验通过，三个既定 VAL 端点只验身份。 [回执](../results/pcss_phase9/HISTORY.json)
+
 ## PCSS-P8-G9 · Phase 8 最终科研收口
 
 PASS_G9_CLOSED。八臂已完成，27,300 步、1,040 评价、268 状态、520 预测。K1 −0.676、K3 +0.270、K4 +1.355、K5 −1.085 pp。保留 COCO 原生主基线，Box 列为候选。停止当前配方搜索。 [记录](pcss_phase8/FINAL.md)

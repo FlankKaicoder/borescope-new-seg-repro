@@ -1,0 +1,288 @@
+{
+  "caps": {
+    "all_val": 2019,
+    "combinations": 140,
+    "diagnostics": 110,
+    "engineering": 2500,
+    "formal": 50400,
+    "gpu_seconds": 216000,
+    "history_val": 3,
+    "paid_seconds": 259200,
+    "physical": 55420,
+    "repair_val": 96,
+    "replay": 2520,
+    "val": 1920,
+    "virtual": 1540
+  },
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "schedules": {
+    "legacy": {
+      "decay_product": 0.9895574680280242,
+      "inputs": 133600,
+      "landmarks": [
+        {
+          "accumulate": 1,
+          "batch_index": 0,
+          "betas": [
+            0.937,
+            0.999
+          ],
+          "epoch": 1,
+          "images": 32,
+          "lr": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "step": 1,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "accumulate": 1,
+          "batch_index": 20,
+          "betas": [
+            0.937,
+            0.999
+          ],
+          "epoch": 3,
+          "images": 28,
+          "lr": [
+            0.009743841269841269,
+            0.009743841269841269,
+            0.011331142857142859
+          ],
+          "step": 63,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "accumulate": 1,
+          "batch_index": 0,
+          "betas": [
+            0.937,
+            0.999
+          ],
+          "epoch": 4,
+          "images": 32,
+          "lr": [
+            0.0098515,
+            0.0098515,
+            0.0098515
+          ],
+          "step": 64,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "accumulate": 1,
+          "batch_index": 20,
+          "betas": [
+            0.937,
+            0.999
+          ],
+          "epoch": 5,
+          "images": 28,
+          "lr": [
+            0.009802,
+            0.009802,
+            0.009802
+          ],
+          "step": 105,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "accumulate": 1,
+          "batch_index": 0,
+          "betas": [
+            0.937,
+            0.999
+          ],
+          "epoch": 6,
+          "images": 32,
+          "lr": [
+            0.009752499999999999,
+            0.009752499999999999,
+            0.009752499999999999
+          ],
+          "step": 106,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "accumulate": 1,
+          "batch_index": 20,
+          "betas": [
+            0.937,
+            0.999
+          ],
+          "epoch": 200,
+          "images": 28,
+          "lr": [
+            0.00014950000000000006,
+            0.00014950000000000006,
+            0.00014950000000000006
+          ],
+          "step": 4200,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "sha": "82167b0e63d8ae5ae0a5c399b76d2ba29b31b3e3d322f1017a437364e1ee44fc",
+      "sum_weight_lr": 20.994841
+    },
+    "opt": {
+      "decay_product": 0.9990462394527603,
+      "inputs": 133600,
+      "landmarks": [
+        {
+          "accumulate": 1,
+          "batch_index": 0,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "epoch": 1,
+          "images": 32,
+          "lr": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "step": 1,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "accumulate": 1,
+          "batch_index": 20,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "epoch": 3,
+          "images": 28,
+          "lr": [
+            0.0008857151714285715,
+            0.0008857151714285715,
+            0.0008857151714285715
+          ],
+          "step": 63,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "accumulate": 1,
+          "batch_index": 0,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "epoch": 4,
+          "images": 32,
+          "lr": [
+            0.00089550135,
+            0.00089550135,
+            0.00089550135
+          ],
+          "step": 64,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "accumulate": 1,
+          "batch_index": 20,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "epoch": 5,
+          "images": 28,
+          "lr": [
+            0.0008910017999999999,
+            0.0008910017999999999,
+            0.0008910017999999999
+          ],
+          "step": 105,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "accumulate": 1,
+          "batch_index": 0,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "epoch": 6,
+          "images": 32,
+          "lr": [
+            0.0008865022499999999,
+            0.0008865022499999999,
+            0.0008865022499999999
+          ],
+          "step": 106,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "accumulate": 1,
+          "batch_index": 20,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "epoch": 200,
+          "images": 28,
+          "lr": [
+            1.3589550000000004e-05,
+            1.3589550000000004e-05,
+            1.3589550000000004e-05
+          ],
+          "step": 4200,
+          "weight_decay": [
+            0.0005,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "sha": "a6789e770b139efd19b895a2a77595ef9123b5960d3e0eb81b5f7147d2f2f2b5",
+      "sum_weight_lr": 1.9084310468999999
+    }
+  }
+}

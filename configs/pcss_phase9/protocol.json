@@ -1,0 +1,86 @@
+{
+  "id": "P9-1.1",
+  "base": "65d08e8f080d4b72ca303f4162fdf942f56d2f8a",
+  "model": "YOLO11n-seg",
+  "data": "V1",
+  "init": "fresh_COCO",
+  "epochs": 200,
+  "batch": 32,
+  "nbs": 32,
+  "imgsz": 640,
+  "batches": 21,
+  "last": 28,
+  "amp_scale": 1,
+  "fp32": "model.23.proto.cv2",
+  "clip": 10,
+  "optimizer": "AdamW",
+  "lr0": 0.000909,
+  "lrf": 0.01,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "warmup_bias_lr": 0,
+  "warmup_steps": 63,
+  "weight_decay": 0.0005,
+  "eps": 1e-8,
+  "mosaic": 0,
+  "observations": [
+    1,
+    63,
+    64,
+    105,
+    106,
+    1040,
+    2001,
+    3140,
+    3665,
+    4001,
+    4200
+  ],
+  "val": {
+    "period": 5,
+    "roles": [
+      "MASTER",
+      "EMA"
+    ],
+    "modes": [
+      "STANDARD",
+      "FIXED"
+    ],
+    "primary": "MASTER_STANDARD",
+    "best": "unrounded_box_plus_mask_ap5095_latest_tie",
+    "mask_iou": 0.5,
+    "conf": 0.25,
+    "tail6": [
+      175,
+      180,
+      185,
+      190,
+      195,
+      200
+    ],
+    "groups": 89,
+    "draws": 2000,
+    "rng": 20261213,
+    "valid": [
+      1740,
+      1995
+    ],
+    "grid": "fb2ad62eb861677285850084a19ef74f107354142287f5983254bde3239cbbbc"
+  },
+  "historic_val": [
+    [
+      42,
+      160
+    ],
+    [
+      42,
+      200
+    ],
+    [
+      142,
+      200
+    ]
+  ]
+}

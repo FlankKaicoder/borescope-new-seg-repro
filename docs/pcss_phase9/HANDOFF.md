@@ -1,0 +1,9 @@
+# Phase 9 执行交接
+
+## PCSS-P9-G0A · Phase 9 协议及历史身份
+
+PASS_LOCAL_ARCHIVES。冻结六臂、双种子和资源上限。历史 J0 两包逐成员核验通过，三个既定 VAL 端点只验身份。 [回执](../../results/pcss_phase9/HISTORY.json)
+
+## P9-00 协议冻结
+
+已获六臂双种子授权，按[冻结协议](PROTOCOL.md)执行。独立分支 codex/pcss-phase9-yolo11-final-study。私有材料由 P9_ARCH 指向独立 Windows 目录。训练与评价尚未认领。
