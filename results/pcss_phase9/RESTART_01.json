@@ -1,0 +1,239 @@
+{
+  "as_of_utc": "2026-12-23T16:21:37+00:00",
+  "checks": {
+    "assets": {
+      "bound_files": 1889,
+      "content": "c74e47df69c1a909089b61f3c17a440fb709aaddee52c9b92508ebe1bbd3f88c",
+      "identity": "289848daad87bbb8601251a88305d58dd48f41963f7d6adff0c4777603b14c4e",
+      "manifest": "fe6a36601c6c8d90cfddfc19ab58335552c18653b66f3535e84c97b4c222dc22",
+      "metadata": "50e4561534750edc5f1d739c4c8c24591edb6e75a9d70f8d1a640e2bd139c467",
+      "pairs": 521,
+      "sources": 345,
+      "train": 668,
+      "val_images": 154,
+      "val_instances": 296
+    },
+    "boot_mount_and_container_bound": true,
+    "cpu_gate": "cfd6d733b483_1",
+    "cpu_gate_logs": {
+      "PASS.json": "4fd4edc83c1fc74c2b2bf2524dacec29006e224a9676c68dad3ee6126edf1253",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "14cdc3dfbe37938f96699680a5cf1b1cb4e25746ea3ac1115b8348b4d6007b87"
+    },
+    "cpu_pass": true,
+    "evaluation_runs": 0,
+    "first_gate": {
+      "code": "7be0132e8728d13a1bcbaf981fc112d8dec1b056",
+      "error": "AdamW defaults",
+      "stage": "CPU_ADMISSION",
+      "stderr": "de81342c876a66cc1ac6c4f761869a62a2d7644be8c75fb8c7716cf7b054d7b3",
+      "stdout": "a44d4befa3641418eaa0877ed7f67958253bad05401cfc0973035c00f7b65209",
+      "updates": 0,
+      "val": 0
+    },
+    "gate_sha256": "4fd4edc83c1fc74c2b2bf2524dacec29006e224a9676c68dad3ee6126edf1253",
+    "historical_j0_members": 5696,
+    "historical_j0_states": 7,
+    "initializations": 12,
+    "local_cases": 27,
+    "local_receipt": "ab64cfd4988a69eddb0490852279572a11a826bd2212c4dd21f33d85c8f07c88",
+    "prior_restore": "e5eccf6ec637b66c4cc85ad71e0eb72d7b067d8f2920c7f4cb940617d4fdd178",
+    "private_dataset_and_model_hashes_confirmed": true,
+    "replay_epochs": 400,
+    "replica_bytes": 2423258515,
+    "replica_digest": "923b31331dfc237894012fc237ebce900c546edb1cfeb48e9fee8129daa822af",
+    "replica_files_removed": 0,
+    "seconds": 31.69904112815857,
+    "train_updates": 0,
+    "verified_replicas": 130
+  },
+  "deployment": {
+    "bytes": 1938609,
+    "commit": "cfd6d733b483a501696b98b9e560c09e31e57ef3",
+    "files": "d8af2c5b091d2671bdab851510078b9368d6fce4d9a273ccee94ec928b637d66",
+    "operations": "0144c6cc6af425244a4272474ad990ce613202210baea251d15528f77646698c",
+    "package": "f870bd648b97b341f76a4230eb5b932646abfb431f920672d3c56ffacf3e968b",
+    "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+    "start": "03519389a9d8ef1085b4c178ee432f8ef311863520b52332234781ad0e4a7312"
+  },
+  "evidence": {
+    "failure.json": "87a7000ab96bc05feaa1efd10e0c43fc93b33c86e2f86c6f36b61f0488ea3b7d",
+    "prior_verified.json": "f440fcf6e9301d7e8918f983c136a85a4ab0d8473e2fb015e6d0e97731d8c7e7",
+    "stop_command.json": "ed42f8a3fc46e3a9658e540af32acf7d8c4f601436c98be93d2e54038485305e",
+    "stop_intent.json": "c0d5ba53badaddbf26e72511cc38e43e62695a7705a8d079fe9cc4e35004b9ad"
+  },
+  "execution": {
+    "accepted_nodes": 0,
+    "approved_hard_limits": {
+      "all_val": 2019,
+      "combinations": 140,
+      "diagnostics": 110,
+      "engineering": 2500,
+      "formal": 50400,
+      "history_val": 3,
+      "physical": 55420,
+      "repair_val": 96,
+      "replay": 2520,
+      "val": 1920,
+      "virtual": 1540
+    },
+    "background_project_workers": 0,
+    "claims": 0,
+    "completed_runs": 0,
+    "consumed": {
+      "all_val": 0,
+      "combinations": 0,
+      "diagnostics": 0,
+      "engineering": 30,
+      "formal": 0,
+      "history_val": 0,
+      "physical": 30,
+      "repair_val": 0,
+      "replay": 0,
+      "val": 0,
+      "virtual": 0
+    },
+    "next": "legacy_42",
+    "nominal_totals_including_cpu": {
+      "all_val": 1923,
+      "combinations": 140,
+      "diagnostics": 110,
+      "engineering": 1944,
+      "formal": 50400,
+      "history_val": 3,
+      "physical": 52344,
+      "repair_val": 0,
+      "replay": 0,
+      "val": 1920,
+      "virtual": 1540
+    },
+    "permit_created": false,
+    "remaining": {
+      "calibrate": 1,
+      "cold": 12,
+      "disabled": 4,
+      "formal": 96,
+      "history": 3,
+      "legacy": 2,
+      "smoke": 12
+    },
+    "required_runs": 12,
+    "telemetry": {
+      "gpu_seconds": 0,
+      "investigate_runtime": false
+    },
+    "terminal_power_conditions_satisfied": false
+  },
+  "graph": "2ff11ce307506a2c2a5059969fcf6286f5f6dbd3cf7290bca418ca519560eb41",
+  "operations": "0144c6cc6af425244a4272474ad990ce613202210baea251d15528f77646698c",
+  "prior_stop": {
+    "action": "one_time_ssh",
+    "actor": "Codex",
+    "billing_stop_verified": null,
+    "command_unix": 1798041278.9417815,
+    "context": "legacy_5_3_price_unknown_idle_hold",
+    "interrupted_jobs": 0,
+    "old_boot_comparison": null,
+    "seconds_since_authorization_to_intent": 2358.9131364822388,
+    "time_cap_reached": false
+  },
+  "private_audit_sha256": "0dfc2d351f27a24907a19dc776cb642d26e336b41b81e519a68eee4b1256e582",
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "resource_snapshot": {
+    "available_ram": 31090819072,
+    "cgroup_limit": 32212254720,
+    "current_forecasts": {
+      "first": {
+        "data": 0,
+        "items": {
+          "cache": 0,
+          "extra": 0,
+          "fixed": 0,
+          "orders": 0,
+          "runtime_logs_recovery": 858993460,
+          "standard": 0,
+          "states": 115932204
+        },
+        "root": 974925664,
+        "shm": 4294967296
+      },
+      "normal": {
+        "data": 0,
+        "items": {
+          "cache": 0,
+          "extra": 0,
+          "fixed": 16200000,
+          "orders": 3696000,
+          "runtime_logs_recovery": 858993460,
+          "standard": 67065678,
+          "states": 405762714
+        },
+        "root": 1351717852,
+        "shm": 4294967296
+      },
+      "sample_segment": {
+        "data": 0,
+        "items": {
+          "cache": 0,
+          "extra": 0,
+          "fixed": 16200000,
+          "orders": 3696000,
+          "runtime_logs_recovery": 858993460,
+          "standard": 67065678,
+          "states": 347796612
+        },
+        "root": 1293751750,
+        "shm": 4294967296
+      }
+    },
+    "driver": "595.71.05",
+    "first_capacity_ok": true,
+    "free_mib": 11912,
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "gpu_percent": 0,
+    "packages": {
+      "numpy": "2.3.2",
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "ultralytics": "8.4.117"
+    },
+    "recheck_per_job": true,
+    "total_mib": 12288,
+    "visible_device_probe": {
+      "available": true,
+      "cuda": "12.8",
+      "devices": 1,
+      "initialized": false,
+      "python": "3.12.3",
+      "torch": "2.8.0+cu128"
+    },
+    "volumes": {
+      "data": {
+        "free_bytes": 1519751168,
+        "free_inodes": 731930256
+      },
+      "root": {
+        "free_bytes": 10327097344,
+        "free_inodes": 731930256
+      },
+      "shm": {
+        "free_bytes": 16106127360,
+        "free_inodes": 32969204
+      }
+    },
+    "windows_free_bytes": 181658480640
+  },
+  "revision": "P9-OPS-2",
+  "schedule": {
+    "project_stop_found_in_inspected_scope": false,
+    "provider_account_timer_verified": null,
+    "provider_changes": 0,
+    "removed": 0,
+    "server_files": 9,
+    "windows_tasks": 227
+  },
+  "server_online_at_check": true,
+  "start": "03519389a9d8ef1085b4c178ee432f8ef311863520b52332234781ad0e4a7312",
+  "state": "AWAIT_GOAL_RESUME",
+  "status": "READY_FOR_USER_GOAL_RESUME"
+}

@@ -1,5 +1,9 @@
 # Decision log
 
+## PCSS-P9-OPS2-RECOVERY · 重启恢复、CPU 准入与任务清点
+
+READY_FOR_USER_GOAL_RESUME。运维版本 OPS-2 生效，服务器保持开机。双端部署及 CPU 验收通过，累计 CPU 合成调用 30 次，正式训练 0/12，评价 0，队列 V3 认领 0/130。等待用户恢复目标模式后从 legacy_42 继续。 [回执](../results/pcss_phase9/RESTART_01.json)
+
 ## PCSS-P9-OPS2-F01 · 历史 AdamW 验收断言修复
 
 PASS_LOCAL_REGRESSION。首次服务器 CPU 准入识别到构造器默认值与实际参数组混用。已修正验收条件并保留历史签名，27 项回归通过。累计 30 次 CPU 合成更新，GPU 未启动。 [回执](../results/pcss_phase9/OFFLINE_04.json)
