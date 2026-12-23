@@ -1,5 +1,13 @@
 # Phase 9 执行交接
 
+## PCSS-P9-G5 · 两种子共享的 TRAIN 辅助监督标定
+
+PASS_TRAIN_ONLY_G5。两种子共 14 个状态、103 个组合、618 次虚拟 AdamW。首轮通过，联合系数为 1。SupCon 与空间监督固定权重分别为 8.461185825001134 和 46.65712946367829。206 份缓存和 84 次交换已独立核对。 [回执](../../results/pcss_phase9/engineering/G5_DECISION.json)
+
+## PCSS-P9-OPS2-F04 · 标定归档接收端长路径修复
+
+PASS_RECEIVER_RESUME。保留服务器已闭合的标定认领。Windows 改用同卷短暂存名，先前 464 个成员摘要保持一致，600 个成员独立恢复验真。无新增梯度、虚拟更新或正式调用。 [回执](../../results/pcss_phase9/engineering/G5_RECEIVE.json)
+
 ## PCSS-P9-DISABLED · 两个种子的 P0 与 SP 辅助关闭等价检查
 
 PASS_WINDOWS_RECHECK。四次各 105 步合计 420 次工程更新。原生输入、共同数值字段和 U105 原生完整参数及 EMA 与各自 J0 Smoke 一致。辅助梯度均未激活，144 个归档成员通过二次复核。 [回执](../../results/pcss_phase9/engineering/DISABLED_01.json)
