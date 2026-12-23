@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P9-OPS2-RESUME · 目标模式正式恢复与首次派工
+
+AUTHORIZED_FIRST_CLAIM。用户已正式恢复 Goal Mode。两端恢复许可与首次认领一致。首次派工为 legacy_42，认领前累计 CPU 合成更新 30 次。日常重连复用既有许可，先检查双端在途任务。实验期间保持开机。 [回执](../results/pcss_phase9/RESUME_01.json)
+
 ## PCSS-P9-OPS2-RECOVERY · 重启恢复、CPU 准入与任务清点
 
 READY_FOR_USER_GOAL_RESUME。运维版本 OPS-2 生效，服务器保持开机。双端部署及 CPU 验收通过，累计 CPU 合成调用 30 次，正式训练 0/12，评价 0，队列 V3 认领 0/130。等待用户恢复目标模式后从 legacy_42 继续。 [回执](../results/pcss_phase9/RESTART_01.json)
