@@ -28,6 +28,10 @@ AUTHORIZED_FIRST_CLAIM。用户已正式恢复 Goal Mode。两端恢复许可与
 
 READY_FOR_USER_GOAL_RESUME。运维版本 OPS-2 生效，服务器保持开机。双端部署及 CPU 验收通过，累计 CPU 合成调用 30 次，正式训练 0/12，评价 0，队列 V3 认领 0/130。等待用户恢复目标模式后从 legacy_42 继续。 [回执](../../results/pcss_phase9/RESTART_01.json)
 
+### 分段验收进展
+
+按每臂最新的 H200 回执确认累计进度，进行中的节点以 Windows 签收目录与服务器进程为准。首臂 [J0 Seed42](ARM_J0_42.md) 已验真。服务器在 Windows 独立恢复和当时任务缺口核算后首次使用 B2。见[轮转明细](../../results/pcss_phase9/engineering/ROTATION_J0_42.json)。容量满足后停止历史清理。保留 `ledger/rotation` 和 `ledger/dispatch` 原件。等待自动衔接时避免另外建立 SSH 会话影响 /proc 占用核查。
+
 ### 执行记录与重连入口
 
 用户已于北京时间 2026 年 12 月 24 日正式恢复目标模式。双端已有 GOAL_RESUMED.json。首次认领时间为 00 时 28 分 11 秒。服务器全程保持开机。遵守[最新服务器规则和最终九项核验](OPERATIONS_V2.md)。历史节点中的旧队列、计费、截止和中途停机要求均不得重新启用。
