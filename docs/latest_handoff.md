@@ -1,5 +1,13 @@
 # Phase 9 执行交接
 
+## PCSS-P9-OPS2-F02 · 首次 B1 轮转的进程占用检查中断与恢复
+
+RECONCILED_NO_REPLAY。读取瞬时进程描述符发生权限异常。两份轮转已完成，第三份确认仍存在。保留中断意图，重新核查三次进程占用并按实际缺口重新准入，两张工单合计 6 份已验真 B1 副本。E026 已承接，零训练或评价重放。 [回执](../results/pcss_phase9/engineering/ROTATION_FIRST.json)
+
+## PCSS-P9-J0-42-E025 · 首个正式分段与评价隔离验收
+
+PASS_WINDOWS_RECHECK。原生 Seed42 E001–E025 已闭合。525 步、20 次正式评价、6 个完整检查点，184 个成员独立恢复校验通过。E005 四次评价后 U106 与 Smoke、冷恢复一致。 [回执](../results/pcss_phase9/engineering/J0_42_025.json)
+
 ## PCSS-P9-HISTORY-VAL · 三个限定 MASTER Standard 历史端点补证
 
 PASS_WINDOWS_RECHECK。限定历史补证全部签收，逐图与原生排序证据已独立校验。三次额度已用完，禁止重复。正式 J0 Seed42 首段已派工，等待 E005 四次评价后 U106 验收。 [回执](../results/pcss_phase9/engineering/LEGACY_VAL.json)
