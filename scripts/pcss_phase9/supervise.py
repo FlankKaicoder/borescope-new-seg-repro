@@ -195,7 +195,7 @@ def supervise(args):
     ok=False
     reason=''
     with (job/'worker.log').open('xb') as log, (job/'health.jsonl').open('x') as health:
-        entry='calibrate_run' if c['stage']=='calibrate' else 'training'
+        entry='calibrate_run' if c['stage']=='calibrate' else 'worker_entry'
         child=subprocess.Popen([str(PY),'-B','-u','-m','scripts.pcss_phase9.'+entry,str(job)],cwd=SOURCE,
                 env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,
                 pass_fds=(lock.fileno(),))

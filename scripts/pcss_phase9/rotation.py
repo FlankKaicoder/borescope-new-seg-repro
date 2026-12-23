@@ -7,7 +7,7 @@ import re
 import stat
 import sys
 import time
-from .policy import ROOT,STO,PIN,CAL,safe_id,require,seal,read,sha256,digest,private,sync
+from .policy import ROOT,SOURCE,STO,PIN,CAL,safe_id,require,seal,read,sha256,digest,private,sync
 from .resources import snapshot,bind,forecast,gaps
 from .supervise import accepted
 
@@ -175,7 +175,10 @@ def rotate(req):
     next_job=graph()['nodes'][req['node']]
     require(not (ROOT/'accepted'/(req['node']+'.json')).exists(),'obsolete forecast')
     n=next_job['stage']
-    if n=='formal':
+    if 'admission' in req:
+        require(read(SOURCE.parent/'DEPLOYED.json')['commit']==req['admission'],'CPU gate source')
+        need=forecast()
+    elif n=='formal':
         need=forecast(5+int(next_job['start']==0),10,**req['maxima'])
     elif n=='calibrate':
         need=forecast(0,0,cache=req['cache'])

@@ -100,10 +100,13 @@ def live(code):
     return json.loads(remote(cmd))
 
 
-def preflight(code,node,receipts,high):
+def preflight(code,node,receipts,high,*,admission=None):
     row=graph()['nodes'][node]
     s=live(code)
-    if row['stage']=='calibrate':
+    if admission is not None:
+        require(root_for(admission)==code,'gate code')
+        need=forecast()  # same seven-state envelope as admission.cpu
+    elif row['stage']=='calibrate':
         need=forecast(0,0)
         need['shm']+=2*GIB
         windows_space(private(),12*GIB,gradient=True)
@@ -123,6 +126,8 @@ def preflight(code,node,receipts,high):
         ticket=f'B1_{time.time_ns()}'
         path=ROOT/'rotations'/ticket
         req=dict(ticket=ticket,protocol=PIN,node=node,maxima=high,cache=0,origin=s,verified=verified)
+        if admission is not None:
+            req['admission']=admission
         seal(private()/f'ledger/rotation/{ticket}.json',req)
         receipt(path.with_suffix('.json'),req)
         remote(env(code)+f'{PY} -B -m scripts.pcss_phase9.rotation {ticket}',timeout=600)
