@@ -38,11 +38,13 @@ def worker(spec):
         raise ValueError('seed')
 
 
-def manifest(seed):
+def manifest(seed,*,full=False):
     row,=[x for x in read(OUT/'HISTORY.json')['archives'] if x['seed']==seed]
-    path=ROOT/f'history/{seed}/reference.json'
-    require(sha256(path)==row['reference_sha'],'pinned reference')
+    path=ROOT/f'history/{seed}'/('reference.json' if full else 'train.json')
+    if full:
+        require(sha256(path)==row['reference_sha'],'pinned reference')
     payload=read(path)
+    require(full or set(payload)=={'inputs'},'TRAIN-only manifest')
     require(digest(payload['inputs'])==row['input_digest'] and len(payload['inputs'])==4200,'stream')
     return payload
 

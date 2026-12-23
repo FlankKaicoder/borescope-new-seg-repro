@@ -156,7 +156,7 @@ def train(out,c,guard,val,meter):
     cold=stage=='cold'
     formal=stage=='formal'
     weights=c['weights']
-    ref=manifest(seed)
+    ref=manifest(seed,full=True)
     binding=dict(seed=seed,arm_id=arm,method=c['task'],run=c['id'],approval_sha256=PIN,
                  source=c['commit'],weights=weights,calibration=c.get('decision'))
     a=build(arm,seed,legacy=legacy)

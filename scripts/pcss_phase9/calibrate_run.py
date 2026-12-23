@@ -130,7 +130,6 @@ def compute(out,c,meter):
 
 def run(job):
     from tools.pcss_v04 import pilot_run
-    from tools.pcss_phase2.run import approved_val
     from tools.exp18.guards import CPUExecutionGuard,TrainOnlyGuard
     from tools.pcss_phase4.initialize import _environment
     from tools.exp18.common import require

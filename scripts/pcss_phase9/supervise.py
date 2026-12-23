@@ -125,8 +125,10 @@ def request(args):
     budgets(used,task['reserve'])
     task['weights']=[]
     if task['arm']!='J0' and stage not in ('disabled','calibrate'):
-        accepted('calibrate')
+        src=ROOT/'jobs'/accepted('calibrate')/'run'
         cal=read(ROOT/'LAMBDA.json')
+        require(sha256(ROOT/'LAMBDA.json')==read(ROOT/'accepted/calibrate.json')['decision']
+                ==sha256(src/'LAMBDA.json')==read(src/'DONE.json')['decision'],'decision receipt')
         require(cal['status']=='PASS' and cal['protocol']==PIN and not (ROOT/'INVALID.json').exists(),'invalid weights')
         task.update(weights=cal['weights'],decision=digest(cal))
     return dict(**task,id=key,node=node,protocol=PIN,commit=d['commit'],cpu=args['cpu'],used=used,resources=s,need=need,
@@ -201,7 +203,8 @@ def supervise(args):
                 admit(s,dict(root=0,data=0,shm=0),gpu=False,mem=0)
             except Exception as err:
                 reason=str(err)
-                seal(job/'STOP.json',dict(error=reason))
+                if not (job/'STOP.json').exists():
+                    seal(job/'STOP.json',dict(error=reason))
             try:
                 child.wait(timeout=30)
             except subprocess.TimeoutExpired:

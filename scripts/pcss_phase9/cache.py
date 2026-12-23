@@ -87,6 +87,15 @@ def service(key):
     remote_dir=ROOT/'jobs'/key/'run/exchange'
     tag=f"{len(list(root.glob('*.ack')))+1:04}"
     req=remote_dir/(tag+'.json')
+    sent=root/(tag+'.prepared')
+    dest=mailbox/(tag+'.ack')
+    if sent.exists():
+        ack=read(sent)
+        import json
+        upload(dest,json.dumps(ack,sort_keys=True).encode())
+        require(readback(dest)==ack,'recovered cache ACK')
+        seal(root/(tag+'.ack'),ack)
+        return True
     head=remote(f'if test -s {req}; then cat {req};fi')
     if not head:
         return False
@@ -96,7 +105,7 @@ def service(key):
     require(doc['protocol']==PIN and doc['request']==tag and len(items)<=4 and
             sum(v['bytes'] for v in items.values())==doc['bytes']<=300*1024**2,'chunk envelope')
     index={safe_cache(n)+'.pt':[v['sha'],v['bytes']] for n,v in items.items()}
-    windows_space(private(),doc['bytes']+4096,gradient=True)
+    windows_space(private(),(doc['bytes'] if doc['kind']=='put' else 0)+4096,gradient=True)
     start=time.time()
     target=root/'restored'
     if doc['kind']=='put':
@@ -116,16 +125,12 @@ def service(key):
             require(read(root/'index'/(k+'.json'))==v,'unbound gradient block')
             f=target/(k+'.pt')
             p=stage/f.name
-            remote(f'''test "$(realpath -e {stage})" = {stage}
-test "$(stat -c %d {stage})" = "$(stat -c %d /dev/shm)"
-set -C
-if ! test -e {p}; then cat > {p};else cat > /dev/null;fi
-echo "{v['sha']}  {p}" | sha256sum -c --strict''',f.read_bytes(),timeout=300)
+            require(upload(p,f.read_bytes(),vectors=True)==v['sha'],'gradient return SHA')
         stream=None
     ack=dict(request_sha=hashlib.sha256(head).hexdigest(),verified=digest(items),stream=stream,
              restore=read_index(target,index))
     seal(root/(tag+'.json'),doc)
-    dest=mailbox/(tag+'.ack')
+    seal(sent,ack)
     upload(dest,json.dumps(ack,sort_keys=True).encode())
     require(readback(dest)==ack,'remote cache ACK')
     seal(root/(tag+'.ack'),ack)

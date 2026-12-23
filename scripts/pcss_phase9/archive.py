@@ -62,6 +62,15 @@ def read_index(target,index):
     return digest(observed)
 
 
+def validate_counts(c,counts):
+    require(set(counts)==set(c['reserve']) and all(type(v) is int and 0<v<=c['reserve'][k]
+            for k,v in counts.items()),'accounting range')
+    if c['stage']=='calibrate':
+        require(counts['virtual'] in (6*counts['combinations'],11*counts['combinations']),'virtual count')
+    else:
+        require(counts==c['reserve'],'accounting completeness')
+
+
 def verify(job,index,c):
     from .state import load
     import torch
@@ -71,7 +80,10 @@ def verify(job,index,c):
     run=t/'run'
     require(read(t/'CLAIM.json')==c and c['protocol']==PIN,'restore binding')
     done=read(run/'DONE.json')
-    require(done['claim']==sha256(t/'CLAIM.json') and done['counts']==c['reserve']
+    validate_counts(c,done['counts'])
+    import collections
+    journal=collections.Counter(json.loads(r)['kind'] for r in (run/'charges.jsonl').read_bytes().splitlines())
+    require(done['claim']==sha256(t/'CLAIM.json') and dict(journal)==done['counts']
             and done['charges']==sha256(run/'charges.jsonl'),'restore DONE')
     phase=c['stage']
     if phase=='calibrate':
@@ -89,6 +101,8 @@ def verify(job,index,c):
             require(sha256(run/'INITIAL.json')==info['initial'] and dec==read(run/'INITIAL.json')
                     and trial['decision']==pred and pred['status']==('PASS' if i==info['trial'] else 'HALVE_ONCE')
                     and trial['weights']==[x/(2**i) for x in dec['weights']],'decision replay')
+        require(info['combinations']==len(trial['records'])==done['counts']['combinations']
+                and info['virtual']==done['counts']['virtual']==(6+5*i)*info['combinations'],'verified actual usage')
         require(info['weights']==trial['weights'] and info['evidence']==sha256(run/f'VIRTUAL_{i}.json')
                 and info['cache_manifest']==sha256(run/'CACHE.json'),'lambda binding')
         root=private()/'gradients'/c['id']

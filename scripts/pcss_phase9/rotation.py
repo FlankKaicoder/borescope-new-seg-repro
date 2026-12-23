@@ -92,6 +92,74 @@ def verify_local(key):
     return ack
 
 
+def legacy_replicas(req,s,deficit):
+    from .legacy_storage import validate
+    import fcntl
+    receipt=req['historical']
+    require(receipt['protocol']==PIN and receipt['pin']==req['windows_recovery']
+            and receipt['pin']==sha256_local_json({k:v for k,v in receipt.items() if k!='pin'}),'Windows recovery pin')
+    kinds=validate(receipt['table'])
+    old=Path('/root/p8_20261218')
+    lock=(old/'GPU.lock').open('rb')
+    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    require(all((p/'CLOSE.json').is_file() for p in (old/'jobs').iterdir() if p.is_dir()),'prior projects not idle')
+    prior={}
+    for p in (ROOT/'rotations').glob('LEGACY_*/*.intent'):
+        ticket=read(p)
+        if not p.with_suffix('.done').exists():
+            raise ValueError('unreconciled retirement')
+        require(read(p.with_suffix('.done'))['intent']==sha256(p),'rotation chain')
+        prior[ticket['path']]=ticket['identity']
+    work={}
+    for path,r in receipt['table'].items():
+        p=Path(path)
+        require(p.is_absolute() and p.resolve()==p and not p.is_symlink(),'legacy location')
+        if path in prior:
+            require(not os.path.lexists(p) and prior[path][:2]==r[:2],'retired path reused')
+            continue
+        # B2 manifests store ctime then mtime. B3 stores mtime then ctime.
+        a,b=(r[5],r[4]) if kinds[path]=='B2' else (r[4],r[5])
+        now=[r[0],r[1],s['root'][2],r[3],a,b,r[6]]
+        require(identity(p)==now[1:],'changed server replica')
+        if kinds[path]=='B2':
+            job=p.parents[2]
+            require(sha256(job/'CLOSE.json')==receipt['documents'][job.name]['close'],'Phase 8 CLOSE')
+        else:
+            label=p.parts[3]+'_'+p.name+'.gz'
+            meta=receipt['documents'][label]['meta']
+            require(set(meta)=={p.stem+'.receipt.json','START.json','DONE.json','RESUME.json','POLICY.json'},
+                    'Phase 7 metadata')
+            for name,pin in meta.items():
+                q=(p.parent if name.endswith('.receipt.json') else p.parents[1])/name
+                require(q.resolve(strict=True)==q and sha256(q)==pin,'Phase 7 close')
+        work[p]=now
+    require(sum(p.stat().st_blocks*512 for p in work)>=deficit,'insufficient authorized space')
+    # Protect projects addressed by a live process even if its files are not currently open.
+    idle_owners(work)
+    for p,r in work.items():
+        require(identity(p)==r[1:] and sha256(p)==r[0] and identity(p)==r[1:],'restore source changed')
+    return work,lock
+
+
+def idle_owners(work):
+    owners={p.parents[2] for p in work}
+    for d in Path('/proc').iterdir():
+        if not d.name.isdecimal() or int(d.name)==os.getpid():
+            continue
+        try:
+            line=(d/'cmdline').read_bytes()
+            cwd=(d/'cwd').resolve(strict=True)
+            require(not any(str(k).encode() in line or cwd.is_relative_to(k) for k in owners),'active prior owner')
+        except (FileNotFoundError,ProcessLookupError):
+            continue
+
+
+def sha256_local_json(data):
+    import hashlib,json
+    return hashlib.sha256((json.dumps(data,sort_keys=True,ensure_ascii=False,indent=2,
+                                      allow_nan=False)+'\n').encode()).hexdigest()
+
+
 def rotate(req):
     import fcntl
     from .queue import graph
@@ -125,20 +193,30 @@ def rotate(req):
             if target.exists():
                 require(identity(target)==rec[1:] and sha256(target)==rec[0],'server metadata '+k)
                 work[target]=rec
+    historical='historical' in req
+    if historical:
+        require(not work and req['ticket'].startswith('LEGACY_') and req['verified'],'B1 first')
+        work,owner_lock=legacy_replicas(req,s,prior['root'])
+        require(not owner_lock.closed,'legacy lock')
     no_open({(v[2],v[3]) for v in work.values()})
     seal(loc/'BEFORE.json',dict(origin=s,need=need,gaps=prior,approved=req['verified'],
                                  candidates={str(p):v for p,v in work.items()}))
     used=0
-    for target,rec in sorted(work.items(),key=lambda x:-x[1][1]):
+    for target,rec in sorted(work.items(),key=lambda x:('p7_20261215' in str(x[0]),-x[1][1])):
         live=snapshot()
         bind(live,s)
         if not gaps(live,need)['root']:
             break
+        if historical:
+            idle_owners([target])
+        require(live['gpu'][2]==0 and live['gpu'][0]>=STO['min_gpu_mib'],'device occupied')
         token=loc/f'{used:04}'
         seal(token.with_suffix('.intent'),dict(path=str(target),identity=rec,at=time.time()))
         require(identity(target)==rec[1:] and sha256(target)==rec[0],'final compare')
         no_open({(rec[2],rec[3])})
-        require(identity(target)==rec[1:],'last identity')
+        current=snapshot()
+        bind(current,s)
+        require(identity(target)==rec[1:] and gaps(current,need)['root']>0,'last identity or deficit')
         target.unlink()
         sync(target.parent)
         require(not target.exists(),'retirement')

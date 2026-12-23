@@ -1,5 +1,5 @@
 """Immutable inputs and atomic evidence. Importing this module never initializes CUDA."""
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import json
 import math
 import os
@@ -8,9 +8,10 @@ import time
 from tools.exp18.common import require, digest, sha256, write_json_exclusive
 
 SOURCE = Path(__file__).resolve().parents[2]
-ROOT = Path('/root/p9_20261223')
-TMP = Path('/dev/shm/p9_20261223')
-DATA = Path('/root/autodl-tmp')
+RemotePath = Path if os.name=='posix' else PurePosixPath
+ROOT = RemotePath('/root/p9_20261223')
+TMP = RemotePath('/dev/shm/p9_20261223')
+DATA = RemotePath('/root/autodl-tmp')
 PY = DATA/'borescope-new-seg-repro/.venv/bin/python'
 OUT = SOURCE/'results/pcss_phase9'
 GIB = 1 << 30

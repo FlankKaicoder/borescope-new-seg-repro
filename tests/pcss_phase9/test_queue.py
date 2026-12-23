@@ -11,9 +11,35 @@ from scripts.pcss_phase9.rotation import candidates
 
 
 class Queue(unittest.TestCase):
+    def test_calibration_actual(self):
+        from scripts.pcss_phase9.archive import validate_counts
+        row=graph()['nodes']['calibrate']
+        for k in (6,11):
+            validate_counts(row,dict(combinations=84,virtual=84*k))
+        for n,v in [(0,0),(141,846),(84,501)]:
+            with self.assertRaises(ValueError):
+                validate_counts(row,dict(combinations=n,virtual=v))
+
+    def test_legacy_scope(self):
+        from scripts.pcss_phase9.legacy_storage import allowlist,validate
+        from collections import Counter
+        identities=allowlist()
+        self.assertEqual(Counter(identities.values()),dict(B2=125,B3=5))
+        self.assertFalse(any('R04' in p and 'E000' in p for p in identities))
+        with self.assertRaises(ValueError):
+            validate(dict(identities,extra='wrong'))
+
+    def test_paths(self):
+        from scripts.pcss_phase9.policy import ROOT,TMP,PY
+        for p in (ROOT,TMP,PY,ROOT/'dispatch'/'A_42'):
+            self.assertTrue(p.is_absolute() and str(p).startswith('/') and str(p)==p.as_posix())
+
     def test_counts(self):
         g=graph()
         self.assertEqual((len(g['nodes']),g['nominal']['physical'],g['nominal']['all_val']),(130,52314,1923))
+        off=[k for k in g['order'] if k.startswith('disabled_')]
+        self.assertEqual(len(off),4)
+        self.assertTrue(set(off)<=set(g['nodes']['calibrate']['deps']))
         self.assertEqual(next_node({},set()),'legacy_42')
         self.assertEqual(next_node({}, {'legacy_42'}),'legacy_142')
         self.assertIsNone(next_node({}, {'legacy_42','legacy_142'}))

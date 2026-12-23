@@ -40,7 +40,8 @@ def rate():
     p=private()/'ledger/current_rate.json'
     require(p.exists(),'account price required')
     c=read(p)
-    require(c['host_hash']==HOST and c['hourly']>0 and c['hours']==72 and c['currency']=='CNY'
+    import math
+    require(c['host_hash']==HOST and type(c['hourly']) in (float,int) and math.isfinite(c['hourly']) and c['hourly']>0 and c['hours']==72 and c['currency']=='CNY'
             and c['billing']=='existing' and c['evidence'],'existing authenticated price only')
     return dict(host_hash=HOST,hourly=c['hourly'],hours=72,rate_sha=sha256(p))
 
@@ -136,7 +137,22 @@ def preflight(code,node,receipts,high):
         remote(env(code)+f'{PY} -B -m scripts.pcss_phase9.rotation {ticket}',timeout=600)
         end=readback(path/'END.json')
         seal(private()/f'ledger/rotation/{ticket}.end',end)
-        require(not any(end['gaps'].values()),'remaining volume deficit after B1 '+str(end['gaps']))
+        if end['gaps']['root']>0 and verified:
+            from .legacy_storage import windows_verify
+            proof=windows_verify()
+            ticket=f'LEGACY_{time.time_ns()}'
+            path=ROOT/'rotations'/ticket
+            req.update(ticket=ticket,historical=proof,windows_recovery=proof['pin'])
+            require(read(OUT/'RECOVERY_01.json')['windows_receipt']==proof['pin'],'legacy restore anchor')
+            again=live(code)
+            if not any(gaps(again,need).values()):
+                return
+            seal(private()/f'ledger/rotation/{ticket}.json',req)
+            receipt(path.with_suffix('.json'),req)
+            remote(env(code)+f'{PY} -B -m scripts.pcss_phase9.rotation {ticket}',timeout=900)
+            end=readback(path/'END.json')
+            seal(private()/f'ledger/rotation/{ticket}.end',end)
+        require(not any(end['gaps'].values()),'remaining volume deficit '+str(end['gaps']))
 
 
 def cpu_count():
@@ -153,7 +169,7 @@ def start(commit,gate,node,receipts):
     if row['stage']=='history':
         f=private()/f"history/{row['seed']}/E{row['end']:03}.pt"
         require(sha256(f)==read(f.parent/'reference.json')['states'][f.name],'historical binary identity')
-        upload(ROOT/'history'/str(row['seed'])/f.name,f.read_bytes())
+        retry(lambda:upload(ROOT/'history'/str(row['seed'])/f.name,f.read_bytes()))
     high=maxima(receipts)
     preflight(code,node,receipts,high)
     args=dict(protocol=PIN,node=node,graph=digest(graph()),commit=commit,gate=gate,gate_sha=sha256(g),
@@ -161,7 +177,7 @@ def start(commit,gate,node,receipts):
     loc=private()/f'ledger/dispatch/{suffix}.json'
     seal(loc,args)
     dispatch=ROOT/'dispatch'/suffix
-    receipt(dispatch.with_suffix('.json'),args)
+    retry(lambda:receipt(dispatch.with_suffix('.json'),args))
     # Never repeat the detached start command after an unknown SSH outcome.
     intent=loc.with_suffix('.launch')
     seal(intent,dict(request=sha256(loc),at=time.time()))

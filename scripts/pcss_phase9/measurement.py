@@ -29,7 +29,7 @@ def choose(packets,e):
     cursor=packets.open(e)
     rows=[eligibility(cursor.take()) for _ in range(21)]
     decision=select(rows,e)
-    # Reread these same verified CPU packets, with no second generation and no second gradient pass.
+    # The collection pass must reproduce the chosen input and auxiliary identity exactly.
     return rows,decision
 
 

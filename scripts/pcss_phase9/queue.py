@@ -42,9 +42,9 @@ def graph():
     for s,e in PLAN['historic_val']:
         add(f'history_{s}_{e}',f'J0_{s}','history',0,e,bridge)
     j0=[formal(t,cold) for t in ARMS[:2]]
-    cal=add('calibrate','SP_42','calibrate',0,0,j0)
-    off=[add('disabled_'+t,t,'disabled',0,5,[cal],'smoke_J0_'+t.split('_')[1]) for t in ARMS[2:]
+    off=[add('disabled_'+t,t,'disabled',0,5,j0,'smoke_J0_'+t.split('_')[1]) for t in ARMS[2:]
          if t.split('_')[0] in ('SP','P0')]
+    cal=add('calibrate','SP_42','calibrate',0,0,[*j0,*off])
     helpers={}
     for task in ARMS[2:]:
         helpers[task]=smoke(task,[cal,*off])
@@ -78,8 +78,8 @@ def budgets(charged,reserve):
 
 def initialize():
     plan=graph()
-    key=seal(private()/'ledger/queue_v1.json',plan)
-    return seal(OUT/'QUEUE_V1.json',dict(protocol=PIN,graph=digest(plan),sha=key,nodes=len(plan['nodes']),
+    key=seal(private()/'ledger/queue_v2.json',plan)
+    return seal(OUT/'QUEUE_V2.json',dict(protocol=PIN,graph=digest(plan),sha=key,nodes=len(plan['nodes']),
                                      nominal=plan['nominal'],formal_segments=96))
 
 

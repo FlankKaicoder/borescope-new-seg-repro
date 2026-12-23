@@ -8,7 +8,7 @@ import shlex
 import subprocess
 import sys
 import time
-from .policy import ROOT, PY, SOURCE, OUT, BRANCH, PIN, HOST, PLAN, safe_id, require, sha256, seal, private, read
+from .policy import ROOT, TMP, PY, SOURCE, OUT, BRANCH, PIN, HOST, PLAN, safe_id, require, sha256, seal, private, read
 from .resources import windows_space
 
 def ssh():
@@ -51,19 +51,33 @@ def bundle():
     return commit,data
 
 
-def upload(path, data):
-    require(path.is_relative_to(ROOT) and '..' not in path.parts,'destination scope')
+def upload(path, data, *, vectors=False):
+    require(path.is_relative_to(TMP if vectors else ROOT) and '..' not in path.parts and
+            all(c.isalnum() or c in '/_-.' for c in str(path)) and
+            (not vectors or path.parent.name=='vectors' and path.parent.parent.parent==TMP
+             and path.parent.parent.name.startswith('calibrate_') and path.suffix=='.pt'),'destination scope')
     label=shlex.quote(str(path))
     pin=hashlib.sha256(data).hexdigest()
     remote(f'''set -o noclobber
 test "$(realpath -m {label})" = {label}
+test ! -L {label}
 mkdir -p {shlex.quote(str(path.parent))}
+test "$(stat -c %d {path.parent})" = "$(stat -c %d {TMP.parent if vectors else ROOT.parent})"
 if [ ! -e {label} ]; then
-  cat > {label}
+  incoming=$(mktemp {label}.part.XXXXXXXX)
+  trap 'test ! -f "$incoming" || unlink -- "$incoming"' EXIT
+  cat >| "$incoming"
+  test "$(stat -c %s "$incoming")" = "{len(data)}"
+  echo "{pin}  $incoming" | sha256sum --check --strict
+  sync -f "$incoming"
+  ln -T -- "$incoming" {label}
+  unlink -- "$incoming"
+  trap - EXIT
+  sync -f {path.parent}
 else
   cat > /dev/null
 fi
-test -f {label} && test ! -L {label}
+test -f {label} && test ! -L {label} && test "$(stat -c %h {label})" = 1
 echo "{pin}  "{label} | sha256sum --check --strict''',data,timeout=900)
     return pin
 
@@ -85,7 +99,9 @@ test "$(df --output=avail -B1 /root | tail -1)" -gt {8*2**30+len(raw)*20+1000000
     for row in read(OUT/'HISTORY.json')['archives']:
         f=private()/'history'/str(row['seed'])/'reference.json'
         require(sha256(f)==row['reference_sha'],'changed reference')
-        upload(ROOT/'history'/str(row['seed'])/f.name,f.read_bytes())
+        home=ROOT/'history'/str(row['seed'])
+        upload(home/f.name,f.read_bytes())
+        upload(home/'train.json',json.dumps(dict(inputs=read(f)['inputs']),sort_keys=True).encode())
     command=f'''cd {base}
 test ! -e code
 mkdir code
