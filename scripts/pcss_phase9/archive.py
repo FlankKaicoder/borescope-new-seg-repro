@@ -35,7 +35,10 @@ def restore_package(blob,target,index):
             h=hashlib.sha256()
             src=tar.extractfile(item)
             if not p.exists():
-                tmp=p.with_name(p.name+f'.part-{time.time_ns()}')
+                # Keep staging on the same volume without lengthening deep compiler-cache names.
+                tmp=target/f'.p9-part-{time.time_ns()}'
+                require(tmp.name not in index and tmp.resolve()==tmp and p.parent.resolve(strict=True)==p.parent
+                        and target.stat().st_dev==p.parent.stat().st_dev,'temporary archive path')
                 with tmp.open('xb') as f:
                     while block:=src.read(1048576):
                         f.write(block)
