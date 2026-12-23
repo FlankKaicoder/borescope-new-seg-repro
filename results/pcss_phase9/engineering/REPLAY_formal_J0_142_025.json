@@ -1,0 +1,58 @@
+{
+  "accepted_index": "556d0f157fbeffb98ab9a42bfa236f0f6abbb123a5e987da681ca040371c5b93",
+  "after": {
+    "formal": 420,
+    "repair_val": 1,
+    "replay": 105,
+    "val": 19
+  },
+  "before": {
+    "formal": 105,
+    "val": 1
+  },
+  "fault": "d877a5a642756cd81a9b3a1b4178333767b79e0ffa4fc68060d3840107c3e41c",
+  "fd_transfers": 2,
+  "initial": "cfd6d733b483a501696b98b9e560c09e31e57ef3",
+  "matched_checkpoints": [
+    "E000",
+    "E005"
+  ],
+  "math": "8d853b390d6a7ac6de750eaaae1889e566d9d21c2b27be6a7e60c8f01ac83771",
+  "node": "formal_J0_142_025",
+  "nominal": {
+    "formal": 525,
+    "val": 20
+  },
+  "physical": {
+    "formal": 525,
+    "repair_val": 1,
+    "replay": 105,
+    "val": 20
+  },
+  "post_val_U106": true,
+  "previous_bytes": 108,
+  "prior_seconds": 508,
+  "probe": "d8b5989a0658d1e6b6cc8582b433e30f5f1bef8d1f05d73845aa92d428854163",
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "queue_max_bytes": 82,
+  "repair": "7b87a6934be91ee228b5096aa693303cef0fc2e9f0c1ac1f5b54769a5a81a751",
+  "repeated_rows_matched": 105,
+  "restart": {
+    "prefix": 0,
+    "repeat_val": [
+      "005_MASTER_STANDARD"
+    ],
+    "replay_until": 105,
+    "reserve": {
+      "formal": 420,
+      "repair_val": 1,
+      "replay": 105,
+      "val": 19
+    },
+    "resume_epoch": 0,
+    "seen": []
+  },
+  "source": "774d154d5dc28478b01aed67aa3ddecc709968fa",
+  "status": "PASS_REPLAY_AUDIT",
+  "tested_bytes": 102
+}
