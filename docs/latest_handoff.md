@@ -1,5 +1,9 @@
 # Phase 9 执行交接
 
+## PCSS-P9-G1B · 标定与分段执行代码离线验证
+
+PASS_OFFLINE_ONLY。13 项通过。以 QUEUE_V1 为准。累计本地工程调用 12 次，真实 GPU 验收与正式训练尚未开始。 [回执](../results/pcss_phase9/OFFLINE_01.json)
+
 ## PCSS-P9-G1A · 本地数值与模块验收
 
 PASS_CPU_COMPONENTS。核对七份历史状态及学习率时钟，双辅助头四种活跃组合和对比损失独立计算测试通过。尚无 GPU 验收。 [回执](../results/pcss_phase9/NUMERIC.json)

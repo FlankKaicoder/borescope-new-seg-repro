@@ -113,6 +113,7 @@ def native_role(x):
 
 class Meter:
     def __init__(self,out,claim):
+        self.stop=out.parent/'STOP.json'
         self.claim=claim
         self.file=(out/'charges.jsonl').open('x',encoding='ascii')
         self.counts={k:0 for k in claim['reserve']}
@@ -122,6 +123,7 @@ class Meter:
         self.last=claim['start']*21
 
     def charge(self,key,tag):
+        require(not self.stop.exists(),'resource fence')
         require(time.time()+90<self.deadline,'time reserve before physical call')
         require(self.counts[key]<self.claim['reserve'][key],'exhausted '+key)
         self.counts[key]+=1
@@ -196,7 +198,7 @@ def train(out,c,guard,val,meter):
         witness['rows']=[]
     with (out/'steps.jsonl').open('x') as log:
         for epoch in range(c['start']+1,c['end']+1):
-            require(time.time()+180<meter.deadline,'epoch margin')
+            require(not meter.stop.exists() and time.time()+180<meter.deadline,'epoch or resource margin')
             started=time.monotonic()
             enter(a,epoch)
             packets.open(epoch-1)

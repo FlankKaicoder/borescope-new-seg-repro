@@ -1,0 +1,57 @@
+import hashlib
+import io
+import tarfile
+import unittest
+import tempfile
+from pathlib import Path
+from scripts.pcss_phase9.archive import restore_package,read_index
+from scripts.pcss_phase9.policy import LIMITS
+from scripts.pcss_phase9.queue import graph,next_node,budgets
+from scripts.pcss_phase9.rotation import candidates
+
+
+class Queue(unittest.TestCase):
+    def test_counts(self):
+        g=graph()
+        self.assertEqual((len(g['nodes']),g['nominal']['physical'],g['nominal']['all_val']),(130,52314,1923))
+        self.assertEqual(next_node({},set()),'legacy_42')
+        self.assertEqual(next_node({}, {'legacy_42'}),'legacy_142')
+        self.assertIsNone(next_node({}, {'legacy_42','legacy_142'}))
+        for key in ('engineering','history_val','val','diagnostics','combinations','gpu_seconds','paid_seconds'):
+            with self.assertRaises(ValueError):
+                budgets({key:LIMITS[key]},{key:1})
+
+    def test_segments(self):
+        rows=[]
+        for e in (25,50,75):
+            c=dict(stage='formal',task='J0_42',arm='J0',end=e,id=str(e))
+            idx={f'run/checkpoints/E{i:03}.pt':[] for i in range(0 if e==25 else e-20,e+1,5)}
+            idx.update({'run/steps.jsonl':[],'run/val/005_MASTER_STANDARD.npz':[]})
+            rows.append((c,idx))
+        for cal in (False,True):
+            f={p for files in candidates(rows,cal).values() for p in files}
+            self.assertFalse(any(p.endswith(('070.pt','075.pt','.jsonl')) for p in f))
+            self.assertEqual('run/checkpoints/E050.pt' in f,cal)
+            self.assertIn('run/checkpoints/E045.pt',f)
+
+    def test_archive(self):
+        data=b'one segment'
+        sha=hashlib.sha256(data).hexdigest()
+        def sample(k):
+            b=io.BytesIO()
+            with tarfile.open(mode='w',fileobj=b) as tar:
+                h=tarfile.TarInfo(k)
+                h.size=len(data)
+                tar.addfile(h,io.BytesIO(data))
+            return b.getvalue()
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp).resolve()
+            idx={'run/tiny':[sha,len(data)]}
+            for _ in range(2):
+                restore_package(sample('run/tiny'),target,idx)
+                read_index(target,idx)
+            for k in ('../escape','run/wrong','/abs','C:/unc'):
+                with self.assertRaises(ValueError):
+                    restore_package(sample(k),target,idx)
+            with self.assertRaises(ValueError):
+                read_index(target,{'run/tiny':['f'*64,len(data)]})
