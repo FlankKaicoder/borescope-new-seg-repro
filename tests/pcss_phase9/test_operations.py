@@ -98,6 +98,34 @@ class Operations(unittest.TestCase):
             with self.assertRaises(ValueError):
                 budgets(dict(engineering=2500),dict(engineering=1))
 
+    def test_effective_adamw_groups(self):
+        import copy
+        import torch
+        from types import SimpleNamespace as NS
+        from scripts.pcss_phase9.state import check_optimizer
+        from scripts.pcss_phase9.policy import private
+        for seed in (42,142):
+            x=torch.load(private()/f'history/{seed}/E000.pt',map_location='cpu',weights_only=True)
+            for legacy in (True,False):
+                groups=copy.deepcopy(x['optimizer']['param_groups'])
+                defaults=dict(lr=.001,betas=(.9,.999),eps=1e-8,weight_decay=.01)
+                args=NS(lr0=.01,momentum=.937,warmup_bias_lr=.1)
+                if not legacy:
+                    args=NS(lr0=.000909,momentum=.9,warmup_bias_lr=0.)
+                    for group in [defaults,*groups]:
+                        group.update(lr=.000909,betas=(.9,.999))
+                opt=NS(defaults=defaults,param_groups=groups)
+                check_optimizer(args,opt,legacy)
+                for i in range(3):
+                    for k,val in [('lr',.1),('betas',(.8,.98)),('eps',1e-5),('weight_decay',.05)]:
+                        bad=copy.deepcopy(opt)
+                        bad.param_groups[i][k]=val
+                        with self.assertRaisesRegex(ValueError,'effective group'):
+                            check_optimizer(args,bad,legacy)
+                opt.defaults['lr']=.2
+                with self.assertRaisesRegex(ValueError,'constructor'):
+                    check_optimizer(args,opt,legacy)
+
     def test_alert_only(self):
         for t in (0,215999,216000,259200,259201,10**9):
             r=ops.telemetry(t)

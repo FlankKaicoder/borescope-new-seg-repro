@@ -90,6 +90,20 @@ def profile(seed):
     return dict(cfg,seed=seed,decoder_seed=seed,matching_seed=seed)
 
 
+def check_optimizer(args,opt,legacy):
+    # The upstream builder passes lr and betas on each group, not to the constructor.
+    lr,betas,bias=(.01,(.937,.999),.1) if legacy else (PLAN['lr0'],tuple(PLAN['betas']),PLAN['warmup_bias_lr'])
+    defaults=(.001,(.9,.999)) if legacy else (lr,betas)
+    require((opt.defaults['lr'],tuple(opt.defaults['betas']))==defaults and
+            opt.defaults['eps']==1e-8 and opt.defaults['weight_decay']==.01,'AdamW constructor defaults')
+    require((args.lr0,args.momentum,args.warmup_bias_lr)==(lr,betas[0],bias),'model recipe')
+    groups=opt.param_groups
+    require([g['param_group'] for g in groups]==['weight','bn','bias'] and
+            [g['weight_decay'] for g in groups]==[.0005,0.,0.] and
+            all(g['lr']==lr and tuple(g['betas'])==betas and g['eps']==1e-8 for g in groups),
+            'AdamW effective group recipe')
+
+
 def build(arm,seed,*,legacy=False,device='cuda'):
     import torch
     from tools.exp18.checkpoint import optimizer_names, state_hash, _tree
@@ -132,8 +146,7 @@ def build(arm,seed,*,legacy=False,device='cuda'):
         model.args.warmup_bias_lr=0.
         for g in [opt.defaults,*opt.param_groups]:
             g.update(lr=PLAN['lr0'],betas=tuple(PLAN['betas']))
-    require(model.args.lr0==opt.defaults['lr'] and model.args.momentum==opt.defaults['betas'][0]
-            and [g['weight_decay'] for g in opt.param_groups]==[.0005,0.,0.],'AdamW defaults')
+    check_optimizer(model.args,opt,legacy)
     sched=torch.optim.lr_scheduler.LambdaLR(opt,lambda e:(1-e/200.)*.99+.01)
     sched.last_epoch=-1
     require(sched.base_lrs==sched.get_last_lr()==[model.args.lr0]*3
