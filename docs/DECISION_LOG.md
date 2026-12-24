@@ -1,5 +1,13 @@
 # Decision log
 
+## PCSS-P9-HOLD-A0-42 · A0 Seed42 Smoke 梯度重构未通过
+
+HOLD_GRADIENT_L2。U64 更新前停止，backbone 误差 35.7883 超过 8.28013，native 误差 36.3284 超过 11.2606，other 误差 5.25723 超过 5.13244。已发生 63 次工程更新。锁定该次 Smoke、冷恢复和对应正式分段，保留未通过的原始证据。独立任务继续。 [回执](../results/pcss_phase9/engineering/HOLD_smoke_A0_42.json)
+
+## PCSS-P9-HOLD-P0-42 · P0 Seed42 Smoke 梯度重构未通过
+
+HOLD_GRADIENT_L2。U64 更新前停止，backbone 误差 37.7244 超过 8.67810，native 误差 38.0035 超过 11.2494。已发生 63 次工程更新。锁定该次 Smoke、冷恢复和对应正式分段，保留未通过的原始证据。独立任务继续。 [回执](../results/pcss_phase9/engineering/HOLD_smoke_P0_42.json)
+
 ## PCSS-P9-AUX-S1-142 · S1 Seed142 Smoke 与冷恢复核验
 
 PASS_WINDOWS_RECHECK。连续 Smoke 106 步，通过预定分域重构检查。从 E005 冷恢复的 U106 完整数值状态相同。工程更新共 107 次，Windows 二次验真 56 个成员。 [回执](../results/pcss_phase9/engineering/AUX_S1_142.json)

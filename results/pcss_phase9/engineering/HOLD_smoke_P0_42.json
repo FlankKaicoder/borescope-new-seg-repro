@@ -1,0 +1,67 @@
+{
+  "attempted": 64,
+  "charged": {
+    "engineering": 63
+  },
+  "claim": "125c6d334a5840c9d1b707259e9f37d4944ba4158c2e5c7650c20a9466e02c8e",
+  "close": "0c3c29ac54c316f3f99dfd706c3cfc71129d83bba01f452c54d766e43279a2f1",
+  "dispatch": "2ac28c0c77e0d84fc28d6c9398f1773271a3e4737339dc505bdffffeb5b13b92",
+  "failure": "a1c29ae60da3493bdf04d7632a990e9e1c7a310c615e012d551fbf674807e1cd",
+  "guard": {
+    "error": {
+      "backbone": 37.724406614550674,
+      "decoder": 0.013676663206989645,
+      "native": 38.00349727506914,
+      "neck": 2.5841988701193213,
+      "other": 3.8020244004539827,
+      "p3": 2.3207837307080457,
+      "proto": 0.0384366265309059
+    },
+    "failed": [
+      "backbone",
+      "native"
+    ],
+    "limit": {
+      "backbone": 8.678100634003407,
+      "decoder": 0.5222189212994434,
+      "native": 11.249428793896522,
+      "neck": 4.215033758591978,
+      "other": 5.173013071153451,
+      "p3": 3.3030309801015427,
+      "proto": 1.2023443090867265
+    },
+    "rule": [
+      1e-07,
+      0.01
+    ]
+  },
+  "manifest": "8b183ad756d70c5dde3cdbd703fac201d85f1390765d0b3fc1efc12ca1742798",
+  "math": "8d853b390d6a7ac6de750eaaae1889e566d9d21c2b27be6a7e60c8f01ac83771",
+  "node": "smoke_P0_42",
+  "previous_ratios": {
+    "1": {
+      "backbone": 0.0,
+      "native": 0.0,
+      "neck": 0.0,
+      "other": 0.0,
+      "p3": 0.0,
+      "proto": 0.0
+    },
+    "63": {
+      "backbone": 0.0,
+      "native": 0.0,
+      "neck": 0.0,
+      "other": 0.0,
+      "p3": 0.0,
+      "proto": 0.0
+    }
+  },
+  "private_receipt": "81252afde2c61ea49c748769f1e0334962d4b9e6c85e27d19cddd434bda362c2",
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "source": "e4e136d01d65b7a3fc901158049fbb72fb0f2196",
+  "status": "HOLD_GRADIENT_L2",
+  "weights": [
+    8.461185825001134,
+    46.65712946367829
+  ]
+}
