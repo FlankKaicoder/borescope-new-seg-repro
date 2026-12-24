@@ -93,6 +93,25 @@ def remote_inventory(key):
     return dict(**base,index={q['file']:inspect_batch(folder/q['file'],q) for q in base['records']})
 
 
+def admission_memory(deployment):
+    """Mirror G1's actual imports before its snapshot. Never initialize CUDA or enter the data checks."""
+    from .admission import cpu
+    from tools.pcss_phase4.replay_packets import verify_replay
+    from tools.pcss_phase4.initialize import verify_preseal
+    from tools.pcss_phase2.packets import reference,pilot_packets
+    import torch
+    from .supervise import validate_sources
+    require(os.environ['CUDA_VISIBLE_DEVICES']=='' and not torch.cuda.is_initialized(),'CPU admission only')
+    require(validate_sources()['commit']==deployment,'gate revision')
+    first=ROOT/'admission'/(deployment[:12]+'_1')
+    require(not (first/'PASS.json').exists() and
+            (first/'stderr').read_text().rstrip().endswith('ValueError: cgroup reserve including packets'),
+            'no admission rejection')
+    require(not any((d/'PASS.json').exists() for d in first.parent.glob(deployment[:12]+'_*')),
+            'admitted already')
+    return snapshot()
+
+
 def retire(request):
     import fcntl
     from .rotation import no_open, idle_owners
@@ -103,7 +122,7 @@ def retire(request):
     require(validate_sources()['commit']==request['deployment'],'deployment pin')
     require(request['script']==_script_pin,'storage source drift')
     key=safe_id(request['id'])
-    now=snapshot()
+    now=admission_memory(request['deployment']) if request.get('gate_retry') else snapshot()
     node=request['next_node']
     stage=graph()['nodes'][node]['stage']
     require(not (ROOT/'accepted'/(safe_id(node)+'.json')).exists() and request['protocol']==PIN and
@@ -155,7 +174,7 @@ def remote_action(deployment,name,args):
     from .link import remote
     from .coordinator import env,root_for
     import subprocess
-    require(name in ('remote_inventory','retire'),'invalid action')
+    require(name in ('remote_inventory','retire','admission_memory'),'invalid action')
     script=Path(__file__).read_bytes()
     tracked=subprocess.check_output(['git','show','HEAD:scripts/pcss_phase9/packet_retirement.py'])
     require(tracked==script,'uncommitted maintenance code')
@@ -215,7 +234,7 @@ def stage(deployment,key):
     return proof
 
 
-def release(deployment,key):
+def release(deployment,key,*,gate_retry=False):
     from .coordinator import live,closed,root_for
     from .queue import next_node
     from .gradient_hold import suspension
@@ -233,14 +252,14 @@ def release(deployment,key):
                 path.with_suffix('.reconciled').exists(),'active dispatch')
     require(node is not None and node not in complete,'no pending need')
     for _ in range(2):
-        s=live(root_for(deployment))
+        s=remote_action(deployment,'admission_memory',deployment) if gate_retry else live(root_for(deployment))
         bind(s,inv['origin'])
         require(gap(s,graph()['nodes'][node]['stage'])>0 and s['gpu'][0]>=STO['min_gpu_mib'] and s['gpu'][2]==0,
                 'no idle deficit')
         time.sleep(3)
     ticket='A_'+str(time.time_ns())
     request=dict(protocol=PIN,kind='A',id=key,deployment=deployment,inventory=inv,next_node=node,
-                 ticket=ticket,readback=proof['content'],script=sha256(Path(__file__)))
+                 ticket=ticket,readback=proof['content'],gate_retry=gate_retry,script=sha256(Path(__file__)))
     loc=private()/'ledger/packet_retirement'/ticket
     seal(loc/'REQUEST.json',request)
     result=remote_action(deployment,'retire',request)
