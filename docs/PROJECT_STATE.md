@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P9-S0-142 · 普通区域 SupCon Seed142 完整训练验收
+
+PASS_H200_ARCHIVED。S0_142 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 5/12。详见 Phase 9 目录 ARM_S0_142.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/S0_142_H200.json)
+
 ## PCSS-P9-S1-42 · 定制区域 SupCon Seed42 完整训练验收
 
 PASS_H200_ARCHIVED。S1_42 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 4/12。详见 Phase 9 目录 ARM_S1_42.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/S1_42_H200.json)
