@@ -56,19 +56,23 @@ def recover(req):
     proof=stale(pid,birth,job,files,ack)
     decision='already_exited'
     if proof is not None:
-        handle=os.pidfd_open(pid)
-        try:
-            time.sleep(5)
-            require(stale(pid,birth,job,files,ack)==proof,'reader resumed')
-            seal(name/'INTENT.json',dict(request=req,proof=proof,action='SIGTERM stale tar only'))
-            signal.pidfd_send_signal(handle,signal.SIGTERM)
-            import select
-            poll=select.poll()
-            poll.register(handle,select.POLLIN)
-            require(poll.poll(8000),'signal not confirmed')
-            decision='stalled_reader_terminated'
-        finally:
-            os.close(handle)
+        time.sleep(5)
+        require(stale(pid,birth,job,files,ack)==proof,'reader resumed')
+        seal(name/'INTENT.json',dict(request=req,proof=proof,action='SIGTERM stale tar only'))
+        # This Python distribution lacks pidfd bindings. Immediately recheck process birth and pinned fd.
+        require(pid>1 and stale(pid,birth,job,files,ack)==proof,'identity changed before SIGTERM')
+        os.kill(pid,signal.SIGTERM)
+        for _ in range(40):
+            try:
+                line=Path('/proc',str(pid),'stat').read_text().split()
+            except FileNotFoundError:
+                break
+            if line[21]!=str(birth) or line[2]=='Z':
+                break
+            time.sleep(.2)
+        else:
+            raise ValueError('signal not confirmed')
+        decision='stalled_reader_terminated'
     require(not list(dest.iterdir()),'unexpected work during rejection')
     report=dict(protocol=PIN,ticket=key,review=req['review'],status='ABORTED_BEFORE_INVENTORY',
                 completed=0,intents=0,proof=proof,action=decision,request=sha256(dest.with_suffix('.json')))
@@ -99,7 +103,15 @@ def reconcile(deployment,key,owner,pid,birth,error):
                 'unexpected failure')
         proof=dict(ticket=key,protocol=PIN,script=sha256(src),pid=pid,birth=birth,
                    node=ticket['node'],original=ticket,ack=ack,deployment=deployment,error=sha256(journal))
-        review=seal(loc/'PRE_RETRY.json',proof)
+        previous=loc/'PRE_RETRY.json'
+        if previous.exists():
+            prior=read(previous)
+            require(all(v==prior[k] for k,v in proof.items() if k!='script'),'original refusal')
+            review=sha256(previous)
+            seal(loc/'TRANSPORT_RUNTIME.json',dict(prior=review,script=proof['script'],
+                                                  reason='Python lacks pidfd bindings'))
+        else:
+            review=seal(previous,proof)
         code=b'_script_pin='+repr(sha256(src)).encode()+b'\n__package__="scripts.pcss_phase9"\n'+src.read_bytes()
         code+=b'\nprint(json.dumps(recover('+repr(dict(proof,review=review)).encode()+b')))\n'
         result=json.loads(remote(env(root_for(deployment))+f'{PY} -B -',code,timeout=120))
