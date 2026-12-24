@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P9-S1-142-U1040 · 正式梯度重构失败与全队列双端复核
+
+HOLD_FORMAL_GRADIENT_L2。S1 种子 142 于 U1040 观测后、更新前停止。E025 已签收，E045 有完整状态，U1039 为最后一次更新。正式 9,439 次、诊断 6 次已记账。全队列已签收 33 个，直接 HOLD 10 个，下游 87 个，独立可执行 0 个。服务器保持开机。[集中审查材料](pcss_phase9/NUMERICAL_HOLD.md)列出分域判据、观测缺口及恢复预算。 [回执](../results/pcss_phase9/engineering/HOLD_U1040.json)
+
 ## PCSS-P9-PREFLIGHT-050 · S1 种子 142 第二段认领前内存拒绝复核
 
 REJECTED_BEFORE_CLAIM_RECOVERED。监督器在认领前拒绝首个请求，未产生计算。Windows 补充同口径复测，独立回归 21 项通过，按实际缺口处理 13 份 A 类缓存后恢复 E025 边界任务。 [回执](../results/pcss_phase9/engineering/REJECTED_formal_S1_142_050_1798074054822218500.json)
