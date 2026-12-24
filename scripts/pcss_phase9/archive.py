@@ -208,7 +208,7 @@ def receive(job,dest,index):
             continue
         names=b''.join(k.encode()+b'\0' for k in group)
         def pull():
-            return remote(f'cd {job}; tar -cf - --no-recursion --null -T -',names,timeout=1500)
+            return remote(f'cd {job}; timeout --signal=TERM 900 tar -cf - --no-recursion --null -T -',names,timeout=1500)
         start=time.time()
         data=retry(pull)
         elapsed=time.time()-start

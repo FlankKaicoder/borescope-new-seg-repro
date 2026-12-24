@@ -60,6 +60,17 @@ def audit(base,key,prior):
     pins=read(d/'INDEX.json')
     require(all(sha256(d/safe_id(k))==pin for k,pin in pins.items()),'rotated ledger changed')
     req=read(d/(key+'.json'))
+    if not (d/'BEFORE.json').exists():
+        fix=read(d/'RECONCILED.json')
+        own=base/'interrupted'/key
+        proof=read(own/'PRE_RETRY.json')
+        require(req==read(base/(key+'.json'))==proof['original'] and req['protocol']==PIN and req['ticket']==key
+                and set(pins)=={key+'.json','RECONCILED.json'} and fix==read(own/'RECONCILED.json')
+                and fix['status']=='ABORTED_BEFORE_INVENTORY' and fix['completed']==fix['intents']==0
+                and fix['review']==sha256(own/'PRE_RETRY.json'),'no-work rejection')
+        return dict(ticket=key,stage=req['node'],root_gap_before=None,root_gap_after=None,
+                    outcome=fix['status'],counts={},bytes={},intents_without_retirement=0,
+                    released_paths_digest=digest([]),proof=sha256(d/'INDEX.json'))
     before=read(d/'BEFORE.json')
     require(req==read(base/(key+'.json')) and req['protocol']==PIN and req['ticket']==key
             and req['verified']==before['approved'],'rotation identity')
