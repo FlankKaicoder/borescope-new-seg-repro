@@ -1,0 +1,48 @@
+{
+  "attempted": 1,
+  "charged": {},
+  "claim": "6f35bc824bf47af8543accec524393df52ec34a1f5251e6fe5519580d0c6d401",
+  "close": "6383d3d6f2a7cee839fc4b1c275528710963287a2efc7461e4865cf67fd63a4f",
+  "dispatch": "08031d6086f3f1e1f076a6465eb240b9dd1f168bc4717f03af540f65550aa587",
+  "failure": "4574812a6b4b81ba803001b747a9debcfb2902a613af880d08c90cc245c3aa31",
+  "guard": {
+    "error": {
+      "backbone": 14.385125191294833,
+      "decoder": 0.0065678424242721955,
+      "native": 17.2463418552934,
+      "neck": 6.071370563039534,
+      "other": 7.324119043305271,
+      "p3": 5.411762436572703,
+      "proto": 0.014844061775212629
+    },
+    "failed": [
+      "neck",
+      "p3"
+    ],
+    "limit": {
+      "backbone": 23.663467167650964,
+      "decoder": 0.2332477858146632,
+      "native": 26.001503333254526,
+      "neck": 5.923298770873858,
+      "other": 8.81221686485963,
+      "p3": 3.2707177486767747,
+      "proto": 1.7990159703397268
+    },
+    "rule": [
+      1e-07,
+      0.01
+    ]
+  },
+  "manifest": "d3956a62c954ff73180887cb8c100f656d4f3f84d41f0cd535ff3034cfa20eaa",
+  "math": "8d853b390d6a7ac6de750eaaae1889e566d9d21c2b27be6a7e60c8f01ac83771",
+  "node": "smoke_P0_142",
+  "previous_ratios": {},
+  "private_receipt": "9b2795274eddebe277f3a5cc103dd0a0f6ec87e5f8cd48ce03dccda19851b299",
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "source": "e4e136d01d65b7a3fc901158049fbb72fb0f2196",
+  "status": "HOLD_GRADIENT_L2",
+  "weights": [
+    8.461185825001134,
+    46.65712946367829
+  ]
+}

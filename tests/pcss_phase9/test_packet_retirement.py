@@ -1,5 +1,5 @@
 import unittest
-from scripts.pcss_phase9.packet_retirement import gap,GIB
+from scripts.pcss_phase9.packet_retirement import gap,GIB,generation
 from scripts.pcss_phase9.smoke_audit import detail,check_bounds
 
 
@@ -11,6 +11,15 @@ class Retention(unittest.TestCase):
         self.assertEqual(gap(dict(shm=[5*GIB],available=20*GIB-37),'smoke'),GIB)
         with self.assertRaises(ValueError):
             gap(sample,'calibrate')
+
+    def test_protect_failure_and_unknown_leases(self):
+        for n in ('smoke_S0_42','smoke_S1_42','smoke_S0_142','smoke_P0_42','smoke_A0_42'):
+            _,e,last,lo,hi=generation(n)
+            self.assertEqual(hi-lo,20)
+            self.assertNotIn(last-21*e,range(lo,hi))
+        for n in ('formal_SP_42_025','smoke_SP_142','calibrate','unknown'):
+            with self.assertRaises(ValueError):
+                generation(n)
 
     def test_numerical_ruling(self):
         x,=detail('S0_42',105,{'backbone':.14},{'backbone':.1+1e-7},True)

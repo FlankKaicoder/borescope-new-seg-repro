@@ -1,6 +1,5 @@
 """Cross-check only the scheduled engineering observations. Does not inspect VAL or formal metrics."""
 from collections import Counter
-from pathlib import Path
 import math
 from .policy import OUT, SOURCE, ARMS, PIN, PLAN, CAL, LIMITS, require, read, seal, sha256, private
 from .engineering_evidence import verify_node, data_lines, ticket
@@ -54,7 +53,7 @@ def inspect(task,plan,info):
         require(not (root/f'accepted/cold_{task}.json').exists() and
                 not (root/f'accepted/formal_{task}_025.json').exists(),'held tasks have downstream receipts')
         status='HOLD'
-        charged=stop['charged']['engineering']
+        charged=stop['charged'].get('engineering',0)
         cause=stop['attempted']
     else:
         home=segment(ticket(node))
@@ -65,7 +64,8 @@ def inspect(task,plan,info):
     c=read(home/'CLAIM.json')
     require(c['math']==info['math'] and c['weights']==info['weights'] and c['task']==task,'changed loss or recipe')
     run=home/'run'
-    steps=data_lines(run/'steps.jsonl')
+    journal=run/'steps.jsonl'
+    steps=[] if cause==1 and journal.stat().st_size==0 else data_lines(journal)
     require(len(steps)==(cause-1 if stop else 106),'step range')
     checks=[r for r in steps if r['observation']]
     records=[]

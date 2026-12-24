@@ -47,7 +47,7 @@ def evidence(key):
     charges=[json.loads(b) for b in (base/'run/charges.jsonl').read_bytes().splitlines()]
     rows=[json.loads(b) for b in (base/'run/steps.jsonl').read_bytes().splitlines()]
     count=len(charges)
-    require(Counter(x['kind'] for x in charges)==closed['charges']=={'engineering':count}
+    require(dict(Counter(x['kind'] for x in charges))==closed['charges']==({'engineering':count} if count else {})
             and [x['tag'] for x in charges]==list(range(1,count+1))==[r['step'] for r in rows]
             and count+1 in PLAN['observations'] and all(r['amp_skips']==0 for r in rows),'last safe update')
     previous={}

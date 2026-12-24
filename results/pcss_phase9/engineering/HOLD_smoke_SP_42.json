@@ -1,0 +1,71 @@
+{
+  "attempted": 64,
+  "charged": {
+    "engineering": 63
+  },
+  "claim": "412d6fd70c6365991459e7c5786756be82bc43e30f32bf3929a063a530ec0597",
+  "close": "831445bdd28886af0dcf0dc69dd5aad843b1d09280e39d4327d746c093dcac4a",
+  "dispatch": "410774824d9b3b044c10612322ae7c6d9d892c7318a707625e4efe4ccfdbcbb5",
+  "failure": "8999fd4ce311160e0fbc6b12d88fd21fc8815e79564ce7372cef016168ba3954",
+  "guard": {
+    "error": {
+      "backbone": 42.92495993959176,
+      "decoder": 0.009930700313332297,
+      "native": 43.110521961774324,
+      "neck": 2.5806086958780563,
+      "other": 3.0502493005194355,
+      "p3": 2.34909678191251,
+      "projection": 6.021739269251844e-06,
+      "proto": 0.0368234233708286
+    },
+    "failed": [
+      "backbone",
+      "native"
+    ],
+    "limit": {
+      "backbone": 14.547994997657431,
+      "decoder": 0.2926302659308883,
+      "native": 17.983650164501015,
+      "neck": 5.854240515927661,
+      "other": 6.556410024796188,
+      "p3": 4.457177927105324,
+      "projection": 0.2671795591552586,
+      "proto": 1.6866413328655312
+    },
+    "rule": [
+      1e-07,
+      0.01
+    ]
+  },
+  "manifest": "30b32543a311c82b5aae9d30f5de293437cd9161c7d8494c112cd107edd72f6b",
+  "math": "8d853b390d6a7ac6de750eaaae1889e566d9d21c2b27be6a7e60c8f01ac83771",
+  "node": "smoke_SP_42",
+  "previous_ratios": {
+    "1": {
+      "backbone": 0.18174146217782794,
+      "native": 0.1698403005506934,
+      "neck": 0.07784297526759867,
+      "other": 0.0,
+      "p3": 0.10548321249709704,
+      "projection": 6.751278520436721e-05,
+      "proto": 0.0
+    },
+    "63": {
+      "backbone": 0.2474311825262586,
+      "native": 0.20849829976426823,
+      "neck": 0.055374034855822145,
+      "other": 0.0,
+      "p3": 0.05476601192582906,
+      "projection": 3.8992632834921736e-05,
+      "proto": 0.0
+    }
+  },
+  "private_receipt": "6007ee872c1783c9f75361f37ab6b639ded04afb657667d69251ee04c28db97f",
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "source": "e4e136d01d65b7a3fc901158049fbb72fb0f2196",
+  "status": "HOLD_GRADIENT_L2",
+  "weights": [
+    8.461185825001134,
+    46.65712946367829
+  ]
+}

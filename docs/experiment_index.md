@@ -1,5 +1,17 @@
 # Experiment index
 
+## PCSS-P9-HOLD-A0-142 · A0 Seed142 Smoke 梯度重构未通过
+
+HOLD_GRADIENT_L2。U1 更新前停止，p3 误差 5.36899 超过 3.64536。已发生 0 次工程更新。锁定该次 Smoke、冷恢复和对应正式分段，保留未通过的原始证据。独立任务继续。 [回执](../results/pcss_phase9/engineering/HOLD_smoke_A0_142.json)
+
+## PCSS-P9-HOLD-P0-142 · P0 Seed142 Smoke 梯度重构未通过
+
+HOLD_GRADIENT_L2。U1 更新前停止，neck 误差 6.07137 超过 5.92330，p3 误差 5.41176 超过 3.27072。已发生 0 次工程更新。锁定该次 Smoke、冷恢复和对应正式分段，保留未通过的原始证据。独立任务继续。 [回执](../results/pcss_phase9/engineering/HOLD_smoke_P0_142.json)
+
+## PCSS-P9-HOLD-SP-42 · SP Seed42 Smoke 梯度重构未通过
+
+HOLD_GRADIENT_L2。U64 更新前停止，backbone 误差 42.9250 超过 14.5480，native 误差 43.1105 超过 17.9837。已发生 63 次工程更新。锁定该次 Smoke、冷恢复和对应正式分段，保留未通过的原始证据。独立任务继续。 [回执](../results/pcss_phase9/engineering/HOLD_smoke_SP_42.json)
+
 ## PCSS-P9-HOLD-A0-42 · A0 Seed42 Smoke 梯度重构未通过
 
 HOLD_GRADIENT_L2。U64 更新前停止，backbone 误差 35.7883 超过 8.28013，native 误差 36.3284 超过 11.2606，other 误差 5.25723 超过 5.13244。已发生 63 次工程更新。锁定该次 Smoke、冷恢复和对应正式分段，保留未通过的原始证据。独立任务继续。 [回执](../results/pcss_phase9/engineering/HOLD_smoke_A0_42.json)
