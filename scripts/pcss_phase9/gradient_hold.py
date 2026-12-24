@@ -1,4 +1,4 @@
-"""Suspend a failed, closed numerical claim. There is deliberately no PASS, repair or release path here."""
+"""Immutable initial rejection. A later qualification permits retry, never PASS by amendment."""
 from collections import Counter
 import argparse
 import ast
@@ -22,7 +22,7 @@ def measure(text):
     return dict(error=errors,limit=limits,failed=failed,rule=CAL['reconstruction'])
 
 
-def evidence(key):
+def evidence(key,*,archival=False):
     key=safe_id(key)
     ledger=private()/'ledger'
     folder=private()/'segments'/key
@@ -40,8 +40,9 @@ def evidence(key):
             and failure['manifest']==closed['manifest']==sha256(folder/'MANIFEST.json')
             and failure['close']==sha256(folder/'CLOSE.json') and closed['claim']==sha256(base/'CLAIM.json')
             and failure['content']==read_index(base,read(folder/'MANIFEST.json')),'failed archive')
-    require(not dispatch.with_suffix('.committed').exists() and not dispatch.with_suffix('.reconciled').exists()
-            and not (folder/'REPAIR.json').exists() and not (private()/'accepted'/(node+'.json')).exists(),
+    require(not dispatch.with_suffix('.committed').exists() and (archival or
+            not dispatch.with_suffix('.reconciled').exists() and not (folder/'REPAIR.json').exists()
+            and not (private()/'accepted'/(node+'.json')).exists()),
             'resolved or accepted')
     result=measure((base/'worker.log').read_text(encoding='utf8',errors='replace'))
     charges=[json.loads(b) for b in (base/'run/charges.jsonl').read_bytes().splitlines()]
@@ -77,6 +78,26 @@ def suspension(p):
     require(record['status']=='HOLD_GRADIENT_L2' and record['node']==p.stem and
             record==evidence(record['id']),'suspended evidence changed')
     return record['id']
+
+
+def released(path):
+    from .qualification import REV
+    previous=read(path)
+    key=safe_id(previous['id'])
+    record=private()/'ledger/releases'/(key+'.json')
+    if not record.exists():
+        return False
+    flag=read(record)
+    fix=private()/'segments'/key/'REPAIR.json'
+    dispatch=private()/'ledger/dispatch'/(key+'.reconciled')
+    require(flag['source']==sha256(path) and flag['id']==key and flag['observer']==REV and
+            read(fix)['failure']==previous['failure'] and flag['repair']==sha256(fix)==read(dispatch)['sha']
+            and flag['reconciled']==sha256(dispatch) and read(fix)['observer']==REV,'unsigned retry')
+    return True
+
+
+def active_holds():
+    return {p.stem:suspension(p) for p in (private()/'ledger/holds').glob('*.json') if not released(p)}
 
 
 if __name__=='__main__':

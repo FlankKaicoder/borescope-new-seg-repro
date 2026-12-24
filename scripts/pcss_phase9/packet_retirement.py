@@ -179,7 +179,9 @@ def stage(deployment,key):
         proof=read(OUT/'engineering/REPLAY_formal_J0_142_025.json')
         require(proof['fault']==sha256(local/'FAILURE.json') and proof['status']=='PASS_REPLAY_AUDIT','repaired')
     else:
-        require(suspension(private()/'ledger/holds'/(safe_id(doc['node'])+'.json'))==key,'quarantine')
+        from .gradient_hold import released,evidence
+        p=private()/'ledger/holds'/(safe_id(doc['node'])+'.json')
+        require((read(p)==evidence(key,archival=True) if released(p) else suspension(p)==key),'quarantine')
     role,epoch,completed,lo,hi=generation(doc['node'])
     pattern=str(TMP/key/role/'epoch_cache')+f'/{epoch:06}_'+r'[a-f0-9]{32}'
     home=private()/'packets'/key
@@ -222,7 +224,8 @@ def release(deployment,key):
     proof=stage(deployment,key)
     home=private()/'packets'/key
     inv=read(home/'INDEX.json')
-    holds={p.stem:suspension(p) for p in (private()/'ledger/holds').glob('*.json')}
+    from .gradient_hold import active_holds
+    holds=active_holds()
     complete=closed()
     node=next_node(complete,holds)
     for path in (private()/'ledger/dispatch').glob('*.json'):

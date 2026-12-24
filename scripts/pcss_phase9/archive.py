@@ -130,7 +130,7 @@ def verify(job,index,c):
     for e in pts:
         p=run/f'checkpoints/E{e:03}.pt'
         x=load(p)
-        owner=c['repair'] if f'checkpoints/E{e:03}.pt' in c.get('reuse',{}) else c['id']
+        owner=c.get('owners',{}).get(f'checkpoints/E{e:03}.pt',c['repair']) if f'checkpoints/E{e:03}.pt' in c.get('reuse',{}) else c['id']
         require(x['bindings']['run']==owner and x['identity']['arm']==c['arm']
                 and x['identity']['seed']==c['seed'] and x['ema']['updates']==e*21
                 and x['scheduler']['last_epoch']==e-1 and len(x['state'])>=561,'restore state')
@@ -145,7 +145,7 @@ def verify(job,index,c):
                 r=read(run/'val'/(tag+'.json'))
                 p=run/'val'/(tag+'.npz')
                 info=r['predictions']
-                owner=c['repair'] if 'val/'+tag+'.json' in c.get('reuse',{}) else c['id']
+                owner=c.get('owners',{}).get('val/'+tag+'.json',c['repair']) if 'val/'+tag+'.json' in c.get('reuse',{}) else c['id']
                 require(r['epoch']==e and r['role']==role and r['mode']==mode and r['binding']['run']==owner
                         and r['evaluation_sha256']==digest(r['evaluation']) and sha256(p)==info['sha']
                         and (phase=='history' or r['checkpoint']==states[str(e)]),'VAL identity')
@@ -164,6 +164,12 @@ def verify(job,index,c):
         n=c.get('prefix',0)+sum(c['reserve'].get(k,0) for k in ('engineering','formal','replay'))
         require(len(steps)==n and all(x['step']==c['start']*21+i and x['amp_skips']==0 and x['adamw_calls']==1
                  for i,x in enumerate(steps,1)), 'restored calls')
+        if c.get('observer'):
+            from .qualification import check_rows
+            check_rows(c,steps)
+            if phase=='smoke':
+                require([r['step'] for r in steps if r['observation'] is not None]==
+                        [u for u in PLAN['observations'] if u<=106],'smoke observations')
         if phase=='formal':
             want=[u for u in PLAN['observations'] if c['arm']!='J0' and c['start']*21<u<=c['end']*21]
             require(n==525 and [r['step'] for r in steps if r['observation'] is not None]==want and

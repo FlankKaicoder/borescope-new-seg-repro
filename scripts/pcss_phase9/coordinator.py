@@ -15,7 +15,7 @@ from .operations import OPS_PIN,local_policy,authorize_dispatch
 from .rotation import verify_local
 from .resources import forecast,gaps,windows_space,admit,bind
 from .policy import (ROOT,PY,OUT,PIN,PLAN,HOST,GIB,CAL,read,private,seal,sha256,digest,safe_id,latest,require)
-from .queue import next_node,graph,budgets
+from .queue import next_node,graph
 
 
 def retry(fn):
@@ -178,6 +178,8 @@ def start(commit,gate,node,receipts):
             'gate version')
     permit=authorize_dispatch()
     from .authority import authority
+    from .qualification import qualified
+    observer=qualified()
     engineering=authority()
     suffix=f'{node}_{time.time_ns()}'
     row=graph()['nodes'][node]
@@ -189,7 +191,7 @@ def start(commit,gate,node,receipts):
     need=preflight(code,node,receipts,high)
     final_capacity(code,read(g)['host'],need)
     args=dict(protocol=PIN,node=node,graph=digest(graph()),commit=commit,gate=gate,gate_sha=sha256(g),
-              cpu=cpu_count(),id=suffix,engineering=engineering,operations=OPS_PIN,start=local_policy(),permit=permit,**{'max_'+k:v for k,v in high.items()})
+              cpu=cpu_count(),id=suffix,observer=observer,engineering=engineering,operations=OPS_PIN,start=local_policy(),permit=permit,**{'max_'+k:v for k,v in high.items()})
     loc=private()/f'ledger/dispatch/{suffix}.json'
     seal(loc,args)
     dispatch=ROOT/'dispatch'/suffix
@@ -273,8 +275,8 @@ def loop(commit,gate,until=None,*,resumed=False):
     windows_space(private())
     while True:
         complete=closed()
-        from .gradient_hold import suspension
-        deferred={p.stem:suspension(p) for p in (private()/'ledger/holds').glob('*.json')}
+        from .gradient_hold import active_holds
+        deferred=active_holds()
         pending=[read(p) for p in log.glob('*.json') if p.stem not in deferred.values() and
                  not p.with_suffix('.reconciled').exists() and
                  (read(p)['node'] not in complete or not p.with_suffix('.committed').exists())]

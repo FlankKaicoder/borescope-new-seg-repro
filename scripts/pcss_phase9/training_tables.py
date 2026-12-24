@@ -7,7 +7,7 @@ from .policy import PIN, ARMS, CAL, PLAN, private, read, seal, require, sha256
 from .calibration import ROUTES, decide, projections
 from .integrity import rows
 from .engineering_evidence import data_lines
-from .queue import budgets
+from .queue import physical_counts
 from .coordinator import cpu_count
 
 
@@ -165,8 +165,12 @@ def one_arm(study,task,weights,tables):
             obs=row['observation']
             terms=obs['reconstruction']
             for d,err in terms['error'].items():
-                require(err<=terms['limit'][d],'gradient sum')
+                require(obs.get('revision')=='P9-N2' and obs['independent']['exact'] or
+                        err<=terms['limit'][d],'gradient sum')
                 tables['gradient_consistency'].append(dict(**base,domain=d,error=err,limit=terms['limit'][d],
+                    revision=obs.get('revision','P9-N1'),legacy_pass=err<=terms['limit'][d],
+                    independent_error=obs.get('independent',{}).get('error',{}).get(d),
+                    cosine=terms.get('cosine',{}).get(d),
                     movement=obs['movement'].get(d),clip=row['clip'],vjps=obs['vjps']))
             for m,rec in obs['ratios'].items():
                 if m=='joint':
@@ -236,9 +240,10 @@ def bill(study,tables):
             **{k:done['charges'].get(k,0) for k in ('formal','replay','engineering','val','history_val',
                                                    'repair_val','diagnostics','combinations','virtual')}))
     final=read(private()/'ledger/UNBLIND.json')
-    require(budgets(dict(counts),{})==final['used'] and seconds==final['telemetry']['gpu_seconds'],
+    seconds+=final['probe']['seconds']
+    require(physical_counts(dict(counts),{})==final['physical'] and seconds==final['telemetry']['gpu_seconds'],
             'accounting mismatch')
-    return dict(seconds=seconds,counts=final['used'],cpu_engineering=cpu_count(),attempts=len(tables['accounting']))
+    return dict(seconds=seconds,counts=final['used'],physical=final['physical'],extra=final['non_effective'],cpu_engineering=cpu_count(),attempts=len(tables['accounting']))
 
 
 def report(study):

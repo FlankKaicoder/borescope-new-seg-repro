@@ -12,7 +12,8 @@ from .policy import (PLAN,ROOT,TMP,SOURCE,OUT,PIN,TRACK,NUMERIC,HEADS,require,po
 from .state import (build,clocks,enter,snapshot,save,load,restore,numeric,check_grad,profile,group)
 from .packets import Packets,manifest
 from .methods import forward,total
-from .gradients import describe,vjps,parameters,reconstruct
+from .gradients import describe,vjps,parameters
+from .numeric_gate import reference,certify
 
 
 def domain_norms(torch,model,legacy_fn):
@@ -57,15 +58,15 @@ def update(a,packet,weights,charge,*,observe=False,disabled=False,verify=False):
             if observe:
                 components=vjps(a,losses,precision)
                 audit=dict(vjps=len(components),ratios=describe(components,weights))
+                coeff,other=reference(a,active,losses,value,weights,components,scale['scale'],precision)
             a.scaler.scale(value).backward()
             precision.backward_receipt(scale=scale['scale'])
             a.scaler.unscale_(a.optimizer)
             check_grad(a.model,active)
             if observe:
                 actual={n:q.grad.detach() for n,q in parameters(a.model).items() if q.grad is not None}
-                coeff={k:1. if k=='Y' else weights[0 if k.startswith('S') else 1] for k in losses}
-                audit['reconstruction']=reconstruct(actual,components,coeff)
-                del components,actual
+                audit.update(certify(actual,components,coeff,other))
+                del components,other,actual
             if observe:
                 before_move={n:p.detach().clone() for n,p in parameters(a.model).items()}
             pre=domain_norms(torch,a.model,gradient_norms)
@@ -150,7 +151,7 @@ class Meter:
         self.last=u
         repair=u<=self.claim.get('replay_until',0)
         if observe and self.formal:
-            require(not repair,'observed restart path')
+            require(not repair or u in self.claim.get('resample',[]),'observed restart path')
         self.charge(('replay' if repair else 'formal') if self.formal else 'engineering',u)
 
     def val(self,key,tag):

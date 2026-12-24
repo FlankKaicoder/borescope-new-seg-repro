@@ -71,6 +71,8 @@ class Operations(unittest.TestCase):
                       id='legacy_42_unit',node='legacy_42',gate='unit',commit='c'*40,cpu=18)
             gate=dict(source=args['commit'],operations=OPS_PIN,start=s,protocol=PIN,host=boot,pass_cpu=True,
                       identities={'J0_42':{}})
+            from scripts.pcss_phase9.qualification import qualified
+            args['observer']=qualified()
             args['engineering']=seal(root/'ENGINEERING_V3.json',authority.envelope(s,permit))
             args['gate_sha']=seal(root/'admission/unit/PASS.json',gate)
             job=root/'jobs/prior'

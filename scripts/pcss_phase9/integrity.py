@@ -75,11 +75,17 @@ def trace(task,records):
 def close(task,marks):
     require(task in ARMS and [r['node'] for r in marks]==[f'formal_{task}_{e:03}' for e in range(25,201,25)],
             'ordered segments')
-    d=trace(task,(r for seg in marks for r in rows(seg)))
+    from .qualification import compatible,check_rows
     docs=[read(segment(r)/'CLAIM.json') for r in marks]
+    def checked():
+        for seg,c in zip(marks,docs,strict=True):
+            data=list(rows(seg))
+            check_rows(c,data)
+            yield from data
+    d=trace(task,checked())
     first=docs[0]
     require(all(x['task']==task and x['init']==first['init'] and x['weights']==first['weights'] and
-                x.get('decision')==first.get('decision') and x['math']==first['math'] and
+                x.get('decision')==first.get('decision') and compatible(x['math'],first['math']) and
                 x['previous']==(marks[i-1]['id'] if i else None) for i,x in enumerate(docs)),'state chain')
     arm=d['arm']
     proj,space=MATRIX['arms'][arm]
@@ -101,7 +107,7 @@ def close(task,marks):
 
 
 def closed_study():
-    from .queue import graph,budgets
+    from .queue import graph
     from .coordinator import cpu_count
     root=private()
     plan=graph()
@@ -116,18 +122,8 @@ def closed_study():
         require(close(t,data['segments'])==data['engineering'] and len(data['states'])==41 and
                 len(data['predictions'])==160,'final arm')
         out[t]=sha256(p)
-    from .operations import telemetry,OPS_PIN
-    used={'engineering':cpu_count()}
-    seconds=0
-    for d in (root/'segments').iterdir():
-        if not d.is_dir():
-            continue
-        done=read(d/'CLOSE.json')
-        require((d/('VERIFIED.json' if done['ok'] else 'FAILURE.json')).is_file(),'unresolved evidence')
-        for k,v in done['charges'].items():
-            used[k]=used.get(k,0)+v
-        seconds+=done['seconds']
-    audit=budgets(used,{})
-    require(all(audit[k]==plan['nominal'][k] for k in ('formal','diagnostics','val','history_val')),'final totals')
+    from .operations import OPS_PIN
+    from .study_counts import accounting
+    totals=accounting(receipts,plan,cpu_count())
     return seal(root/'ledger/UNBLIND.json',dict(arms=out,protocol=PIN,operations=OPS_PIN,
-                receipts=digest(receipts),used=audit,telemetry=telemetry(seconds)))
+                receipts=digest(receipts),**totals))

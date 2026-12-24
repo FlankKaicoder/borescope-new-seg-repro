@@ -45,7 +45,7 @@ def bundle():
     require(git('branch','--show-current').decode().strip()==BRANCH,'wrong branch')
     git('merge-base','--is-ancestor',PLAN['base'],commit)
     names=['tools','configs',PRECISION,'scripts/pcss_phase9','scripts/pcss_phase6/evaluation/replay.py',
-           'scripts/pcss_phase6b/engine/evaluation.py','results/pcss_phase9/NUMERIC.json','results/pcss_phase9/HISTORY.json','results/pcss_phase9/PROTOCOL.json']
+           'scripts/pcss_phase6b/engine/evaluation.py','results/pcss_phase9/engineering/AMP_PROBE_001.json','results/pcss_phase9/NUMERIC.json','results/pcss_phase9/HISTORY.json','results/pcss_phase9/PROTOCOL.json']
     require(not git('status','--porcelain','--',*names),'undeployed changes')
     raw=git('archive','--format=tar.gz',commit,*names)
     data,_=restore_replay_source_bytes(raw)

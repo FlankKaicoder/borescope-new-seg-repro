@@ -3,7 +3,7 @@ import argparse
 import json
 import re
 from .coordinator import closed, env, root_for
-from .gradient_hold import suspension
+from .gradient_hold import active_holds
 from .link import remote
 from .policy import (ROOT, OUT, PY, PIN, OPS_PIN, private, require, read, safe_id,
                      sha256, seal, digest)
@@ -71,7 +71,7 @@ def reconcile(key):
         require(re.fullmatch('[0-9]+',pid) and args['id']==key and args['protocol']==PIN
                 and args['operations']==OPS_PIN and args['graph']==digest(graph())
                 and read(path.with_suffix('.launch'))['request']==sha256(path),'dispatch')
-        holds={p.stem:suspension(p) for p in (ledger/'holds').glob('*.json')}
+        holds=active_holds()
         require(next_node(closed(),set(holds))==node and not (private()/'segments'/key).exists()
                 and not path.with_suffix('.committed').exists(),'ineligible request')
         src=f'key={key!r}\npid={pid!r}\n'+CHECK

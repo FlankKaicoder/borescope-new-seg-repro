@@ -95,7 +95,11 @@ def request(args):
     for kind in ('compare','previous'):
         task[kind]=accepted(task[kind+'_key']) if task[kind+'_key'] else None
     from .recovery import inspect,math_id
+    from .qualification import compatible,qualified,N2
+    task['observer']=qualified()
+    require(args['observer']==task['observer'],'observer revision')
     task['math']=math_id()
+    repeats=[]
     for past in (ROOT/'jobs').glob('*/CLAIM.json'):
         prior=read(past)
         if prior['node']==node:
@@ -106,9 +110,14 @@ def request(args):
             require(record['close']==sha256(past.parent/'CLOSE.json') and record['manifest']==close['manifest'] and
                     record['protocol']==PIN and record['id']==prior['id'] and len(record['failure'])==64
                     and all(record[n] for n in ('cause','repair','regression')),'fault or regression evidence')
-            if task['stage']=='formal':
-                require(record['commit']==args['commit'] and not task.get('repair'),'new fault review')
-            task.update(inspect(past.parent))
+            require(compatible(prior['math'],task['math']) and record.get('observer',task['observer'])==task['observer'],
+                    'unqualified recovery')
+            repeats.append((prior['begin'],past.parent,record))
+    if repeats:
+        _,owner,fix=max(repeats)
+        require(fix['commit']==args['commit'] or fix.get('observer')==task['observer'],'unverified repair')
+        task.update(inspect(owner))
+        task['remediation']=sha256(ROOT/'repairs'/f'{owner.name}.json')
     server_dispatch(args)
     from .authority import authority
     require(args.get('engineering')==authority(server=True),'authorization revision')
@@ -140,7 +149,7 @@ def request(args):
         cal=read(ROOT/'LAMBDA.json')
         require(sha256(ROOT/'LAMBDA.json')==read(ROOT/'accepted/calibrate.json')['decision']
                 ==sha256(src/'LAMBDA.json')==read(src/'DONE.json')['decision'],'decision receipt')
-        require(cal['status']=='PASS' and cal['protocol']==PIN and cal['math']==task['math'] and not (ROOT/'INVALID.json').exists(),'invalid weights')
+        require(cal['status']=='PASS' and cal['protocol']==PIN and compatible(cal['math'],task['math']) and sha256(src/'LAMBDA.json')==N2['decision'] and cal['weights']==N2['lambda'] and not (ROOT/'INVALID.json').exists(),'invalid weights')
         task.update(weights=cal['weights'],decision=digest(cal))
     return dict(**task,id=key,node=node,protocol=PIN,commit=d['commit'],cpu=args['cpu'],used=used,resources=s,need=need,
                 operations=OPS_PIN,engineering=args['engineering'],policy_start=d['start'],permit=args['permit'],telemetry=runtime,

@@ -1,0 +1,148 @@
+{
+  "code": {
+    "archive": "64fc67ce517d993ad89dd23c8be839593b07d11b09b40f84bf7b52ade8611830",
+    "authority": "a141d60ac59c70683b87b38f419b9d580bdd690b8b6ee88755cb8e4073aba26f",
+    "coordinator": "6689974a4ed127124b762c89708d821a9c865320fc566ab5301b3231c2eaa424",
+    "dual_vjp": "3041d467310cdd410d566fe707f7f111ff5236f5c267a3d49a1815112ff25d1b",
+    "gradient_hold": "5b6da6268c823139e7deebde2b2c7c53e38a6ff3fc9b7806b8f20f42e1a08974",
+    "integrity": "01a7eba182d45ed87db4893bcb669a571398249ddcca646d9d31ae5f963911d6",
+    "numeric_gate": "8c0530dbf0ec94f824bcf5a36c03eb27fff299965c28257e82abebf9c3d53ca4",
+    "packet_retirement": "eb10316bcec1660a0f6741469727b06747d2b9327f89f76de3c6c0410cb5f3b6",
+    "probe_evidence": "3e283961db42fa7a4c0c1e956deb8343237dcd76c5adb92ce3e65bc09df83eca",
+    "qualification": "476067fca0d96141e1124db49c75c52192ea9f2efb981a18ff423ff21119c236",
+    "queue": "0653745bd08780256c4e9a9329f2709c4d3fe88ec9396174fa72d07f8ba43fc0",
+    "recovery": "b98db266161fadea3eed2cccc93a10d62f5efa71e14c197370e18f12d49d4ecd",
+    "release_n2": "b48b3b77271c0bd08e7093accb273c2267c0feebb73e6e49eef8c0dd75c63c8c",
+    "study_counts": "26267f21e90617484b3865511c256212ba0db4e7e91ed7dfe926593d4b0783f0",
+    "supervise": "528afbbdf6a52c55b074fbbd29b66cf756d7405e903e0c2ba83c189286082e06",
+    "training": "ef1745d0cc88d50fd44fe0d8456df0d2fa8f7e0dc3302ad87be308f4b97c726f",
+    "training_tables": "41d5386fff186e2515e62fcd309f327fdf5998f42b0795f67aa02c9da524b889"
+  },
+  "engineering_probe": {
+    "archives": {
+      "probe_001": "0e212d9bc83411399952721eb0236e41a79eecd100d729073f6b8a88599aa608"
+    },
+    "events": {
+      "B": 28,
+      "C": 8,
+      "D": 12,
+      "backward": 18,
+      "forward": 18,
+      "functional_adamw": 18
+    },
+    "seconds": 131
+  },
+  "lineage": {
+    "formal_S1_142_050": {
+      "prefix": 420,
+      "repeat_val": [],
+      "replay_until": 1039,
+      "resample": [
+        1040
+      ],
+      "reserve": {
+        "diagnostics": 1,
+        "formal": 11,
+        "replay": 94,
+        "val": 4
+      },
+      "resume_epoch": 45,
+      "seen": []
+    },
+    "smoke_A0_142": {
+      "fresh": true,
+      "recheck": 1
+    },
+    "smoke_A0_42": {
+      "fresh": true,
+      "recheck": 64
+    },
+    "smoke_P0_142": {
+      "fresh": true,
+      "recheck": 1
+    },
+    "smoke_P0_42": {
+      "fresh": true,
+      "recheck": 64
+    },
+    "smoke_S0_142": {
+      "fresh": true,
+      "recheck": 106
+    },
+    "smoke_S0_42": {
+      "fresh": true,
+      "recheck": 105
+    },
+    "smoke_S1_42": {
+      "fresh": true,
+      "recheck": 105
+    },
+    "smoke_SP_142": {
+      "fresh": true,
+      "recheck": 1
+    },
+    "smoke_SP_42": {
+      "fresh": true,
+      "recheck": 64
+    }
+  },
+  "observer": "1b4cac196750c29817090370d89080aa45c5785934a7f338cd37a2e536f23fa4",
+  "operations": "0144c6cc6af425244a4272474ad990ce613202210baea251d15528f77646698c",
+  "prior_effective": {
+    "diagnostics": 5,
+    "formal": 8925,
+    "history_val": 3,
+    "val": 340
+  },
+  "probe": "fc88104763e3d90dda1c3a87431b732614613be07a93d2e3b8b855353a65a763",
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "status": "PASS",
+  "tests": [
+    "test_n2.Gate.test_good_and_telemetry",
+    "test_n2.Gate.test_mismatch_on_proto_hook",
+    "test_n2.Gate.test_missing_leaf_and_head",
+    "test_n2.Gate.test_nonfinite_or_reversed",
+    "test_n2.Gate.test_scope",
+    "test_n2.Gate.test_wrong_loss_and_scale",
+    "test_n2.Gate.test_wrong_weight",
+    "test_n2.Repair.test_explicit_orphan",
+    "test_dispatch_rejection.Rejection.test_cause_and_no_work",
+    "test_dispatch_rejection.Rejection.test_live_recheck",
+    "test_gradient_hold.GradientHold.test_dependency_exclusion",
+    "test_gradient_hold.GradientHold.test_scope",
+    "test_packet_retirement.Retention.test_numerical_ruling",
+    "test_packet_retirement.Retention.test_protect_failure_and_unknown_leases",
+    "test_packet_retirement.Retention.test_separate_resources",
+    "test_operations.Operations.test_alert_only",
+    "test_operations.Operations.test_effective_adamw_groups",
+    "test_operations.Operations.test_final_review_is_conjunctive",
+    "test_operations.Operations.test_frozen",
+    "test_operations.Operations.test_long_execution_and_guardrails",
+    "test_operations.Operations.test_no_lifecycle_side_effects",
+    "test_operations.Operations.test_pause_and_no_price",
+    "test_operations.Operations.test_stale_deployment",
+    "test_queue.Queue.test_archive",
+    "test_queue.Queue.test_calibration_actual",
+    "test_queue.Queue.test_counts",
+    "test_queue.Queue.test_legacy_scope",
+    "test_queue.Queue.test_paths",
+    "test_queue.Queue.test_segments",
+    "test_recovery.Recovery.test_archived_inputs",
+    "test_recovery.Recovery.test_reject",
+    "test_recovery.Recovery.test_split",
+    "test_engineering_evidence.EngineeringEvidence.test_immutable_reference",
+    "test_engineering_evidence.EngineeringEvidence.test_independent_comparison",
+    "test_engineering_evidence.EngineeringEvidence.test_unaccepted_node",
+    "test_receive.Receive.test_bounds_and_digest",
+    "test_receive.Receive.test_long_member_resume_preserves_destination",
+    "test_formal_boundary.FormalBoundary.test_all_branches_accounted",
+    "test_formal_boundary.FormalBoundary.test_diagnostic_without_a_committed_update",
+    "test_formal_boundary.FormalBoundary.test_duplicate_diagnostic_not_affordable",
+    "test_failure_isolation.FailureIsolation.test_p3_is_nested_in_neck",
+    "test_failure_isolation.FailureIsolation.test_separate_fp32_multiply_and_add",
+    "test_amendment.Amendment.test_effective",
+    "test_amendment.Amendment.test_output_seeds",
+    "test_amendment.Amendment.test_physical_not_nominal"
+  ],
+  "updates": 0
+}

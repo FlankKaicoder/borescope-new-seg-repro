@@ -9,7 +9,7 @@ from .policy import (PIN,ROOT,PLAN,SOURCE,private,require,read,seal,sha256,diges
 
 def math_id():
     names=('policy','methods','packets','state','gradients','virtual','measurement','calibration','calibrate_run',
-           'training','evaluate')
+           'training','evaluate','dual_vjp','numeric_gate')
     return digest([PIN,[(n,sha256(SOURCE/f'scripts/pcss_phase9/{n}.py')) for n in names]])
 
 
@@ -24,7 +24,34 @@ def tags(first,last):
             for role in PLAN['val']['roles'] for mode in PLAN['val']['modes']]
 
 
-def schedule(c,completed,steps,charges):
+def journals(c,charges):
+    """Only earlier complete prefixes are inherited. Physical records retain their original call kinds."""
+    if not c.get('repair'):
+        return charges
+    prefix=c['resume_epoch']
+    require(c['prefix']==21*(prefix-c['start']),'repaired prefix')
+    raw=[dict(kind='formal',tag=i) for i in range(c['start']*21+1,prefix*21+1)]
+    raw.extend(dict(kind='val',tag=k) for k in tags(c['start'],prefix))
+    observed=[v['tag'] for v in charges if v['kind']=='diagnostics']
+    updates=[v['tag'] for v in charges if v['kind'] in ('replay','formal')]
+    for v in charges:
+        kind,tag=v['kind'],v['tag']
+        if kind in ('replay','formal'):
+            require((tag<=c['replay_until'])==(kind=='replay'),'replay clock')
+            raw.append(dict(kind='formal',tag=tag))
+        elif kind in ('repair_val','val'):
+            require((tag in c['repeat_val'])==(kind=='repair_val'),'repeat VAL tag')
+            raw.append(dict(kind='val',tag=tag))
+        else:
+            require(kind=='diagnostics' and tag not in c['seen'],'repeat observation')
+    prior=[u for u in c['seen'] if u<=prefix*21+len(updates)]
+    require(observed==sorted(observed),'diagnostic order')
+    raw.extend(dict(kind='diagnostics',tag=k) for k in sorted(prior+observed))
+    return raw
+
+
+def schedule(c,completed,steps,charges,*,resample=False):
+    charges=journals(c,charges)
     start,end=c['start'],c['end']
     require(c['stage']=='formal' and end==start+25 and completed in range(start,end,5),'segment cut')
     updates=[r['tag'] for r in charges if r['kind']=='formal']
@@ -38,16 +65,25 @@ def schedule(c,completed,steps,charges):
             for r in steps) and start*21+len(steps)>=cut,'missing committed record')
     seen=[r['step'] for r in steps if r['observation'] is not None]
     required=[u for u in PLAN['observations'] if c['arm']!='J0' and start*21<u<=end*21]
-    require(seen==observed==[u for u in required if u<=last],'unrecoverable diagnostic')
+    planned=[u for u in required if u<=last]
+    incomplete=[]
+    if resample and observed!=seen:
+        # Diagnostic was charged before backward and is the only unobserved suffix.
+        require(observed==seen+observed[-1:] and observed[-1] in required and
+                observed[-1]==start*21+len(steps)+1 and observed[-1] in (last,last+1)
+                and planned==[u for u in observed if u<=last],'orphan diagnostic mismatch')
+        incomplete=observed[-1:]
+    else:
+        require(seen==observed==planned,'unrecoverable diagnostic')
     done=tags(start,completed)
     roster=tags(start,end)
     require(val==roster[:len(val)] and len(done)<=len(val)<=len(done)+4 and
             (len(done)==len(val) or last-cut==105),'validation sequence')
     extra=val[len(done):]
     reserve=dict(formal=end*21-last,replay=last-cut,val=len(roster)-len(val),
-                 repair_val=len(extra),diagnostics=len(required)-len(observed))
+                 repair_val=len(extra),diagnostics=len(required)-len(seen))
     return dict(resume_epoch=completed,replay_until=last,repeat_val=extra,seen=seen,
-                reserve={k:n for k,n in reserve.items() if n},prefix=cut-start*21)
+                reserve={k:n for k,n in reserve.items() if n},prefix=cut-start*21,resample=incomplete)
 
 
 def inspect(job):
@@ -71,7 +107,8 @@ def inspect(job):
         require(prior['stage'] in ('smoke','legacy','cold','disabled') or
                 prior['stage'] in ('history','calibrate') and not charges,'non-repeatable claim')
         return {}
-    require(not prior.get('repair') and prior['math']==math_id(),'new review needed for repeat failure or math change')
+    from .qualification import compatible
+    require(compatible(prior['math'],math_id()),'unknown calculations')
     steps=lines(run/'steps.jsonl')
     if steps:
         pinned(run/'steps.jsonl')
@@ -99,8 +136,9 @@ def inspect(job):
             k=f'checkpoints/E{i:03}'+ext
             preserve[k]=pinned(run/k)
         require(read(run/f'checkpoints/E{i:03}.json')['sha']==preserve[f'checkpoints/E{i:03}.pt'],'checkpoint pin')
-    result=schedule(prior,e,steps,charges)
-    return dict(**result,repair=prior['id'],reuse=preserve,history_close=sha256(job/'CLOSE.json'))
+    result=schedule(prior,e,steps,charges,resample=True)
+    owners={k:prior.get('owners',{}).get(k,prior['id']) for k in preserve}
+    return dict(**result,repair=prior['id'],reuse=preserve,owners=owners,history_close=sha256(job/'CLOSE.json'))
 
 
 def prefix(c,out,log):

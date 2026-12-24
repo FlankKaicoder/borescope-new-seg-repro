@@ -1,0 +1,18 @@
+{
+  "revision": "P9-N2",
+  "original": "8d853b390d6a7ac6de750eaaae1889e566d9d21c2b27be6a7e60c8f01ac83771",
+  "qualified": "f1cc939397b4d6573faf499e5e6b2c1785a7cc1c6ec37f1c025389d8fa17dbf7",
+  "probe": "fc88104763e3d90dda1c3a87431b732614613be07a93d2e3b8b855353a65a763",
+  "decision": "41b7f7fc67a550f39596b53575a3988ca2ead832dee3eedcbf56d60d237303b9",
+  "lambda": [
+    8.461185825001134,
+    46.65712946367829
+  ],
+  "legacy": "monitor AMP component L2 only, unchanged strict G5",
+  "fp32": [
+    1e-7,
+    0.0001
+  ],
+  "amp": "exact joint VJP + support + finite + scalar + positive global cosine vs component estimate + state invariant",
+  "scope": "All further scheduled auxiliary Smoke and formal observations on both seeds"
+}

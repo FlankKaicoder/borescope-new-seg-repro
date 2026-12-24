@@ -1,5 +1,9 @@
 # Phase 9 执行交接
 
+## P9-M34 · AMP 计算路径与联合梯度验收修订
+
+PASS_N2_QUALIFICATION。六组隔离 GPU 诊断完成，未调用 AdamW 或评价器。A 与 D、A 与 F 全部一致，复现旧域误差。G5 五分量 U1 损失与梯度哈希一致。45 项离线测试通过。P9-N2 以独立联合梯度严格验收并持续记录旧误差。原失败不改签，保留有效轨迹，按闭合边界重新认领。详见 docs/pcss_phase9/NUMERICAL_V2.md。 [回执](../../results/pcss_phase9/OFFLINE_M34.json)
+
 ## PCSS-P9-ISOLATION · 故障输入、分域误差与末端求和复核
 
 HOLD_UNCHANGED。10 次故障的 TRAIN 输入指纹一致。S1 种子 142 在 U1040 的原生重构误差平方中 Backbone 占 99.6483%。种子 142 的 U1 缓存上，三种空间方法的 P3 末端求和精度差异小于 0.00000325%。尚无法确定联合反向偏差根因。全队列已签收 33 / 130 个节点，无独立可执行项。U1040 未获重放许可。详见[数值门禁报告](NUMERICAL_HOLD.md)。 [回执](../../results/pcss_phase9/engineering/FAILURE_ISOLATION.json)
