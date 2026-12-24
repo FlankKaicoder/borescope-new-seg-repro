@@ -199,10 +199,18 @@ def start(commit,gate,node,receipts):
         from .cache_advice import improve,gap
         result=improve(commit,node,host)
         if result['remaining'] and gap(live(code)):
-            from .packet_retirement import release
-            former=read(private()/'ledger/holds/smoke_S0_142.json')['id']
-            proof=release(commit,former)
-            print('PREFETCH',proof,flush=True)
+            from .packet_retirement import release,SUPPLEMENT
+            for source in ('smoke_S0_142',*SUPPLEMENT):
+                former=read(private()/'ledger/holds'/(source+'.json'))['id']
+                consumed=list((private()/'ledger/packet_retirement').glob('*/'+former+'_*.done'))
+                if len(consumed)==20:
+                    continue
+                if not gap(live(code)):
+                    break
+                proof=release(commit,former)
+                print('PREFETCH',proof,flush=True)
+                if not proof['remaining']:
+                    break
         final_capacity(code,host,need)
     args=dict(protocol=PIN,node=node,graph=digest(graph()),commit=commit,gate=gate,gate_sha=sha256(g),
               cpu=cpu_count(),id=suffix,observer=observer,engineering=engineering,operations=OPS_PIN,start=local_policy(),permit=permit,**{'max_'+k:v for k,v in high.items()})

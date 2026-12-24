@@ -28,13 +28,17 @@ def inspect_batch(f,record):
     return ids(st)
 
 
+SUPPLEMENT=('smoke_SP_42','smoke_P0_142','smoke_A0_142')
+
+
 def generation(node):
     # The first group has a committed prefix. The second consists of disposable
     # prefetch files for already terminated Smoke workers. Never retire the failing input.
     owners={'formal_J0_142_025':('j0',4,105,0,21),
             'smoke_S0_42':('j0',4,104,0,20),'smoke_S1_42':('j0',4,104,0,20),
             'smoke_S0_142':('c0',5,105,1,21),'smoke_P0_42':('c2',3,63,1,21),
-            'smoke_A0_42':('c2',3,63,1,21)}
+            'smoke_A0_42':('c2',3,63,1,21),'smoke_SP_42':('c2',3,63,1,21),
+            'smoke_P0_142':('c2',0,0,1,21),'smoke_A0_142':('c2',0,0,1,21)}
     require(node in owners,'not a scoped owner')
     return owners[node]
 
@@ -49,6 +53,12 @@ def inspect_owner(key):
             'closed evidence')
     role,epoch,completed,lo,hi=generation(c['node'])
     require(c['stage']==('formal' if c['node']=='formal_J0_142_025' else 'smoke'),'eligible task')
+    if c['node'] in SUPPLEMENT:
+        fix=read(ROOT/'repairs'/(key+'.json'))
+        ack=read(ROOT/'accepted'/(c['node']+'.json'))
+        require(fix['close']==sha256(owner/'CLOSE.json') and fix['scope']['recheck']==completed+1 and
+                ack['id']!=key and ack['node']==c['node'] and read(ROOT/'jobs'/safe_id(ack['id'])/'CLOSE.json')['ok'],
+                'original rejection must have an accepted successor')
     repaired=c['stage']=='formal'
     if repaired:
         replacement=read(ROOT/'accepted/formal_J0_142_025.json')
@@ -202,6 +212,12 @@ def stage(deployment,key):
         p=private()/'ledger/holds'/(safe_id(doc['node'])+'.json')
         require((read(p)==evidence(key,archival=True) if released(p) else suspension(p)==key),'quarantine')
     role,epoch,completed,lo,hi=generation(doc['node'])
+    if doc['node'] in SUPPLEMENT:
+        successor=read(private()/'accepted'/(doc['node']+'.json'))
+        recovery=read(OUT/'engineering/N2_SMOKE.json')['tasks'][doc['node']]
+        require(released(p) and recovery['prior_failure']==sha256(local/'FAILURE.json') and
+                recovery['reproduced']==completed+1 and successor['id']!=key and
+                successor['windows_index']==recovery['windows']['nodes'][0]['index'],'unverified replacement')
     pattern=str(TMP/key/role/'epoch_cache')+f'/{epoch:06}_'+r'[a-f0-9]{32}'
     home=private()/'packets'/key
     if not (home/'INDEX.json').exists():
@@ -219,13 +235,14 @@ def stage(deployment,key):
     dst=home/'restored'
     if not (home/'VERIFIED.json').exists():
         windows_space(private(),sum(x[1] for x in index.values()))
-        for i in range(0,len(index),3):
-            group={k:index[k] for k in sorted(index)[i:i+3]}
+        for i in range(0,len(index),2):
+            group={k:index[k] for k in sorted(index)[i:i+2]}
             require(sum(x[1] for x in group.values())<256*2**20,'chunk cap')
             if all((dst/k).is_file() for k in group):
                 read_index(dst,group)
                 continue
-            blob=remote('cd '+inv['folder']+'; tar -cf - -- '+' '.join(group),timeout=420)
+            from .coordinator import retry
+            blob=retry(lambda:remote('cd '+inv['folder']+'; timeout 360 tar -cf - -- '+' '.join(group),timeout=420))
             restore_package(blob,dst,group)
             del blob
     pin=read_index(dst,index)

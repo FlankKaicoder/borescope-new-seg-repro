@@ -13,10 +13,12 @@ class Retention(unittest.TestCase):
             gap(sample,'calibrate')
 
     def test_protect_failure_and_unknown_leases(self):
-        for n in ('smoke_S0_42','smoke_S1_42','smoke_S0_142','smoke_P0_42','smoke_A0_42'):
+        for n in ('smoke_S0_42','smoke_S1_42','smoke_S0_142','smoke_P0_42','smoke_A0_42','smoke_SP_42','smoke_P0_142','smoke_A0_142'):
             _,e,last,lo,hi=generation(n)
             self.assertEqual(hi-lo,20)
             self.assertNotIn(last-21*e,range(lo,hi))
+        self.assertEqual(generation('smoke_P0_142'),('c2',0,0,1,21))
+        self.assertEqual(generation('smoke_SP_42'),('c2',3,63,1,21))
         for n in ('formal_SP_42_025','smoke_SP_142','calibrate','unknown'):
             with self.assertRaises(ValueError):
                 generation(n)
