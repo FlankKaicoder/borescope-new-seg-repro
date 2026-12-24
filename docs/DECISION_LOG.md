@@ -1,5 +1,9 @@
 # Decision log
 
+## P9-M42 · 九项辅助 Smoke 及冷恢复全部签收
+
+PASS_N2_SMOKE_COLD。独立复核 18 个节点及 502 行故障前缀，原九个故障点数值精确重现。新增 45 个 Smoke 观测点的实际联合反向与独立 VJP 完全一致。九个 U106 冷恢复完整状态均匹配。修正复核入口的无效导入后重跑审计，无新增训练。原十处阻塞均已恢复，保留原始失败。52/130 签收，余 78 个正式分段。 [回执](../results/pcss_phase9/engineering/N2_SMOKE.json)
+
 ## P9-M41 · 断流残留读取进程与空间轮转复核
 
 PASS_ROTATION_REVIEW。一项轮转在生成清单前因旧 SSH 的 tar 仍持有句柄而拒绝，零删除。已核验旧导出的独立归档、进程出生标识、只读成员、停滞偏移与阻塞状态，仅结束该 tar。后续分组带传输超时。累计复核 A 类预编译头 7、B1 成员 440、B2 成员 31，另记共享内存预取文件。P0 Seed42 冷恢复签收，累计 42/130。 [回执](../results/pcss_phase9/engineering/ROTATION_M41.json)

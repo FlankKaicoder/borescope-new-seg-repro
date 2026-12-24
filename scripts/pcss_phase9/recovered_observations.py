@@ -44,7 +44,6 @@ def recovered():
 def smoke():
     from .engineering_evidence import collect
     from .gradient_hold import released
-    from .qualification import validate
     from .policy import PLAN
     tasks={}
     for p in paths()[1:]:
