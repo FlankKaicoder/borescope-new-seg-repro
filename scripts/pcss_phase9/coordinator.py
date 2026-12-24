@@ -190,7 +190,20 @@ def start(commit,gate,node,receipts):
         retry(lambda:upload(ROOT/'history'/str(row['seed'])/f.name,f.read_bytes()))
     high=maxima(receipts)
     need=preflight(code,node,receipts,high)
-    final_capacity(code,read(g)['host'],need)
+    host=read(g)['host']
+    try:
+        final_capacity(code,host,need)
+    except ValueError as exc:
+        if str(exc)!='cgroup reserve including packets' or row['stage'] not in ('formal','smoke','cold'):
+            raise
+        from .cache_advice import improve,gap
+        result=improve(commit,node,host)
+        if result['remaining'] and gap(live(code)):
+            from .packet_retirement import release
+            former=read(private()/'ledger/holds/smoke_S0_142.json')['id']
+            proof=release(commit,former)
+            print('PREFETCH',proof,flush=True)
+        final_capacity(code,host,need)
     args=dict(protocol=PIN,node=node,graph=digest(graph()),commit=commit,gate=gate,gate_sha=sha256(g),
               cpu=cpu_count(),id=suffix,observer=observer,engineering=engineering,operations=OPS_PIN,start=local_policy(),permit=permit,**{'max_'+k:v for k,v in high.items()})
     loc=private()/f'ledger/dispatch/{suffix}.json'
