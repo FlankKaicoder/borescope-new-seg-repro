@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P9-ISOLATION · 故障输入、分域误差与末端求和复核
+
+HOLD_UNCHANGED。10 次故障的 TRAIN 输入指纹一致。S1 种子 142 在 U1040 的原生重构误差平方中 Backbone 占 99.6483%。种子 142 的 U1 缓存上，三种空间方法的 P3 末端求和精度差异小于 0.00000325%。尚无法确定联合反向偏差根因。全队列已签收 33 / 130 个节点，无独立可执行项。U1040 未获重放许可。 [回执](../results/pcss_phase9/engineering/FAILURE_ISOLATION.json)
+
 ## PCSS-P9-S1-142-U1040 · 正式梯度重构失败与全队列双端复核
 
 HOLD_FORMAL_GRADIENT_L2。S1 种子 142 于 U1040 观测后、更新前停止。E025 已签收，E045 有完整状态，U1039 为最后一次更新。正式 9,439 次、诊断 6 次已记账。全队列已签收 33 个，直接 HOLD 10 个，下游 87 个，独立可执行 0 个。服务器保持开机。[集中审查材料](pcss_phase9/NUMERICAL_HOLD.md)列出分域判据、观测缺口及恢复预算。 [回执](../results/pcss_phase9/engineering/HOLD_U1040.json)

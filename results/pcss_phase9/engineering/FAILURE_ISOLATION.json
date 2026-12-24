@@ -1,0 +1,280 @@
+{
+  "additional_forward": 0,
+  "additional_updates": 0,
+  "additional_val": 0,
+  "additional_vjp": 0,
+  "cached_arithmetic": {
+    "cache": "a0fb3b5a89ccfb4a12b42e7f1b6f905a72f37eab5827c483c694d837ab3026e1",
+    "domain": "p3",
+    "g5_unit_coefficient_witness_percent": 0.05931542611526034,
+    "rows": [
+      {
+        "denominator": 327.0717648676774,
+        "fp32_vs_fp64_l2": 8.226813213415448e-06,
+        "fp32_vs_fp64_percent": 2.515293002055298e-06,
+        "members": 12,
+        "method": "P0",
+        "smoke_recorded_percent": 1.654610094137024
+      },
+      {
+        "denominator": 364.5355521909995,
+        "fp32_vs_fp64_l2": 1.1653832621347894e-05,
+        "fp32_vs_fp64_percent": 3.196898780188615e-06,
+        "members": 12,
+        "method": "A0",
+        "smoke_recorded_percent": 1.4728292271177956
+      },
+      {
+        "denominator": 364.60515130613555,
+        "fp32_vs_fp64_l2": 1.1822350518668932e-05,
+        "fp32_vs_fp64_percent": 3.2425078132652227e-06,
+        "members": 12,
+        "method": "SP",
+        "smoke_recorded_percent": 1.4872363092636676
+      }
+    ],
+    "seed": 142,
+    "u": 1
+  },
+  "evidence": [
+    {
+      "failed": [
+        "backbone",
+        "native"
+      ],
+      "g5_epoch_receipts": [],
+      "head_error_percent": {
+        "projection": 1.6398384767632507e-05
+      },
+      "native_error_squared_percent": {
+        "backbone": 99.6483215706134,
+        "neck": 0.3516784293865799,
+        "other": 0.0,
+        "proto": 0.0
+      },
+      "native_receipt": "58f6b14dbc102cbf9b92b9f41c0d531f9e83bff8f44cb02470c0c06f77da8ebb",
+      "node": "formal_S1_142_050",
+      "p3_of_native_error_squared_percent": 0.3011249694971589,
+      "packet_role": "c0",
+      "seed": 142,
+      "u": 1040
+    },
+    {
+      "failed": [
+        "p3"
+      ],
+      "g5_epoch_receipts": [
+        "2f57c26750d884911128f777fcc5b45816ca77e33cc90822f1077a0036bc85cc",
+        "59ab3b282ed3dde556ae0a00451c4ff1f2880ba277e9ee608e53fc06cd0ee22c"
+      ],
+      "head_error_percent": {
+        "decoder": 0.035660176130391824,
+        "projection": 4.114997951926058e-05
+      },
+      "native_error_squared_percent": {
+        "backbone": 71.6740038239463,
+        "neck": 11.871492932768934,
+        "other": 16.454436502612253,
+        "proto": 6.674067252633707e-05
+      },
+      "native_receipt": "ded569a9f3052abf3cda425f7a90a277002419b04176fb9cabc13dfb0f790e34",
+      "node": "smoke_A0_142",
+      "p3_of_native_error_squared_percent": 9.382320483081367,
+      "packet_role": "c2",
+      "seed": 142,
+      "u": 1
+    },
+    {
+      "failed": [
+        "backbone",
+        "native",
+        "other"
+      ],
+      "g5_epoch_receipts": [],
+      "head_error_percent": {
+        "decoder": 0.029251809885745925,
+        "projection": 3.421216971283294e-05
+      },
+      "native_error_squared_percent": {
+        "backbone": 97.04862326356341,
+        "neck": 0.8571346626193297,
+        "other": 2.094218393595878,
+        "proto": 2.3680221366146747e-05
+      },
+      "native_receipt": "9517b5be78d1dabccc233af0787237bcbfa42a4716829fb8f8ccd670cad782cb",
+      "node": "smoke_A0_42",
+      "p3_of_native_error_squared_percent": 0.6594540014289657,
+      "packet_role": "c2",
+      "seed": 42,
+      "u": 64
+    },
+    {
+      "failed": [
+        "neck",
+        "p3"
+      ],
+      "g5_epoch_receipts": [
+        "2f57c26750d884911128f777fcc5b45816ca77e33cc90822f1077a0036bc85cc",
+        "59ab3b282ed3dde556ae0a00451c4ff1f2880ba277e9ee608e53fc06cd0ee22c"
+      ],
+      "head_error_percent": {
+        "decoder": 0.02815823188698623
+      },
+      "native_error_squared_percent": {
+        "backbone": 69.57181138553543,
+        "neck": 12.393087056938864,
+        "other": 18.035027475725858,
+        "proto": 7.408179987175292e-05
+      },
+      "native_receipt": "ded569a9f3052abf3cda425f7a90a277002419b04176fb9cabc13dfb0f790e34",
+      "node": "smoke_P0_142",
+      "p3_of_native_error_squared_percent": 9.846535860712114,
+      "packet_role": "c2",
+      "seed": 142,
+      "u": 1
+    },
+    {
+      "failed": [
+        "backbone",
+        "native"
+      ],
+      "g5_epoch_receipts": [],
+      "head_error_percent": {
+        "decoder": 0.02618952563402031
+      },
+      "native_error_squared_percent": {
+        "backbone": 98.53663012438075,
+        "neck": 0.46238606332552923,
+        "other": 1.0008815198864585,
+        "proto": 0.00010229240724404119
+      },
+      "native_receipt": "9517b5be78d1dabccc233af0787237bcbfa42a4716829fb8f8ccd670cad782cb",
+      "node": "smoke_P0_42",
+      "p3_of_native_error_squared_percent": 0.3729256142162333,
+      "packet_role": "c2",
+      "seed": 42,
+      "u": 64
+    },
+    {
+      "failed": [
+        "backbone",
+        "native"
+      ],
+      "g5_epoch_receipts": [
+        "f5c2db0adbc5ef2559fb469ad08b4fb0fd0196444e6e0af1d2801357b03ebbfa",
+        "00b102f8142faebc0dfa66f9b9e83f46f22899c7041b174235d32ef1da03666e"
+      ],
+      "head_error_percent": {
+        "projection": 3.150953351982872e-05
+      },
+      "native_error_squared_percent": {
+        "backbone": 99.85167665608743,
+        "neck": 0.1483233439125905,
+        "other": 0.0,
+        "proto": 0.0
+      },
+      "native_receipt": "9231cecbf0934538b3f629a4923a71210a11e360c77d539794c3a659531799ec",
+      "node": "smoke_S0_142",
+      "p3_of_native_error_squared_percent": 0.11098979253828545,
+      "packet_role": "c0",
+      "seed": 142,
+      "u": 106
+    },
+    {
+      "failed": [
+        "backbone",
+        "native"
+      ],
+      "g5_epoch_receipts": [],
+      "head_error_percent": {
+        "projection": 4.3973003708155426e-05
+      },
+      "native_error_squared_percent": {
+        "backbone": 99.3006240482499,
+        "neck": 0.699375951750132,
+        "other": 0.0,
+        "proto": 0.0
+      },
+      "native_receipt": "0ede287aa7f861d0bce62dd4630c958b6d92aa2217d95c2ec744cd4edcf19e49",
+      "node": "smoke_S0_42",
+      "p3_of_native_error_squared_percent": 0.5724896479507697,
+      "packet_role": "j0",
+      "seed": 42,
+      "u": 105
+    },
+    {
+      "failed": [
+        "backbone"
+      ],
+      "g5_epoch_receipts": [],
+      "head_error_percent": {
+        "projection": 2.9459665882980527e-05
+      },
+      "native_error_squared_percent": {
+        "backbone": 99.54015271127507,
+        "neck": 0.45984728872492814,
+        "other": 0.0,
+        "proto": 0.0
+      },
+      "native_receipt": "0ede287aa7f861d0bce62dd4630c958b6d92aa2217d95c2ec744cd4edcf19e49",
+      "node": "smoke_S1_42",
+      "p3_of_native_error_squared_percent": 0.37734461853255746,
+      "packet_role": "j0",
+      "seed": 42,
+      "u": 105
+    },
+    {
+      "failed": [
+        "p3"
+      ],
+      "g5_epoch_receipts": [
+        "2f57c26750d884911128f777fcc5b45816ca77e33cc90822f1077a0036bc85cc",
+        "59ab3b282ed3dde556ae0a00451c4ff1f2880ba277e9ee608e53fc06cd0ee22c"
+      ],
+      "head_error_percent": {
+        "decoder": 0.02815823188698623,
+        "projection": 4.114997951926058e-05
+      },
+      "native_error_squared_percent": {
+        "backbone": 70.42474640766396,
+        "neck": 12.064168297395273,
+        "other": 17.511013365613806,
+        "proto": 7.192932694164258e-05
+      },
+      "native_receipt": "ded569a9f3052abf3cda425f7a90a277002419b04176fb9cabc13dfb0f790e34",
+      "node": "smoke_SP_142",
+      "p3_of_native_error_squared_percent": 9.598559258433191,
+      "packet_role": "c2",
+      "seed": 142,
+      "u": 1
+    },
+    {
+      "failed": [
+        "backbone",
+        "native"
+      ],
+      "g5_epoch_receipts": [],
+      "head_error_percent": {
+        "decoder": 0.033936010259713524,
+        "projection": 2.253818197061548e-05
+      },
+      "native_error_squared_percent": {
+        "backbone": 99.1409862213114,
+        "neck": 0.35832552886198876,
+        "other": 0.500615290341568,
+        "proto": 7.295948506272526e-05
+      },
+      "native_receipt": "9517b5be78d1dabccc233af0787237bcbfa42a4716829fb8f8ccd670cad782cb",
+      "node": "smoke_SP_42",
+      "p3_of_native_error_squared_percent": 0.2969171324525071,
+      "packet_role": "c2",
+      "seed": 42,
+      "u": 64
+    }
+  ],
+  "original": "fa03175873fa76d70664bac9e448bafddfaf5f535ec23944a1b9fea428e375e9",
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "reference": "3a8bf3f7335a4c9c12f325b0eb0f2667b028e239d1e6e0207cfa4952320debdb",
+  "source": "e4e136d01d65b7a3fc901158049fbb72fb0f2196",
+  "status": "EVIDENCE_ONLY"
+}
