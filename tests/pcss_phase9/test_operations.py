@@ -55,10 +55,11 @@ class Operations(unittest.TestCase):
         self.assertFalse(ops.final_review({}))
 
     def test_long_execution_and_guardrails(self):
+        from scripts.pcss_phase9 import authority
         # A closed synthetic job with 10 days of cumulative time and an obsolete, expired ledger.
         # Exercise the actual server admission path with a fake host, no worker launch.
         with TemporaryDirectory() as tmp,patch.object(server,'ROOT',Path(tmp).resolve()), \
-             patch.object(ops,'ROOT',Path(tmp).resolve()):
+             patch.object(ops,'ROOT',Path(tmp).resolve()), patch.object(authority,'ROOT',Path(tmp).resolve()):
             root=server.ROOT
             boot=dict(boot='fixture',container='session',host=HOST,limit=30<<30,
                       gpu=[11912,12288,0],available=27<<30,
@@ -70,6 +71,7 @@ class Operations(unittest.TestCase):
                       id='legacy_42_unit',node='legacy_42',gate='unit',commit='c'*40,cpu=18)
             gate=dict(source=args['commit'],operations=OPS_PIN,start=s,protocol=PIN,host=boot,pass_cpu=True,
                       identities={'J0_42':{}})
+            args['engineering']=seal(root/'ENGINEERING_V3.json',authority.envelope(s,permit))
             args['gate_sha']=seal(root/'admission/unit/PASS.json',gate)
             job=root/'jobs/prior'
             h=seal(job/'CLAIM.json',dict(cpu=18,protocol=PIN,node='legacy_142'))
@@ -84,7 +86,7 @@ class Operations(unittest.TestCase):
                 self.assertEqual(receipt['deadline']-receipt['begin'],1200)
                 self.assertEqual(receipt['reserve'],dict(engineering=105))
                 self.assertFalse((root/'RATE.json').exists())
-                for k in ('operations','permit','start','gate_sha','graph'):
+                for k in ('operations','permit','start','gate_sha','graph','engineering'):
                     with self.assertRaises(ValueError):
                         server.request(dict(args,**{k:'wrong'}))
                 seal(root/'accepted/legacy_42.json',dict())

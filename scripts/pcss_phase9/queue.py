@@ -64,13 +64,20 @@ def next_node(receipts,holds):
     return None
 
 
-def budgets(charged,reserve):
+def physical_counts(charged,reserve):
+    """Actual attempts, never the criterion for completion of logical nodes."""
     require(set(charged.keys())|set(reserve.keys())<=set(LIMITS),'counter names')
     for d in (charged,reserve):
         require(all(type(q) is int and q>=0 for q in d.values()),'nonnegative counters')
     total={k:charged.get(k,0)+reserve.get(k,0) for k in LIMITS}
     total['physical']=sum(total[k] for k in ('formal','engineering','replay'))
     total['all_val']=sum(total[k] for k in ('val','history_val','repair_val'))
+    return total
+
+
+def budgets(charged,reserve):
+    """Historical V1.1 nominal budget replay only. Preserve prior audit receipts."""
+    total=physical_counts(charged,reserve)
     for k,v in total.items():
         require(v<=LIMITS[k],f'{k} exhausted ({v})')
     return total

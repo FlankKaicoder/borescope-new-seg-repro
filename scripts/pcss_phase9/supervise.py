@@ -10,7 +10,7 @@ import sys
 import time
 import traceback
 from .policy import ROOT,SOURCE,PLAN,OUT,PY,TMP,PIN,STO,LIMITS,CAL,GIB,require,read,seal,latest,digest,sha256,safe_id,sync
-from .queue import graph,budgets
+from .queue import graph,physical_counts
 from .operations import OPS_PIN,server_policy,server_dispatch,telemetry
 from .resources import snapshot,bind,forecast,admit
 
@@ -55,7 +55,7 @@ def accepted(key):
 def account(cpu):
     charged={'engineering':cpu}
     seconds=0
-    require(type(cpu) is int and 6<=cpu<=80,'signed CPU steps')
+    require(type(cpu) is int and cpu>=6,'signed CPU steps')
     latest_cpu=0
     for p in sorted((ROOT/'jobs').iterdir()):
         if not (p/'CLAIM.json').exists():
@@ -74,7 +74,7 @@ def account(cpu):
         require(type(r['seconds']) is int and r['seconds']>=0,'invalid job duration')
         seconds+=r['seconds']
     require(cpu>=latest_cpu,'local ledger regressed')
-    return budgets(charged,{}),telemetry(seconds)
+    return physical_counts(charged,{}),telemetry(seconds)
 
 
 def limits(node):
@@ -110,6 +110,8 @@ def request(args):
                 require(record['commit']==args['commit'] and not task.get('repair'),'new fault review')
             task.update(inspect(past.parent))
     server_dispatch(args)
+    from .authority import authority
+    require(args.get('engineering')==authority(server=True),'authorization revision')
     d=validate_sources()
     require(d['commit']==args['commit'],'worker version')
     path=ROOT/'admission'/safe_id(args['gate'])/'PASS.json'
@@ -131,7 +133,7 @@ def request(args):
     start=time.time()
     used,runtime=account(args['cpu'])
     allotted=limits(task)
-    budgets(used,task['reserve'])
+    physical_counts(used,task['reserve'])
     task['weights']=[]
     if task['arm']!='J0' and stage not in ('disabled','calibrate'):
         src=ROOT/'jobs'/accepted('calibrate')/'run'
@@ -141,7 +143,7 @@ def request(args):
         require(cal['status']=='PASS' and cal['protocol']==PIN and cal['math']==task['math'] and not (ROOT/'INVALID.json').exists(),'invalid weights')
         task.update(weights=cal['weights'],decision=digest(cal))
     return dict(**task,id=key,node=node,protocol=PIN,commit=d['commit'],cpu=args['cpu'],used=used,resources=s,need=need,
-                operations=OPS_PIN,policy_start=d['start'],permit=args['permit'],telemetry=runtime,
+                operations=OPS_PIN,engineering=args['engineering'],policy_start=d['start'],permit=args['permit'],telemetry=runtime,
                 gate=args['gate_sha'],init=g['identities'][task['task']],begin=start,deadline=start+allotted)
 
 
@@ -190,12 +192,17 @@ def supervise(args):
     job=jobs/c['id']
     job.mkdir()
     seal(job/'CLAIM.json',c)
+    ok,seconds,reason=execute(job,c,lock,'calibrate_run' if c['stage']=='calibrate' else 'worker_entry')
+    close(job,c,ok,seconds,reason)
+
+
+def execute(job,c,lock,entry):
+    require(entry in ('calibrate_run','worker_entry','numerical_probe'),'worker type')
     start=time.monotonic()
     env=environment(job,c['seed'],True)
     ok=False
     reason=''
     with (job/'worker.log').open('xb') as log, (job/'health.jsonl').open('x') as health:
-        entry='calibrate_run' if c['stage']=='calibrate' else 'worker_entry'
         child=subprocess.Popen([str(PY),'-B','-u','-m','scripts.pcss_phase9.'+entry,str(job)],cwd=SOURCE,
                 env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,
                 pass_fds=(lock.fileno(),))
@@ -232,7 +239,7 @@ def supervise(args):
         ok=child.returncode==0 and not reason
         if not ok and not reason:
             reason='worker exit '+str(child.returncode)
-    close(job,c,ok,math.ceil(time.monotonic()-start),reason)
+    return ok,math.ceil(time.monotonic()-start),reason
 
 
 if __name__=='__main__':

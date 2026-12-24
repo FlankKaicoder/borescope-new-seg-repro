@@ -1,0 +1,25 @@
+{
+  "revision": "P9-ENG-3",
+  "authority": "50a4fff00f79d789e80d46d6ca445726c67eeee5a8459559e21b65ee928bc9fa",
+  "predecessor": "e2a9c3560612a19eb5e787acec491ddfbdf46451",
+  "prior_hold": "fa03175873fa76d70664bac9e448bafddfaf5f535ec23944a1b9fea428e375e9",
+  "inherited_operations": "P9-OPS-2",
+  "graph": "QUEUE_V3",
+  "targets": {
+    "arms": 12,
+    "segments": 96,
+    "formal": 50400,
+    "val": 1920,
+    "history_val": 3,
+    "diagnostics": 110
+  },
+  "per_arm_steps": 4200,
+  "recovery": "retain verified prefixes, reconcile physical repeats by task and logical position",
+  "engineering_caps": false,
+  "physical_caps": false,
+  "retain_g5_selection": true,
+  "numerical_validation": "TRAIN only, isolated signed evidence before replacing AMP residual guard",
+  "scientific_changes": false,
+  "no_interim_performance": true,
+  "keep_server_online_until_nine_conditions": true
+}

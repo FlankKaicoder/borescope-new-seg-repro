@@ -177,6 +177,8 @@ def start(commit,gate,node,receipts):
     require(read(g)['source']==commit and read(g)['operations']==OPS_PIN and read(g)['start']==local_policy(),
             'gate version')
     permit=authorize_dispatch()
+    from .authority import authority
+    engineering=authority()
     suffix=f'{node}_{time.time_ns()}'
     row=graph()['nodes'][node]
     if row['stage']=='history':
@@ -187,7 +189,7 @@ def start(commit,gate,node,receipts):
     need=preflight(code,node,receipts,high)
     final_capacity(code,read(g)['host'],need)
     args=dict(protocol=PIN,node=node,graph=digest(graph()),commit=commit,gate=gate,gate_sha=sha256(g),
-              cpu=cpu_count(),id=suffix,operations=OPS_PIN,start=local_policy(),permit=permit,**{'max_'+k:v for k,v in high.items()})
+              cpu=cpu_count(),id=suffix,engineering=engineering,operations=OPS_PIN,start=local_policy(),permit=permit,**{'max_'+k:v for k,v in high.items()})
     loc=private()/f'ledger/dispatch/{suffix}.json'
     seal(loc,args)
     dispatch=ROOT/'dispatch'/suffix
