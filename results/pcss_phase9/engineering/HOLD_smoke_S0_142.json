@@ -1,0 +1,87 @@
+{
+  "attempted": 106,
+  "charged": {
+    "engineering": 105
+  },
+  "claim": "ac265dc29465d11e64d93a5a3d672ab30e6fc5ab72df3dc0b1f5b75fc9676dd4",
+  "close": "7f0dc53b4729d867e86326ae324cd0fa721f5cd8d46612c88b11ef7fc0be8b80",
+  "dispatch": "a5befc2bd2bf4ca11d312eb69e4cdd73561ff4eff5e4e63d76c7835ba35d209f",
+  "failure": "eef69e2f65af51dd71609736faaf81493673b8fb09c282345902c7f710851c78",
+  "guard": {
+    "error": {
+      "backbone": 8.600332226503692,
+      "native": 8.606717480672154,
+      "neck": 0.33146852922968995,
+      "other": 0.0,
+      "p3": 0.2867339167105627,
+      "projection": 2.6953953858246316e-06,
+      "proto": 0.0
+    },
+    "failed": [
+      "backbone",
+      "native"
+    ],
+    "limit": {
+      "backbone": 4.3567953788902445,
+      "native": 6.206678499375153,
+      "neck": 2.7166070563307194,
+      "other": 3.2250626660023967,
+      "p3": 2.260806889296578,
+      "projection": 0.08554231801247673,
+      "proto": 0.841067746902265
+    },
+    "rule": [
+      1e-07,
+      0.01
+    ]
+  },
+  "manifest": "2cb28ff6a0a00aba96258ac480b87639169605b93521bc3c8f6dcc305575e296",
+  "math": "8d853b390d6a7ac6de750eaaae1889e566d9d21c2b27be6a7e60c8f01ac83771",
+  "node": "smoke_S0_142",
+  "previous_ratios": {
+    "1": {
+      "backbone": 0.21906597129206287,
+      "native": 0.20093799162553916,
+      "neck": 0.10250753936614582,
+      "other": 0.0,
+      "p3": 0.14725015182647566,
+      "projection": 3.614523134205704e-05,
+      "proto": 0.0
+    },
+    "105": {
+      "backbone": 0.7819245656064964,
+      "native": 0.6308919865776436,
+      "neck": 0.0777906752697735,
+      "other": 0.0,
+      "p3": 0.07805378839806575,
+      "projection": 2.2876859016356398e-05,
+      "proto": 0.0
+    },
+    "63": {
+      "backbone": 0.6048806487724643,
+      "native": 0.5155304526245648,
+      "neck": 0.0844120948568072,
+      "other": 0.0,
+      "p3": 0.08799320831284878,
+      "projection": 3.115713387886206e-05,
+      "proto": 0.0
+    },
+    "64": {
+      "backbone": 0.5391470925239079,
+      "native": 0.464384946879661,
+      "neck": 0.07674176097212031,
+      "other": 0.0,
+      "p3": 0.08294304761418791,
+      "projection": 2.52124522077049e-05,
+      "proto": 0.0
+    }
+  },
+  "private_receipt": "2f99702f789792cc41ea874ed388268faaa55b0966d2c19f68573429a54cce8c",
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "source": "e4e136d01d65b7a3fc901158049fbb72fb0f2196",
+  "status": "HOLD_GRADIENT_L2",
+  "weights": [
+    8.461185825001134,
+    46.65712946367829
+  ]
+}
