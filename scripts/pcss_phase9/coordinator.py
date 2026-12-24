@@ -13,7 +13,7 @@ from .link import remote,readback,upload
 from .archive import accept
 from .operations import OPS_PIN,local_policy,authorize_dispatch
 from .rotation import verify_local
-from .resources import forecast,gaps,windows_space
+from .resources import forecast,gaps,windows_space,admit,bind
 from .policy import (ROOT,PY,OUT,PIN,PLAN,HOST,GIB,CAL,read,private,seal,sha256,digest,safe_id,latest,require)
 from .queue import next_node,graph,budgets
 
@@ -100,6 +100,20 @@ def live(code):
     return json.loads(remote(cmd))
 
 
+def final_capacity(code,host,need):
+    # Mirror server admission AFTER hashing and rotation, before creating any dispatch.
+    for pause in (0,10,20,None):
+        if pause:
+            time.sleep(pause)
+        now=live(code)
+        bind(now,host)
+        try:
+            return admit(now,need)
+        except ValueError as exc:
+            if pause is None or str(exc)!='cgroup reserve including packets':
+                raise
+
+
 def preflight(code,node,receipts,high,*,admission=None):
     row=graph()['nodes'][node]
     s=live(code)
@@ -143,13 +157,14 @@ def preflight(code,node,receipts,high,*,admission=None):
             require(read(OUT/'RECOVERY_01.json')['windows_receipt']==proof['pin'],'legacy restore anchor')
             again=live(code)
             if not any(gaps(again,need).values()):
-                return
+                return need
             seal(private()/f'ledger/rotation/{ticket}.json',req)
             receipt(path.with_suffix('.json'),req)
             remote(env(code)+f'{PY} -B -m scripts.pcss_phase9.rotation {ticket}',timeout=900)
             end=readback(path/'END.json')
             seal(private()/f'ledger/rotation/{ticket}.end',end)
         require(not any(end['gaps'].values()),'remaining volume deficit '+str(end['gaps']))
+    return need
 
 
 def cpu_count():
@@ -169,7 +184,8 @@ def start(commit,gate,node,receipts):
         require(sha256(f)==read(f.parent/'reference.json')['states'][f.name],'historical binary identity')
         retry(lambda:upload(ROOT/'history'/str(row['seed'])/f.name,f.read_bytes()))
     high=maxima(receipts)
-    preflight(code,node,receipts,high)
+    need=preflight(code,node,receipts,high)
+    final_capacity(code,read(g)['host'],need)
     args=dict(protocol=PIN,node=node,graph=digest(graph()),commit=commit,gate=gate,gate_sha=sha256(g),
               cpu=cpu_count(),id=suffix,operations=OPS_PIN,start=local_policy(),permit=permit,**{'max_'+k:v for k,v in high.items()})
     loc=private()/f'ledger/dispatch/{suffix}.json'

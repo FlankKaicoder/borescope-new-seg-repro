@@ -1,5 +1,9 @@
 # Phase 9 执行交接
 
+## PCSS-P9-PREFLIGHT-050 · S1 种子 142 第二段认领前内存拒绝复核
+
+REJECTED_BEFORE_CLAIM_RECOVERED。监督器在认领前拒绝首个请求，未产生计算。Windows 补充同口径复测，独立回归 21 项通过，按实际缺口处理 13 份 A 类缓存后恢复 E025 边界任务。 [回执](../../results/pcss_phase9/engineering/REJECTED_formal_S1_142_050_1798074054822218500.json)
+
 ## PCSS-P9-SMOKE-AUDIT · 十项辅助 Smoke 与 G5 首步限值独立复算
 
 HOLD_9_PASS_1。S1 种子 142 通过 Smoke 和冷恢复。九项在更新前触发 L2 保护，工程账本 1,483 / 2,500。种子 142 首步 37 项限值与归档梯度独立复算一致。详见实验目录内 NUMERICAL_HOLD.md。未重试或改变权重。 [回执](../../results/pcss_phase9/engineering/SMOKE_L2.json)

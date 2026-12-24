@@ -1,0 +1,33 @@
+{
+  "code": {
+    "coordinator": "c48d885224d2b2a0a84023cf0a943fd83fcbd60fda74d33c810d22e285b03613",
+    "dispatch_rejection": "4f7b15269fc6d0b3b4f6cebe759cfdb3ae7c439284062f330e5b872f1cb18497"
+  },
+  "operations": "0144c6cc6af425244a4272474ad990ce613202210baea251d15528f77646698c",
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "status": "PASS",
+  "tests": [
+    "test_dispatch_rejection.Rejection.test_cause_and_no_work",
+    "test_dispatch_rejection.Rejection.test_live_recheck",
+    "test_gradient_hold.GradientHold.test_dependency_exclusion",
+    "test_gradient_hold.GradientHold.test_scope",
+    "test_packet_retirement.Retention.test_numerical_ruling",
+    "test_packet_retirement.Retention.test_protect_failure_and_unknown_leases",
+    "test_packet_retirement.Retention.test_separate_resources",
+    "test_operations.Operations.test_alert_only",
+    "test_operations.Operations.test_effective_adamw_groups",
+    "test_operations.Operations.test_final_review_is_conjunctive",
+    "test_operations.Operations.test_frozen",
+    "test_operations.Operations.test_long_execution_and_guardrails",
+    "test_operations.Operations.test_no_lifecycle_side_effects",
+    "test_operations.Operations.test_pause_and_no_price",
+    "test_operations.Operations.test_stale_deployment",
+    "test_queue.Queue.test_archive",
+    "test_queue.Queue.test_calibration_actual",
+    "test_queue.Queue.test_counts",
+    "test_queue.Queue.test_legacy_scope",
+    "test_queue.Queue.test_paths",
+    "test_queue.Queue.test_segments"
+  ],
+  "updates": 0
+}
