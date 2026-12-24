@@ -1,5 +1,9 @@
 # Experiment index
 
+## PCSS-P9-S0-42 · 普通区域 SupCon Seed42 完整训练验收
+
+PASS_H200_ARCHIVED。S0_42 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 3/12。详见 Phase 9 目录 ARM_S0_42.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/S0_42_H200.json)
+
 ## P9-M42 · 九项辅助 Smoke 及冷恢复全部签收
 
 PASS_N2_SMOKE_COLD。独立复核 18 个节点及 502 行故障前缀，原九个故障点数值精确重现。新增 45 个 Smoke 观测点的实际联合反向与独立 VJP 完全一致。九个 U106 冷恢复完整状态均匹配。修正复核入口的无效导入后重跑审计，无新增训练。原十处阻塞均已恢复，保留原始失败。52/130 签收，余 78 个正式分段。 [回执](../results/pcss_phase9/engineering/N2_SMOKE.json)
