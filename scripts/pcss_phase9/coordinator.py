@@ -24,8 +24,8 @@ def retry(fn):
             return fn()
         except (RuntimeError,subprocess.TimeoutExpired) as ex:
             if delay is None or not any(x in str(ex).lower() for x in
-                  ('connection timed out','reset by peer','connection closed','broken pipe','timed out',
-                   'temporary failure','connection refused','connection aborted','could not resolve hostname')):
+                  ('connection reset','connection timed out','reset by peer','connection closed','broken pipe','timed out',
+                   'connection unexpectedly closed','temporary failure','connection refused','connection aborted','could not resolve hostname')):
                 raise
             seal(private()/f'logs/retry/{time.time_ns()}.json',dict(reason=str(ex),delay=delay))
             time.sleep(delay)

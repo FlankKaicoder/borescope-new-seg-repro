@@ -28,7 +28,10 @@ def remote(command, data=b'', *, timeout=180):
     seal(private()/f'logs/link/{time.time_ns()}.json',dict(start=t,end=time.time(),rc=proc.returncode,
          command=hashlib.sha256(command.encode()).hexdigest(),sent=len(data),received=len(proc.stdout)))
     if proc.returncode:
-        raise RuntimeError((proc.stderr+proc.stdout[-500:]).decode(errors='replace'))
+        detail=proc.stderr.decode(errors='replace')
+        if not detail:
+            detail=f'SSH exited {proc.returncode}, partial stdout length {len(proc.stdout)}'
+        raise RuntimeError(detail)
     return proc.stdout
 
 

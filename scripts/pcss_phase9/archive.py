@@ -181,6 +181,43 @@ def verify(job,index,c):
     return dict(states=states,predictions=predictions)
 
 
+def chunks(index):
+    # Keep a large member (compiler PCH) intact. Checkpoint and prediction groups stay under 96 MiB.
+    require(index and len({n.casefold() for n in index})==len(index),'case collision')
+    group={}
+    size=0
+    for key in sorted(index):
+        clean_name(key)
+        rec=index[key]
+        require(0<=rec[1]<256*2**20,'individual member bound')
+        if group and size+rec[1]>96*2**20:
+            yield group
+            group={}
+            size=0
+        group[key]=rec
+        size+=rec[1]
+    yield group
+
+
+def receive(job,dest,index):
+    from .coordinator import retry
+    transfers=[]
+    for group in chunks(index):
+        if all((dest/k).is_file() for k in group):
+            read_index(dest,group)
+            continue
+        names=b''.join(k.encode()+b'\0' for k in group)
+        def pull():
+            return remote(f'cd {job}; tar -cf - --no-recursion --null -T -',names,timeout=1500)
+        start=time.time()
+        data=retry(pull)
+        elapsed=time.time()-start
+        pin=restore_package(data,dest,group)
+        transfers.append(dict(stream=pin,seconds=elapsed,bytes=len(data),index=digest(group)))
+        del data
+    return transfers
+
+
 def restore(key,*,failed=False):
     d=ROOT/'jobs'/safe_id(key)
     local=private()/'segments'/key
@@ -201,11 +238,9 @@ def restore(key,*,failed=False):
     require(sha256(local/'MANIFEST.json')==close['manifest'],'canonical Windows inventory')
     seal(local/'CLOSE.json',close)
     start=time.time()
-    stream=remote(f'cd {d}; tar -cf - --no-recursion --null -T -',
-                  b''.join(k.encode()+b'\0' for k in names),timeout=1500)
-    transfer=time.time()-start
-    pin=restore_package(stream,local/'restored',idx)
-    del stream
+    streams=receive(d,local/'restored',idx)
+    transfer=sum(x['seconds'] for x in streams)
+    pin=digest(streams)
     independent=read_index(local/'restored',read(local/'MANIFEST.json'))
     details=dict(status='HOLD_EVIDENCE') if failed else verify(local,idx,c)
     doc=dict(node=c['node'],id=key,protocol=PIN,manifest=close['manifest'],close=sha256(local/'CLOSE.json'),
@@ -214,7 +249,7 @@ def restore(key,*,failed=False):
     seal(proof,doc)
     require(read(proof)==doc and readback(d/'CLOSE.json')==close,'closed receipt replay')
     seal(private()/f'logs/archive/{key}_{time.time_ns()}.json',
-         dict(sha=pin,start=start,transfer=transfer,total=time.time()-start))
+         dict(sha=pin,streams=streams,start=start,transfer=transfer,total=time.time()-start))
     return doc
 
 
