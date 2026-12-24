@@ -14,7 +14,7 @@ def verify_refusal(args,pid,e):
     key=args['id']
     node=args['node']
     require(e['args']==args and e['id']==key and e['pid']==pid and
-            key.startswith(node+'_') and graph()['nodes'][node]['stage']=='formal','refusal binding')
+            key.startswith(node+'_') and graph()['nodes'][node]['stage'] in ('formal','smoke','cold'),'refusal binding')
     require(e['absent'] and e['exited'] and e['unclaimed'] and e['unaccepted'] and e['no_open'] and
             e['lock'] and e['verified_source']==args['commit'],'not an unclaimed request')
     trace=e['error']['trace']
@@ -49,10 +49,21 @@ current=snapshot()
 bind(current,read(g)['host'])
 used,_=account(a['cpu'])
 jobs=list((ROOT/'jobs').iterdir())
+prior={}
+for j in jobs:
+    old=read(j/'CLAIM.json')
+    if old['node']!=a['node']:
+        continue
+    end=read(j/'CLOSE.json')
+    remedy=ROOT/'repairs'/(j.name+'.json')
+    require(j.name!=key and old['id']==j.name and not end['ok'] and end['claim']==sha256(j/'CLAIM.json') and
+            read(remedy)['close']==sha256(j/'CLOSE.json') and read(remedy)['id']==j.name and
+            read(remedy)['manifest']==end['manifest']==sha256(j/'MANIFEST.json'),'prior unresolved claim')
+    prior[j.name]=sha256(remedy)
 print(json.dumps(dict(id=key,pid=pid,args=a,lock=True,verified_source=src['commit'],used=used,
     error=read(files[1]),log=files[2].read_text(encoding='utf8'),raw=[sha256(f) for f in files],
     absent=not os.path.lexists(ROOT/'jobs'/key),exited=not Path('/proc',pid).exists(),
-    unclaimed=all(read(j/'CLAIM.json')['node']!=a['node'] for j in jobs),
+    unclaimed=all(j.name!=key and read(j/'CLAIM.json')['id']!=key for j in jobs),prior=prior,
     unaccepted=not os.path.lexists(ROOT/'accepted'/(a['node']+'.json')),
     no_open=all((j/'CLOSE.json').is_file() for j in jobs))))
 """
@@ -72,12 +83,19 @@ def reconcile(key):
                 and args['operations']==OPS_PIN and args['graph']==digest(graph())
                 and read(path.with_suffix('.launch'))['request']==sha256(path),'dispatch')
         holds=active_holds()
-        require(next_node(closed(),set(holds))==node and not (private()/'segments'/key).exists()
+        complete=closed()
+        require(node not in complete and node not in holds and all(d in complete for d in graph()['nodes'][node]['deps'])
+                and not (private()/'segments'/key).exists()
                 and not path.with_suffix('.committed').exists(),'ineligible request')
         src=f'key={key!r}\npid={pid!r}\n'+CHECK
         command=env(root_for(args['commit']))+f'{PY} -B -'
         proof=json.loads(remote(command,src.encode()))
         verify_refusal(args,pid,proof)
+        for previous,pin in proof['prior'].items():
+            fix=private()/'segments'/safe_id(previous)/'REPAIR.json'
+            require(pin==sha256(fix)==read(ledger/'dispatch'/(previous+'.reconciled'))['sha']
+                    and read(fix)['id']==previous and read(fix)['failure']==sha256(fix.parent/'FAILURE.json'),
+                    'unreconciled earlier owner')
         reason=seal(ledger/'rejections'/(key+'.json'),proof)
         decision=dict(protocol=PIN,operations=OPS_PIN,node=node,source=args['commit'],
                       request=sha256(path),evidence=reason,server_counters=proof['used'],

@@ -1,5 +1,9 @@
 # Experiment index
 
+## P9-M35 · 恢复时隔离归档复制与 TRAIN 读取
+
+PASS_PREFIX_REHEARSAL。一次资源认领前拒绝及一次归档复制被训练读取策略拒绝，均为零更新零评价。保留原故障与日志。监督器在训练子进程退出后按白名单复制并检验，Windows 演练复现 420 行前缀、94 行待重放日志和 76 个归档成员，拒绝额外路径。45 项回归通过。仅对实际系统盘缺口开放六个已关闭 Smoke 的可重建 GNU 预编译头，各有逐件验真副本，保留原输入、日志及模型。 [回执](../results/pcss_phase9/OFFLINE_M35.json)
+
 ## P9-M34 · AMP 计算路径与联合梯度验收修订
 
 PASS_N2_QUALIFICATION。六组隔离 GPU 诊断完成，未调用 AdamW 或评价器。A 与 D、A 与 F 全部一致，复现旧域误差。G5 五分量 U1 损失与梯度哈希一致。45 项离线测试通过。P9-N2 以独立联合梯度严格验收并持续记录旧误差。原失败不改签，保留有效轨迹，按闭合边界重新认领。详见 docs/pcss_phase9/NUMERICAL_V2.md。 [回执](../results/pcss_phase9/OFFLINE_M34.json)

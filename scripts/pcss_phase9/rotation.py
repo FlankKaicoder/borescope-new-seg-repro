@@ -122,6 +122,65 @@ def verify_local(key):
     return ack
 
 
+def current_candidates():
+    """Do not repeatedly read multi-GiB archives which no longer have eligible server copies."""
+    plan={k:v for k,v in inventory().items() if any((ROOT/'jobs'/k/member).is_file() for member in v)}
+    exhausted=[]
+    for arm in ('P0','A0','SP'):
+        for seed in (42,142):
+            node=f'smoke_{arm}_{seed}'
+            for job in (ROOT/'jobs').glob(node+'_*'):
+                if not (job/PCH).exists() or not (job/'CLOSE.json').exists():
+                    continue
+                if read(job/'CLOSE.json')['ok'] or not (ROOT/'repairs'/(job.name+'.json')).exists():
+                    continue
+                if eligible_header(read(job/'CLAIM.json'),read(job/'MANIFEST.json')):
+                    exhausted.append(job.name)
+    return dict(accepted=sorted(plan),failed=sorted(exhausted))
+
+
+def failed_cache_pin(key):
+    from .archive import read_index
+    from .gradient_hold import released
+    home=private()/'segments'/safe_id(key)
+    cert=read(home/'FAILURE.json')
+    manifest=read(home/'MANIFEST.json')
+    previous=private()/'ledger/holds'/(safe_id(cert['node'])+'.json')
+    require(cert['id']==read(previous)['id']==key and released(previous) and
+            cert['close']==sha256(home/'CLOSE.json') and not read(home/'CLOSE.json')['ok'] and
+            cert['manifest']==sha256(home/'MANIFEST.json') and
+            cert['content']==read_index(home/'restored',manifest),'missing failed cache recovery')
+    check_header(home/'restored',read(home/'restored/CLAIM.json'),manifest)
+    return dict(failure=sha256(home/'FAILURE.json'),manifest=cert['manifest'],repair=sha256(home/'REPAIR.json'),
+                close=cert['close'],node=cert['node'])
+
+
+def stale_headers(req):
+    work={}
+    for key,proof in req.get('headers',{}).items():
+        job=ROOT/'jobs'/safe_id(key)
+        f=job/PCH
+        if not f.exists():
+            continue
+        close=read(job/'CLOSE.json')
+        c=read(job/'CLAIM.json')
+        index=read(job/'MANIFEST.json')
+        path=ROOT/'repairs'/(key+'.json')
+        fix=read(path)
+        require(key==c['id']==close['id']==fix['id'] and c['stage']=='smoke' and
+                c['node']==proof['node'] and re.fullmatch('smoke_(P0|A0|SP)_(42|142)',c['node']) and
+                not close['ok'] and 'A' in STO['allow'] and req['compiler_cache']==HEADER_SHA
+                and close['claim']==sha256(job/'CLAIM.json') and close['manifest']==proof['manifest']==
+                sha256(job/'MANIFEST.json')==fix['manifest'] and proof['repair']==sha256(path) and
+                fix['failure']==proof['failure'] and proof['close']==fix['close']==sha256(job/'CLOSE.json'),
+                'unverified failed compiler cache')
+        check_header(job,c,index)
+        idle_owners([f])
+        require(identity(f)==index[PCH][1:] and sha256(f)==index[PCH][0],'changed compiler cache')
+        work[f]=index[PCH]
+    return work
+
+
 def legacy_replicas(req,s,deficit):
     from .legacy_storage import validate
     import fcntl
@@ -218,7 +277,10 @@ def rotate(req):
     prior=gaps(s,need)
     require(prior['root']>0 and prior['data']==prior['shm']==0,'no relevant volume deficit')
     eligible=inventory()
-    work={}
+    work=stale_headers(req)
+    present=current_candidates()
+    require(set(present['accepted'])<=set(req['verified']) and set(present['failed'])<=set(req.get('headers',{})),
+            'candidate coverage')
     for key,ack in req['verified'].items():
         require(read(ROOT/'accepted'/(safe_id(ack['node'])+'.json'))==ack,'B1 receipt')
         for k,rec in eligible.get(key,{}).items():

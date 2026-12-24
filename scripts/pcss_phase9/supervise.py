@@ -202,6 +202,14 @@ def supervise(args):
     job.mkdir()
     seal(job/'CLAIM.json',c)
     ok,seconds,reason=execute(job,c,lock,'calibrate_run' if c['stage']=='calibrate' else 'worker_entry')
+    if c.get('repair') and (ok or (job/'run/charges.jsonl').exists() and (job/'run/charges.jsonl').stat().st_size):
+        try:
+            from .recovery import publish_prefix
+            publish_prefix(c,job/'run')
+        except Exception:
+            ok=False
+            reason='archive prefix error'
+            seal(job/'PREFIX_ERROR.json',dict(trace=traceback.format_exc()))
     close(job,c,ok,seconds,reason)
 
 

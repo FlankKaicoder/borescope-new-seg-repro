@@ -133,14 +133,15 @@ def preflight(code,node,receipts,high,*,admission=None):
     gap=gaps(s,need)
     if any(gap.values()):
         require(gap['root'] and not (gap['shm'] or gap['data']),'non-root gap')
-        from .rotation import HEADER_SHA
-        verified={}
-        for k,r in receipts.items():
-            if k=='calibrate' or k.startswith(('formal_','smoke_','legacy_','disabled_','cold_')):
-                verified[r['id']]=verify_local(r['id'])
+        from .rotation import HEADER_SHA,failed_cache_pin
+        query='from scripts.pcss_phase9.rotation import current_candidates; import json; print(json.dumps(current_candidates()))'
+        candidates=json.loads(remote(env(code)+f"{PY} -B -c '{query}'"))
+        owners=candidates['accepted'] or [receipts['legacy_42']['id']]
+        verified={k:verify_local(k) for k in owners}
+        headers={k:failed_cache_pin(k) for k in candidates['failed']}
         ticket=f'B1_{time.time_ns()}'
         path=ROOT/'rotations'/ticket
-        req=dict(ticket=ticket,protocol=PIN,node=node,maxima=high,cache=0,origin=s,verified=verified,compiler_cache=HEADER_SHA)
+        req=dict(ticket=ticket,protocol=PIN,node=node,maxima=high,cache=0,origin=s,verified=verified,headers=headers,compiler_cache=HEADER_SHA)
         if admission is not None:
             req['admission']=admission
         seal(private()/f'ledger/rotation/{ticket}.json',req)
@@ -283,6 +284,12 @@ def loop(commit,gate,until=None,*,resumed=False):
         require(len(pending)<=1,'unreconciled previous claims')
         holds=set(deferred)
         node=pending[0]['node'] if pending else next_node(complete,holds)
+        # Give the interrupted suffix first use of its known-good checkpoint, preserving all graph edges.
+        repair='formal_S1_142_050'
+        if not pending and repair not in complete and repair not in holds and (
+                any((private()/'ledger/releases').glob(repair+'_*.json')) and
+                all(k in complete for k in graph()['nodes'][repair]['deps'])):
+            node=repair
         if not node:
             require(len(complete)==len(graph()['nodes']),'independent tasks exhausted under HOLD')
             from .integrity import closed_study

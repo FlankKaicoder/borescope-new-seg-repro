@@ -87,7 +87,7 @@ def audit(base,key,prior):
         else:
             category='B1'
             job,*rel=PurePosixPath(target).relative_to(ROOT/'jobs').parts
-            ack=req['verified'][safe_id(job)]
+            ack=req['verified'].get(safe_id(job))
             home=private()/'segments'/job
             filename='/'.join(rel)
             if filename==PCH:
@@ -97,9 +97,14 @@ def audit(base,key,prior):
             else:
                 require(re.fullmatch(r'run/(checkpoints/E\d{3}\.pt|val/\d{3}_(MASTER|EMA)_(STANDARD|FIXED)\.npz)',filename),
                         'unexpected replica path')
-            require(ack==read(private()/'accepted'/(safe_id(ack['node'])+'.json'))
-                    and ack['windows_index']==sha256(home/'VERIFIED.json')
-                    and ack['manifest']==sha256(home/'MANIFEST.json')
+            if ack is None:
+                from .rotation import failed_cache_pin
+                ack=req['headers'][job]
+                require(filename==PCH and ack==failed_cache_pin(job),'failed worker cache recovery')
+            else:
+                require(ack==read(private()/'accepted'/(safe_id(ack['node'])+'.json'))
+                        and ack['windows_index']==sha256(home/'VERIFIED.json'),'accepted replica')
+            require(ack['manifest']==sha256(home/'MANIFEST.json')
                     and read(home/'MANIFEST.json')[filename]==identity and
                     sha256(home/'restored'/filename)==identity[0],'restoration route')
         done=src.with_suffix('.done')

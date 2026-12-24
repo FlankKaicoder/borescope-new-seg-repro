@@ -109,6 +109,13 @@ def inspect(job):
         return {}
     from .qualification import compatible
     require(compatible(prior['math'],math_id()),'unknown calculations')
+    if prior.get('repair') and not charges:
+        old=job.parent/safe_id(prior['repair'])
+        parent=read(old/'CLAIM.json')
+        require(parent['node']==prior['node'] and parent['id']==old.name and
+                parent['begin']<prior['begin'] and prior['history_close']==sha256(old/'CLOSE.json')
+                and compatible(prior['math'],parent['math']),'missing interrupted predecessor')
+        return inspect(old)
     steps=lines(run/'steps.jsonl')
     if steps:
         pinned(run/'steps.jsonl')
@@ -141,17 +148,31 @@ def inspect(job):
     return dict(**result,repair=prior['id'],reuse=preserve,owners=owners,history_close=sha256(job/'CLOSE.json'))
 
 
-def prefix(c,out,log):
+def publish_prefix(c,out):
+    """Copy sealed prefix archives after the training subprocess exits. No deserialization of VAL here."""
     if not c.get('repair'):
-        return {}
+        return
     old=ROOT/'jobs'/safe_id(c['repair'])
-    require(sha256(old/'CLOSE.json')==c['history_close'],'changed failure archive')
+    require(sha256(old/'CLOSE.json')==c['history_close'] and
+            sha256(old/'MANIFEST.json')==read(old/'CLOSE.json')['manifest'],'changed failure archive')
+    roster=read(old/'MANIFEST.json')
+    start,stop=c['start'],c['resume_epoch']
+    require(out==ROOT/'jobs'/safe_id(c['id'])/'run' and out.resolve(strict=True)==out
+            and start<=stop<c['end'] and stop%5==0 and c['prefix']==21*(stop-start),'archive boundary')
+    epochs=range(start+5,stop+1,5)
+    wanted={f'epoch_{e:03}.json' for e in range(start+1,stop+1)}
+    wanted.update(f'checkpoints/E{e:03}.'+ext for e in ([0] if not start and stop else [])+list(epochs)
+                  for ext in ('json','pt'))
+    wanted.update('val/'+t+'.'+ext for t in tags(start,stop) for ext in ('json','npz','claim'))
+    require(set(c['reuse'])==wanted,'prefix allowlist')
     for name,pin in c['reuse'].items():
         src=old/'run'/name
         to=out/name
-        require('..' not in Path(name).parts and to.is_relative_to(out) and src.resolve(strict=True)==src
+        require(roster['run/'+name][0]==pin and src.resolve(strict=True)==src and src.stat().st_nlink==1
                 and sha256(src)==pin,'restart file')
         to.parent.mkdir(exist_ok=True)
+        require(to.parent.resolve(strict=True)==to.parent and to.parent.stat().st_dev==out.stat().st_dev,
+                'prefix destination')
         import shutil
         with src.open('rb') as fs,to.open('xb') as ft:
             shutil.copyfileobj(fs,ft,length=1048576)
@@ -159,6 +180,14 @@ def prefix(c,out,log):
             os.fsync(ft.fileno())
         require(sha256(to)==pin,'restart copy')
         sync(to.parent)
+
+
+def prefix(c,out,log):
+    if not c.get('repair'):
+        return {}
+    old=ROOT/'jobs'/safe_id(c['repair'])
+    require(sha256(old/'CLOSE.json')==c['history_close'] and
+            sha256(old/'run/steps.jsonl')==read(old/'MANIFEST.json')['run/steps.jsonl'][0],'changed failure journal')
     rows=lines(old/'run/steps.jsonl')
     for r in rows[:c['prefix']]:
         log.write(json.dumps(r,allow_nan=False,sort_keys=True,separators=(',',':'))+'\n')
