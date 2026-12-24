@@ -1,5 +1,9 @@
 # Phase 9 执行交接
 
+## P9-M41 · 断流残留读取进程与空间轮转复核
+
+PASS_ROTATION_REVIEW。一项轮转在生成清单前因旧 SSH 的 tar 仍持有句柄而拒绝，零删除。已核验旧导出的独立归档、进程出生标识、只读成员、停滞偏移与阻塞状态，仅结束该 tar。后续分组带传输超时。累计复核 A 类预编译头 7、B1 成员 440、B2 成员 31，另记共享内存预取文件。P0 Seed42 冷恢复签收，累计 42/130。 [回执](../../results/pcss_phase9/engineering/ROTATION_M41.json)
+
 ## P9-M38 · P0 Seed42 断流后复核与接续传输
 
 PASS_ARCHIVE_RECONNECT。SSH 在服务端闭合后传输中断，保留故障原始日志与 CLOSE。归档改为分组重连，复用前重新核验每个已收成员，并限制传输错误输出。P0 Seed42 原 Smoke 已签收，未增加训练或评价调用。49 项回归通过。 [回执](../../results/pcss_phase9/OFFLINE_M38.json)
