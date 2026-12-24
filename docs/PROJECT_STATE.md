@@ -1,5 +1,13 @@
 # Project state
 
+## PCSS-P9-SMOKE-AUDIT · 十项辅助 Smoke 与 G5 首步限值独立复算
+
+HOLD_9_PASS_1。S1 种子 142 通过 Smoke 和冷恢复。九项在更新前触发 L2 保护，工程账本 1,483 / 2,500。种子 142 首步 37 项限值与归档梯度独立复算一致。详见实验目录内 NUMERICAL_HOLD.md。未重试或改变权重。 [回执](../results/pcss_phase9/engineering/SMOKE_L2.json)
+
+## PCSS-P9-HOLD-SP-142 · SP Seed142 Smoke 梯度重构未通过
+
+HOLD_GRADIENT_L2。U1 更新前停止，p3 误差 5.42254 超过 3.64605。已发生 0 次工程更新。锁定该次 Smoke、冷恢复和对应正式分段，保留未通过的原始证据。独立任务继续。 [回执](../results/pcss_phase9/engineering/HOLD_smoke_SP_142.json)
+
 ## PCSS-P9-HOLD-A0-142 · A0 Seed142 Smoke 梯度重构未通过
 
 HOLD_GRADIENT_L2。U1 更新前停止，p3 误差 5.36899 超过 3.64536。已发生 0 次工程更新。锁定该次 Smoke、冷恢复和对应正式分段，保留未通过的原始证据。独立任务继续。 [回执](../results/pcss_phase9/engineering/HOLD_smoke_A0_142.json)

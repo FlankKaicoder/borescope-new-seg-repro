@@ -1,0 +1,372 @@
+{
+  "archived": "a0fb3b5a89ccfb4a12b42e7f1b6f905a72f37eab5827c483c694d837ab3026e1",
+  "decision": "41b7f7fc67a550f39596b53575a3988ca2ead832dee3eedcbf56d60d237303b9",
+  "g5_unit_reconstruction": {
+    "error": {
+      "backbone": 2.7262841169177956,
+      "decoder": 0.0,
+      "native": 2.7539058140925587,
+      "neck": 0.34929511183085454,
+      "other": 0.17119251077698308,
+      "p3": 0.19317722022818526,
+      "projection": 0.0,
+      "proto": 0.007628619763490092
+    },
+    "limit": {
+      "backbone": 23.674883832891595,
+      "decoder": 0.004999286372925969,
+      "native": 25.990211140070734,
+      "neck": 5.911936242174579,
+      "other": 8.732832888739742,
+      "p3": 3.2567788653216527,
+      "projection": 0.01600222334269579,
+      "proto": 1.7749570373378603
+    }
+  },
+  "gradient_names": [
+    "A",
+    "AN",
+    "S0",
+    "S1",
+    "Y"
+  ],
+  "new_adamw": 0,
+  "new_forward": 0,
+  "new_vjp": 0,
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "rows": [
+    {
+      "domain": "backbone",
+      "failed": false,
+      "independent_limit": 23.776282454366815,
+      "method": "S0",
+      "recorded_error": 5.208574409580299,
+      "recorded_limit": 23.776282454366815,
+      "relative_percent": 0.21906597221342633
+    },
+    {
+      "domain": "native",
+      "failed": false,
+      "independent_limit": 26.09849514958043,
+      "method": "S0",
+      "recorded_error": 5.244179199805567,
+      "recorded_limit": 26.09849514958043,
+      "relative_percent": 0.20093799239546092
+    },
+    {
+      "domain": "neck",
+      "failed": false,
+      "independent_limit": 5.951326317191015,
+      "method": "S0",
+      "recorded_error": 0.6100558167402376,
+      "recorded_limit": 5.951326317191015,
+      "relative_percent": 0.10250754108857771
+    },
+    {
+      "domain": "other",
+      "failed": false,
+      "independent_limit": 8.73109419037976,
+      "method": "S0",
+      "recorded_error": 0.0,
+      "recorded_limit": 8.731094190379762,
+      "relative_percent": 0.0
+    },
+    {
+      "domain": "p3",
+      "failed": false,
+      "independent_limit": 3.286506686932598,
+      "method": "S0",
+      "recorded_error": 0.4839386086295527,
+      "recorded_limit": 3.2865066869325985,
+      "relative_percent": 0.14725015630692165
+    },
+    {
+      "domain": "projection",
+      "failed": false,
+      "independent_limit": 0.03633175166846947,
+      "method": "S0",
+      "recorded_error": 1.313219569118996e-06,
+      "recorded_limit": 0.03633175166846947,
+      "relative_percent": 3.6145330828949834e-05
+    },
+    {
+      "domain": "proto",
+      "failed": false,
+      "independent_limit": 1.7744300893390597,
+      "method": "S0",
+      "recorded_error": 0.0,
+      "recorded_limit": 1.7744300893390597,
+      "relative_percent": 0.0
+    },
+    {
+      "domain": "backbone",
+      "failed": false,
+      "independent_limit": 25.008371552963027,
+      "method": "S1",
+      "recorded_error": 5.3708642546258005,
+      "recorded_limit": 25.008371552963027,
+      "relative_percent": 0.21476265516639445
+    },
+    {
+      "domain": "native",
+      "failed": false,
+      "independent_limit": 27.393578194008715,
+      "method": "S1",
+      "recorded_error": 5.393026528617398,
+      "recorded_limit": 27.393578194008715,
+      "relative_percent": 0.19687192779671647
+    },
+    {
+      "domain": "neck",
+      "failed": false,
+      "independent_limit": 6.350561672499528,
+      "method": "S1",
+      "recorded_error": 0.48841815768239494,
+      "recorded_limit": 6.350561672499527,
+      "relative_percent": 0.07690944369352168
+    },
+    {
+      "domain": "other",
+      "failed": false,
+      "independent_limit": 8.73109419037976,
+      "method": "S1",
+      "recorded_error": 0.0,
+      "recorded_limit": 8.731094190379762,
+      "relative_percent": 0.0
+    },
+    {
+      "domain": "p3",
+      "failed": false,
+      "independent_limit": 3.586476369174487,
+      "method": "S1",
+      "recorded_error": 0.3429918013329819,
+      "recorded_limit": 3.586476369174488,
+      "relative_percent": 0.09563476113894087
+    },
+    {
+      "domain": "projection",
+      "failed": false,
+      "independent_limit": 0.1353970391971374,
+      "method": "S1",
+      "recorded_error": 5.5715812749327745e-06,
+      "recorded_limit": 0.13539703919713741,
+      "relative_percent": 4.1149979519260585e-05
+    },
+    {
+      "domain": "proto",
+      "failed": false,
+      "independent_limit": 1.7744300893390597,
+      "method": "S1",
+      "recorded_error": 0.0,
+      "recorded_limit": 1.7744300893390597,
+      "relative_percent": 0.0
+    },
+    {
+      "domain": "backbone",
+      "failed": false,
+      "independent_limit": 23.663467167650964,
+      "method": "P0",
+      "recorded_error": 14.385125191294833,
+      "recorded_limit": 23.663467167650964,
+      "relative_percent": 0.6079043764030654
+    },
+    {
+      "domain": "decoder",
+      "failed": false,
+      "independent_limit": 0.2332477858146632,
+      "method": "P0",
+      "recorded_error": 0.0065678424242721955,
+      "recorded_limit": 0.2332477858146632,
+      "relative_percent": 0.028158231886986233
+    },
+    {
+      "domain": "native",
+      "failed": false,
+      "independent_limit": 26.001503333254526,
+      "method": "P0",
+      "recorded_error": 17.2463418552934,
+      "recorded_limit": 26.001503333254526,
+      "relative_percent": 0.6632824918074836
+    },
+    {
+      "domain": "neck",
+      "failed": true,
+      "independent_limit": 5.923298770873858,
+      "method": "P0",
+      "recorded_error": 6.071370563039534,
+      "recorded_limit": 5.923298770873858,
+      "relative_percent": 1.0249982147437167
+    },
+    {
+      "domain": "other",
+      "failed": false,
+      "independent_limit": 8.812216864859629,
+      "method": "P0",
+      "recorded_error": 7.324119043305271,
+      "recorded_limit": 8.81221686485963,
+      "relative_percent": 0.8311324197688342
+    },
+    {
+      "domain": "p3",
+      "failed": true,
+      "independent_limit": 3.2707177486767742,
+      "method": "P0",
+      "recorded_error": 5.411762436572703,
+      "recorded_limit": 3.2707177486767747,
+      "relative_percent": 1.654610094137024
+    },
+    {
+      "domain": "proto",
+      "failed": false,
+      "independent_limit": 1.7990159703397268,
+      "method": "P0",
+      "recorded_error": 0.014844061775212629,
+      "recorded_limit": 1.7990159703397268,
+      "relative_percent": 0.008251212243285809
+    },
+    {
+      "domain": "backbone",
+      "failed": false,
+      "independent_limit": 25.174894648057062,
+      "method": "A0",
+      "recorded_error": 14.839456159777004,
+      "recorded_limit": 25.174894648057062,
+      "relative_percent": 0.5894545508998877
+    },
+    {
+      "domain": "decoder",
+      "failed": false,
+      "independent_limit": 0.37552682507560636,
+      "method": "A0",
+      "recorded_error": 0.013391349157865351,
+      "recorded_limit": 0.37552682507560636,
+      "relative_percent": 0.035660176130391824
+    },
+    {
+      "domain": "native",
+      "failed": false,
+      "independent_limit": 27.592587296974482,
+      "method": "A0",
+      "recorded_error": 17.52819323454537,
+      "recorded_limit": 27.592587296974482,
+      "relative_percent": 0.6352500803718518
+    },
+    {
+      "domain": "neck",
+      "failed": false,
+      "independent_limit": 6.4217649585287875,
+      "method": "A0",
+      "recorded_error": 6.039344748629811,
+      "recorded_limit": 6.4217649585287875,
+      "relative_percent": 0.9404493751603064
+    },
+    {
+      "domain": "other",
+      "failed": false,
+      "independent_limit": 8.809866035062875,
+      "method": "A0",
+      "recorded_error": 7.110148303966906,
+      "recorded_limit": 8.809866035062875,
+      "relative_percent": 0.8070665724513276
+    },
+    {
+      "domain": "p3",
+      "failed": true,
+      "independent_limit": 3.645355621909995,
+      "method": "A0",
+      "recorded_error": 5.368986155904286,
+      "recorded_limit": 3.6453556219099954,
+      "relative_percent": 1.4728292271177956
+    },
+    {
+      "domain": "projection",
+      "failed": false,
+      "independent_limit": 0.1353970391971374,
+      "method": "A0",
+      "recorded_error": 5.5715812749327745e-06,
+      "recorded_limit": 0.13539703919713741,
+      "relative_percent": 4.1149979519260585e-05
+    },
+    {
+      "domain": "proto",
+      "failed": false,
+      "independent_limit": 1.7989202997791427,
+      "method": "A0",
+      "recorded_error": 0.014319651270466971,
+      "recorded_limit": 1.7989202997791427,
+      "relative_percent": 0.007960137015652515
+    },
+    {
+      "domain": "backbone",
+      "failed": false,
+      "independent_limit": 25.179845962315518,
+      "method": "SP",
+      "recorded_error": 14.687991099407233,
+      "recorded_limit": 25.179845962315518,
+      "relative_percent": 0.5833233126096881
+    },
+    {
+      "domain": "decoder",
+      "failed": false,
+      "independent_limit": 0.2332477858146632,
+      "method": "SP",
+      "recorded_error": 0.0065678424242721955,
+      "recorded_limit": 0.2332477858146632,
+      "relative_percent": 0.028158231886986233
+    },
+    {
+      "domain": "native",
+      "failed": false,
+      "independent_limit": 27.597926186308424,
+      "method": "SP",
+      "recorded_error": 17.50248663842505,
+      "recorded_limit": 27.597926186308424,
+      "relative_percent": 0.6341957212179139
+    },
+    {
+      "domain": "neck",
+      "failed": false,
+      "independent_limit": 6.422459343079244,
+      "method": "SP",
+      "recorded_error": 6.07922823105897,
+      "recorded_limit": 6.422459343079244,
+      "relative_percent": 0.9465576971328958
+    },
+    {
+      "domain": "other",
+      "failed": false,
+      "independent_limit": 8.812216864859629,
+      "method": "SP",
+      "recorded_error": 7.324119043305271,
+      "recorded_limit": 8.81221686485963,
+      "relative_percent": 0.8311324197688342
+    },
+    {
+      "domain": "p3",
+      "failed": true,
+      "independent_limit": 3.6460516130613554,
+      "method": "SP",
+      "recorded_error": 5.422540195670581,
+      "recorded_limit": 3.646051613061356,
+      "relative_percent": 1.4872363092636676
+    },
+    {
+      "domain": "projection",
+      "failed": false,
+      "independent_limit": 0.1353970391971374,
+      "method": "SP",
+      "recorded_error": 5.5715812749327745e-06,
+      "recorded_limit": 0.13539703919713741,
+      "relative_percent": 4.1149979519260585e-05
+    },
+    {
+      "domain": "proto",
+      "failed": false,
+      "independent_limit": 1.7990159703397268,
+      "method": "SP",
+      "recorded_error": 0.014844061775212629,
+      "recorded_limit": 1.7990159703397268,
+      "relative_percent": 0.008251212243285809
+    }
+  ]
+}

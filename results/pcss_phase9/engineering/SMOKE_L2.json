@@ -1,0 +1,269 @@
+{
+  "accepted": [
+    "S1_142"
+  ],
+  "cache": "41b7f7fc67a550f39596b53575a3988ca2ead832dee3eedcbf56d60d237303b9",
+  "domains": "6003bc8efe4566b949d7d2db9c13d5a0215dcb79278fec988e25632b3eb81985",
+  "engineering": 1483,
+  "full_repeats_cost": 963,
+  "held": [
+    "S0_42",
+    "S1_42",
+    "S0_142",
+    "P0_42",
+    "A0_42",
+    "SP_42",
+    "P0_142",
+    "A0_142",
+    "SP_142"
+  ],
+  "math": "8d853b390d6a7ac6de750eaaae1889e566d9d21c2b27be6a7e60c8f01ac83771",
+  "nominal_fresh_cost_not_authorized": true,
+  "observations": [
+    {
+      "cause": 105,
+      "charged": 104,
+      "checked": 4,
+      "checkpoint_e005": false,
+      "claim": "cc179480d2d30be2490ee503ee37214cf28e9fada611fb8c58eac2c2bb695f46",
+      "failed": [
+        "backbone",
+        "native"
+      ],
+      "last": 105,
+      "status": "HOLD",
+      "task": "S0_42",
+      "terminal": {
+        "backbone": 1.3993491728638445,
+        "native": 1.0094302312944716,
+        "neck": 0.1930434833730949,
+        "other": 0.0,
+        "p3": 0.22231175146531204,
+        "projection": 4.397300370815543e-05,
+        "proto": 0.0
+      },
+      "verified_bounds": 3
+    },
+    {
+      "cause": 105,
+      "charged": 104,
+      "checked": 4,
+      "checkpoint_e005": false,
+      "claim": "5807e99b48843be96be3e84396d07c6abade5df8ce2f3c543d969447c52fd45f",
+      "failed": [
+        "backbone"
+      ],
+      "last": 105,
+      "status": "HOLD",
+      "task": "S1_42",
+      "terminal": {
+        "backbone": 1.1483330897418844,
+        "native": 0.9227685210687393,
+        "neck": 0.14857090024775843,
+        "other": 0.0,
+        "p3": 0.17084135320095856,
+        "projection": 2.945966588298053e-05,
+        "proto": 0.0
+      },
+      "verified_bounds": 3
+    },
+    {
+      "cause": 106,
+      "charged": 105,
+      "checked": 5,
+      "checkpoint_e005": true,
+      "claim": "ac265dc29465d11e64d93a5a3d672ab30e6fc5ab72df3dc0b1f5b75fc9676dd4",
+      "failed": [
+        "backbone",
+        "native"
+      ],
+      "last": 106,
+      "status": "HOLD",
+      "task": "S0_142",
+      "terminal": {
+        "backbone": 1.9740042108874014,
+        "native": 1.3866865538801916,
+        "neck": 0.12201563735867023,
+        "other": 0.0,
+        "p3": 0.12682813855127195,
+        "projection": 3.150953351982872e-05,
+        "proto": 0.0
+      },
+      "verified_bounds": 4
+    },
+    {
+      "cause": null,
+      "charged": 107,
+      "checked": 5,
+      "checkpoint_e005": true,
+      "claim": "1cc1ca07873849dc984839986e0b3e540ecad41888c4ea871eafe0be262cf5fb",
+      "failed": [],
+      "last": 106,
+      "status": "PASS",
+      "task": "S1_142",
+      "terminal": {
+        "backbone": 0.6367776952645132,
+        "native": 0.5637895627374137,
+        "neck": 0.10450882899283388,
+        "other": 0.0,
+        "p3": 0.12308729762941503,
+        "projection": 2.6135557721295108e-05,
+        "proto": 0.0
+      },
+      "verified_bounds": 5
+    },
+    {
+      "cause": 64,
+      "charged": 63,
+      "checked": 3,
+      "checkpoint_e005": false,
+      "claim": "125c6d334a5840c9d1b707259e9f37d4944ba4158c2e5c7650c20a9466e02c8e",
+      "failed": [
+        "backbone",
+        "native"
+      ],
+      "last": 64,
+      "status": "HOLD",
+      "task": "P0_42",
+      "terminal": {
+        "backbone": 4.3470810768710395,
+        "decoder": 0.02618952563402031,
+        "native": 3.3782602040660312,
+        "neck": 0.613090921552111,
+        "other": 0.7349729106915863,
+        "p3": 0.7026224746154052,
+        "proto": 0.03196807223790057
+      },
+      "verified_bounds": 0
+    },
+    {
+      "cause": 64,
+      "charged": 63,
+      "checked": 3,
+      "checkpoint_e005": false,
+      "claim": "02aac3e72dde19cbad6a3ef37f6a141c79fdf3f5ece1986b90b8e3f44ba51a17",
+      "failed": [
+        "backbone",
+        "native",
+        "other"
+      ],
+      "last": 64,
+      "status": "HOLD",
+      "task": "A0_42",
+      "terminal": {
+        "backbone": 4.3221884534426,
+        "decoder": 0.029251809885745925,
+        "native": 3.226150473259796,
+        "neck": 0.6732777516366154,
+        "other": 1.024314087418893,
+        "p3": 0.7607615340303794,
+        "projection": 3.421216971283294e-05,
+        "proto": 0.013425875440380318
+      },
+      "verified_bounds": 2
+    },
+    {
+      "cause": 64,
+      "charged": 63,
+      "checked": 3,
+      "checkpoint_e005": false,
+      "claim": "412d6fd70c6365991459e7c5786756be82bc43e30f32bf3929a063a530ec0597",
+      "failed": [
+        "backbone",
+        "native"
+      ],
+      "last": 64,
+      "status": "HOLD",
+      "task": "SP_42",
+      "terminal": {
+        "backbone": 2.950575680123704,
+        "decoder": 0.033936010259713524,
+        "native": 2.3972064518132905,
+        "neck": 0.44081016708110954,
+        "other": 0.4652316336999407,
+        "p3": 0.5270368096213274,
+        "projection": 2.253818197061548e-05,
+        "proto": 0.0218323984101036
+      },
+      "verified_bounds": 2
+    },
+    {
+      "cause": 1,
+      "charged": 0,
+      "checked": 1,
+      "checkpoint_e005": false,
+      "claim": "6f35bc824bf47af8543accec524393df52ec34a1f5251e6fe5519580d0c6d401",
+      "failed": [
+        "neck",
+        "p3"
+      ],
+      "last": 1,
+      "status": "HOLD",
+      "task": "P0_142",
+      "terminal": {
+        "backbone": 0.6079043764030654,
+        "decoder": 0.028158231886986233,
+        "native": 0.6632824918074836,
+        "neck": 1.0249982147437167,
+        "other": 0.8311324197688341,
+        "p3": 1.6546100941370239,
+        "proto": 0.008251212243285809
+      },
+      "verified_bounds": 0
+    },
+    {
+      "cause": 1,
+      "charged": 0,
+      "checked": 1,
+      "checkpoint_e005": false,
+      "claim": "f81950341260b9cf2fbba9e87baab44edf79306de67d0559a07e62439ee454dc",
+      "failed": [
+        "p3"
+      ],
+      "last": 1,
+      "status": "HOLD",
+      "task": "A0_142",
+      "terminal": {
+        "backbone": 0.5894545508998877,
+        "decoder": 0.035660176130391824,
+        "native": 0.6352500803718518,
+        "neck": 0.9404493751603064,
+        "other": 0.8070665724513276,
+        "p3": 1.4728292271177954,
+        "projection": 4.114997951926058e-05,
+        "proto": 0.007960137015652515
+      },
+      "verified_bounds": 0
+    },
+    {
+      "cause": 1,
+      "charged": 0,
+      "checked": 1,
+      "checkpoint_e005": false,
+      "claim": "a6aa354265af9684636973dbb73da203edbdfddbfee36e226b30aa80a7522d67",
+      "failed": [
+        "p3"
+      ],
+      "last": 1,
+      "status": "HOLD",
+      "task": "SP_142",
+      "terminal": {
+        "backbone": 0.5833233126096881,
+        "decoder": 0.028158231886986233,
+        "native": 0.6341957212179139,
+        "neck": 0.9465576971328958,
+        "other": 0.8311324197688341,
+        "p3": 1.4872363092636673,
+        "projection": 4.114997951926058e-05,
+        "proto": 0.008251212243285809
+      },
+      "verified_bounds": 0
+    }
+  ],
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "remaining": 1017,
+  "weights": [
+    8.461185825001134,
+    46.65712946367829
+  ]
+}
