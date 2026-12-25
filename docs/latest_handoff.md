@@ -1,5 +1,9 @@
 # Phase 9 执行交接
 
+## PCSS-P9-A0-42 · 定制 SupCon 与 A-only Seed42 完整训练验收
+
+PASS_H200_ARCHIVED。A0_42 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 8/12。详见 Phase 9 目录 ARM_A0_42.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/A0_42_H200.json)
+
 ## PCSS-P9-P0-42 · 独立 PCSS Seed42 完整训练验收
 
 PASS_H200_ARCHIVED。P0_42 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 7/12。详见 Phase 9 目录 ARM_P0_42.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/P0_42_H200.json)
