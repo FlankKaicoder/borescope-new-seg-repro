@@ -19,7 +19,8 @@ from .queue import next_node,graph
 
 
 def retry(fn):
-    for delay in (10,20,40,80,160,300,None):
+    """Only for reads and content-addressed, replay-safe transfers. Never repeat worker launch."""
+    for delay in (10,20,40,80,160,300,*([600]*72),None):
         try:
             return fn()
         except (RuntimeError,subprocess.TimeoutExpired) as ex:

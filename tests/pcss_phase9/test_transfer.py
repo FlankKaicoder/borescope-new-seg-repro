@@ -15,6 +15,19 @@ class Transfer(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(chunks({'a':['x',1],'A':['y',0]}))
 
+    def test_extended_dns_recovery(self):
+        from scripts.pcss_phase9.coordinator import retry
+        from unittest.mock import Mock
+        with TemporaryDirectory() as tmp,patch('scripts.pcss_phase9.coordinator.private',return_value=Path(tmp).resolve()), \
+             patch('scripts.pcss_phase9.coordinator.time.sleep') as wait:
+            query=Mock(side_effect=[RuntimeError('ssh: Could not resolve hostname') for _ in range(9)]+['closed'])
+            self.assertEqual(retry(query),'closed')
+            self.assertEqual([k.args[0] for k in wait.call_args_list],[10,20,40,80,160,300,600,600,600])
+            broken=Mock(side_effect=RuntimeError('host key mismatch'))
+            with self.assertRaisesRegex(RuntimeError,'host key'):
+                retry(broken)
+            self.assertEqual(broken.call_count,1)
+
     def test_disconnect(self):
         data=b'bytes'
         buf=io.BytesIO()
