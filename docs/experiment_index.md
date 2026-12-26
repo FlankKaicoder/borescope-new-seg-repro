@@ -1,5 +1,13 @@
 # Experiment index
 
+## P9-RESUME-A0142 · Windows 重启后接管 A0 Seed142 末段
+
+PASS_ORIGINAL_OWNER。Windows 在 A0 末段训练中重启。服务器后台监督器独立完成 525 步与 20 次评价。核实唯一认领及原始闭合清单后恢复传输，逐成员核验通过。未重复更新、评价或签发恢复许可。 [回执](../results/pcss_phase9/engineering/RESTART_A0_142.json)
+
+## PCSS-P9-A0-142 · 定制 SupCon 与 A-only Seed142 完整训练验收
+
+PASS_H200_ARCHIVED。A0_142 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 11/12。详见 Phase 9 目录 ARM_A0_142.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/A0_142_H200.json)
+
 ## PCSS-P9-P0-142 · 独立 PCSS Seed142 完整训练验收
 
 PASS_H200_ARCHIVED。P0_142 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 10/12。详见 Phase 9 目录 ARM_P0_142.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/P0_142_H200.json)
