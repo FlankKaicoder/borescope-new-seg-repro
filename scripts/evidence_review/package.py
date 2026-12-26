@@ -69,7 +69,7 @@ def main():
     head=git('rev-parse','HEAD')
     label='EvidenceReview-'+head[:10]
     folder=Path(os.environ['REVIEW']).resolve(strict=True)/label
-    folder.mkdir(exist_ok=False)
+    staged=[]
     zfile=folder.with_suffix('.zip')
     def write(k,b):
         p=folder/k
@@ -83,8 +83,10 @@ def main():
         require(src.suffix in ('.csv','.py','.png','.md') and not src.is_symlink(),k)
         data=src.read_bytes()
         if src.suffix!='.png':
-            require(not re.search(r'(?i)(?:[a-z]:[/\\](?:users|autodlwenjian)|/root/|ssh-rsa [a-z0-9+/]{50}|github_pat_[a-z0-9_]{20}|ghp_\w{30}|-----BEGIN (?:RSA )?PRIVATE KEY-----)',data.decode('utf8')),k)
-        write(k,data)
+            require(not re.search(r'(?i)(?:[a-z]:[/\\](?:users|autodlwenjian)|/[r]oot/|ssh-rsa [a-z0-9+/]{50}|github_pat_[a-z0-9_]{20}|ghp_\w{30}|-----BEGIN (?:RSA )?PRIVATE KEY-----)',data.decode('utf8')),k)
+        staged.append((k,data))
+    folder.mkdir(exist_ok=False)
+    for k,data in staged:write(k,data)
     write('READ.html',html())
     write('START.md','# 七类缺陷分割离线审查\n\n浏览器打开 [READ.html](READ.html) 即可查看六份中文文档与五张图。Markdown 入口为 [主报告](docs/evidence_review/REPORT.md) 和 [独立审查提纲](docs/evidence_review/GPT_REVIEW.md)。复核命令在 [数据说明](docs/evidence_review/README.md)。\n\n分析版本 '+head+'\n')
     def digest(x):return hashlib.sha256(x).hexdigest()
