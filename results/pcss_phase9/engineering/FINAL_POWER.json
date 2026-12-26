@@ -1,0 +1,78 @@
+{
+  "action": "existing_instance_normal_shutdown",
+  "billing_stop": "UNVERIFIED",
+  "books": {
+    "CASES": "7dbedf1bd0e701079d57d836aa0d17d2a47cdf6428faaf81368f9591e611f3bc",
+    "METRICS": "59197469bfbb48e8bc6c0ebd50db8fb30c43ad92fabeecdf0007a5fcb53d72ac",
+    "NATIVE": "3e7e05a6c718d8cccf478d2a68f074612a403d49d93c9792f14bba38f577cfa2",
+    "REPLAY": "b9c6dc684c9f07a613624bbcfa7a9cc40580cc78f9cfd5b37dfea5bfd333aff1",
+    "SUMMARY": "208b0f54d069934bb258b88d35abbfe28f881ab59dda59bb95b51a143ef31b24",
+    "TRAINING": "b0325e259e707381afffbecda06e5ac54890dd7f626b2cf00e53b89316870f80"
+  },
+  "conditions": {
+    "all_engineering_calibration_and_evaluations_accepted": true,
+    "all_required_assets_transferred": true,
+    "dedicated_instance_only_and_idle": true,
+    "no_pending_interrupted_or_unaccepted_work": true,
+    "no_unsaved_or_at_risk_assets": true,
+    "remaining_delivery_local_only": true,
+    "server_compute_complete": true,
+    "twelve_arms_accepted": true,
+    "windows_sha_and_restore_verified": true
+  },
+  "inputs": {
+    "FINAL_AUDIT": "79b045cfa9c11914d5c40cad72201b56fc9ddfe3e8a58d5b41cbb40e870a9724",
+    "FINAL_RESTORE": "1163b3f68810c2bd9ead98cf2a2b11c9959f74b8bf982ffbeffbe440853fc2ee",
+    "FINAL_SERVER_ARCHIVE": "9ce50a1c00a559a66c771f199a80cade3936712aa8d58b2cfee3f9a6ea3e82a4",
+    "VOLATILE": "b01cbdbbab48004b114d69501739f8bf6d088ec6d60a36f26b47a4414a203078"
+  },
+  "issued_utc": "2026-12-26T09:36:56.577+00:00",
+  "last_remote_witness_utc": "2026-12-26T09:36:56.779+00:00",
+  "normal_exit_receipt": false,
+  "operations": "0144c6cc6af425244a4272474ad990ce613202210baea251d15528f77646698c",
+  "platform_state": "UNVERIFIED",
+  "price": null,
+  "private_receipts": {
+    "FINAL_COMMAND": "289bf0e3f619a54a3286b85c9bf1441b3c6e7d7ce70872f9b8d6997909b0708f",
+    "FINAL_INTENT": "4e164d25feb56810b6c319a94ef0ec5d83bfc9b2dddc375ee2d49219db3690c1",
+    "FINAL_REVIEW": "4bf8604507a136a62dad768b08357522f78c22f15c253f0092d566a894098a27",
+    "POWER_INPUTS": "6462b7f86b92f1f72c5abdfd7e7c7d2a338a22ffb7ee1651c3806eb755307011",
+    "PROBE_1": "fa8bb6cbca1b13b7035b7c85d638ff57c2215be134a34905b09552fe90a5cb88",
+    "PROBE_2": "435cb7639c3811e6cff30b572fe241a965de0a1abd896c76554c6f8f44ebd766",
+    "PROBE_3": "741d49f68b219c764886489a8570b5f54c27c1e11bc21a435ebcad62f5b1b7d5"
+  },
+  "probes": [
+    {
+      "at_utc": "2026-12-26T09:37:12.531+00:00",
+      "delay_seconds": 15,
+      "observed": "Connection refused"
+    },
+    {
+      "at_utc": "2026-12-26T09:37:42.544+00:00",
+      "delay_seconds": 45,
+      "observed": "Connection refused"
+    },
+    {
+      "at_utc": "2026-12-26T09:38:32.532+00:00",
+      "delay_seconds": 95,
+      "observed": "Connection refused"
+    }
+  ],
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "remaining_services": [
+    "autopanel",
+    "bash",
+    "jupyter-lab",
+    "proxy",
+    "proxy",
+    "server",
+    "sshd",
+    "supervisord",
+    "tensorboard"
+  ],
+  "remote_connection_closed": true,
+  "server_program": "0358e83eeeaf542aa98f64ba9e339c91df46f1e025892d52dba159f4fb1cf027",
+  "ssh_return_code": 4294967295,
+  "status": "NORMAL_SHUTDOWN_REQUESTED_SSH_REFUSED",
+  "study": "e6da7a3739dd5b54233d28f004f3e6eb4a7fa92f43d42e09dc21852ec0552c9b"
+}
