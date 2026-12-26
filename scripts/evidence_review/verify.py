@@ -8,7 +8,7 @@ def close(x,y,eps=1e-7):
     require(math.isclose(float(x),float(y),rel_tol=0,abs_tol=eps),(x,y))
 def verify():
     files=list((root/'results/evidence_review').glob('*.csv'))
-    require(len(files)>=46,len(files))
+    require(len(files)>=47,len(files))
     for t in files:
         with t.open(encoding='utf-8-sig') as f:
             g=csv.reader(f);fields=next(g)
@@ -73,6 +73,14 @@ def verify():
     z=[v for v in read('repair_quality') if v['grouping']=='label']
     for k,v in [('n',521),('flags',51),('retained42',497),('retained142',495),('both',494),('exposures42',22437),('exposures142',22618)]:
         close(sum(int(y[k]) for y in z),v)
+    lineage=read('repair_lineage')
+    for k,v in [('train',1266),('selected_source_GT',576),('inherited',499),('accepted',65),('rejected',4),
+                ('held',8),('candidates',564),('n',521),('ever',498),('unused',23)]:
+        close(sum(int(y[k]) for y in lineage if y['size']=='ALL'),v)
+    for y in lineage:
+        if y['size']=='ALL':
+            for k in ['train','n','ever','exposures42','exposures142']:
+                close(y[k],sum(int(o[k]) for o in lineage if o['label']==y['label'] and o['size']!='ALL'))
     for t in read('p9_roi_exposure'):
         if t['method'] in ('P0','A0','SP'):close(t['targets'],z[int(t['decoder_label'])-1]['exposures'+t['seed']])
     for q in read('aux_angles'):

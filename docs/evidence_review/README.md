@@ -26,6 +26,7 @@ CSV 采用 UTF-8 BOM，首行为机器字段。空值为未存、无资格或无
 | equal_budget、error_changes | exact TP 取能达到该 TP 的最少 FP，固定 FP 取不超过该值的最大 TP。跨过 296+270 个候选后不可能再进入表内 FP 上限，表内精确 TP 仅在已扫描前缀内报告。固定点分数按原始取值整组加入并重新匹配。FP 按预测类分组，FN 按真实类分组 |
 | tiny_burn_fp、tiny_burn_pairs、joint_switches | 前者每个 FP 在每个地域条件中只计一次，后者按每个 GT 关联计数。has_tiny 是同图，near 是中心落入 1.3 倍框，overlap 是框 IoU≥.1。joint_switches 为同一真实实例在 Box 与 Mask 固定点的状态转换，+1 表示新增，−1 为丢失 |
 | boundary_pairs、legacy_bounds | 有原逐例记录时计算两模型在共同 Mask 命中上的 IoU、边界 F1 和全 GT 未命中记零版本。轮廓为八邻域内边界，允许欧氏距离 1 或 2 个 stride-4 格。P5 只有主三臂各自历史 Best 可用于该项，部分 Best 恰等于 Last。早期只有计数时，共同命中在 max(0,T₁+T₀−n) 与 min(T₁,T₀) 之间，不能猜身份 |
+| repair_lineage | 七类 TRAIN 总体和各尺寸。ALL 行连通 Exp17 E/F 的版本选择、逐区域确认、Aligned 资格和两种子曝光，n 为获准局部对齐的 Polygon 数，ever 为两种子使用并集。按尺度的中间筛选字段无原级别交叉数据，保持空白 |
 | repair_quality、repair_features、quality_links | TRAIN 的 521 个配对，分候选数、实际曾用数、累计曝光数和格子数四种分母。valid_bins42 统计历史实际 16 网格，valid16 等列为当前原图受控采样的有效格比例。change、rim、ring 对应局部像素变化。读出与风险联系均来自 TRAIN，同源减参照，正值有利于同源。不同样本组含重叠，不能简单相加。组区间按接收方代理组重抽 |
 | p9_training_exposure、p9_anchor_exposure、p9_roi_exposure、p9_training_resources | 原正式账本的汇总，锚点使用从 0 开始的七类索引，空间标签 1–6 对应 Burn、Crack、Dent、Material missing、Tears、corrosion。时间为秒 |
 | gradient_frozen、gradient_stages、aux_angles、virtual_steps、p8_strength、c4_strength | 冻结与正式分开。阶段按实际 U 位置划分。P9 取 U1/63/64/105/106、1040/2001/3140、3665/4001/4200。普通行的比例分母为同域原生范数。space_vs_S1 的比例分母为同域加权 S1 范数，角度由同图加权范数恒等式复原。median_aux_after_clip 按全局系数分摊。update_norm 是同域全部训练作用下的更新，不能分解为某项独立净更新。虚拟位移分母为冻结 J0 的原生更新范数 |
@@ -49,6 +50,7 @@ history.py
 geometry.py
 assets.py
 repair.py
+lineage.py
 extract.py
 detections.py
 paired.py
