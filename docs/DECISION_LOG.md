@@ -1,5 +1,9 @@
 # Decision log
 
+## P9-STORAGE-SP142 · 最后分段的系统盘准入复核
+
+PASS_CAPACITY_RESTORED。轮转 130 个已验真历史副本后，原白名单已用尽。末次历史申请在形成清单前被拒绝，未发生删除。重新测得尚缺 638,019 字节，在核验完整 Windows 诊断副本后，仅移除 115,198,612 字节的 probe_001 私有编译缓存。未触及训练状态、源码或其他项目。三卷预计缺口归零。 [回执](../results/pcss_phase9/engineering/DIAGNOSTIC_CACHE.json)
+
 ## P9-RESUME-A0142 · Windows 重启后接管 A0 Seed142 末段
 
 PASS_ORIGINAL_OWNER。Windows 在 A0 末段训练中重启。服务器后台监督器独立完成 525 步与 20 次评价。核实唯一认领及原始闭合清单后恢复传输，逐成员核验通过。未重复更新、评价或签发恢复许可。 [回执](../results/pcss_phase9/engineering/RESTART_A0_142.json)
