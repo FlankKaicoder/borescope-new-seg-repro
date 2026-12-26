@@ -150,3 +150,10 @@
 /configs/pcss_phase8/** -text
 /docs/pcss_phase8/** -text
 /results/pcss_phase8/** -text
+
+# Keep Phase 9 source fingerprints, numeric receipts and CSV indexes intact on Windows.
+/scripts/pcss_phase9/** -text whitespace=cr-at-eol
+/configs/pcss_phase9/** -text whitespace=cr-at-eol
+/results/pcss_phase9/** -text whitespace=cr-at-eol
+/docs/pcss_phase9/** -text whitespace=cr-at-eol
+/tests/pcss_phase9/** -text whitespace=cr-at-eol

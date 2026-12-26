@@ -41,7 +41,7 @@ def counts(row):
     vals={k:int(row[k]) for k in POINT_KEYS}
     for d in DOMAINS:
         tp=vals[d+'_tp']
-        require(min(vals.values())>=0 and tp+vals[d+'_fn']==vals['gt'] and
+        require(min(vals[k] for k in POINT_KEYS)>=0 and tp+vals[d+'_fn']==vals['gt'] and
                 tp+vals[d+'_fp']==vals['detections'],'fixed counts')
         vals['fixed_'+d+'_precision']=tp/vals['detections'] if vals['detections'] else None
         vals['fixed_'+d+'_recall']=tp/vals['gt'] if vals['gt'] else None

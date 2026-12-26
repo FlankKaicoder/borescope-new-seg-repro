@@ -1,0 +1,61 @@
+{
+  "files": {
+    "captures": "6cf35f90d20ec42f6a061f87916fef89a12972537f47e97964acbc68531bb4d8",
+    "leave_one_out": "d91059b063bd16d2d0d30610304650f8ade0117dfdeabce6a73eae73ff62d194",
+    "paired_recall": "d15db75ba8c1245cdcce391d39a2b38c5b49b332be14429f5bc6d4de1925812f",
+    "scale_recall": "28d695f8db2bec081a656137da6a4e8a6e9cf863ff3c708844e4b5f215b826ae",
+    "source_groups": "9f6ca26245226acac7fc99b6ae752d65d9da82fbe08453e97705608fa591852b",
+    "working_points": "3a62bdeedc8b1a82c3dd0a51e1426adab6e153b30d7e3ba0bc73993f68a89bb1"
+  },
+  "group_id": "ordinal in sorted frozen VAL group digests",
+  "master_endpoints": 28,
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "sampling": {
+    "bootstrap_valid": [
+      1740,
+      1995
+    ],
+    "class_order": [
+      "Burn",
+      "Crack",
+      "Dent",
+      "Material missing",
+      "Tears",
+      "Tip curl",
+      "corrosion"
+    ],
+    "eligibility": [
+      "seven",
+      "without_Tip_curl"
+    ],
+    "folds": "58db92f2bd95278b060c690ae32e79c04539bdc788a8c767512abeda5be363f2",
+    "groups": 89,
+    "images": 154,
+    "instances": 296,
+    "leave_one_out_valid": [
+      89,
+      89
+    ],
+    "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+    "row_order": [
+      "observed",
+      "2000_paired_bootstrap",
+      "89_leave_one_out"
+    ],
+    "samples": "fb2ad62eb861677285850084a19ef74f107354142287f5983254bde3239cbbbc",
+    "seed": 20261213,
+    "source": "3e69096ebfbd1383621480037d1ce2ed059d5db801525e5b9465f1ce8292abf1",
+    "support": [
+      81,
+      24,
+      37,
+      32,
+      10,
+      3,
+      109
+    ]
+  },
+  "scope": "MASTER Best and E200",
+  "unblind": "e6da7a3739dd5b54233d28f004f3e6eb4a7fa92f43d42e09dc21852ec0552c9b",
+  "unique_predictions": 24
+}

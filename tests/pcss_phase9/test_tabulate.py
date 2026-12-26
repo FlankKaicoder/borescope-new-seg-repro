@@ -52,6 +52,15 @@ class TableFixture(TestCase):
             for row in read_csv(t.PUBLIC/'tiers.csv'):
                 self.assertEqual(float(row['best_pp']),0)
 
+    def test_zero_detections_keep_precision_undefined(self):
+        row=dict(gt=3,detections=0,box_tp=0,box_fp=0,box_fn=3,mask_tp=0,mask_fp=0,mask_fn=3)
+        data=t.counts(row)
+        for d in t.DOMAINS:
+            self.assertIsNone(data['fixed_'+d+'_precision'])
+            self.assertEqual(data['fixed_'+d+'_recall'],0)
+        with self.assertRaisesRegex(ValueError,'fixed counts'):
+            t.counts(dict(row,mask_fn=2))
+
     def test_class_reductions(self):
         d=synthetic('SP',42,160,'MASTER','STANDARD').summary
         c=d['per_class']

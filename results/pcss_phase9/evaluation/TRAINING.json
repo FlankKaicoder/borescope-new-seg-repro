@@ -1,0 +1,57 @@
+{
+  "accounting": {
+    "attempts": 142,
+    "counts": {
+      "diagnostics": 110,
+      "formal": 50400,
+      "history_val": 3,
+      "val": 1920
+    },
+    "cpu_engineering": 30,
+    "extra": {
+      "diagnostics": 1,
+      "history_val": 0,
+      "training": 199,
+      "val": 1
+    },
+    "physical": {
+      "all_val": 1924,
+      "combinations": 103,
+      "diagnostics": 111,
+      "engineering": 2446,
+      "formal": 50400,
+      "history_val": 3,
+      "physical": 53045,
+      "repair_val": 1,
+      "replay": 199,
+      "val": 1920,
+      "virtual": 618
+    },
+    "seconds": 154682
+  },
+  "files": {
+    "accounting": "25425030d327c7cf62390fac67711886c05e3799b7995f526b81e2e9a2b1dfa2",
+    "anchor_exposure": "977862248423bf73cbe213a5499b5400205421eb8e485015bb403ca717a7372e",
+    "calibration_strength": "b764a72767cc023c21de439951bf66813415c9cfc4754babd5bd3e3fe508e4a8",
+    "component_norms": "8ab60844f437e558ecba5c83276fdadbc4fb3bca7b3e6227b4d79633a0b2b16e",
+    "descent_projection": "aad442b0dffb353d2d14bb70bd7aee24b2546c3d097fc76d9b5a1fe9a5032fa7",
+    "formal_strength": "bf8fcd4445068eae82a03e77ddd4e61abcd6c5ef97a83f5c449f7e07c763ae85",
+    "gradient_calibration": "11ecacc2bb403877134d14529caf248b6698c1044fede20c4533a2f72f16e99f",
+    "gradient_consistency": "259b4c03be8051aff01b74b826c6bb525a10d8215a8b538fd37301cd328a4253",
+    "head_norms": "51d8add36e8f4fa6a8fff32c35f24970289c4de952f6563858d6c3fc5eefb63a",
+    "limiting_observations": "e7844163450622ea3082b08915c87934530e626e5d0cf876ae7ce1ae9189da5f",
+    "roi_exposure": "b47a0c56314cc04d04cefed3d7207859d4542fbd8cd2159c1401581f83406a83",
+    "sparse_ratios": "5760efa60c73737420aed9896493bbe03e54862bb417d4e29bd22e2a475e1734",
+    "training_eligibility": "9d12d84a06b59420a1d04e20d4ff098663789eba903baf2e0d59ce05915de7ff",
+    "training_exposure": "0918a90ba61069ab9ab39d72b596ef7e0edfb7ba146cdb440fe3bbe1b0735e8f",
+    "training_resources": "7f756ab96cb3e3be286be3f3e1e8d6bb7883c81e8456434e101cfe047e374818",
+    "virtual_adamw": "9ccfd564d7fc7d164f9f825bfa6909ab3101a2573a39cc744c7d780d31437482"
+  },
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "trial": 0,
+  "unblind": "e6da7a3739dd5b54233d28f004f3e6eb4a7fa92f43d42e09dc21852ec0552c9b",
+  "weights": [
+    8.461185825001134,
+    46.65712946367829
+  ]
+}
