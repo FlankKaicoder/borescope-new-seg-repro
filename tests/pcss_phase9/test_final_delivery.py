@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 import torch
-from scripts.pcss_phase9 import cases,final_archive,native_exports,server_archive,study_index
+from scripts.pcss_phase9 import cases,final_archive,figures,gallery,native_exports,server_archive,study_index
 from scripts.pcss_phase9.policy import digest,seal,sha256
 
 
@@ -15,7 +15,7 @@ class Delivery(TestCase):
     def test_no_early_analysis(self):
         with TemporaryDirectory() as tmp, patch.object(study_index,'private',return_value=Path(tmp)), \
                 patch.object(server_archive,'remote') as contact:
-            for operation in (cases.run,final_archive.final,native_exports.publish,server_archive.collect):
+            for operation in (cases.run,final_archive.final,native_exports.publish,server_archive.collect,figures.main,gallery.main):
                 with self.assertRaisesRegex(ValueError,'130 nodes'):
                     operation()
             contact.assert_not_called()

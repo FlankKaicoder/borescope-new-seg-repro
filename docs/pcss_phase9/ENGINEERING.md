@@ -1,5 +1,7 @@
 # Phase 9 工程验收
 
+> 下文按实施顺序保留旧判断。数值故障已按 [P9-N2](NUMERICAL_V2.md) 解决。见 [九项 Smoke 复核](../../results/pcss_phase9/engineering/N2_SMOKE.json)、[U1040 补采和回放](../../results/pcss_phase9/engineering/N2_U1040.json)、[当前工程授权](../../configs/pcss_phase9/engineering_v3.json)。已签发的恢复许可在现有队列中沿用。日常接管只跟踪同一未完成认领，禁止重复签发许可或重复启动训练。
+
 ## Windows 离线证据
 
 在独立分支使用 Python 3.12，设置 P9_ARCH 为私有根，PYTHONPATH 依次指向已封存的 Phase 8 torch_cpu 和 runtime。禁用字节码写入。所有调用从仓库根执行。
