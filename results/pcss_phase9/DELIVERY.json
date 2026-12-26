@@ -1,0 +1,95 @@
+{
+  "analysis_source": "149a9d8490d0b45873e732f1a4842ba5c7fa53a8",
+  "archive": {
+    "attempts": 142,
+    "bytes": 34903156991,
+    "cache_bytes": 4975508730,
+    "caches": 206,
+    "committed": 130,
+    "failed": 12,
+    "history": 3,
+    "members": 28651,
+    "predictions": 1920,
+    "segments": 96,
+    "states": 492
+  },
+  "assessment": {
+    "A0": 41.5407089596045,
+    "J0": 41.40860725988895,
+    "P0": 38.99907876664363,
+    "S0": 40.30406055608251,
+    "S1": 39.73228364577142,
+    "SP": 41.12327777250259
+  },
+  "billing": "UNVERIFIED",
+  "candidates": [
+    "J0",
+    "A0",
+    "SP"
+  ],
+  "effective": {
+    "diagnostics": 110,
+    "formal": 50400,
+    "history_val": 3,
+    "val": 1920
+  },
+  "objects": {
+    "docs/pcss_phase9/FINAL_REPORT.md": "99b8f2f7b0c69b8d15fa696902a94f14d6a1f115330179346b12fc0f36145a12",
+    "docs/pcss_phase9/GPT_REVIEW.md": "e65dc3e206cd8926a4b2e948b821e9755434b3d4a2beb8d81c0c184e6c37d0a9",
+    "docs/pcss_phase9/REPRODUCE.md": "38dc70fc11cdac765633e954276cfb82d7d15eef41cd86bee485a7e5dd2777ab",
+    "results/pcss_phase9/engineering/FINAL_AUDIT.json": "79b045cfa9c11914d5c40cad72201b56fc9ddfe3e8a58d5b41cbb40e870a9724",
+    "results/pcss_phase9/engineering/FINAL_POWER.json": "6a398436a8c1639122a71184c09446fd49a9dc168def6ef9feea458321a58afd",
+    "results/pcss_phase9/engineering/FINAL_RESTORE.json": "1163b3f68810c2bd9ead98cf2a2b11c9959f74b8bf982ffbeffbe440853fc2ee",
+    "results/pcss_phase9/engineering/FINAL_SERVER_ARCHIVE.json": "9ce50a1c00a559a66c771f199a80cade3936712aa8d58b2cfee3f9a6ea3e82a4",
+    "results/pcss_phase9/engineering/VOLATILE.json": "b01cbdbbab48004b114d69501739f8bf6d088ec6d60a36f26b47a4414a203078",
+    "results/pcss_phase9/evaluation/CASES.json": "7dbedf1bd0e701079d57d836aa0d17d2a47cdf6428faaf81368f9591e611f3bc",
+    "results/pcss_phase9/evaluation/METRICS.json": "59197469bfbb48e8bc6c0ebd50db8fb30c43ad92fabeecdf0007a5fcb53d72ac",
+    "results/pcss_phase9/evaluation/NATIVE.json": "3e7e05a6c718d8cccf478d2a68f074612a403d49d93c9792f14bba38f577cfa2",
+    "results/pcss_phase9/evaluation/PANELS.json": "31cadeb16a02362c0121ed7ded3fcd5da76fd39a9b42ced6091e633fb31f8804",
+    "results/pcss_phase9/evaluation/REPLAY.json": "b9c6dc684c9f07a613624bbcfa7a9cc40580cc78f9cfd5b37dfea5bfd333aff1",
+    "results/pcss_phase9/evaluation/SUMMARY.json": "208b0f54d069934bb258b88d35abbfe28f881ab59dda59bb95b51a143ef31b24",
+    "results/pcss_phase9/evaluation/TRAINING.json": "b0325e259e707381afffbecda06e5ac54890dd7f626b2cf00e53b89316870f80",
+    "results/pcss_phase9/figures/class_changes.png": "d0e8e3e433481b42c8d996ce9141febb45109bf74b07a1042a78d5063d55bc41",
+    "results/pcss_phase9/figures/paired_effects.png": "c565603bdc321db8bf978bc781296c88dffa12bd537ce7d513d6466b72b97d4a",
+    "results/pcss_phase9/figures/sensitivity.png": "2cc858c605397c3ff05ac93a167703952da7400a6c8c535e96f1aab92232a5b9",
+    "results/pcss_phase9/figures/training_curves.png": "b7dafbad45561cafdb4f7c5f7dbc10bf4c82dc5d42249ba0fc8310c7e977106b"
+  },
+  "offline": {
+    "checked_public_csv": 34,
+    "checks_passed": 21,
+    "modules": [
+      "final_delivery",
+      "tabulate",
+      "training_tables",
+      "study_index",
+      "endpoint_replay",
+      "transfer"
+    ],
+    "private_panels": 12,
+    "public_plots": 4,
+    "report_tables": 14
+  },
+  "physical": {
+    "all_val": 1924,
+    "combinations": 103,
+    "diagnostics": 111,
+    "engineering": 2446,
+    "formal": 50400,
+    "history_val": 3,
+    "physical": 53045,
+    "repair_val": 1,
+    "replay": 199,
+    "val": 1920,
+    "virtual": 618
+  },
+  "power": "NORMAL_SHUTDOWN_REQUESTED_SSH_REFUSED",
+  "private_pdf": {
+    "class_changes.pdf": "4f63db3acf149555b7849b3bc0f911f77190b1dab71fbf4b5de59a253c034a58",
+    "paired_effects.pdf": "2ed44b2b4d4752e025610a67a0eb35161d73b5e819e2c4c7e9dfc192022786d4",
+    "sensitivity.pdf": "b56083c1e4a48bdb84e1e79f51fbcce56dd71c1da1e36e454e443381bceedee1",
+    "training_curves.pdf": "a7c754551c274d99d510f4adf6da688505cd3c6a953d644bcc81f5b5c4d0392b"
+  },
+  "protocol": "f737c57240caf902cd58de675ef83aae0af95fb8ff87e5f1ff1c67b5d443a6a8",
+  "status": "PHASE9_COMPLETED_VALIDATION_ONLY",
+  "unblind": "e6da7a3739dd5b54233d28f004f3e6eb4a7fa92f43d42e09dc21852ec0552c9b"
+}

@@ -1,5 +1,15 @@
 # Decision log
 
+## PCSS-P9-FINAL · YOLO11n-seg 六臂双种子科研结题
+
+COMPLETE_VAL_ONLY。12/12 条轨迹、96/96 段、130/130 个节点已验收。50,400 次有效更新、1,920 次正式评价、3 次历史补证和 110 个有效观测完整。K0 约 +9.725 个百分点。K3、K4、K7、K9 均值为负，K5、K6、K8 为条件正增量，K10 为正。A0 的双种子 Best 均值最高。仅限冻结 VAL。完整材料和恢复回执已在 Windows 验真，服务器已按授权发出最终关机命令，平台停费未核实。无待恢复训练。下一步为独立科研审查。 [中文科研总结](../docs/pcss_phase9/FINAL_REPORT.md)
+
+[独立审查](../docs/pcss_phase9/GPT_REVIEW.md) · [复现与恢复](../docs/pcss_phase9/REPRODUCE.md) · [交付清单](../results/pcss_phase9/DELIVERY.json)
+
+## P9-FINAL-OPS · 双端归档验真与专用实例最终关机审查
+
+ARCHIVE_PASS_SSH_REFUSED。142 次尝试全部独立读回，492 份状态、1,920 份逐图输出及补证、故障和恢复材料验真通过。按 P9-OPS-2 与 P9-ENG-3 核对九项条件后，于北京时间 12 月 26 日 17:36:56 发出一次正常关机命令。远端断开，三次复查均拒绝连接，平台实例页和停止计费时间未独立核实。 [九项复核与实际状态](../results/pcss_phase9/engineering/FINAL_POWER.json)
+
 ## PCSS-P9-SP-142 · 定制 SupCon 与 PCSS-AN Seed142 完整训练验收
 
 PASS_H200_ARCHIVED。SP_142 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 12/12。详见 Phase 9 目录 ARM_SP_142.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/SP_142_H200.json)
