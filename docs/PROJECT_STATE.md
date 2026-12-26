@@ -1,5 +1,9 @@
 # Project state
 
+## PCSS-P9-SP-142 · 定制 SupCon 与 PCSS-AN Seed142 完整训练验收
+
+PASS_H200_ARCHIVED。SP_142 完成八段、200 轮、4,200 次正式更新、41 个完整状态和 160 次评价。独立复核通过。已完成 12/12。详见 Phase 9 目录 ARM_SP_142.md。科研比较遵守全矩阵验收条件。 [回执](../results/pcss_phase9/engineering/SP_142_H200.json)
+
 ## P9-STORAGE-SP142 · 最后分段的系统盘准入复核
 
 PASS_CAPACITY_RESTORED。轮转 130 个已验真历史副本后，原白名单已用尽。末次历史申请在形成清单前被拒绝，未发生删除。重新测得尚缺 638,019 字节，在核验完整 Windows 诊断副本后，仅移除 115,198,612 字节的 probe_001 私有编译缓存。未触及训练状态、源码或其他项目。三卷预计缺口归零。 [回执](../results/pcss_phase9/engineering/DIAGNOSTIC_CACHE.json)
